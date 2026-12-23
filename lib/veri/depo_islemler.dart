@@ -49,9 +49,14 @@ extension DepoIslemler on Depo {
   Future<void> geriGetir(Secim s) async {
     await _db.transaction((t) async {
       for (final id in s.klasorler) {
+        final yer = _saglamYer(_klasorler[id]?.ustId);
         await t.update(
           'klasorler',
-          {'silinme': null, 'ust_id': _saglamYer(_klasorler[id]?.ustId)},
+          {
+            'silinme': null,
+            'ust_id': yer,
+            'renk_elle': _yeniYerdeElle(id, yer),
+          },
           where: 'id = ?',
           whereArgs: [id],
         );
@@ -138,7 +143,11 @@ extension DepoIslemler on Depo {
         if (altlar.contains(klasorId)) continue;
         await t.update(
           'klasorler',
-          {'ust_id': klasorId, 'degisme': Depo._simdi()},
+          {
+            'ust_id': klasorId,
+            'renk_elle': _yeniYerdeElle(id, klasorId),
+            'degisme': Depo._simdi(),
+          },
           where: 'id = ?',
           whereArgs: [id],
         );
@@ -211,6 +220,7 @@ extension DepoIslemler on Depo {
       'ust_id': ustId,
       'ad': ad,
       'renk': k.renk.ad,
+      'renk_elle': k.renkElle ? 1 : 0,
       'olusturma': z,
       'degisme': z,
     });
@@ -261,19 +271,61 @@ extension DepoIslemler on Depo {
     return toplam;
   }
 
+  /// [usttenAl] elle seçilen rengi bırakıp üst klasörünkine döner.
+  /// [renk] verilirse rengi elle seçilmemiş alt klasörler de onu alır.
   Future<void> klasorDuzenle(
     String id, {
     required String ad,
-    required VurguRenk renk,
+    VurguRenk? renk,
+    bool usttenAl = false,
   }) async {
-    final y = await _satirYaz('klasorler', id, {
-      'ad': ad.trim(),
-      'renk': renk.ad,
-      'degisme': Depo._simdi(),
+    final z = Depo._simdi();
+    final ust = usttenAl ? _klasorler[_klasorler[id]?.ustId]?.renk : null;
+    final yeni = ust ?? renk;
+    await _db.transaction((t) async {
+      await t.update(
+        'klasorler',
+        {
+          'ad': ad.trim(),
+          if (yeni != null) ...{
+            'renk': yeni.ad,
+            'renk_elle': ust == null ? 1 : 0,
+          },
+          'degisme': z,
+        },
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+      if (yeni == null) return;
+      for (final alt in _renginiIzleyenler(id)) {
+        await t.update(
+          'klasorler',
+          {'renk': yeni.ad},
+          where: 'id = ?',
+          whereArgs: [alt],
+        );
+      }
     });
-    if (y == null) return;
-    _klasorler[id] = Klasor.oku(y);
+    await _klasorleriYukle();
     _bildir();
+  }
+
+  /// Her derinlikte, araya elle seçilmiş renk girmeden [id] rengini izleyenler.
+  Iterable<String> _renginiIzleyenler(String id) sync* {
+    for (final k in _klasorler.values) {
+      if (k.ustId == id && !k.renkElle) {
+        yield k.id;
+        yield* _renginiIzleyenler(k.id);
+      }
+    }
+  }
+
+  /// Klasör yeni yerinde rengini korur; yeni üstünden farklıysa artık onu
+  /// izlemez.
+  int _yeniYerdeElle(String id, String? ustId) {
+    final k = _klasorler[id], ust = _klasorler[ustId];
+    if (k == null) return 0;
+    return k.renkElle || (ust != null && ust.renk != k.renk) ? 1 : 0;
   }
 
   Future<void> _topluYaz(Secim s, Map<String, Object?> m) async {

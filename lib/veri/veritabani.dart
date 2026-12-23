@@ -4,13 +4,13 @@ import 'kimlik.dart';
 
 /// Veri düzeninin sürümü. Her değişiklikte bir artar ve [_gecisler]
 /// listesine yeni bir adım eklenir; eski adımlar asla değiştirilmez.
-const veriSurumu = 2;
+const veriSurumu = 3;
 
 typedef _Gecis = Future<void> Function(DatabaseExecutor db);
 
 /// Sıfırdan kurulum da güncelleme de aynı adımları sırayla çalıştırır.
 /// Böylece eski sürümden gelen ile yeni kuran aynı düzene ulaşır.
-final Map<int, _Gecis> _gecisler = {1: _surum1, 2: _surum2};
+final Map<int, _Gecis> _gecisler = {1: _surum1, 2: _surum2, 3: _surum3};
 
 Future<void> _surum1(DatabaseExecutor db) async {
   await db.execute('''
@@ -97,6 +97,18 @@ Future<void> _surum2(DatabaseExecutor db) async {
   await db.execute('DROP TABLE sayfalar');
   await db.execute('ALTER TABLE yeni_sayfalar RENAME TO sayfalar');
   await db.execute('CREATE INDEX sayfa_yeri ON sayfalar (alan_id, klasor_id)');
+}
+
+/// v0.0.3: klasör renginin elle mi seçildiği. Eskilerden rengi üst
+/// klasöründen farklı olanlar elle seçilmiş sayılır.
+Future<void> _surum3(DatabaseExecutor db) async {
+  await db.execute(
+    'ALTER TABLE klasorler ADD COLUMN renk_elle INTEGER NOT NULL DEFAULT 0',
+  );
+  await db.execute('''
+    UPDATE klasorler SET renk_elle = 1
+    WHERE ust_id IS NOT NULL AND renk <>
+      (SELECT u.renk FROM klasorler u WHERE u.id = klasorler.ust_id)''');
 }
 
 /// İlk açılışta hazır gelen çalışma alanının adı; kullanıcı değiştirebilir.

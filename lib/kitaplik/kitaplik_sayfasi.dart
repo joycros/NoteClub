@@ -217,20 +217,23 @@ class _UstSira extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              reverse: yol.isNotEmpty,
-              child: Row(
-                children: [
-                  parca(depo.alan.ad, null, yol.isEmpty),
-                  for (final (i, k) in yol.indexed) ...[
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: Simge(S.ileriOk, boyut: 14, renk: r.ikincil),
-                    ),
-                    parca(k.ad, k.id, i == yol.length - 1),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                reverse: yol.isNotEmpty,
+                child: Row(
+                  children: [
+                    parca(depo.alan.ad, null, yol.isEmpty),
+                    for (final (i, k) in yol.indexed) ...[
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: Simge(S.ileriOk, boyut: 14, renk: r.ikincil),
+                      ),
+                      parca(k.ad, k.id, i == yol.length - 1),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),

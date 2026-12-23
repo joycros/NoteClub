@@ -175,7 +175,7 @@ class SimgeSecici extends StatelessWidget {
               for (final v in [null, ...VurguRenk.values])
                 RenkDairesi(
                   renk: v?.acikTon ?? r.yazi,
-                  etiket: v == null ? 'Renksiz' : 'Renk: ${v.ad}',
+                  etiket: v == null ? 'Renksiz' : 'Renk: ${v.okunus}',
                   secili: v == renk,
                   boyut: 26,
                   onTap: () => onRenk(v),

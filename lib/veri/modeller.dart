@@ -66,6 +66,7 @@ class Klasor {
     required this.ustId,
     required this.ad,
     required this.renk,
+    required this.renkElle,
     required this.olusturma,
     required this.degisme,
     this.silinme,
@@ -77,6 +78,7 @@ class Klasor {
     ustId: m['ust_id'] as String?,
     ad: m['ad']! as String,
     renk: VurguRenk.bul(m['renk'] as String?),
+    renkElle: m['renk_elle'] == 1,
     olusturma: zaman(m['olusturma']),
     degisme: zaman(m['degisme']),
     silinme: zamanYa(m['silinme']),
@@ -87,6 +89,9 @@ class Klasor {
   final String? ustId;
   final String ad;
   final VurguRenk renk;
+
+  /// Renk elle seçildi mi? Seçilmediyse alt klasör üstünün rengini izler.
+  final bool renkElle;
   final DateTime olusturma;
   final DateTime degisme;
   final DateTime? silinme;

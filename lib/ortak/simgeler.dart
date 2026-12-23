@@ -48,10 +48,10 @@ abstract final class S {
     oyuk: 'M10 15.500h4',
   );
   static const kitaplik = SimgeVeri(
-    'M4.500 4.500h5v15.500h-5zM9.500 8h4.500v12h-4.500zM14.300 8.300l3.900-1 3 11.300-3.900 1z',
+    'M6 4.500h3.300a2 2 0 011.500.700l1.200 1.400h6A2.500 2.500 0 0120.500 9.100V17a2.500 2.500 0 01-2.500 2.500H6A2.500 2.500 0 013.500 17V7A2.500 2.500 0 016 4.500zM3.500 10.800h17',
     dolu:
-        'M4.500 4.500h5v15.500h-5zM9.500 8h4.500v12h-4.500zM14.300 8.300l3.900-1 3 11.300-3.900 1z',
-    oyuk: 'M9.500 9v10M14 9l2.700 10',
+        'M6 4.500h3.300a2 2 0 011.500.700l1.200 1.400h6A2.500 2.500 0 0120.500 9.100V17a2.500 2.500 0 01-2.500 2.500H6A2.500 2.500 0 013.500 17V7A2.500 2.500 0 016 4.500z',
+    oyuk: 'M7 10.800h10',
   );
   static const gorevler = SimgeVeri(
     'M4 7.500l2 2 3.500-4M12.500 7.500H20M12.500 16.500H20M6.700 14.200a2.300 2.300 0 110 4.600 2.300 2.300 0 010-4.600z',
@@ -66,7 +66,7 @@ abstract final class S {
 
   // Sayfa türleri
   static const notKagidi = SimgeVeri(
-    'M14 3.500H7.500a2 2 0 00-2 2v13a2 2 0 002 2h9a2 2 0 002-2V8zM14 3.500V8h4.500M9 12.500h4M9 16h6',
+    'M14 3.500H7.500a2 2 0 00-2 2v13a2 2 0 002 2h9a2 2 0 002-2V8zM14 3.500V8h4.500M9 12.800h6M9 16h4',
     kalinlik: 1.700,
   );
   static const cizim = SimgeVeri(
@@ -84,13 +84,6 @@ abstract final class S {
   );
   static const tara = SimgeVeri(
     'M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M5 12h14',
-  );
-  static const gorevEkle = SimgeVeri(
-    'M7 5.500h10A2.500 2.500 0 0119.500 8v9.500A2.500 2.500 0 0117 20H7a2.500 2.500 0 01-2.500-2.500V8A2.500 2.500 0 017 5.500zM8.500 3.500v3M15.500 3.500v3M9 13l2.200 2.200 3.800-4.200',
-  );
-  static const satirlar = SimgeVeri(
-    'M6 7.500h12M6 12h12M6 16.500h7',
-    kalinlik: 2,
   );
 
   // Menüler
@@ -231,14 +224,14 @@ class Simge extends StatelessWidget {
           ? SizedBox.square(
               dimension: boyut,
               child: Align(
-                alignment: const Alignment(0, .5),
+                alignment: const Alignment(0, .36),
                 child: Text(
                   'PDF',
                   textScaler: TextScaler.noScaling,
                   style: TextStyle(
-                    fontSize: boyut * .27,
+                    fontSize: boyut * .225,
                     height: 1,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                     color: c,
                     letterSpacing: 0,
                   ),

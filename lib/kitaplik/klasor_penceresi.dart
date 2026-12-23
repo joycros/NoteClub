@@ -31,10 +31,13 @@ class _KlasorPenceresi extends StatefulWidget {
 
 class _KlasorPenceresiState extends State<_KlasorPenceresi> {
   late final _ad = TextEditingController(text: widget.klasor?.ad ?? '');
-  late VurguRenk _renk =
+
+  /// Kullanıcı bir renge dokunana kadar boş kalır.
+  VurguRenk? _secilen;
+  VurguRenk get _renk =>
+      _secilen ??
       widget.klasor?.renk ??
-      VurguRenk.values[context.depoOku.klasorler(ustId: widget.ustId).length %
-          VurguRenk.values.length];
+      context.depoOku.yeniKlasorRengi(widget.ustId);
 
   @override
   void dispose() {
@@ -48,11 +51,15 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
     final depo = context.depoOku;
     final eski = widget.klasor;
     if (eski != null) {
-      await depo.klasorDuzenle(eski.id, ad: _ad.text, renk: _renk);
+      await depo.klasorDuzenle(eski.id, ad: _ad.text, renk: _secilen);
       gezgin.pop(depo.klasorBul(eski.id));
       return;
     }
-    final k = await depo.klasorEkle(_ad.text, renk: _renk, ustId: widget.ustId);
+    final k = await depo.klasorEkle(
+      _ad.text,
+      renk: _secilen,
+      ustId: widget.ustId,
+    );
     gezgin.pop(k);
   }
 
@@ -87,7 +94,7 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
             ],
           ),
           const SizedBox(height: 14),
-          RenkSirasi(secili: _renk, onSec: (v) => setState(() => _renk = v)),
+          RenkSirasi(secili: _renk, onSec: (v) => setState(() => _secilen = v)),
           const SizedBox(height: 16),
           AnaDugme(
             widget.klasor == null ? 'Ekle' : 'Kaydet',
@@ -119,7 +126,7 @@ class RenkSirasi extends StatelessWidget {
       for (final v in renkler)
         RenkDairesi(
           renk: v.acikTon,
-          etiket: 'Renk: ${v.ad}',
+          etiket: 'Renk: ${v.okunus}',
           secili: v == secili,
           onTap: () => onSec(v),
         ),

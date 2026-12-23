@@ -335,7 +335,7 @@ class YaziKutusu extends StatelessWidget {
         hintStyle: TextStyle(color: r.silik),
         counterText: '',
         filled: true,
-        fillColor: r.koyu ? const Color(0x59000000) : r.panelKutu,
+        fillColor: r.koyu ? const Color(0x59000000) : const Color(0x12000000),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 18,
           vertical: 15,

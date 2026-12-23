@@ -89,6 +89,10 @@ extension DepoSayfalar on Depo {
   Future<void> sayfaSabitle(String id, bool sabit) =>
       _sayfaYaz(id, {'sabit': sabit ? 1 : 0});
 
+  /// Sayfanın yanında görünen simge; boşsa tür simgesi kalır.
+  Future<void> sayfaSimge(String id, String? simge, String? renk) =>
+      _sayfaYaz(id, {'simge': simge, 'renk': renk});
+
   Future<void> sayfaSil(String id) => _sayfaYaz(id, {'silinme': Depo._simdi()});
 
   Future<void> sayfaGeriGetir(String id) => _sayfaYaz(id, {'silinme': null});

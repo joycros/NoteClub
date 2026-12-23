@@ -92,7 +92,7 @@ class _EkleMenusuState extends State<EkleMenusu> {
           const SizedBox(height: 16),
           Row(
             children: [
-              _buyuk(r, S.satirlar, 'Not', VurguRenk.sari, () {
+              _buyuk(r, S.notKagidi, 'Not', VurguRenk.sari, () {
                 setState(() => _tur = SayfaTuru.not);
               }),
               const SizedBox(width: 8),
@@ -104,7 +104,7 @@ class _EkleMenusuState extends State<EkleMenusu> {
           const SizedBox(height: 8),
           Row(
             children: [
-              _buyuk(r, S.gorevEkle, 'Görev', VurguRenk.yesil, () {
+              _buyuk(r, S.gorevler, 'Görev', VurguRenk.yesil, () {
                 _yakinda('Görevler');
               }),
               const SizedBox(width: 8),
@@ -128,7 +128,7 @@ class _EkleMenusuState extends State<EkleMenusu> {
                 _yakinda('Resim');
               }),
               const SizedBox(width: 8),
-              _kucuk(r, S.notKagidi, 'PDF', VurguRenk.pembe, () {
+              _kucuk(r, S.pdf, 'PDF', VurguRenk.pembe, () {
                 _yakinda('PDF');
               }),
             ],

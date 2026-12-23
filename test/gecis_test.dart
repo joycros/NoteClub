@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noteclub/ortak/renkler.dart';
 import 'package:noteclub/veri/modeller.dart';
 import 'package:noteclub/veri/veritabani.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -45,6 +46,38 @@ void main() {
     expect(await d.icerikOku('n249'), 'içerik 249');
     expect(d.ayar('tema'), 'acik');
     expect(d.kaldiginYer, hasLength(8));
+    await d.kapat();
+  });
+
+  test('v0.0.2 klasörleri v0.0.3 düzenine renkleriyle geçer', () async {
+    final k = geciciKlasor();
+    final db = await veritabaniAc(
+      databaseFactoryFfiNoIsolate,
+      '${k.path}/noteclub.db',
+      surum: 2,
+    );
+    final alan = (await db.query('alanlar')).single['id'];
+    for (final (id, ust, renk) in [
+      ('a', null, 'mavi'),
+      ('b', 'a', 'mavi'),
+      ('c', 'a', 'pembe'),
+    ]) {
+      await db.insert('klasorler', {
+        'id': id,
+        'alan_id': alan,
+        'ust_id': ust,
+        'ad': id,
+        'renk': renk,
+        'olusturma': 1,
+        'degisme': 1,
+      });
+    }
+    await db.close();
+    final d = await depoAc(k);
+    expect(d.klasorBul('a')!.renkElle, isFalse);
+    expect(d.klasorBul('b')!.renkElle, isFalse);
+    expect(d.klasorBul('c')!.renkElle, isTrue);
+    expect(d.klasorBul('c')!.renk, VurguRenk.pembe);
     await d.kapat();
   });
 

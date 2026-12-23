@@ -41,9 +41,20 @@ extension DepoKlasorler on Depo {
       )
       .length;
 
+  /// Yeni klasörün baştaki rengi. En üsttekilerde sekiz renk alan içinde
+  /// sırayla gelir, alt klasör üst klasörünün rengini alır.
+  VurguRenk yeniKlasorRengi(String? ustId, [String? alanId]) {
+    final ust = _klasorler[ustId];
+    if (ust != null) return ust.renk;
+    final a = alanId ?? alan.id;
+    final n = _klasorler.values.where((k) => k.alanId == a && k.ustId == null);
+    return VurguRenk.values[n.length % VurguRenk.values.length];
+  }
+
+  /// [renk] boşsa kendiliğinden gelen renk kullanılır.
   Future<Klasor> klasorEkle(
     String ad, {
-    required VurguRenk renk,
+    VurguRenk? renk,
     String? ustId,
     String? alanId,
   }) async {
@@ -53,7 +64,8 @@ extension DepoKlasorler on Depo {
       'alan_id': _klasorler[ustId]?.alanId ?? alanId ?? alan.id,
       'ust_id': ustId,
       'ad': ad.trim(),
-      'renk': renk.ad,
+      'renk': (renk ?? yeniKlasorRengi(ustId, alanId)).ad,
+      'renk_elle': renk == null ? 0 : 1,
       'olusturma': t,
       'degisme': t,
       'silinme': null,

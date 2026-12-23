@@ -255,7 +255,7 @@ class _NotSeridiState extends State<NotSeridi> {
       ),
       for (final v in VurguRenk.values)
         _Tus(
-          etiket: 'Renk: ${v.ad}',
+          etiket: 'Renk: ${v.okunus}',
           acik: renkBul(secili) == v,
           onTap: () => sec(v),
           child: Container(

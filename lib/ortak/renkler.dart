@@ -15,6 +15,18 @@ enum VurguRenk {
 
   final String ad;
 
+  /// Ekran okuyucuya söylenen ad.
+  String get okunus => switch (this) {
+    sari => 'Sarı',
+    mavi => 'Mavi',
+    lila => 'Lila',
+    yesil => 'Yeşil',
+    mercan => 'Mercan',
+    pembe => 'Pembe',
+    turkuaz => 'Turkuaz',
+    limon => 'Limon',
+  };
+
   /// Koyu temada çizgi ve yazı, iki temada da dolgu rengi.
   final Color acikTon;
 

@@ -15,6 +15,10 @@ import 'klasor_simgesi.dart';
 class CopSayfasi extends StatelessWidget {
   const CopSayfasi({super.key});
 
+  String _gun(CopOgesi o) => gunYazisi(
+    o.silinme,
+  ).replaceFirst('Bugün', 'bugün').replaceFirst('Dün', 'dün');
+
   Future<void> _ogeyeDokun(BuildContext context, CopOgesi o) async {
     final depo = context.depoOku;
     final is_ = await altPencere<String>(
@@ -127,7 +131,7 @@ class CopSayfasi extends StatelessWidget {
               Expanded(
                 child: Dokun(
                   kucul: .985,
-                  etiket: '${o.ad}, ${gunYazisi(o.silinme)} silindi',
+                  etiket: '${o.ad}, ${_gun(o)} silindi',
                   onTap: () => _ogeyeDokun(context, o),
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: 64),
@@ -164,7 +168,7 @@ class CopSayfasi extends StatelessWidget {
                               ),
                               Text(
                                 '${o.klasor != null ? 'Klasör' : o.sayfa!.tur.ad}, '
-                                '${gunYazisi(o.silinme)} silindi',
+                                '${_gun(o)} silindi',
                                 style: TextStyle(
                                   fontSize: 13.5,
                                   height: 1.4,

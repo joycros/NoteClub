@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:noteclub/kitaplik/kitaplik_ayari.dart';
 import 'package:noteclub/kitaplik/kitaplik_parcalari.dart';
 import 'package:noteclub/ortak/renkler.dart';
+import 'package:noteclub/ortak/secilen_simgeler.dart';
 import 'package:noteclub/veri/modeller.dart';
 
 import 'yardimci.dart';
@@ -10,6 +11,9 @@ import 'yardimci.dart';
 Secim sayfaSec(Iterable<Sayfa> l) => Secim(sayfalar: {for (final s in l) s.id});
 Secim klasorSec(Iterable<Klasor> l) =>
     Secim(klasorler: {for (final k in l) k.id});
+
+Finder daire(String etiket) =>
+    find.byWidgetPredicate((w) => w is RenkDairesi && w.etiket == etiket);
 
 void main() {
   setUpAll(yaziTipleriniYukle);
@@ -44,6 +48,52 @@ void main() {
       expect(d.klasorler().map((k) => k.ad), containsAll(['Okul', 'Fizik']));
       expect(d.klasorYolu(elektrik.id).map((k) => k.ad), ['Fizik', 'Elektrik']);
       expect(d.sayfa(ders.id)!.klasorId, elektrik.id);
+    });
+
+    test('üst düzey klasörlerin rengi alan içinde sırayla gelir', () async {
+      final a = await d.klasorEkle('A'), b = await d.klasorEkle('B');
+      expect([a.renk, b.renk], [VurguRenk.mavi, VurguRenk.lila]);
+      expect(a.renkElle, isFalse);
+      await d.klasorEkle('A altı', ustId: a.id);
+      expect((await d.klasorEkle('C')).renk, VurguRenk.yesil);
+      await d.alanEkle('İş');
+      final is_ = [for (var i = 0; i < 9; i++) await d.klasorEkle('$i')];
+      expect(is_.map((k) => k.renk), [...VurguRenk.values, VurguRenk.sari]);
+    });
+
+    test('alt klasör üstünün rengini izler, elle seçilen kalır', () async {
+      final a = await d.klasorEkle('A', renk: VurguRenk.pembe);
+      final b = await d.klasorEkle('B', ustId: a.id);
+      final c = await d.klasorEkle('C', ustId: b.id);
+      final e = await d.klasorEkle('E', ustId: a.id, renk: VurguRenk.limon);
+      final f = await d.klasorEkle('F', ustId: e.id);
+      VurguRenk renk(Klasor k) => d.klasorBul(k.id)!.renk;
+      expect([b, c, e, f].map(renk), [
+        VurguRenk.pembe,
+        VurguRenk.pembe,
+        VurguRenk.limon,
+        VurguRenk.limon,
+      ]);
+      await d.klasorDuzenle(a.id, ad: 'A', renk: VurguRenk.mavi);
+      expect([a, b, c].map(renk), everyElement(VurguRenk.mavi));
+      expect([e, f].map(renk), everyElement(VurguRenk.limon));
+      await d.klasorDuzenle(b.id, ad: 'B2');
+      expect(d.klasorBul(b.id)!.renkElle, isFalse);
+
+      await d.klasorDuzenle(e.id, ad: 'E', usttenAl: true);
+      expect([e, f].map(renk), everyElement(VurguRenk.mavi));
+      expect(d.klasorBul(e.id)!.renkElle, isFalse);
+      await d.klasorDuzenle(a.id, ad: 'A', renk: VurguRenk.lila);
+      expect(renk(f), VurguRenk.lila);
+      await d.klasorDuzenle(a.id, ad: 'A', renk: VurguRenk.mavi);
+
+      // Taşınan rengini korur, yeni üstüyle birlikte değişmez.
+      await d.tasi(klasorSec([b]), klasorId: okul.id);
+      expect([b, c].map(renk), everyElement(VurguRenk.mavi));
+      await d.klasorDuzenle(okul.id, ad: 'Okul', renk: VurguRenk.yesil);
+      expect([b, c].map(renk), everyElement(VurguRenk.mavi));
+      await d.klasorDuzenle(b.id, ad: 'B', renk: VurguRenk.sari);
+      expect(renk(c), VurguRenk.sari);
     });
 
     test('başka alana taşınan klasörün içi de o alana geçer', () async {
@@ -266,6 +316,70 @@ void main() {
       final s = d.sayfalar.firstWhere((s) => s.baslik == 'Liste');
       expect(d.klasorBul(s.klasorId)!.ad, 'Fizik');
       expect(find.textContaining('taşındı'), findsOneWidget);
+    });
+
+    testWidgets('klasör rengi seçilir, sonra değişir, onunla gezer', (t) async {
+      final d = await hazirla(t);
+      await t.tap(dugme('Kitaplık menüsü'));
+      await t.pumpAndSettle();
+      await t.tap(dugme('Klasör ekle'));
+      await t.pumpAndSettle();
+      final daireler = t.widgetList<RenkDairesi>(find.byType(RenkDairesi));
+      expect(daireler.length, 8);
+      // En üstte bir klasör var; sıradaki ikinci renktir.
+      expect(daireler.singleWhere((r) => r.secili).etiket, 'Renk: Mavi');
+      await t.enterText(find.byType(TextField), 'Kimya');
+      await t.tap(daire('Renk: Turkuaz'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Ekle').last);
+      await t.bekle();
+      Klasor kimya() => d.klasorler().firstWhere((k) => k.ad == 'Kimya');
+      expect(kimya().renk, VurguRenk.turkuaz);
+
+      await t.longPress(find.text('Kimya'));
+      await t.pumpAndSettle();
+      await t.tap(dugme('Diğer'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Klasörü düzenle'));
+      await t.pumpAndSettle();
+      await t.tap(daire('Renk: Limon'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Kaydet'));
+      await t.bekle();
+      expect(kimya().renk, VurguRenk.limon);
+
+      await t.runAsync(() async {
+        final id = kimya().id;
+        final y = await d.kopyala(Secim(klasorler: {id}));
+        expect(d.klasorBul(y.klasorler.single)!.renk, VurguRenk.limon);
+        await d.tasi(
+          Secim(klasorler: {id}),
+          klasorId: d.klasorler().firstWhere((k) => k.ad == 'Fizik').id,
+        );
+        await d.sil(Secim(klasorler: {id}));
+        await d.geriGetir(Secim(klasorler: {id}));
+        expect(d.klasorBul(id)!.renk, VurguRenk.limon);
+      });
+      await t.pumpAndSettle();
+    });
+
+    testWidgets('elle seçilen renkten üst klasörünkine dönülür', (t) async {
+      final d = await hazirla(t);
+      await t.tap(find.text('Fizik'));
+      await t.pumpAndSettle();
+      await t.longPress(find.text('Elektrik'));
+      await t.pumpAndSettle();
+      await t.tap(dugme('Diğer'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Üst klasörün rengini kullan'));
+      await t.bekle();
+      final f = d.klasorler().single;
+      expect(d.klasorler(ustId: f.id).single.renk, VurguRenk.sari);
+      await t.longPress(find.text('Elektrik'));
+      await t.pumpAndSettle();
+      await t.tap(dugme('Diğer'));
+      await t.pumpAndSettle();
+      expect(find.text('Üst klasörün rengini kullan'), findsNothing);
     });
 
     testWidgets('yeniden adlandırılır', (t) async {

@@ -21,6 +21,7 @@ class SecimCubugu extends StatelessWidget {
     final depo = context.depoOku;
     final s = secim.secim;
     final tek = s.adet == 1;
+    final klasor = tek ? depo.klasorBul(s.klasorler.firstOrNull) : null;
     final sayfalar = [for (final id in s.sayfalar) ?depo.sayfa(id)];
     final hepsiSabit = sayfalar.isNotEmpty && sayfalar.every((p) => p.sabit);
     final is_ = await altPencere<String>(
@@ -37,6 +38,12 @@ class SecimCubugu extends StatelessWidget {
                     ? 'Yeniden adlandır'
                     : 'Klasörü düzenle',
                 onTap: () => Navigator.pop(context, 'ad'),
+              ),
+            if (klasor != null && klasor.ustId != null && klasor.renkElle)
+              MenuSatiri(
+                simge: S.klasorEkle,
+                ad: 'Üst klasörün rengini kullan',
+                onTap: () => Navigator.pop(context, 'renk'),
               ),
             if (s.klasorler.isEmpty && s.sayfalar.isNotEmpty)
               MenuSatiri(
@@ -62,10 +69,12 @@ class SecimCubugu extends StatelessWidget {
           await depo.sayfaSabitle(id, !hepsiSabit);
         }
         secim.bitir();
-      case 'ad' when s.klasorler.isNotEmpty:
-        final k = depo.klasorBul(s.klasorler.first);
+      case 'renk':
         secim.bitir();
-        if (k != null) await klasorPenceresi(context, klasor: k);
+        await depo.klasorDuzenle(klasor!.id, ad: klasor.ad, usttenAl: true);
+      case 'ad' when klasor != null:
+        secim.bitir();
+        await klasorPenceresi(context, klasor: klasor);
       case 'ad':
         final p = sayfalar.first;
         secim.bitir();
