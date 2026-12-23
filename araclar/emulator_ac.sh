@@ -18,7 +18,9 @@ GORUNTU="system-images;android-${API};google_apis;x86_64"
 echo no | "$SDK/avdmanager" create avd -f -n deneme -k "$GORUNTU" -d "$PROFIL" >/dev/null
 CFG="$ANDROID_AVD_HOME/deneme.avd/config.ini"
 { echo "hw.ramSize=4096"; echo "disk.dataPartition.size=4G"; echo "hw.keyboard=no"; } >> "$CFG"
-nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -gpu swiftshader_indirect \
+# swiftshader_indirect ile emülatörün kendisi çizim kutularında çöküyor;
+# swangle ve Skia ile aynı ekranlar sorunsuz.
+nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -gpu swangle_indirect \
   -no-snapshot -noaudio -no-boot-anim -camera-back virtualscene -cores 4 > cikti/emulator.log 2>&1 &
 E=$!
 acildi=
