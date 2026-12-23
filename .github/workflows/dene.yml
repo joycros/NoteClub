@@ -87,7 +87,10 @@ jobs:
 
       - name: Emülatör kaydı
         if: failure()
-        run: tail -60 cikti/emulator.log || true
+        run: |
+          tail -30 cikti/emulator.log | cut -c1-300 || true
+          free -m
+          sudo dmesg | tail -20 | cut -c1-300
 
       - uses: actions/upload-artifact@v4
         if: always()
