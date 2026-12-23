@@ -53,6 +53,7 @@ void main() {
       d = await depoAc(klasor);
       expect(d.silinenAlanlar.single.ad, 'Okul');
       await d.alanGeriGetir(okul.id);
+      expect(d.alan.ad, 'Kişisel', reason: 'Geri gelen alan açılmaz');
       await d.alanSec(okul.id);
       expect(d.sayfalar.single.id, a.id);
       expect(d.yolYazisi(okul.id, alt.id), 'Okul › Fizik › Elektrik');
