@@ -57,7 +57,10 @@ extension DepoAlanlar on Depo {
   /// Son kalan alan silinemez; o durumda yanlış döner.
   Future<bool> alanSil(String id) async {
     if (alanlar.length < 2 || _alanlar[id]?.silinme != null) return false;
+    final acikti = alan.id == id;
     await _alanYaz(id, {'silinme': Depo._simdi()});
+    // Seçim de değişir; yoksa alan geri gelince kendiliğinden açılırdı.
+    if (acikti) await alanSec(alan.id);
     return true;
   }
 
