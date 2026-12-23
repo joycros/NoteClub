@@ -244,7 +244,7 @@ void main() {
     }
 
     Future<void> kapa(WidgetTester t, Depo d) async {
-      await t.pump(const Duration(seconds: 6));
+      await t.pump(const Duration(seconds: 8));
       await t.pumpWidget(const SizedBox());
       await t.bekle();
       await t.runAsync(d.kapat);
