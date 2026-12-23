@@ -1,5 +1,6 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 
 /// Kayıt biçimi AppFlowy'nin tablosuyla aynıdır; yalnız görünüşü ve parmakla
@@ -251,7 +252,7 @@ class _TabloParcasiState extends State<TabloParcasi>
             final kenar = BorderSide(color: widget.cizgi);
             return SingleChildScrollView(
               scrollDirection: Axis.horizontal,
-              child: Table(
+              child: _SakinTablo(
                 defaultColumnWidth: FixedColumnWidth(en),
                 border: TableBorder(
                   top: kenar,
@@ -322,6 +323,52 @@ class _TabloParcasiState extends State<TabloParcasi>
 
   @override
   CursorStyle get cursorStyle => CursorStyle.cover;
+}
+
+/// Flutter'ın tablosu imleç her yanıp söndüğünde ekran okuyucuya bütün
+/// tabloyu yeniden bildirir. Burada hücreler sıradan yazılar gibi okunur,
+/// boşuna bildirim gitmez.
+class _SakinTablo extends Table {
+  _SakinTablo({super.defaultColumnWidth, super.border, super.children});
+
+  @override
+  RenderTable createRenderObject(BuildContext context) => _SakinTabloCizimi(
+    columns: children.firstOrNull?.children.length ?? 0,
+    rows: children.length,
+    defaultColumnWidth: defaultColumnWidth,
+    textDirection: Directionality.of(context),
+    border: border,
+    configuration: createLocalImageConfiguration(context),
+  );
+}
+
+class _SakinTabloCizimi extends RenderTable {
+  _SakinTabloCizimi({
+    super.columns,
+    super.rows,
+    super.defaultColumnWidth,
+    required super.textDirection,
+    super.border,
+    super.configuration,
+  });
+
+  @override
+  void describeSemanticsConfiguration(SemanticsConfiguration config) {
+    super.describeSemanticsConfiguration(config);
+    config
+      ..role = SemanticsRole.none
+      ..explicitChildNodes = false;
+  }
+
+  @override
+  void assembleSemanticsNode(
+    SemanticsNode node,
+    SemanticsConfiguration config,
+    Iterable<SemanticsNode> children,
+  ) => node.updateWith(
+    config: config,
+    childrenInInversePaintOrder: children.toList(),
+  );
 }
 
 class HucreBuilder extends BlockComponentBuilder {
