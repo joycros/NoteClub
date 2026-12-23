@@ -3,10 +3,9 @@
 İşin nerede kaldığını buradan izle. Sıradaki oturum yalnız bu dosyayı okuyup devam edebilmeli.
 
 ## Şu an
-- **v0.0.1:** kodu `main` dalında. Emülatörde deneniyor, sonra "Yayınla" ile çıkacak.
-- **v0.0.2:** kodu `surum-0.0.2` dalında, testleri geçti. v0.0.1'den sonra `main`e alınıp çıkacak.
-- **v0.0.3:** `surum-0.0.3` dalında, testleri geçti. Emülatör denemesi sırada.
-- **Sıradaki adım:** `gh api` ile son "Dene" çalışmalarına bak, düzelt, sürümleri sırayla çıkar, v0.0.4'e geç.
+- **v0.0.1:** çıktı (Releases).
+- **v0.0.2, v0.0.3, v0.0.4, v0.0.5:** yazıldı, kendi dallarında (`surum-0.0.N`). Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
+- **Sıradaki adım:** `gh api` ile son "Dene" çalışmalarına bak, düzelt, sürümleri sırayla çıkar, sonraki sürüme devam et.
 
 ## Tarif
 - Geçerli tarif: kullanıcının 24 Aralık 01:05 tarihli "Noteclub is tarifi.md" dosyası, "Noteclub degisiklikler v2.zip" içinde (proje klasöründe `/mnt/project-files/noteclub/`). Öncekilerin yerine geçer. İlk paketin ("Noteclub Duet paketi v4.zip") resimleri ve örnek sayfaları hâlâ geçerli; çelişirse tarif kazanır. Tarif ve resimler depoya konmaz.
@@ -27,10 +26,9 @@
 ## Sürümler
 | Sürüm | Durum |
 |---|---|
-| v0.0.1 | yazıldı, emülatörde |
-| v0.0.2 | yazıldı, sırada |
-| v0.0.3 | yazıldı, sırada |
-| v0.0.4 – v1.0.0 | başlanmadı |
+| v0.0.1 | çıktı |
+| v0.0.2 – v0.0.5 | yazıldı, sırayla çıkıyor |
+| v0.0.6 – v1.0.0 | başlanmadı |
 
 ## Hata durumları
 | Durum | Ne olur | Test |
@@ -47,7 +45,20 @@
 | 300 klasör, 30 kat, 4000 sayfa | Liste ve arama hızlı kalır | `kitaplik_test` |
 | Eski sürümden geçiş | Her veri adımı ayrı denenir; yayından önce eski APK'nın üstüne kurulur | `gecis_test`, "Yayınla" |
 
+| Tablo hücresine başka parça eklemek | Parça tablonun altına gelir | `not_tam_test` |
+| Pencereden (formül, bağlantı) dönünce klavye kapanır, açılır | İmleç yerinde kalır | `not_tam_test`, emülatör |
+| Notun resmi bulunamaz ya da bozuktur | Yerinde "Resim bulunamadı" yazar, not açılır, PDF çıkar | `not_tam_test` |
+| Çizim kaydının bir kısmı bozuktur | Bozuk çizgi atlanır, kalanı açılır | `cizim_test` |
+| Çok büyük çizim ya da not (2 MB üstü) | Parça parça okunur; Android'in satır sınırına takılmaz | `cizim_test` |
+| Çizerken ikinci parmak değer | Yeni başlayan çizgi silinir, kâğıt kayar; uzun çizgi sürer | `cizim_test` |
+| Kalemle yazarken avuç değer | Avuç yok sayılır | `cizim_test` |
+| Özel renk kâğıtla aynı tonda kalır | Tonu ters çevrilir, görünür kalır | `cizim_test` |
+| Hiç dokunulmamış çizim | Listede kalmaz | `cizim_test` |
+
 ## Önemli kararlar
+- **Çizim kaydı:** her kâğıt ayrı satır (`kagitlar`), ikili düzen (`cizim_kodu.dart`). Kâğıt eni 420 birim = A4. Belge değişmez nesnedir; geri alma eski belgeyi geri koyar.
+- **Çizimde sürüm geçmişi yok:** geri alma sayfa açıkken 100 adımdır.
+- **İlk kalem görülünce** parmak çizmez olur; çizimin ⋯ menüsünden değişir.
 - **Flutter 3.41.9:** `appflowy_editor` 6.2.0 daha yeni Flutter ile (3.44 ve sonrası) derlenmiyor.
 - **`image` 4.11.0'ın altında:** 4.11.0 bu bağımlılık takımıyla derlenmiyor.
 - **Kayıt:** SQLite (`sqflite`). Geçişler `lib/veri/veritabani.dart` içinde numaralı adımlar; eski adım değiştirilmez, yenisi eklenir.
@@ -60,7 +71,7 @@
 - **Telefon yalnız dikey, tablet iki yön:** sınır 600 dp.
 
 ## Tasarımı bende olan ekranlar
-Nereye eklensin ve nereye taşınsın, alan düzenleme, silinen alanlar, yeni klasör, Kutular görünümü, çöp kutusu, arama.
+Nereye eklensin ve nereye taşınsın, alan düzenleme, silinen alanlar, yeni klasör, Kutular görünümü, çöp kutusu, arama, Aa paneli, sürüm geçmişi, formül ve bağlantı pencereleri, paylaş menüsü, çizimin ⋯ ve + menüleri, Sayfalar penceresi, renk seçici, hazır kalemler.
 
 ## Nasıl çalışılır
 - Yerelde Android SDK yok. `flutter analyze` ve `flutter test` yerelde, APK ve emülatör GitHub Actions'ta.
@@ -72,4 +83,4 @@ Nereye eklensin ve nereye taşınsın, alan düzenleme, silinen alanlar, yeni kl
 Yok.
 
 ## Test edilemeyenler
-Gerçek telefonda deneme yapılamıyor; emülatör kullanılıyor.
+Gerçek telefonda deneme yapılamıyor; emülatör kullanılıyor. Kalem basıncı, gerçek avuç teması ve kalem düğmesi yalnız taklitle denendi.
