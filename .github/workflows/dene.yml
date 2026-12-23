@@ -35,7 +35,8 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
+        id: onbellek
         with:
           path: |
             ~/flutter
@@ -54,6 +55,16 @@ jobs:
           flutter build apk --profile --target-platform android-x64
           cp build/app/outputs/flutter-apk/app-profile.apk deneme.apk
           (cd android && ./gradlew --stop) || true
+
+      - uses: actions/cache/save@v4
+        if: steps.onbellek.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/flutter
+            ~/.pub-cache
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ steps.onbellek.outputs.cache-primary-key }}
 
       - name: Emülatörü aç
         env:

@@ -3,9 +3,11 @@
 set -euo pipefail
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
+echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
 GORUNTU="system-images;android-${API};google_apis;x86_64"
-yes | "$SDK/sdkmanager" --licenses >/dev/null 2>&1 || true
+(yes || true) 2>/dev/null | "$SDK/sdkmanager" --licenses >/dev/null 2>&1 || true
 "$SDK/sdkmanager" --install "emulator" "platform-tools" "$GORUNTU" >/dev/null
 echo no | "$SDK/avdmanager" create avd -f -n deneme -k "$GORUNTU" -d "$PROFIL" >/dev/null
 CFG="$HOME/.android/avd/deneme.avd/config.ini"
