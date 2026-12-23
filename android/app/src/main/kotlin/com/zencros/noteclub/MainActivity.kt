@@ -1,24 +1,67 @@
 package com.zencros.noteclub
 
 import android.app.UiModeManager
+import android.content.Intent
 import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private val izinler = Izinler(this)
+    private val secici = DosyaSecici(this)
+    private var ses: SesKanali? = null
+    private var pdf: PdfKanali? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "noteclub/cihaz")
-            .setMethodCallHandler { cagri, sonuc ->
-                when (cagri.method) {
-                    "tema" -> {
-                        temaBildir(cagri.arguments as? String)
-                        sonuc.success(null)
-                    }
-                    else -> sonuc.notImplemented()
+        val m = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(m, "noteclub/cihaz").setMethodCallHandler { cagri, sonuc ->
+            when (cagri.method) {
+                "tema" -> {
+                    temaBildir(cagri.arguments as? String)
+                    sonuc.success(null)
                 }
+                "izinVar" -> sonuc.success(izinler.varMi(cagri.arguments as String))
+                "izinIste" -> izinler.iste(cagri.arguments as String, sonuc)
+                "ayarlar" -> {
+                    izinler.ayarlariAc()
+                    sonuc.success(null)
+                }
+                "dosyaSec" -> secici.sec(
+                    cagri.argument<List<String>>("turler")!!,
+                    cagri.argument<Boolean>("coklu") ?: false,
+                    sonuc,
+                )
+                "telefondakiSesler" -> secici.sesler(sonuc)
+                "sesAl" -> secici.al(cagri.arguments as String, sonuc)
+                else -> sonuc.notImplemented()
             }
+        }
+        ses = SesKanali(applicationContext, m)
+        pdf = PdfKanali(m)
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        ses?.birak()
+        pdf?.birak()
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (secici.geldi(requestCode, resultCode, data)) return
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        if (izinler.geldi(requestCode)) return
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
     /** Açılış ekranı, telefonun değil uygulamanın temasıyla açılsın. */
