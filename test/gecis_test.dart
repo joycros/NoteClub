@@ -81,6 +81,23 @@ void main() {
     await d.kapat();
   });
 
+  test('v0.0.5 kayıtları durur, görevler boş başlar', () async {
+    final k = geciciKlasor();
+    final db = await veritabaniAc(
+      databaseFactoryFfiNoIsolate,
+      '${k.path}/noteclub.db',
+      surum: 5,
+    );
+    await db.close();
+    var d = await depoAc(k);
+    expect(d.butunGorevler, isEmpty);
+    final g = await d.gorevEkle(ad: 'A', gun: DateTime(2027));
+    await d.kapat();
+    d = await depoAc(k);
+    expect(d.gorev(g.id)!.ad, 'A');
+    await d.kapat();
+  });
+
   test('boş v0.0.1 de sorunsuz geçer', () async {
     final k = geciciKlasor();
     await (await veritabaniAc(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noteclub/ana/kabuk.dart';
 import 'package:noteclub/gorevler/hatirlatici.dart';
+import 'package:noteclub/gorevler/saat_sec.dart';
 import 'package:noteclub/ortak/bicim.dart';
 import 'package:noteclub/ortak/renkler.dart';
 import 'package:noteclub/takvim/ay_izgarasi.dart';
@@ -145,6 +146,14 @@ void main() {
         );
         expect(gunFarki(ilk, ay), inInclusiveRange(0, 6));
       }
+    });
+
+    test('hazır saat geçmişe düşmez', () {
+      final n = DateTime(2026, 12, 23, 14, 20);
+      expect(hazirSaat(n, n), 15 * 60);
+      final gec = DateTime(2026, 12, 23, 23, 10);
+      expect(hazirSaat(gec, gec), 23 * 60 + 59);
+      expect(hazirSaat(gec, DateTime(2026, 12, 24)), 9 * 60);
     });
 
     test('gün yazıları', () {
@@ -300,7 +309,7 @@ void main() {
       await t.bekle();
       final g = d.butunGorevler.single;
       expect(g.etkinlik, isTrue);
-      expect(g.saat, (DateTime.now().hour + 1) % 24 * 60);
+      expect(g.saat, hazirSaat(DateTime.now(), gun(1)));
       expect(b.olaylar, contains('izin'));
       expect(find.textContaining('Bildirim izni kapalı'), findsOneWidget);
       await kapa(t, d);

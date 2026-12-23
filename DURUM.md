@@ -4,7 +4,7 @@
 
 ## Şu an
 - **v0.0.1:** çıktı (Releases).
-- **v0.0.2, v0.0.3, v0.0.4, v0.0.5:** yazıldı, kendi dallarında (`surum-0.0.N`). Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
+- **v0.0.2 – v0.0.6:** yazıldı, kendi dallarında (`surum-0.0.N`). Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
 - **Sıradaki adım:** `gh api` ile son "Dene" çalışmalarına bak, düzelt, sürümleri sırayla çıkar, sonraki sürüme devam et.
 
 ## Tarif
@@ -27,8 +27,8 @@
 | Sürüm | Durum |
 |---|---|
 | v0.0.1 | çıktı |
-| v0.0.2 – v0.0.5 | yazıldı, sırayla çıkıyor |
-| v0.0.6 – v1.0.0 | başlanmadı |
+| v0.0.2 – v0.0.6 | yazıldı, sırayla çıkıyor |
+| v0.0.7 – v1.0.0 | başlanmadı |
 
 ## Hata durumları
 | Durum | Ne olur | Test |
@@ -54,6 +54,15 @@
 | Kalemle yazarken avuç değer | Avuç yok sayılır | `cizim_test` |
 | Özel renk kâğıtla aynı tonda kalır | Tonu ters çevrilir, görünür kalır | `cizim_test` |
 | Hiç dokunulmamış çizim | Listede kalmaz | `cizim_test` |
+| Bildirim izni reddedilir | Görev kaydedilir, hatırlatma gelmeyeceği söylenir, "Ayarlar" düğmesi çıkar | `gorev_test`, emülatör |
+| Bildirim sistemi hiç çalışmaz | Görevler yine çalışır | `gorev_test` |
+| Görev biter, silinir, saati değişir | Eski hatırlatma kalkar | `gorev_test` |
+| Telefon yeniden başlar | Hatırlatmalar yeniden kurulur | emülatör |
+| Saat dilimi değişir | Uygulama açılınca yeni yerel saate göre yeniden kurulur | elle |
+| 200'den çok saatli iş | En yakın 200'ü kurulur, kalanlar uygulama açıldıkça | `gorev_test` |
+| Günü geçen görev | "Bugün" grubunda kırmızı tarihle kalır | `gorev_test` |
+| Gece yarısı uygulama açıkken geçer | "Bugün" kendiliğinden yeni güne döner | elle |
+| Saat 23'ten sonra saat seçmek | Hazır gelen saat geçmişe düşmez | `gorev_test` |
 
 ## Önemli kararlar
 - **Çizim kaydı:** her kâğıt ayrı satır (`kagitlar`), ikili düzen (`cizim_kodu.dart`). Kâğıt eni 420 birim = A4. Belge değişmez nesnedir; geri alma eski belgeyi geri koyar.
@@ -67,11 +76,12 @@
 - **İlk alanın adı:** "Kişisel", kullanıcı değiştirebilir.
 - **Süzgeçler:** Tümü dışındakiler alt klasörlerin sayfalarını da gösterir.
 - **Arama:** yalnız açık çalışma alanında.
-- **Görevler:** bütün çalışma alanlarında ortak (v0.0.6).
+- **Görevler:** bütün çalışma alanlarında ortak. Etkinlikler yalnız Takvim'de ve ana sayfadaki gün listesinde görünür.
+- **Hatırlatma:** işin tam saatinde gelir. Tam saat izni kapatılmışsa birkaç dakika kayabilir.
 - **Telefon yalnız dikey, tablet iki yön:** sınır 600 dp.
 
 ## Tasarımı bende olan ekranlar
-Nereye eklensin ve nereye taşınsın, alan düzenleme, silinen alanlar, yeni klasör, Kutular görünümü, çöp kutusu, arama, Aa paneli, sürüm geçmişi, formül ve bağlantı pencereleri, paylaş menüsü, çizimin ⋯ ve + menüleri, Sayfalar penceresi, renk seçici, hazır kalemler.
+Nereye eklensin ve nereye taşınsın, alan düzenleme, silinen alanlar, yeni klasör, Kutular görünümü, çöp kutusu, arama, Aa paneli, sürüm geçmişi, formül ve bağlantı pencereleri, paylaş menüsü, çizimin ⋯ ve + menüleri, Sayfalar penceresi, renk seçici, hazır kalemler, gün ve saat seçme, görev düzenleme.
 
 ## Nasıl çalışılır
 - Yerelde Android SDK yok. `flutter analyze` ve `flutter test` yerelde, APK ve emülatör GitHub Actions'ta.

@@ -115,7 +115,7 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
 
   Future<void> _saatSor() async {
     _odak.unfocus();
-    final s = await saatSec(context, _saat);
+    final s = await saatSec(context, _saat, _gun);
     if (s != null && mounted) setState(() => _saat = s.dakika);
   }
 

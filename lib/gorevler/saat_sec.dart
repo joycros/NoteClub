@@ -1,24 +1,37 @@
 import 'package:flutter/cupertino.dart';
 
+import '../ortak/bicim.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
 
 /// Saat seçtirir. Vazgeçilirse boş döner; "Saatsiz" seçilirse dakika boştur.
-Future<({int? dakika})?> saatSec(BuildContext context, int? ilk) =>
-    altPencere<({int? dakika})>(context, icerik: (_) => _SaatSec(ilk));
+Future<({int? dakika})?> saatSec(
+  BuildContext context,
+  int? secili,
+  DateTime gun,
+) => altPencere<({int? dakika})>(
+  context,
+  icerik: (_) => _SaatSec(secili ?? hazirSaat(DateTime.now(), gun)),
+);
+
+/// Hazır gelen saat: bir sonraki tam saat. Bugünün son saatinde gece yarısını
+/// aşıp geçmişe düşmez.
+int hazirSaat(DateTime simdi, DateTime gun) {
+  if (simdi.hour < 23) return (simdi.hour + 1) * 60;
+  return gunFarki(simdi, gun) == 0 ? 23 * 60 + 59 : 9 * 60;
+}
 
 class _SaatSec extends StatefulWidget {
   const _SaatSec(this.ilk);
-  final int? ilk;
+  final int ilk;
 
   @override
   State<_SaatSec> createState() => _SaatSecState();
 }
 
 class _SaatSecState extends State<_SaatSec> {
-  // Hazır gelen saat: bir sonraki tam saat.
-  late int _dk = widget.ilk ?? (DateTime.now().hour + 1) % 24 * 60;
+  late int _dk = widget.ilk;
   late final _s = FixedExtentScrollController(initialItem: _dk ~/ 60);
   late final _d = FixedExtentScrollController(initialItem: _dk % 60);
 
