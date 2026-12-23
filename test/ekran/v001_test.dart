@@ -1,3 +1,6 @@
+@Tags(['ekran'])
+library;
+
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noteclub/notlar/not_icerigi.dart';

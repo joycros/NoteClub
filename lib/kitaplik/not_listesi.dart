@@ -140,8 +140,8 @@ class _NotSatiri extends StatelessWidget {
     return Dokun(
       onTap: () => Navigator.of(context).push(NotSayfasi.yol(not.id)),
       kucul: .985,
-      child: SizedBox(
-        height: 64,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 64),
         child: Row(
           children: [
             SizedBox(
@@ -153,7 +153,7 @@ class _NotSatiri extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(

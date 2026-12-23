@@ -7,7 +7,11 @@
 - **Sıradaki adım:** v0.0.1'i GitHub Actions'ta derle, emülatörde dene, yayımla.
 
 ## Kullanıcının sonradan istedikleri
-- [ ] v0.0.2: çalışma alanını yeniden adlandırma, simgesini değiştirme, silme (24 Aralık). Silmeden önce içinde kaç sayfa olduğu söylenip onay istenir, içindekiler çöp kutusundan geri alınabilir, son kalan alan silinemez.
+- [ ] v0.0.2: çalışma alanını yeniden adlandırma, simgesini değiştirme, silme (24 Aralık). Silmeden önce içinde kaç sayfa olduğu söylenip onay istenir, son kalan alan silinemez.
+- [ ] İki ayrı çöp kutusu (24 Aralık):
+  - v0.0.2: silinen çalışma alanları kendi çöp kutusuna gider; bu kutu çalışma alanları menüsünde durur. Geri getirince alan; sayfaları, klasörleri ve kendi çöpüyle bütün döner.
+  - v0.0.3: her çalışma alanının kendi çöp kutusu olur, yalnız o alandan silinen not ve klasörleri gösterir (sol menüdeki Çöp kutusu).
+- Kullanıcı bazı önemli kararları verme yetkisini bana bıraktı (24 Aralık). Kararlar aşağıda nedenleriyle yazılır.
 
 ## Sürümler
 | Sürüm | Durum |

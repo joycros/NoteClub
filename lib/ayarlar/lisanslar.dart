@@ -131,7 +131,7 @@ class _LisansMetni extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = context.renk;
     final parcalar = [
-      if (_secimler[ad] case final s?) s,
+      ?_secimler[ad],
       for (final l in lisanslar) l.paragraphs.map((p) => p.text).join('\n\n'),
     ];
     return _Kabuk(
