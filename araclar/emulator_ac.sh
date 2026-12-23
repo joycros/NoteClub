@@ -3,6 +3,12 @@
 set -euo pipefail
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+sudo chmod 666 /dev/kvm
+df -h / | tail -1
+mkdir -p cikti
+# avdmanager ile emulator aynı klasöre baksın.
+export ANDROID_AVD_HOME="$HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
@@ -10,13 +16,18 @@ GORUNTU="system-images;android-${API};google_apis;x86_64"
 (yes || true) 2>/dev/null | "$SDK/sdkmanager" --licenses >/dev/null 2>&1 || true
 "$SDK/sdkmanager" --install "emulator" "platform-tools" "$GORUNTU" >/dev/null
 echo no | "$SDK/avdmanager" create avd -f -n deneme -k "$GORUNTU" -d "$PROFIL" >/dev/null
-CFG="$HOME/.android/avd/deneme.avd/config.ini"
-[ -f "$CFG" ] || CFG="$HOME/.config/.android/avd/deneme.avd/config.ini"
-{ echo "hw.ramSize=4096"; echo "disk.dataPartition.size=6G"; echo "hw.keyboard=no"; } >> "$CFG"
+CFG="$ANDROID_AVD_HOME/deneme.avd/config.ini"
+{ echo "hw.ramSize=4096"; echo "disk.dataPartition.size=4G"; echo "hw.keyboard=no"; } >> "$CFG"
 nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -gpu swiftshader_indirect \
-  -no-snapshot -noaudio -no-boot-anim -camera-back virtualscene -cores 4 > emulator.log 2>&1 &
-timeout 300 adb wait-for-device
-timeout 300 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
+  -no-snapshot -noaudio -no-boot-anim -camera-back virtualscene -cores 4 > cikti/emulator.log 2>&1 &
+E=$!
+acildi=
+for _ in $(seq 200); do
+  kill -0 "$E" 2>/dev/null || { echo "Emülatör kapandı"; break; }
+  if [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then acildi=1; break; fi
+  sleep 3
+done
+if [ -z "$acildi" ]; then tail -60 cikti/emulator.log; adb devices; exit 1; fi
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put secure show_ime_with_hard_keyboard 1
