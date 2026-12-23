@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:sqflite/sqflite.dart';
 
 import 'ayarlar/lisanslar.dart';
 import 'ortak/hata.dart';
+import 'ses/kayit_denetimi.dart';
 import 'uygulama.dart';
 import 'veri/depo.dart';
 
@@ -28,6 +30,12 @@ Future<void> _baslat() async {
     final klasor = await getDatabasesPath();
     final depo = await Depo.ac(databaseFactory, p.join(klasor, 'noteclub.db'));
     runApp(NoteclubUygulamasi(depo: depo));
+    // Kayıt sürerken uygulama kapandıysa ses kaybolmasın.
+    unawaited(
+      KayitDenetimi.ornek
+          .kurtar(depo)
+          .onError((e, _) => debugPrint('Kayıt kurtarılamadı: $e')),
+    );
     // Açılışı yavaşlatmasın diye biraz sonra.
     Future<void>.delayed(const Duration(seconds: 12), () async {
       try {

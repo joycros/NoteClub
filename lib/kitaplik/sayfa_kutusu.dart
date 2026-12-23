@@ -5,6 +5,7 @@ import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/secilen_simgeler.dart';
 import '../ortak/simgeler.dart';
+import '../resim/resim_onizleme.dart';
 import '../veri/modeller.dart';
 import 'kitaplik_parcalari.dart';
 
@@ -113,9 +114,9 @@ class SayfaKutusu extends StatelessWidget {
 
   Widget _onizleme(Renkler r) => Container(
     margin: const EdgeInsets.fromLTRB(6, 6, 6, 0),
-    padding: sayfa.tur == SayfaTuru.cizim
-        ? EdgeInsets.zero
-        : const EdgeInsets.fromLTRB(11, 10, 11, 0),
+    padding: sayfa.tur == SayfaTuru.not
+        ? const EdgeInsets.fromLTRB(11, 10, 11, 0)
+        : EdgeInsets.zero,
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
       color: r.koyu ? const Color(0xFF262626) : const Color(0xFFF1F1F3),
@@ -140,15 +141,20 @@ class SayfaKutusu extends StatelessWidget {
               ),
             ),
           )
-        : sayfa.tur == SayfaTuru.cizim
+        : sayfa.tur == SayfaTuru.cizim || sayfa.tur == SayfaTuru.pdf
         ? Padding(
             padding: const EdgeInsets.only(bottom: 1),
             child: CizimOnizleme(
               cizimId: sayfa.id,
               kutu: true,
-              yoksa: Center(child: Simge(S.cizim, boyut: 36, renk: r.silik)),
+              yoksa: _simge(r),
             ),
           )
-        : Center(child: Simge(turSimgesi(sayfa.tur), boyut: 36, renk: r.silik)),
+        : sayfa.tur == SayfaTuru.resim
+        ? ResimOnizleme(sayfa, yoksa: _simge(r))
+        : _simge(r),
   );
+
+  Widget _simge(Renkler r) =>
+      Center(child: Simge(turSimgesi(sayfa.tur), boyut: 36, renk: r.silik));
 }

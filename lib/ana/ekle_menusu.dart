@@ -7,6 +7,10 @@ import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
+import '../pdf/pdf_ekle.dart';
+import '../resim/resim_sayfasi.dart';
+import '../ses/ses_ekle.dart';
+import '../tara/tarama.dart';
 import '../veri/depo.dart';
 import '../veri/modeller.dart';
 import 'kabuk.dart';
@@ -19,15 +23,28 @@ class EkleMenusu extends StatefulWidget {
   State<EkleMenusu> createState() => _EkleMenusuState();
 }
 
+/// Klasör sorulduktan sonra ne ekleneceği.
+enum _Ne {
+  not('not', SayfaTuru.not),
+  cizim('çizim', SayfaTuru.cizim),
+  tarama('tarama'),
+  ses('ses'),
+  resim('resim'),
+  pdf('PDF');
+
+  const _Ne(this.ad, [this.tur]);
+  final String ad;
+  final SayfaTuru? tur;
+}
+
 class _EkleMenusuState extends State<EkleMenusu> {
-  SayfaTuru? _tur;
+  _Ne? _ne;
+
+  /// Ses için seçilen klasör; doluysa ses penceresi görünür.
+  KlasorYeri? _sesYeri;
   bool _ekleniyor = false;
 
-  void _yakinda(String ne) {
-    final k = Kabuk.of(context);
-    k.pencereKapat();
-    yakinda(k.context, ne);
-  }
+  void _sec(_Ne n) => setState(() => _ne = n);
 
   void _is({required bool etkinlik}) {
     final k = Kabuk.of(context);
@@ -42,12 +59,22 @@ class _EkleMenusuState extends State<EkleMenusu> {
   /// Her yeni sayfada hangi klasöre gideceği sorulur.
   Future<void> _ekle(KlasorYeri yer) async {
     if (_ekleniyor) return;
+    final ne = _ne!;
+    if (ne == _Ne.ses) return setState(() => _sesYeri = yer);
     _ekleniyor = true;
     final k = Kabuk.of(context);
-    final tur = _tur!;
     k.pencereKapat();
-    final s = await k.context.depoOku.sayfaEkle(tur, klasorId: yer.id);
-    if (k.mounted) await sayfaAc(k.context, s.id, yeni: true);
+    switch (ne) {
+      case _Ne.tarama:
+        await taramaSayfasiAc(k.context, klasorId: yer.id);
+      case _Ne.resim:
+        await resimSayfasiAc(k.context, klasorId: yer.id);
+      case _Ne.pdf:
+        await pdfEkle(k.context, klasorId: yer.id);
+      case _:
+        final s = await k.context.depoOku.sayfaEkle(ne.tur!, klasorId: yer.id);
+        if (k.mounted) await sayfaAc(k.context, s.id, yeni: true);
+    }
   }
 
   @override
@@ -55,8 +82,29 @@ class _EkleMenusuState extends State<EkleMenusu> {
     duration: const Duration(milliseconds: 220),
     curve: Curves.easeOutCubic,
     alignment: Alignment.bottomCenter,
-    child: _tur == null ? _menu(context) : _yerSec(context),
+    child: _ne == null
+        ? _menu(context)
+        : _sesYeri == null
+        ? _yerSec(context)
+        : _ses(context, _sesYeri!),
   );
+
+  Widget _ses(BuildContext context, KlasorYeri yer) {
+    final k = Kabuk.of(context);
+    return SesEkle(
+      yer: context.depo.yolYazisi(context.depo.alan.id, yer.id),
+      geri: () => setState(() => _sesYeri = null),
+      kaydet: () async {
+        if (!await kayitHazir(context)) return;
+        k.pencereKapat();
+        if (k.mounted) await kayitSayfasiAc(k.context, klasorId: yer.id);
+      },
+      secildi: (s) async {
+        k.pencereKapat();
+        await sesSayfasiAc(k.context, s, klasorId: yer.id);
+      },
+    );
+  }
 
   Widget _yerSec(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(12, 18, 12, 12),
@@ -68,7 +116,7 @@ class _EkleMenusuState extends State<EkleMenusu> {
           children: [
             Dokun(
               etiket: 'Geri',
-              onTap: () => setState(() => _tur = null),
+              onTap: () => setState(() => _ne = null),
               child: const SizedBox(
                 width: 40,
                 height: 44,
@@ -77,11 +125,7 @@ class _EkleMenusuState extends State<EkleMenusu> {
             ),
             const SizedBox(width: 6),
             Expanded(
-              child: PencereBasligi(
-                'Nereye eklensin?',
-                alt:
-                    'Yeni ${_tur!.ad == 'PDF' ? 'PDF' : _tur!.ad.toLowerCase()}',
-              ),
+              child: PencereBasligi('Nereye eklensin?', alt: 'Yeni ${_ne!.ad}'),
             ),
           ],
         ),
@@ -107,11 +151,11 @@ class _EkleMenusuState extends State<EkleMenusu> {
           Row(
             children: [
               _buyuk(r, S.notKagidi, 'Not', VurguRenk.sari, () {
-                setState(() => _tur = SayfaTuru.not);
+                _sec(_Ne.not);
               }),
               const SizedBox(width: 8),
               _buyuk(r, S.cizim, 'Çizim', VurguRenk.mavi, () {
-                setState(() => _tur = SayfaTuru.cizim);
+                _sec(_Ne.cizim);
               }),
             ],
           ),
@@ -131,19 +175,19 @@ class _EkleMenusuState extends State<EkleMenusu> {
           Row(
             children: [
               _kucuk(r, S.tara, 'Tara', VurguRenk.turkuaz, () {
-                _yakinda('Belge tarama');
+                _sec(_Ne.tarama);
               }),
               const SizedBox(width: 8),
               _kucuk(r, S.ses, 'Ses', VurguRenk.mercan, () {
-                _yakinda('Ses');
+                _sec(_Ne.ses);
               }),
               const SizedBox(width: 8),
               _kucuk(r, S.resim, 'Resim', VurguRenk.yesil, () {
-                _yakinda('Resim');
+                _sec(_Ne.resim);
               }),
               const SizedBox(width: 8),
               _kucuk(r, S.pdf, 'PDF', VurguRenk.pembe, () {
-                _yakinda('PDF');
+                _sec(_Ne.pdf);
               }),
             ],
           ),

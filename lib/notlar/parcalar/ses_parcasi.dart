@@ -31,6 +31,13 @@ Node sesDugumu(AlinanSes s) => Node(
   },
 );
 
+/// Paylaşılan yazıda sesin yerinde görünen: adı ve süresi.
+String sesYazisi(Node n) {
+  final ms = n.attributes[SesParcasi.sure] as int? ?? 0;
+  return '${n.attributes[SesParcasi.ad] ?? 'Ses'}, '
+      '${sureYazisi(Duration(milliseconds: ms))}';
+}
+
 Widget sesYap(BuildContext context, Node n, EditorState e) =>
     _SesKutusu(n, e, key: ValueKey(n.attributes[SesParcasi.dosya]));
 

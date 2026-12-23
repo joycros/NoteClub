@@ -119,6 +119,8 @@ class _CizimSayfasiState extends State<CizimSayfasi>
 
   // Kayıt
 
+  bool get _pdf => !widget.gomulu && _sayfa?.tur == SayfaTuru.pdf;
+
   bool get _kirli {
     final d = _d;
     if (d == null) return false;
@@ -164,6 +166,9 @@ class _CizimSayfasiState extends State<CizimSayfasi>
       );
       _yazili = b;
       _yaziliKilit = kilit;
+      if (_pdf && _sayfa?.ek['sayfa'] != b.sayfalar.length) {
+        await _depo.sayfaKaydet(widget.id, ek: {'sayfa': b.sayfalar.length});
+      }
       if (mounted && _yazilamadi) setState(() => _yazilamadi = false);
     } on Object catch (hata) {
       // Çizim bellekte durur; yer açılınca kendiliğinden yazılır.
@@ -396,6 +401,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
       context,
       s,
       gomulu: widget.gomulu,
+      kagit: d.belge.sayfalar[d.gorunum.ortadaki].arka == null,
       parmakla: d.araclar.parmakCizer,
       ust: MediaQuery.paddingOf(context).top + 64,
     );
@@ -440,6 +446,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
           _resimler,
           ad: s.gorunenAd,
           sayfa: d.gorunum.ortadaki,
+          ozgun: _pdf ? _ozgunPdf(d.belge) : null,
         );
       case CizimIsi.kopyala:
         // Hiç yazılmamış boş çizimin kopyası da kâğıdıyla olsun.
@@ -450,6 +457,12 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     if (mounted) setState(() {});
   }
 
+  /// Üstüne yazılmamış, telefondan alındığı haliyle PDF.
+  File? _ozgunPdf(CizimBelgesi b) {
+    final a = b.sayfalar.map((s) => s.arka).nonNulls.firstOrNull;
+    return a == null ? null : _depo.dosyalar.dosya(a.dosya);
+  }
+
   Future<void> _sil() async {
     final depo = _depo, id = widget.id;
     final mesaj = ScaffoldMessenger.of(context);
@@ -458,7 +471,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     Navigator.of(context).pop();
     bildirimGoster(
       mesaj,
-      'Çizim çöpe atıldı',
+      '${_pdf ? 'PDF' : 'Çizim'} çöpe atıldı',
       eylem: 'Geri al',
       onEylem: () => depo.sayfaGeriGetir(id),
     );
@@ -469,7 +482,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     _panelKapat();
     final y = await adSor(
       context,
-      baslik: 'Çizimin adı',
+      baslik: _pdf ? "PDF'in adı" : 'Çizimin adı',
       ilk: _sayfa?.baslik ?? '',
       ipucu: 'Ad',
     );
@@ -695,7 +708,8 @@ class _CizimSayfasiState extends State<CizimSayfasi>
                     Text(
                       widget.gomulu
                           ? s?.gorunenAd ?? ''
-                          : _depo.yolYazisi(s?.alanId ?? '', s?.klasorId),
+                          : '${_pdf ? 'PDF · ' : ''}'
+                                '${_depo.yolYazisi(s?.alanId ?? '', s?.klasorId)}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 12.5, color: r.ikincil),

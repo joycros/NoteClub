@@ -196,13 +196,15 @@ Dortgen? belgeBul(GriResim ham) {
   final dik = adaylar(true), yat = adaylar(false);
   if (dik.length < 2 || yat.length < 2) return null;
 
-  /// Kenarın ne kadarı gerçekten görünüyor ve içi dışından ne kadar açık.
-  (double, double) destek(Offset a, Offset b, Offset orta) {
+  /// Kenarın ne kadarı gerçekten görünüyor, içi dışından ne kadar açık ve
+  /// köşelere yakın uçları ne kadar görünüyor.
+  (double, double, double) destek(Offset a, Offset b, Offset orta) {
     final n = math.max(12, ((b - a).distance / 3).round());
     final u = (b - a) / (b - a).distance;
     var dis = Offset(u.dy, -u.dx);
     if ((orta - a).dx * dis.dx + (orta - a).dy * dis.dy > 0) dis = -dis;
     var gorunen = 0, sayilan = 0;
+    final uc = [0, 0], ucta = [0, 0];
     var fark = 0.0;
     for (var i = 1; i < n; i++) {
       final p = Offset.lerp(a, b, i / n)!;
@@ -219,14 +221,26 @@ Dortgen? belgeBul(GriResim ham) {
         var_ = ((gx[j] * dis.dx + gy[j] * dis.dy) / m).abs() > .8;
       }
       if (var_) gorunen++;
+      if (i * 4 <= n || i * 4 >= n * 3) {
+        final hangi = i * 4 <= n ? 0 : 1;
+        ucta[hangi]++;
+        if (var_) uc[hangi]++;
+      }
       final ic = p - dis * 5, ds = p + dis * 5;
       int oku(Offset q) =>
           g.veri[q.dy.round().clamp(0, h - 1) * w +
               q.dx.round().clamp(0, w - 1)];
       fark += oku(ic) - oku(ds);
     }
-    if (sayilan < 6) return (0, 0);
-    return (gorunen / sayilan, fark / sayilan);
+    if (sayilan < 6) return (0, 0, 0);
+    return (
+      gorunen / sayilan,
+      fark / sayilan,
+      math.min(
+        ucta[0] == 0 ? 1.0 : uc[0] / ucta[0],
+        ucta[1] == 0 ? 1.0 : uc[1] / ucta[1],
+      ),
+    );
   }
 
   List<Offset>? enIyi;
@@ -254,15 +268,16 @@ Dortgen? belgeBul(GriResim ham) {
             continue;
           }
           final a = _alan(k);
-          if (a < alan * .12 || !_duzgun(k)) continue;
+          if (a < alan * .07 || !_duzgun(k)) continue;
           final buyukluk = math.pow(a / alan, .32);
           // Kenarları kusursuz olsa da en iyiyi geçemeyecekse bakılmaz.
           if (buyukluk * 1.28 <= enPuan) continue;
           final orta = (k[0] + k[1] + k[2] + k[3]) / 4;
-          var toplam = 0.0, enAz = 1.0, isik = 0;
+          var toplam = 0.0, enAz = 1.0, uclar = 0.0, isik = 0;
           for (var s = 0; s < 4 && enAz >= .38; s++) {
-            final (d, f) = destek(k[s], k[(s + 1) % 4], orta);
+            final (d, f, u) = destek(k[s], k[(s + 1) % 4], orta);
             toplam += d;
+            uclar += u / 4;
             enAz = math.min(enAz, d);
             if (f > 6) isik++;
             if (f < -6) isik--;
@@ -270,7 +285,12 @@ Dortgen? belgeBul(GriResim ham) {
           if (enAz < .38 || toplam < 2.5) continue;
           final ort = toplam / 4;
           final puan =
-              ort * ort * buyukluk * (1 + .07 * isik.abs()) * (.5 + .5 * enAz);
+              ort *
+              ort *
+              buyukluk *
+              (1 + .07 * isik.abs()) *
+              (.5 + .5 * enAz) *
+              (.55 + .45 * uclar);
           if (puan > enPuan) {
             enPuan = puan;
             enIyi = k;

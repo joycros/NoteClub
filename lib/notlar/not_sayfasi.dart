@@ -13,6 +13,7 @@ import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
+import '../tara/tara_sayfasi.dart';
 import '../veri/depo.dart';
 import '../veri/modeller.dart';
 import '../kitaplik/kitaplik_islemleri.dart';
@@ -29,6 +30,7 @@ import 'not_seridi.dart';
 import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
 import 'parcalar/resim_parcasi.dart';
+import 'parcalar/ses_parcasi.dart';
 import 'surum_gecmisi.dart';
 
 /// Not yazma sayfası. Değişiklikler kendiliğinden kaydedilir.
@@ -280,8 +282,8 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   late final _eylemler = NotEylemleri(
     resim: _resimEkle,
     cizim: _cizimEkle,
-    ses: () => _yakinda('Ses'),
-    tara: () => _yakinda('Belge tarama'),
+    ses: _sesEkle,
+    tara: _taraEkle,
     baglanti: () =>
         _pencereyle((e, s) => baglantiEkle(context, e, s, buSayfa: widget.id)),
     formul: () => _pencereyle((e, s) async {
@@ -314,8 +316,27 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     );
   }
 
-  void _yakinda(String ne) =>
-      bildir(context, '$ne sonraki sürümlerde buradan eklenecek');
+  Future<void> _sesEkle() => _pencereyle((e, s) async {
+    final ses = await notaSesSec(context, _sayfa?.gorunenAd ?? '');
+    if (ses == null || e.isDisposed) return;
+    await e.parcaEkle(sesDugumu(ses), yer: s);
+    await _kaydet();
+  });
+
+  Future<void> _taraEkle() => _pencereyle((e, s) async {
+    final l = await Navigator.of(context).push(TaraSayfasi.yol());
+    if (l == null || l.isEmpty || !mounted) return;
+    try {
+      final dugumler = [
+        for (final x in l)
+          resimDugumu(await _depo.dosyalar.ekle(x.dosya), en: x.en, boy: x.boy),
+      ];
+      if (mounted) await e.parcalariEkle(dugumler, yer: s);
+    } on Object catch (hata) {
+      if (!kayitHatasi(hata)) rethrow;
+      if (mounted) bildir(context, kayitHatasiYazisi);
+    }
+  });
 
   /// İmleci saklar, klavyeyi kapatıp pencere açan işi yapar; vazgeçilirse
   /// imleç eski yerine döner.

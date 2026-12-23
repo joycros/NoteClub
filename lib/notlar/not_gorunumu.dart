@@ -9,6 +9,7 @@ import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
 import 'parcalar/kutu_parca.dart';
 import 'parcalar/resim_parcasi.dart';
+import 'parcalar/ses_parcasi.dart';
 import 'parcalar/tablo_parcasi.dart';
 
 /// Renk seçimi nota açık tonuyla yazılır; ekranda temaya göre çevrilir.
@@ -175,6 +176,7 @@ Map<String, BlockComponentBuilder> notParcalari(
       ),
     ),
     ResimParcasi.tur: KutuParcaBuilder(configuration: kutu, yap: resimYap),
+    SesParcasi.tur: KutuParcaBuilder(configuration: kutu, yap: sesYap),
     CizimParcasi.tur: KutuParcaBuilder(configuration: kutu, yap: cizimYap),
     FormulParcasi.tur: KutuParcaBuilder(configuration: kutu, yap: formulYap),
     TableBlockKeys.type: TabloBuilder(

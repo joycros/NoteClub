@@ -9,6 +9,7 @@ import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
 import '../ortak/tema.dart';
+import '../ses/kayit_hapi.dart';
 import '../takvim/takvim_sayfasi.dart';
 import '../veri/depo.dart';
 import 'alt_menu.dart';
@@ -151,6 +152,12 @@ class KabukState extends State<Kabuk> {
                 bottom: 0,
                 child: AltGecis(yukseklik: altBosluk + 84),
               ),
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: altBosluk + 66 + 12,
+                child: const Center(child: KayitHapi()),
+              ),
               _karartma(r),
               Positioned(
                 left: 12,
@@ -269,7 +276,3 @@ class _CanliState extends State<_Canli> with AutomaticKeepAliveClientMixin {
 /// Ana sayfaların altında menü için bırakılan boşluk.
 double altMenuBoslugu(BuildContext context) =>
     MediaQuery.paddingOf(context).bottom + 110;
-
-/// Henüz yapılmamış bölümler için kısa bilgi.
-void yakinda(BuildContext context, String ne) =>
-    bildir(context, '$ne sonraki sürümlerde gelecek');

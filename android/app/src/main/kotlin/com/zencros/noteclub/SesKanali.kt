@@ -117,7 +117,8 @@ class SesCalar(private val c: Context) {
                 f()
             }
         }
-        if (!File(yol).exists()) return sonuc.error("yok", "Dosya yok", null)
+        val adres = yol.startsWith("content://")
+        if (!adres && !File(yol).exists()) return sonuc.error("yok", "Dosya yok", null)
         val p = MediaPlayer()
         o = p
         dosya = yol
@@ -133,7 +134,7 @@ class SesCalar(private val c: Context) {
             odagiBirak()
         }
         try {
-            p.setDataSource(yol)
+            if (adres) p.setDataSource(c, android.net.Uri.parse(yol)) else p.setDataSource(yol)
             p.prepareAsync()
         } catch (e: Exception) {
             kapat(null)

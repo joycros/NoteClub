@@ -16,6 +16,7 @@ import 'parcalar/ac_kapa_parcasi.dart';
 import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
 import 'parcalar/resim_parcasi.dart';
+import 'parcalar/ses_parcasi.dart';
 
 /// Notu düz yazı olarak yazar: kutucuklar, maddeler ve tablo okunur kalır.
 String belgeMetni(Document d) {
@@ -44,6 +45,8 @@ String belgeMetni(Document d) {
           b.add('$bosluk———');
         case ResimParcasi.tur:
           b.add('$bosluk[Resim]');
+        case SesParcasi.tur:
+          b.add('$bosluk[Ses: ${sesYazisi(n)}]');
         case CizimParcasi.tur:
           b.add('$bosluk[Çizim]');
         case FormulParcasi.tur:

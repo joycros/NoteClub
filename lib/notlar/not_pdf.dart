@@ -17,6 +17,7 @@ import 'parcalar/formul_parcasi.dart';
 import '../cizim/cizim_onizleme.dart';
 import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/resim_parcasi.dart';
+import 'parcalar/ses_parcasi.dart';
 
 /// Tablonun hücreleri, satır satır.
 List<List<Node?>> tabloHucreleri(Node t) {
@@ -207,6 +208,13 @@ class _PdfYazici {
           );
         case FormulParcasi.tur:
           s.add(_kutu(await _formul(formulYazisi(n)), sol: sol, ust: 6));
+        case SesParcasi.tur:
+          s.add(
+            _kutu(
+              await _satir(Delta()..insert('[Ses: ${sesYazisi(n)}]')),
+              sol: sol,
+            ),
+          );
         case CizimParcasi.tur:
           final r = await _cizim(n).onError((_, _) => null);
           if (r != null) s.add(_kutu(r, sol: sol, ust: 5));

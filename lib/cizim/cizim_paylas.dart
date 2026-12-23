@@ -53,6 +53,7 @@ Future<void> cizimiPaylas(
   ResimBellegi resimler, {
   required String ad,
   required int sayfa,
+  File? ozgun,
 }) async {
   final is_ = await altPencere<String>(
     context,
@@ -68,9 +69,15 @@ Future<void> cizimiPaylas(
           ),
           MenuSatiri(
             simge: S.pdf,
-            ad: 'PDF olarak',
+            ad: ozgun == null ? 'PDF olarak' : 'Çizimlerle birlikte PDF',
             onTap: () => Navigator.pop(context, 'pdf'),
           ),
+          if (ozgun != null)
+            MenuSatiri(
+              simge: S.pdf,
+              ad: 'Özgün PDF',
+              onTap: () => Navigator.pop(context, 'ozgun'),
+            ),
           MenuSatiri(
             simge: S.resim,
             ad: b.sayfalar.length > 1
@@ -86,7 +93,10 @@ Future<void> cizimiPaylas(
   try {
     final yol = p.join((await paylasimKlasoru()).path, dosyaAdi(ad));
     final XFile f;
-    if (is_ == 'pdf') {
+    if (is_ == 'ozgun') {
+      await ozgun!.copy('$yol.pdf');
+      f = XFile('$yol.pdf', mimeType: 'application/pdf');
+    } else if (is_ == 'pdf') {
       await File(
         '$yol.pdf',
       ).writeAsBytes(await cizimPdf(b, resimler, baslik: ad), flush: true);
