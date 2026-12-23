@@ -185,7 +185,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final h = View.of(context).viewInsets.bottom;
-      if (h == 0 && _oncekiKlavye > 0 && _panel == null) _klavyeyiKapat();
+      if (h == 0 && _oncekiKlavye > 0 && _panel == null) _klavyeKapandi();
       // Yazıya dokununca klavye gelir, panel yerini ona bırakır.
       if (h > _oncekiKlavye && _panel != null && _panelAcildi) {
         setState(() => _panel = null);
@@ -195,6 +195,21 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       _oncekiKlavye = h;
     });
   }
+
+  /// Bir pencereden dönülünce önce pencerenin klavyesi kapanır, sonra notun
+  /// klavyesi açılır; arada imleç kaybolmasın.
+  void _klavyeKapandi() {
+    if (!_pencereden) return _klavyeyiKapat();
+    _donusSaati?.cancel();
+    _donusSaati = Timer(const Duration(milliseconds: 900), () {
+      _pencereden = false;
+      if (!mounted || _panel != null) return;
+      if (View.of(context).viewInsets.bottom == 0) _klavyeyiKapat();
+    });
+  }
+
+  bool _pencereden = false;
+  Timer? _donusSaati;
 
   /// Panel açıldıktan sonra klavye tamamen kapandı mı.
   bool _panelAcildi = false;
@@ -223,6 +238,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _donusSaati?.cancel();
     unawaited(_kapat());
     _dinleyici?.cancel();
     _kaydirma?.dispose();
@@ -288,11 +304,16 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     if (e == null || s == null) return;
     _klavyeyiKapat();
     await is_(e, s);
-    if (!mounted || e.isDisposed || e.selection != null) return;
-    if (e.getNodeAtPath(s.start.path) != null &&
-        e.getNodeAtPath(s.end.path) != null) {
-      e.updateSelectionWithReason(s, reason: SelectionUpdateReason.uiEvent);
+    if (!mounted || e.isDisposed) return;
+    final y = e.selection ?? s;
+    if (e.getNodeAtPath(y.start.path) == null ||
+        e.getNodeAtPath(y.end.path) == null) {
+      return;
     }
+    _pencereden = true;
+    _klavyeKapandi();
+    e.updateSelectionWithReason(y, reason: SelectionUpdateReason.uiEvent);
+    e.service.keyboardService?.enableKeyBoard(y);
   }
 
   Future<void> _resimEkle() => _pencereyle((e, s) async {
