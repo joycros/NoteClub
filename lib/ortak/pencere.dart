@@ -384,7 +384,7 @@ void bildirimGoster(
     ..showSnackBar(
       SnackBar(
         content: Text(metin),
-        duration: Duration(seconds: eylem == null ? 2 : 5),
+        duration: Duration(seconds: eylem == null ? 2 : 7),
         persist: false,
         action: eylem == null
             ? null
