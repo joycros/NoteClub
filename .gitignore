@@ -28,3 +28,7 @@ coverage/
 .idea/
 .vscode/
 .DS_Store
+
+# Ekran görüntüsü denemeleri
+test/ekran/cikti/
+__pycache__/

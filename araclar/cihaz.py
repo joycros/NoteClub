@@ -1,0 +1,203 @@
+"""Emülatördeki uygulamayı dışarıdan, gerçek kullanıcı gibi dener.
+
+Ekrandaki yazılar erişilebilirlik ağacından okunur, dokunuşlar adb ile yapılır.
+"""
+
+import os
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+PAKET = "com.zencros.noteclub"
+CIKTI = Path(os.environ.get("CIKTI", "cikti"))
+CIKTI.mkdir(exist_ok=True)
+
+
+def adb(*a, ikili=False, sessiz=False, sure=90):
+    s = subprocess.run(["adb", *a], capture_output=True, timeout=sure)
+    if s.returncode and not sessiz:
+        raise RuntimeError(f"adb {' '.join(a)}: {s.stderr.decode(errors='replace')[:400]}")
+    return s.stdout if ikili else s.stdout.decode(errors="replace")
+
+
+def kabuk(komut, **k):
+    return adb("shell", komut, **k)
+
+
+class Dugum:
+    def __init__(self, e):
+        a = e.attrib
+        self.yazi = a.get("text", "")
+        self.etiket = a.get("content-desc", "")
+        self.sinif = a.get("class", "")
+        self.secili = a.get("selected") == "true" or a.get("checked") == "true"
+        x = list(map(int, re.findall(r"-?\d+", a.get("bounds", "[0,0][0,0]"))))
+        self.kutu = x
+        self.orta = ((x[0] + x[2]) // 2, (x[1] + x[3]) // 2)
+
+    @property
+    def hepsi(self):
+        return f"{self.etiket}\n{self.yazi}".strip()
+
+
+def agac():
+    for _ in range(6):
+        c = kabuk("uiautomator dump /sdcard/a.xml >/dev/null 2>&1; cat /sdcard/a.xml; rm -f /sdcard/a.xml", sessiz=True)
+        i = c.find("<?xml")
+        if i >= 0:
+            try:
+                return [Dugum(e) for e in ET.fromstring(c[i:].encode()).iter("node")]
+            except ET.ParseError:
+                pass
+        time.sleep(1)
+    raise RuntimeError("Ekran okunamadı")
+
+
+def _uyan(ds, metin, tam):
+    r = []
+    for d in ds:
+        parcalar = [p.strip() for p in d.hepsi.split("\n") if p.strip()]
+        if metin in parcalar or d.hepsi == metin or (not tam and metin in d.hepsi):
+            r.append(d)
+    # En küçük kutu, en içteki parçadır.
+    return sorted(r, key=lambda d: (d.kutu[2] - d.kutu[0]) * (d.kutu[3] - d.kutu[1]))
+
+
+def bul(metin, tam=True, sure=15):
+    son = time.time() + sure
+    while True:
+        r = _uyan(agac(), metin, tam)
+        if r:
+            return r[0]
+        if time.time() > son:
+            raise AssertionError(f"Ekranda yok: {metin!r}\nGörünen: {[d.hepsi for d in agac() if d.hepsi]}")
+        time.sleep(0.6)
+
+
+def var(metin, tam=True):
+    return bool(_uyan(agac(), metin, tam))
+
+
+def yok(metin, tam=True, sure=8):
+    son = time.time() + sure
+    while var(metin, tam):
+        if time.time() > son:
+            raise AssertionError(f"Hâlâ ekranda: {metin!r}")
+        time.sleep(0.5)
+
+
+def dokun(metin, tam=True, bekle=0.9):
+    d = bul(metin, tam)
+    nokta(*d.orta, bekle=bekle)
+    return d
+
+
+def nokta(x, y, bekle=0.9):
+    kabuk(f"input tap {int(x)} {int(y)}")
+    time.sleep(bekle)
+
+
+def basili(metin, tam=True, ms=750):
+    x, y = bul(metin, tam).orta
+    kabuk(f"input swipe {x} {y} {x} {y} {ms}")
+    time.sleep(0.9)
+
+
+def kaydir(x1, y1, x2, y2, ms=350, bekle=0.8):
+    kabuk(f"input swipe {int(x1)} {int(y1)} {int(x2)} {int(y2)} {ms}")
+    time.sleep(bekle)
+
+
+def yaz(metin):
+    """Yalnız ASCII; adb Türkçe harf gönderemez."""
+    for i, k in enumerate(metin.split(" ")):
+        if i:
+            kabuk("input keyevent 62")
+        if k:
+            kabuk("input text '" + k.replace("'", "") + "'")
+    time.sleep(0.8)
+
+
+def tus(kod, bekle=0.8):
+    kabuk(f"input keyevent {kod}")
+    time.sleep(bekle)
+
+
+def geri(bekle=0.9):
+    tus(4, bekle)
+
+
+def enter():
+    tus(66, 0.5)
+
+
+def klavye_acik():
+    return "mInputShown=true" in kabuk("dumpsys input_method | grep mInputShown", sessiz=True)
+
+
+def cek(ad):
+    (CIKTI / f"{ad}.png").write_bytes(adb("exec-out", "screencap", "-p", ikili=True))
+
+
+def boyut():
+    m = re.findall(r"(\d+)x(\d+)", kabuk("wm size"))[-1]
+    return int(m[0]), int(m[1])
+
+
+def ac(bekle=3.0):
+    kabuk(f"am start -W -n {PAKET}/.MainActivity")
+    time.sleep(bekle)
+
+
+def oldur():
+    kabuk(f"am force-stop {PAKET}")
+    time.sleep(0.8)
+
+
+def kur(apk, ustune=False):
+    if not ustune:
+        adb("uninstall", PAKET, sessiz=True)
+    c = adb("install", *(["-r"] if ustune else []), str(apk), sure=300)
+    assert "Success" in c, c
+
+
+def koyu(acik):
+    kabuk(f"cmd uimode night {'yes' if acik else 'no'}")
+    time.sleep(1.2)
+
+
+def hata_var_mi():
+    """Çökme, donma ya da yakalanmamış Flutter hatası varsa durdurur."""
+    g = adb("logcat", "-d", "-v", "brief")
+    kotu = [
+        s
+        for s in g.splitlines()
+        if ("FATAL EXCEPTION" in s)
+        or (f"ANR in {PAKET}" in s)
+        or ("E/flutter" in s)
+        or ("Fatal signal" in s and "noteclub" in s)
+    ]
+    (CIKTI / "logcat.txt").write_text(g[-400000:])
+    assert not kotu, "Kayıtta hata var:\n" + "\n".join(kotu[:25])
+
+
+def calistir(adimlar):
+    adb("logcat", "-c", sessiz=True)
+    for ad, f in adimlar:
+        print(f"::group::{ad}", flush=True)
+        t = time.time()
+        try:
+            f()
+            hata_var_mi()
+        except BaseException:
+            try:
+                cek(f"HATA_{f.__name__}")
+                (CIKTI / "logcat.txt").write_text(adb("logcat", "-d")[-400000:])
+            finally:
+                print("::endgroup::")
+                print(f"BAŞARISIZ: {ad}", flush=True)
+            raise
+        print("::endgroup::")
+        print(f"TAMAM: {ad} ({time.time() - t:.0f} sn)", flush=True)

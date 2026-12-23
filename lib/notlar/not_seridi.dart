@@ -1,0 +1,341 @@
+import 'package:appflowy_editor/appflowy_editor.dart';
+import 'package:flutter/material.dart';
+
+import '../ortak/parcalar.dart';
+import '../ortak/renkler.dart';
+import '../ortak/simgeler.dart';
+import 'not_gorunumu.dart';
+import 'not_islemleri.dart';
+
+/// Klavyenin üstündeki düz şerit. Yazı seçilince yazı biçimi düğmelerine,
+/// renk düğmelerine basınca renk sırasına dönüşür.
+class NotSeridi extends StatefulWidget {
+  const NotSeridi({
+    super.key,
+    required this.editor,
+    required this.klavyeyiKapat,
+  });
+
+  final EditorState editor;
+  final VoidCallback klavyeyiKapat;
+
+  static const yukseklik = 50.0;
+
+  @override
+  State<NotSeridi> createState() => _NotSeridiState();
+}
+
+enum _Sira { ana, bicim, yaziRengi, vurguRengi }
+
+class _NotSeridiState extends State<NotSeridi> {
+  _Sira _sira = _Sira.ana;
+  bool _elleAna = false;
+  Selection? _onceki;
+
+  EditorState get e => widget.editor;
+
+  @override
+  void initState() {
+    super.initState();
+    _onceki = e.selection;
+    if (_onceki != null && !_onceki!.isCollapsed) _sira = _Sira.bicim;
+    e.selectionNotifier.addListener(_secimDegisti);
+    e.toggledStyleNotifier.addListener(_yenile);
+  }
+
+  @override
+  void dispose() {
+    e.selectionNotifier.removeListener(_secimDegisti);
+    e.toggledStyleNotifier.removeListener(_yenile);
+    super.dispose();
+  }
+
+  void _yenile() {
+    if (mounted) setState(() {});
+  }
+
+  void _secimDegisti() {
+    if (!mounted) return;
+    final s = e.selection;
+    if (s != _onceki) {
+      final secili = s != null && !s.isCollapsed;
+      final oncekiSecili = _onceki != null && !_onceki!.isCollapsed;
+      if (secili && !oncekiSecili) {
+        _elleAna = false;
+        _sira = _Sira.bicim;
+      } else if (!secili && _sira != _Sira.ana) {
+        _sira = _Sira.ana;
+      } else if (secili && !_elleAna && _sira == _Sira.ana) {
+        _sira = _Sira.bicim;
+      }
+      _onceki = s;
+    }
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    return Container(
+      height: NotSeridi.yukseklik,
+      decoration: BoxDecoration(
+        color: r.panel,
+        border: Border(top: BorderSide(color: r.cizgi)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: ListView(
+              key: ValueKey(_sira),
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              children: switch (_sira) {
+                _Sira.ana => _ana(),
+                _Sira.bicim => _bicim(r),
+                _Sira.yaziRengi => _renkler(AppFlowyRichTextKeys.textColor, r),
+                _Sira.vurguRengi => _renkler(
+                  AppFlowyRichTextKeys.backgroundColor,
+                  r,
+                ),
+              },
+            ),
+          ),
+          Container(width: 1, color: r.cizgi),
+          _Tus(
+            etiket: 'Klavyeyi kapat',
+            onTap: widget.klavyeyiKapat,
+            genislik: 52,
+            child: Simge(S.klavye, renk: r.yazi.withValues(alpha: .85)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _ana() => [
+    _yaziTus(
+      'Aa',
+      'Başlık',
+      _baslikDongusu,
+      acik: e.turMu(HeadingBlockKeys.type),
+    ),
+    _simgeTus(
+      S.yapilacak,
+      'Yapılacak',
+      e.yapilacakYap,
+      acik: e.turMu(TodoListBlockKeys.type),
+    ),
+    _simgeTus(
+      S.liste,
+      'Maddeli liste',
+      () => e.turDegistir(BulletedListBlockKeys.type),
+      acik: e.turMu(BulletedListBlockKeys.type),
+    ),
+    _kalin(),
+    _simgeTus(
+      S.vurgula,
+      'Vurgu rengi',
+      () => setState(() => _sira = _Sira.vurguRengi),
+      acik: e.secimRengi(AppFlowyRichTextKeys.backgroundColor) != null,
+    ),
+    _simgeTus(
+      S.numarali,
+      'Numaralı liste',
+      () => e.turDegistir(NumberedListBlockKeys.type),
+      acik: e.turMu(NumberedListBlockKeys.type),
+    ),
+    _simgeTus(S.girinti, 'Girintiyi artır', () => indentCommand.execute(e)),
+    _simgeTus(
+      S.girintiAzalt,
+      'Girintiyi azalt',
+      () => outdentCommand.execute(e),
+    ),
+  ];
+
+  Future<void> _baslikDongusu() async {
+    final p = e.secilenParca;
+    final duzey = p?.type == HeadingBlockKeys.type
+        ? (p!.attributes[HeadingBlockKeys.level] as int? ?? 1)
+        : 0;
+    // Düz yazı > büyük başlık > orta > küçük > düz yazı
+    await e.baslikYap(duzey == 3 ? 3 : duzey + 1);
+  }
+
+  Widget _kalin() => _yaziTus(
+    'K',
+    'Kalın',
+    () => e.toggleAttribute(AppFlowyRichTextKeys.bold),
+    acik: e.ozellikAcik(AppFlowyRichTextKeys.bold),
+  );
+
+  List<Widget> _bicim(Renkler r) {
+    final renk = e.secimRengi(AppFlowyRichTextKeys.textColor);
+    return [
+      _simgeTus(
+        S.araclaraDon,
+        'Araçlara dön',
+        () => setState(() {
+          _elleAna = true;
+          _sira = _Sira.ana;
+        }),
+      ),
+      _kalin(),
+      _yaziTus(
+        'İ',
+        'İtalik',
+        () => e.toggleAttribute(AppFlowyRichTextKeys.italic),
+        acik: e.ozellikAcik(AppFlowyRichTextKeys.italic),
+        stil: const TextStyle(fontStyle: FontStyle.italic),
+      ),
+      _yaziTus(
+        'A',
+        'Altı çizili',
+        () => e.toggleAttribute(AppFlowyRichTextKeys.underline),
+        acik: e.ozellikAcik(AppFlowyRichTextKeys.underline),
+        stil: const TextStyle(decoration: TextDecoration.underline),
+      ),
+      _yaziTus(
+        'A',
+        'Üstü çizili',
+        () => e.toggleAttribute(AppFlowyRichTextKeys.strikethrough),
+        acik: e.ozellikAcik(AppFlowyRichTextKeys.strikethrough),
+        stil: const TextStyle(decoration: TextDecoration.lineThrough),
+      ),
+      _Tus(
+        etiket: 'Yazı rengi',
+        onTap: () => setState(() => _sira = _Sira.yaziRengi),
+        child: Container(
+          width: 21,
+          height: 21,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: renkBul(renk)?.acikTon ?? VurguRenk.mercan.acikTon,
+            border: Border.all(color: r.yazi, width: 1.6),
+          ),
+        ),
+      ),
+      _simgeTus(
+        S.vurgula,
+        'Vurgu rengi',
+        () => setState(() => _sira = _Sira.vurguRengi),
+        acik: e.secimRengi(AppFlowyRichTextKeys.backgroundColor) != null,
+      ),
+    ];
+  }
+
+  List<Widget> _renkler(String anahtar, Renkler r) {
+    final secili = e.secimRengi(anahtar);
+    void sec(VurguRenk? v) {
+      e.renkVer(anahtar, v);
+      setState(() {});
+    }
+
+    return [
+      _simgeTus(
+        S.araclaraDon,
+        'Araçlara dön',
+        () => setState(
+          () => _sira = e.selection?.isCollapsed ?? true
+              ? _Sira.ana
+              : _Sira.bicim,
+        ),
+      ),
+      _Tus(
+        etiket: 'Renksiz',
+        acik: secili == null,
+        onTap: () => sec(null),
+        child: Text(
+          'A',
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+            color: r.yazi,
+          ),
+        ),
+      ),
+      for (final v in VurguRenk.values)
+        _Tus(
+          etiket: 'Renk: ${v.ad}',
+          acik: renkBul(secili) == v,
+          onTap: () => sec(v),
+          child: Container(
+            width: 22,
+            height: 22,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: v.acikTon),
+          ),
+        ),
+    ];
+  }
+
+  Widget _simgeTus(
+    SimgeVeri s,
+    String etiket,
+    VoidCallback onTap, {
+    bool acik = false,
+  }) => _Tus(
+    etiket: etiket,
+    onTap: onTap,
+    acik: acik,
+    child: Simge(s, renk: context.renk.yazi.withValues(alpha: acik ? 1 : .85)),
+  );
+
+  Widget _yaziTus(
+    String yazi,
+    String etiket,
+    VoidCallback onTap, {
+    bool acik = false,
+    TextStyle stil = const TextStyle(),
+  }) => _Tus(
+    etiket: etiket,
+    onTap: onTap,
+    acik: acik,
+    child: Text(
+      yazi,
+      textScaler: TextScaler.noScaling,
+      style: TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.w600,
+        color: context.renk.yazi.withValues(alpha: acik ? 1 : .85),
+      ).merge(stil),
+    ),
+  );
+}
+
+class _Tus extends StatelessWidget {
+  const _Tus({
+    required this.etiket,
+    required this.onTap,
+    required this.child,
+    this.acik = false,
+    this.genislik = 44,
+  });
+
+  final String etiket;
+  final VoidCallback onTap;
+  final Widget child;
+  final bool acik;
+  final double genislik;
+
+  @override
+  Widget build(BuildContext context) => Dokun(
+    etiket: etiket,
+    secili: acik,
+    onTap: onTap,
+    child: SizedBox(
+      width: genislik,
+      height: NotSeridi.yukseklik,
+      child: Center(
+        child: Container(
+          width: 36,
+          height: 36,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            color: acik ? context.renk.panelSecili : null,
+          ),
+          child: child,
+        ),
+      ),
+    ),
+  );
+}

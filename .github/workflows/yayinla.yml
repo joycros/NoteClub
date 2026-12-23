@@ -1,0 +1,109 @@
+# İmzalı APK üretir ve Releases'a koyar.
+# Yalnız v* etiketiyle ya da elle başlatılır; pull request ile çalışmaz.
+name: Yayınla
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      surum:
+        description: "Sürüm (örnek: v0.0.1). pubspec.yaml ile aynı olmalı."
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yayinla
+  cancel-in-progress: false
+
+env:
+  FLUTTER_SURUMU: "3.41.9"
+  PARMAK_IZI: "9A:20:3E:F1:3A:16:18:C3:94:5E:98:DD:7A:49:73:94:4D:77:DA:A2:3D:66:8E:42:58:26:42:F3:22:12:F9:58"
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sürümü denetle
+        env:
+          GIRDI: ${{ inputs.surum || github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$GIRDI" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Geçersiz sürüm adı"; exit 1; }
+          PUB="v$(sed -n 's/^version: *\([0-9.]*\)+.*/\1/p' pubspec.yaml)"
+          [ "$GIRDI" = "$PUB" ] || { echo "pubspec $PUB, istenen $GIRDI"; exit 1; }
+          echo "SURUM=$GIRDI" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/flutter
+            ~/.pub-cache
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: yayin-${{ env.FLUTTER_SURUMU }}-${{ hashFiles('pubspec.lock', 'android/**/*.gradle.kts') }}
+          restore-keys: yayin-${{ env.FLUTTER_SURUMU }}-
+
+      - name: Flutter kur
+        run: bash araclar/flutter_kur.sh
+
+      - name: Testler
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter analyze
+          flutter test --exclude-tags ekran
+
+      - name: İmzalı APK
+        env:
+          NOTECLUB_KEYSTORE_BASE64: ${{ secrets.NOTECLUB_KEYSTORE_BASE64 }}
+          NOTECLUB_KEYSTORE_PASSWORD: ${{ secrets.NOTECLUB_KEYSTORE_PASSWORD }}
+          NOTECLUB_KEY_ALIAS: ${{ secrets.NOTECLUB_KEY_ALIAS }}
+          NOTECLUB_KEY_PASSWORD: ${{ secrets.NOTECLUB_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [ -n "$NOTECLUB_KEYSTORE_BASE64" ] || { echo "İmza anahtarı bulunamadı"; exit 1; }
+          export NOTECLUB_KEYSTORE_PATH="$RUNNER_TEMP/yayin.bin"
+          trap 'rm -f "$NOTECLUB_KEYSTORE_PATH"' EXIT
+          umask 077
+          printf '%s' "$NOTECLUB_KEYSTORE_BASE64" | base64 -d > "$NOTECLUB_KEYSTORE_PATH"
+          unset NOTECLUB_KEYSTORE_BASE64
+          flutter build apk --release
+          (cd android && ./gradlew --stop) || true
+
+      - name: İmzayı denetle
+        run: |
+          set -euo pipefail
+          APK="Noteclub-$SURUM.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "$APK"
+          ARAC=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$ARAC/apksigner" verify --print-certs "$APK" | tee imza.txt
+          BULUNAN=$(sed -n 's/.*certificate SHA-256 digest: *//p' imza.txt | head -1 | tr 'a-f' 'A-F')
+          BEKLENEN=$(printf '%s' "$PARMAK_IZI" | tr -d ':')
+          [ "$BULUNAN" = "$BEKLENEN" ] || { echo "İmza beklenen anahtarla atılmamış"; exit 1; }
+          "$ARAC/aapt2" dump badging "$APK" | grep -E "^package|targetSdk|minSdk|uses-permission|native-code"
+          ls -l "$APK"
+
+      - name: Releases'a koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          NOT="surum_notlari/$SURUM.md"
+          [ -f "$NOT" ] || { echo "$NOT yok"; exit 1; }
+          gh release create "$SURUM" "Noteclub-$SURUM.apk" \
+            --target "$GITHUB_SHA" --prerelease --title "Noteclub $SURUM" --notes-file "$NOT"
+
+      - name: Artık bırakma
+        if: always()
+        run: rm -f "$RUNNER_TEMP/yayin.bin"

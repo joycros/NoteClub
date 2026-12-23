@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'renkler.dart';
+
+const baslikYazi = 'Baloo2';
+const arayuzYazi = 'Inter';
+const elYazisi = 'Caveat';
+
+/// Kullanıcının tema seçimi.
+enum TemaSecimi {
+  sistem('Telefonla aynı'),
+  koyu('Koyu'),
+  acik('Açık');
+
+  const TemaSecimi(this.ad);
+  final String ad;
+
+  ThemeMode get mod => switch (this) {
+    TemaSecimi.sistem => ThemeMode.system,
+    TemaSecimi.koyu => ThemeMode.dark,
+    TemaSecimi.acik => ThemeMode.light,
+  };
+
+  static TemaSecimi bul(String? ad) =>
+      values.where((t) => t.name == ad).firstOrNull ?? TemaSecimi.sistem;
+}
+
+ThemeData temaYap(Renkler r) {
+  final temel = ThemeData(
+    brightness: r.koyu ? Brightness.dark : Brightness.light,
+    fontFamily: arayuzYazi,
+    useMaterial3: true,
+  );
+  final yazi = temel.textTheme.apply(
+    fontFamily: arayuzYazi,
+    bodyColor: r.yazi,
+    displayColor: r.yazi,
+  );
+  return temel.copyWith(
+    extensions: [r],
+    scaffoldBackgroundColor: r.zemin,
+    canvasColor: r.zemin,
+    splashFactory: NoSplash.splashFactory,
+    splashColor: Colors.transparent,
+    highlightColor: Colors.transparent,
+    textTheme: yazi,
+    colorScheme: temel.colorScheme.copyWith(
+      primary: r.vurgu,
+      onPrimary: r.vurguUstu,
+      surface: r.zemin,
+      onSurface: r.yazi,
+    ),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: VurguRenk.mavi.acikTon,
+      selectionColor: r.yaziSecim,
+      selectionHandleColor: VurguRenk.mavi.acikTon,
+    ),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
+      },
+    ),
+  );
+}
+
+/// Durum ve gezinme çubuklarını temaya uydurur.
+SystemUiOverlayStyle sistemCubugu(Renkler r) => SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  systemNavigationBarColor: Colors.transparent,
+  systemNavigationBarDividerColor: Colors.transparent,
+  systemNavigationBarContrastEnforced: false,
+  statusBarIconBrightness: r.koyu ? Brightness.light : Brightness.dark,
+  statusBarBrightness: r.koyu ? Brightness.dark : Brightness.light,
+  systemNavigationBarIconBrightness: r.koyu
+      ? Brightness.light
+      : Brightness.dark,
+);

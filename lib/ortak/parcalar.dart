@@ -1,0 +1,233 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+
+import 'renkler.dart';
+import 'simgeler.dart';
+import 'tema.dart';
+
+/// Basınca hafifçe küçülen, erişilebilir dokunma alanı.
+class Dokun extends StatefulWidget {
+  const Dokun({
+    super.key,
+    required this.child,
+    this.onTap,
+    this.onLongPress,
+    this.etiket,
+    this.secili,
+    this.kucul = .96,
+  });
+
+  final Widget child;
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
+  final String? etiket;
+  final bool? secili;
+  final double kucul;
+
+  @override
+  State<Dokun> createState() => _DokunState();
+}
+
+class _DokunState extends State<Dokun> {
+  bool _basili = false;
+
+  void _bas(bool b) {
+    if (mounted && _basili != b) setState(() => _basili = b);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final etkin = widget.onTap != null || widget.onLongPress != null;
+    return Semantics(
+      button: true,
+      enabled: etkin,
+      label: widget.etiket,
+      selected: widget.secili,
+      excludeSemantics: widget.etiket != null,
+      onTap: widget.onTap,
+      onLongPress: widget.onLongPress,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onTap,
+        onLongPress: widget.onLongPress,
+        onTapDown: etkin ? (_) => _bas(true) : null,
+        onTapUp: etkin ? (_) => _bas(false) : null,
+        onTapCancel: etkin ? () => _bas(false) : null,
+        child: AnimatedScale(
+          scale: _basili ? widget.kucul : 1,
+          duration: const Duration(milliseconds: 110),
+          child: widget.child,
+        ),
+      ),
+    );
+  }
+}
+
+/// Buzlu cam yüzey.
+class Cam extends StatelessWidget {
+  const Cam({
+    super.key,
+    required this.child,
+    this.kose = 28,
+    this.renk,
+    this.bulanik = 24,
+    this.golge = false,
+    this.dolgu,
+  });
+
+  final Widget child;
+  final double kose;
+  final Color? renk;
+  final double bulanik;
+  final bool golge;
+  final EdgeInsetsGeometry? dolgu;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    final b = BorderRadius.circular(kose);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: b,
+        boxShadow: golge
+            ? [
+                BoxShadow(
+                  color: r.golge,
+                  blurRadius: 34,
+                  offset: const Offset(0, 12),
+                ),
+              ]
+            : null,
+      ),
+      child: ClipRRect(
+        borderRadius: b,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: bulanik, sigmaY: bulanik),
+          child: Container(
+            padding: dolgu,
+            foregroundDecoration: BoxDecoration(
+              borderRadius: b,
+              border: Border.all(color: r.camKenar),
+            ),
+            color: renk ?? r.cam,
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Üst köşelerdeki yuvarlak düğme.
+class YuvarlakDugme extends StatelessWidget {
+  const YuvarlakDugme({
+    super.key,
+    required this.simge,
+    required this.etiket,
+    required this.onTap,
+    this.boyut = 46,
+    this.simgeBoyut = 23,
+    this.renk,
+  });
+
+  final SimgeVeri simge;
+  final String etiket;
+  final VoidCallback? onTap;
+  final double boyut;
+  final double simgeBoyut;
+  final Color? renk;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    return Dokun(
+      etiket: etiket,
+      onTap: onTap,
+      child: Container(
+        width: boyut,
+        height: boyut,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: r.dugme.withValues(alpha: r.koyu ? .55 : 1),
+          border: Border.all(color: r.camKenar),
+        ),
+        child: Simge(simge, boyut: simgeBoyut, renk: renk ?? r.yazi),
+      ),
+    );
+  }
+}
+
+/// Baloo 2 ile büyük sayfa başlığı.
+class BuyukBaslik extends StatelessWidget {
+  const BuyukBaslik(this.metin, {super.key, this.boyut = 36});
+
+  final String metin;
+  final double boyut;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: Text(
+      metin,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontFamily: baslikYazi,
+        fontWeight: FontWeight.w700,
+        fontSize: boyut,
+        height: 1.15,
+        color: context.renk.yazi,
+      ),
+    ),
+  );
+}
+
+/// Pencerelerdeki tam genişlik ana düğme.
+class AnaDugme extends StatelessWidget {
+  const AnaDugme(
+    this.metin, {
+    super.key,
+    required this.onTap,
+    this.ikincil = false,
+    this.renk,
+  });
+
+  final String metin;
+  final VoidCallback? onTap;
+  final bool ikincil;
+  final Color? renk;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    final etkin = onTap != null;
+    return Dokun(
+      onTap: onTap,
+      etiket: metin,
+      child: AnimatedOpacity(
+        duration: const Duration(milliseconds: 150),
+        opacity: etkin ? 1 : .4,
+        child: Container(
+          height: 54,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color:
+                renk ??
+                (ikincil ? r.panelSecili.withValues(alpha: .6) : r.vurgu),
+            borderRadius: BorderRadius.circular(27),
+          ),
+          child: Text(
+            metin,
+            style: TextStyle(
+              fontSize: 16.5,
+              fontWeight: FontWeight.w600,
+              color: ikincil ? r.yazi : r.vurguUstu,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

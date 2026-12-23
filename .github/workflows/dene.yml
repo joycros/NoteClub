@@ -1,0 +1,76 @@
+# Uygulamayı emülatörde gerçek kullanıcı gibi dener. İmza anahtarını kullanmaz.
+name: Dene
+
+on:
+  workflow_dispatch:
+    inputs:
+      senaryo:
+        description: "araclar/ içindeki deneme dosyası (örnek: dene_v001.py)"
+        required: true
+        type: string
+      api:
+        description: "Android API düzeyi"
+        default: "35"
+        type: string
+      profil:
+        description: "Cihaz (pixel_6, pixel_tablet...)"
+        default: "pixel_6"
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_SURUMU: "3.41.9"
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/flutter
+            ~/.pub-cache
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: dene-${{ env.FLUTTER_SURUMU }}-${{ hashFiles('pubspec.lock', 'android/**/*.gradle.kts') }}
+          restore-keys: dene-${{ env.FLUTTER_SURUMU }}-
+
+      - name: Flutter kur
+        run: bash araclar/flutter_kur.sh
+
+      - name: Deneme APK'sı
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter build apk --profile --target-platform android-x64
+          cp build/app/outputs/flutter-apk/app-profile.apk deneme.apk
+          (cd android && ./gradlew --stop) || true
+
+      - name: Emülatörü aç
+        env:
+          API: ${{ inputs.api }}
+          PROFIL: ${{ inputs.profil }}
+        run: bash araclar/emulator_ac.sh
+
+      - name: Dene
+        env:
+          SENARYO: ${{ inputs.senaryo }}
+        run: |
+          [[ "$SENARYO" =~ ^dene_[a-z0-9_]+\.py$ ]] || exit 1
+          python3 "araclar/$SENARYO" deneme.apk
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekranlar
+          path: cikti/
+          retention-days: 7

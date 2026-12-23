@@ -1,0 +1,507 @@
+import 'dart:async';
+
+import 'package:appflowy_editor/appflowy_editor.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../ortak/parcalar.dart';
+import '../ortak/renkler.dart';
+import '../ortak/simgeler.dart';
+import '../ortak/tema.dart';
+import '../veri/depo.dart';
+import '../veri/modeller.dart';
+import 'not_gorunumu.dart';
+import 'not_icerigi.dart';
+import 'not_seridi.dart';
+
+/// Not yazma sayfası. Değişiklikler kendiliğinden kaydedilir.
+class NotSayfasi extends StatefulWidget {
+  const NotSayfasi({super.key, required this.id, this.yeni = false});
+
+  final String id;
+  final bool yeni;
+
+  static Route<void> yol(String id, {bool yeni = false}) => MaterialPageRoute(
+    builder: (_) => NotSayfasi(id: id, yeni: yeni),
+  );
+
+  @override
+  State<NotSayfasi> createState() => _NotSayfasiState();
+}
+
+class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
+  late final Depo _depo = context.depoOku;
+  late final Sayfa? _sayfa = _depo.sayfa(widget.id);
+  late final _baslik = TextEditingController(text: _sayfa?.baslik ?? '');
+  final _baslikOdagi = FocusNode();
+  final _yaziOdagi = FocusNode(debugLabel: 'not');
+
+  EditorState? _editor;
+  EditorScrollController? _kaydirma;
+  StreamSubscription<EditorTransactionValue>? _dinleyici;
+  Timer? _kayitSaati;
+  bool _degisti = false;
+  bool _bitti = false;
+  double _oncekiKlavye = 0;
+  final _kaydi = ValueNotifier<bool>(false);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _ac();
+  }
+
+  Future<void> _ac() async {
+    final belge = belgeOku(await _depo.icerikOku(widget.id));
+    if (!mounted) return;
+    final e = EditorState(document: belge);
+    _dinleyici = e.transactionStream.listen((d) {
+      if (d.$1 == TransactionTime.after) _kaydetSonra();
+    });
+    final k = EditorScrollController(editorState: e);
+    k.offsetNotifier.addListener(
+      () => _kaydi.value = k.offsetNotifier.value > 74,
+    );
+    setState(() {
+      _editor = e;
+      _kaydirma = k;
+    });
+    if (widget.yeni) _baslikOdagi.requestFocus();
+  }
+
+  void _kaydetSonra() {
+    _degisti = true;
+    _kayitSaati?.cancel();
+    _kayitSaati = Timer(const Duration(milliseconds: 500), _kaydet);
+  }
+
+  Future<void> _kaydet() async {
+    _kayitSaati?.cancel();
+    final e = _editor;
+    if (!_degisti || e == null || _bitti) return;
+    _degisti = false;
+    await _depo.sayfaKaydet(
+      widget.id,
+      baslik: _baslik.text.trim(),
+      icerik: belgeYaz(e.document),
+      ozet: belgeOzeti(e.document),
+    );
+  }
+
+  /// Sayfadan çıkarken: boş kalan yeni not listede yer tutmasın.
+  Future<void> _kapat() async {
+    final e = _editor;
+    if (_bitti || e == null) return;
+    if (widget.yeni && _baslik.text.trim().isEmpty && belgeBos(e.document)) {
+      _bitti = true;
+      _kayitSaati?.cancel();
+      await _depo.sayfaYokEt(widget.id);
+      return;
+    }
+    await _kaydet();
+    _bitti = true;
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) unawaited(_kaydet());
+  }
+
+  @override
+  void didChangeMetrics() {
+    // Klavye geri tuşuyla kapanınca şerit de kapansın.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final h = View.of(context).viewInsets.bottom;
+      if (h == 0 && _oncekiKlavye > 0) _klavyeyiKapat();
+      _oncekiKlavye = h;
+    });
+  }
+
+  void _klavyeyiKapat() {
+    _editor?.selection = null;
+    FocusScope.of(context).unfocus();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_kapat());
+    _dinleyici?.cancel();
+    _kaydirma?.dispose();
+    _editor?.dispose();
+    _baslik.dispose();
+    _baslikOdagi.dispose();
+    _yaziOdagi.dispose();
+    _kaydi.dispose();
+    super.dispose();
+  }
+
+  void _baslikBitti() {
+    final e = _editor;
+    if (e == null) return;
+    e.updateSelectionWithReason(
+      Selection.collapsed(Position(path: [0])),
+      reason: SelectionUpdateReason.uiEvent,
+    );
+  }
+
+  Future<void> _sil() async {
+    _klavyeyiKapat();
+    await _kaydet();
+    await _depo.sayfaSil(widget.id);
+    if (!mounted) return;
+    final depo = _depo;
+    final id = widget.id;
+    final mesaj = ScaffoldMessenger.of(context);
+    Navigator.of(context).pop();
+    mesaj
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: const Text('Not silindi'),
+          behavior: SnackBarBehavior.floating,
+          action: SnackBarAction(
+            label: 'Geri al',
+            onPressed: () => depo.sayfaGeriGetir(id),
+          ),
+        ),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    final e = _editor;
+    final altBosluk = MediaQuery.viewInsetsOf(context).bottom;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: sistemCubugu(r),
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        body: e == null
+            ? const SizedBox.expand()
+            : Column(
+                children: [
+                  Expanded(
+                    child: Stack(
+                      children: [
+                        Positioned.fill(child: _yaziAlani(r, e)),
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          top: 0,
+                          child: _ustCubuk(r, e),
+                        ),
+                      ],
+                    ),
+                  ),
+                  ValueListenableBuilder(
+                    valueListenable: e.selectionNotifier,
+                    builder: (_, secim, _) => secim == null
+                        ? const SizedBox.shrink()
+                        : NotSeridi(editor: e, klavyeyiKapat: _klavyeyiKapat),
+                  ),
+                  SizedBox(height: altBosluk),
+                ],
+              ),
+      ),
+    );
+  }
+
+  Widget _yaziAlani(Renkler r, EditorState e) {
+    final ust = MediaQuery.paddingOf(context).top;
+    return MobileFloatingToolbar(
+      editorState: e,
+      editorScrollController: _kaydirma!,
+      floatingToolbarHeight: 42,
+      toolbarBuilder: (context, yer, kapat) =>
+          _SecimBaloncugu(editor: e, yer: yer, kapat: kapat),
+      child: AppFlowyEditor(
+        editorState: e,
+        editorScrollController: _kaydirma,
+        focusNode: _yaziOdagi,
+        editorStyle: notStili(r),
+        blockComponentBuilders: notParcalari(r, ipucu: 'Yazmaya başla'),
+        characterShortcutEvents: [
+          for (final k in standardCharacterShortcutEvents)
+            if (k != slashCommand) k,
+        ],
+        autoScrollEdgeOffset: 90,
+        header: Padding(
+          padding: EdgeInsets.fromLTRB(22, ust + 74, 22, 12),
+          child: _baslikAlani(r),
+        ),
+        footer: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _sonaGit,
+          child: const SizedBox(height: 320),
+        ),
+      ),
+    );
+  }
+
+  /// Notun altındaki boşluğa dokununca yazıya son satırdan devam edilir.
+  void _sonaGit() {
+    final e = _editor!;
+    final son = e.document.root.children.lastOrNull;
+    if (son == null || son.delta == null) {
+      final t = e.transaction
+        ..insertNode([e.document.root.children.length], paragraphNode())
+        ..afterSelection = Selection.collapsed(
+          Position(path: [e.document.root.children.length]),
+        );
+      e.apply(t);
+      _yaziOdagi.requestFocus();
+      return;
+    }
+    e.updateSelectionWithReason(
+      Selection.collapsed(Position(path: son.path, offset: son.delta!.length)),
+      reason: SelectionUpdateReason.uiEvent,
+    );
+  }
+
+  Widget _baslikAlani(Renkler r) => TextField(
+    controller: _baslik,
+    focusNode: _baslikOdagi,
+    maxLines: null,
+    textInputAction: TextInputAction.next,
+    keyboardType: TextInputType.text,
+    textCapitalization: TextCapitalization.sentences,
+    inputFormatters: [FilteringTextInputFormatter.deny('\n')],
+    onChanged: (_) => _kaydetSonra(),
+    onSubmitted: (_) => _baslikBitti(),
+    onTap: () => _editor?.selection = null,
+    style: TextStyle(
+      fontFamily: baslikYazi,
+      fontWeight: FontWeight.w700,
+      fontSize: 33,
+      height: 38 / 33,
+      color: r.koyu ? Colors.white : r.yazi,
+    ),
+    decoration: InputDecoration(
+      isCollapsed: true,
+      border: InputBorder.none,
+      hintText: 'Başlık',
+      hintStyle: TextStyle(color: r.silik.withValues(alpha: .7)),
+    ),
+  );
+
+  Widget _ustCubuk(Renkler r, EditorState e) {
+    final ust = MediaQuery.paddingOf(context).top;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [r.zemin, r.zemin, r.zemin.withValues(alpha: 0)],
+          stops: const [0, .72, 1],
+        ),
+      ),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(12, ust + 14, 12, 14),
+        child: Row(
+          children: [
+            YuvarlakDugme(
+              simge: S.geri,
+              etiket: 'Geri',
+              onTap: () => Navigator.of(context).maybePop(),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: ValueListenableBuilder(
+                valueListenable: _kaydi,
+                builder: (_, kaydi, _) => AnimatedOpacity(
+                  opacity: kaydi ? 1 : 0,
+                  duration: const Duration(milliseconds: 180),
+                  child: ExcludeSemantics(
+                    child: Text(
+                      _baslik.text,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: baslikYazi,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 18,
+                        color: r.yazi,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            _GeriYinele(editor: e),
+            const SizedBox(width: 8),
+            YuvarlakDugme(simge: S.cop, etiket: 'Notu sil', onTap: _sil),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Geri al ve yinele düğmeleri aynı hapın içinde durur.
+class _GeriYinele extends StatefulWidget {
+  const _GeriYinele({required this.editor});
+  final EditorState editor;
+
+  @override
+  State<_GeriYinele> createState() => _GeriYineleState();
+}
+
+class _GeriYineleState extends State<_GeriYinele> {
+  late final StreamSubscription<EditorTransactionValue> _s;
+
+  @override
+  void initState() {
+    super.initState();
+    _s = widget.editor.transactionStream.listen((d) {
+      if (d.$1 != TransactionTime.after) return;
+      // Geri alma kaydı işlemden hemen sonra yazılır.
+      scheduleMicrotask(() {
+        if (mounted) setState(() {});
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _s.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    final u = widget.editor.undoManager;
+    Widget dugme(SimgeVeri s, String etiket, bool acik, VoidCallback f) =>
+        Dokun(
+          etiket: etiket,
+          onTap: acik ? f : null,
+          child: SizedBox(
+            width: 44,
+            height: 46,
+            child: Center(
+              child: Simge(s, renk: r.yazi.withValues(alpha: acik ? 1 : .35)),
+            ),
+          ),
+        );
+    return Container(
+      decoration: BoxDecoration(
+        color: r.dugme.withValues(alpha: r.koyu ? .55 : 1),
+        borderRadius: BorderRadius.circular(23),
+        border: Border.all(color: r.camKenar),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          dugme(S.geriAl, 'Geri al', u.undoStack.isNonEmpty, () {
+            u.undo();
+            setState(() {});
+          }),
+          dugme(S.yinele, 'Yinele', u.redoStack.isNonEmpty, () {
+            u.redo();
+            setState(() {});
+          }),
+        ],
+      ),
+    );
+  }
+}
+
+/// Seçili yazının üstünde çıkan Kes, Kopyala, Yapıştır.
+class _SecimBaloncugu extends StatelessWidget {
+  const _SecimBaloncugu({
+    required this.editor,
+    required this.yer,
+    required this.kapat,
+  });
+
+  final EditorState editor;
+  final Offset yer;
+  final VoidCallback kapat;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    final secili = !(editor.selection?.isCollapsed ?? true);
+    Widget dugme(String ad, VoidCallback f) => Dokun(
+      etiket: ad,
+      onTap: () {
+        f();
+        kapat();
+      },
+      child: SizedBox(
+        height: 42,
+        child: Center(
+          widthFactor: 1,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Text(
+              ad,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: r.yazi,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    return CustomSingleChildLayout(
+      delegate: _BaloncukYeri(yer, MediaQuery.paddingOf(context).top + 8),
+      child: Material(
+        type: MaterialType.transparency,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          decoration: BoxDecoration(
+            color: r.baloncuk,
+            borderRadius: BorderRadius.circular(21),
+            boxShadow: [
+              BoxShadow(
+                color: r.golge,
+                blurRadius: 16,
+                offset: const Offset(0, 5),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (secili) dugme('Kes', () => cutCommand.execute(editor)),
+              if (secili) dugme('Kopyala', () => copyCommand.execute(editor)),
+              dugme('Yapıştır', () => pasteCommand.execute(editor)),
+              if (!secili)
+                dugme('Tümünü seç', () => selectAllCommand.execute(editor)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BaloncukYeri extends SingleChildLayoutDelegate {
+  _BaloncukYeri(this.yer, this.ust);
+  final Offset yer;
+  final double ust;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints c) => c.loosen();
+
+  @override
+  Offset getPositionForChild(Size alan, Size kutu) {
+    final x = (yer.dx - kutu.width / 2).clamp(
+      8.0,
+      (alan.width - kutu.width - 8).clamp(8.0, double.infinity),
+    );
+    var y = yer.dy - kutu.height - 10;
+    if (y < ust) y = yer.dy + 44;
+    return Offset(x, y);
+  }
+
+  @override
+  bool shouldRelayout(_BaloncukYeri e) => e.yer != yer || e.ust != ust;
+}

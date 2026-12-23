@@ -1,0 +1,87 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:noteclub/uygulama.dart';
+import 'package:noteclub/veri/depo.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+const telefon = Size(390, 844);
+
+Future<void> yaziTipleriniYukle() async {
+  Future<void> yukle(String aile, List<String> dosyalar) async {
+    final l = FontLoader(aile);
+    for (final d in dosyalar) {
+      final b = File('assets/fonts/$d.ttf').readAsBytesSync();
+      l.addFont(Future.value(ByteData.sublistView(b)));
+    }
+    await l.load();
+  }
+
+  await yukle('Baloo2', ['Baloo2-600', 'Baloo2-700']);
+  await yukle('Inter', [
+    'Inter-400',
+    'Inter-500',
+    'Inter-600',
+    'Inter-700',
+    'InterItalic-400',
+    'InterItalic-700',
+  ]);
+  await yukle('Caveat', ['Caveat-500']);
+}
+
+/// Her denemeye kendi boş klasörü.
+Directory geciciKlasor() {
+  final k = Directory.systemTemp.createTempSync('noteclub_');
+  addTearDown(() {
+    if (k.existsSync()) k.deleteSync(recursive: true);
+  });
+  return k;
+}
+
+Future<Depo> depoAc([Directory? klasor]) {
+  sqfliteFfiInit();
+  return Depo.ac(
+    databaseFactoryFfiNoIsolate,
+    '${(klasor ?? geciciKlasor()).path}/noteclub.db',
+  );
+}
+
+extension Kolaylik on WidgetTester {
+  /// Uygulamayı verilen ekran boyutunda, çentikli bir telefon gibi açar.
+  Future<void> uygulamayiAc(
+    Depo depo, {
+    Size boyut = telefon,
+    double oran = 2,
+    double ust = 40,
+    double alt = 0,
+  }) async {
+    view.devicePixelRatio = oran;
+    view.physicalSize = boyut * oran;
+    view.padding = FakeViewPadding(top: ust * oran, bottom: alt * oran);
+    view.viewPadding = FakeViewPadding(top: ust * oran, bottom: alt * oran);
+    addTearDown(view.reset);
+    await pumpWidget(NoteclubUygulamasi(depo: depo));
+    await pumpAndSettle();
+  }
+
+  void klavye(double yukseklik) {
+    view.viewInsets = FakeViewPadding(
+      bottom: yukseklik * view.devicePixelRatio,
+    );
+  }
+
+  /// Gerçek zamanda çalışan kayıt işlerinin bitmesini bekler.
+  Future<void> bekle([int ms = 60]) async {
+    await runAsync(() => Future<void>.delayed(Duration(milliseconds: ms)));
+    await pumpAndSettle();
+  }
+
+  Future<void> cek(String ad) async {
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('cikti/$ad.png'),
+    );
+  }
+}
