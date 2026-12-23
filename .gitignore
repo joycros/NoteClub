@@ -1,0 +1,30 @@
+# İmza dosyaları asla depoya girmez
+*.jks
+*.keystore
+key.properties
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+coverage/
+**/failures/
+
+# Android
+**/android/.gradle/
+**/android/captures/
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+**/android/.kotlin/
+**/android/.cxx/
+
+# Araçlar
+*.iml
+*.log
+.idea/
+.vscode/
+.DS_Store
