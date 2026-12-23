@@ -247,6 +247,19 @@ extension DepoIslemler on Depo {
       FROM sayfalar WHERE id = ?''',
       [id, klasorId, baslik, z, p.id],
     );
+    if (p.ek['ham'] case final String ham) {
+      // Süren kayıt özgün sayfanındır; kopyada yalnız yazılanlar olur.
+      await t.rawUpdate(
+        'UPDATE sayfalar SET ek = ?, icerik = replace(icerik, ?, ?) '
+        'WHERE id = ?',
+        [
+          jsonEncode({...p.ek}..remove('ham')),
+          '"ham":"$ham",',
+          '',
+          id,
+        ],
+      );
+    }
     await _cizimleriKopyala(t, p.id, id);
     return id;
   }

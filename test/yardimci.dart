@@ -102,6 +102,24 @@ extension Kolaylik on WidgetTester {
     await pumpAndSettle();
   }
 
+  /// Kayıt sürerken ekran hep yenilenir; durulması beklenmez.
+  Future<void> ilerle([int kez = 6]) async {
+    for (var i = 0; i < kez; i++) {
+      await runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 25)),
+      );
+      await pump(const Duration(milliseconds: 130));
+    }
+  }
+
+  /// Aranan şey görünene kadar bekler.
+  Future<void> gorun(Finder f, [int enCok = 80]) async {
+    for (var i = 0; i < enCok && f.evaluate().isEmpty; i++) {
+      await ilerle(1);
+    }
+    expect(f, findsWidgets);
+  }
+
   EditorState get editor =>
       widget<AppFlowyEditor>(find.byType(AppFlowyEditor)).editorState;
 

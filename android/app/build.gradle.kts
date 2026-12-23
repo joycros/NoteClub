@@ -55,7 +55,8 @@ dependencies {
     implementation("androidx.camera:camera-core:$camerax")
     implementation("androidx.camera:camera-camera2:$camerax")
     implementation("androidx.camera:camera-lifecycle:$camerax")
-    implementation("com.google.guava:listenablefuture:1.0")
+    // CameraX'in ListenableFuture türü; çalışırken zaten paketin içinde.
+    compileOnly("com.google.guava:guava:33.4.8-android")
 
     // Zamanlı bildirimler eski Android'lerde bunu ister.
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")

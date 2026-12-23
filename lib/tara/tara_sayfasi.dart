@@ -231,6 +231,20 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                     _Goruntu(g, emin ? _bulunan : null),
                   if (_hal == _Hal.izinYok || _hal == _Hal.kameraYok)
                     _aciklama(r),
+                  if (_hal == _Hal.acik && (_g?.isik ?? false))
+                    Positioned(
+                      right: 14,
+                      top: 72,
+                      child: YuvarlakDugme(
+                        simge: _isikSimgesi,
+                        etiket: _isik ? 'Işığı kapat' : 'Işığı aç',
+                        renk: _isik ? _sari : null,
+                        onTap: () {
+                          setState(() => _isik = !_isik);
+                          unawaited(Kamera.ornek.isik(_isik));
+                        },
+                      ),
+                    ),
                   Positioned(
                     left: 14,
                     right: 14,
@@ -256,18 +270,11 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                                 : null,
                           ),
                         ),
-                        if (_g?.isik ?? false)
-                          YuvarlakDugme(
-                            simge: _isikSimgesi,
-                            etiket: _isik ? 'Işığı kapat' : 'Işığı aç',
-                            renk: _isik ? _sari : null,
-                            onTap: () {
-                              setState(() => _isik = !_isik);
-                              unawaited(Kamera.ornek.isik(_isik));
-                            },
-                          )
-                        else
-                          const SizedBox(width: 46),
+                        YuvarlakDugme(
+                          simge: S.resim,
+                          etiket: 'Galeriden al',
+                          onTap: _mesgul ? null : _galeriden,
+                        ),
                       ],
                     ),
                   ),
@@ -282,23 +289,24 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                 Expanded(
                   child: Align(
                     alignment: Alignment.centerLeft,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _yan(
-                          r,
-                          S.resim,
-                          'Galeriden al',
-                          _mesgul ? null : _galeriden,
+                    child: Dokun(
+                      etiket: 'Son sayfayı çıkar',
+                      onTap: _sayfalar.isEmpty || _mesgul ? null : _geriAl,
+                      child: Container(
+                        width: 78,
+                        height: 50,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF1C1C1D),
+                          borderRadius: BorderRadius.circular(25),
                         ),
-                        const SizedBox(width: 8),
-                        _yan(
-                          r,
+                        child: Simge(
                           S.geriAl,
-                          'Son sayfayı çıkar',
-                          _sayfalar.isEmpty || _mesgul ? null : _geriAl,
+                          renk: r.yazi.withValues(
+                            alpha: _sayfalar.isEmpty ? .35 : 1,
+                          ),
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -335,12 +343,12 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                         duration: const Duration(milliseconds: 150),
                         opacity: _sayfalar.isEmpty ? .4 : 1,
                         child: Container(
-                          height: 54,
-                          constraints: const BoxConstraints(minWidth: 84),
+                          height: 50,
+                          constraints: const BoxConstraints(minWidth: 78),
                           padding: const EdgeInsets.symmetric(horizontal: 18),
                           decoration: BoxDecoration(
                             color: _sari,
-                            borderRadius: BorderRadius.circular(27),
+                            borderRadius: BorderRadius.circular(25),
                           ),
                           child: Center(
                             widthFactor: 1,
@@ -370,25 +378,6 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
       ),
     );
   }
-
-  Widget _yan(Renkler r, SimgeVeri s, String ad, VoidCallback? f) => Dokun(
-    etiket: ad,
-    onTap: f,
-    child: Container(
-      width: 52,
-      height: 52,
-      alignment: Alignment.center,
-      decoration: const BoxDecoration(
-        shape: BoxShape.circle,
-        color: Color(0xFF1C1C1D),
-      ),
-      child: Simge(
-        s,
-        renk: r.yazi.withValues(alpha: f == null ? .35 : 1),
-        boyut: 23,
-      ),
-    ),
-  );
 
   Widget _aciklama(Renkler r) => Center(
     child: SingleChildScrollView(

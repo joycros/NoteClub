@@ -92,7 +92,11 @@ class KabukState extends State<Kabuk> {
   }
 
   /// Alt menünün üstünde duran pencereyi açar; + düğmesi X olur.
-  void pencereAc(Widget pencere) => setState(() => _pencere = pencere);
+  void pencereAc(Widget pencere) {
+    // Kısa bildirim pencerenin düğmelerini örtmesin.
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    setState(() => _pencere = pencere);
+  }
 
   void pencereKapat() {
     if (_pencere == null) return;

@@ -122,13 +122,13 @@ class SesIcerigi {
 /// Ses sayfasını yazmanın tek yolu. Kayıt biterken yazılan not kaybolmasın
 /// diye değişiklikler sıraya girer ve hep son halin üstüne yazılır.
 extension SesKaydiDepo on Depo {
-  static Future<void> _sira = Future.value();
+  static final _siralar = Expando<Future<void>>();
 
   Future<SesIcerigi> sesOku(String id) async =>
       SesIcerigi.oku(await icerikOku(id));
 
   Future<SesIcerigi> sesDegistir(String id, SesIcerigi Function(SesIcerigi) f) {
-    final is_ = _sira.then((_) async {
+    final is_ = (_siralar[this] ?? Future.value()).then((_) async {
       final eski = await sesOku(id), yeni = f(eski);
       if (identical(eski, yeni)) return eski;
       await sayfaKaydet(
@@ -139,7 +139,7 @@ extension SesKaydiDepo on Depo {
       );
       return yeni;
     });
-    _sira = is_.then((_) {}, onError: (_) {});
+    _siralar[this] = is_.then((_) {}, onError: (_) {});
     return is_;
   }
 
