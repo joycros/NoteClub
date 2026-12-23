@@ -1,0 +1,112 @@
+import 'package:flutter/material.dart';
+
+import '../ortak/parcalar.dart';
+import '../ortak/pencere.dart';
+import '../ortak/renkler.dart';
+import '../ortak/secilen_simgeler.dart';
+import '../veri/depo.dart';
+import '../veri/modeller.dart';
+import 'klasor_simgesi.dart';
+
+/// Yeni klasör ekler; vazgeçilirse boş döner.
+Future<Klasor?> klasorPenceresi(BuildContext context, {String? ustId}) =>
+    altPencere<Klasor>(context, icerik: (_) => _KlasorPenceresi(ustId: ustId));
+
+class _KlasorPenceresi extends StatefulWidget {
+  const _KlasorPenceresi({this.ustId});
+  final String? ustId;
+
+  @override
+  State<_KlasorPenceresi> createState() => _KlasorPenceresiState();
+}
+
+class _KlasorPenceresiState extends State<_KlasorPenceresi> {
+  final _ad = TextEditingController();
+  late VurguRenk _renk =
+      VurguRenk.values[context.depoOku.klasorler(ustId: widget.ustId).length %
+          VurguRenk.values.length];
+
+  @override
+  void dispose() {
+    _ad.dispose();
+    super.dispose();
+  }
+
+  Future<void> _ekle() async {
+    if (_ad.text.trim().isEmpty) return;
+    final gezgin = Navigator.of(context);
+    final k = await context.depoOku.klasorEkle(
+      _ad.text,
+      renk: _renk,
+      ustId: widget.ustId,
+    );
+    gezgin.pop(k);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final depo = context.depoOku;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          PencereBasligi(
+            'Yeni klasör',
+            alt: depo.yolYazisi(depo.alan.id, widget.ustId),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              KlasorSimgesi(_renk, genislik: 52),
+              const SizedBox(width: 14),
+              Expanded(
+                child: YaziKutusu(
+                  denetleyici: _ad,
+                  ipucu: 'Klasör adı',
+                  odak: true,
+                  enFazla: 60,
+                  degisince: (_) => setState(() {}),
+                  bitince: (_) => _ekle(),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          RenkSirasi(secili: _renk, onSec: (v) => setState(() => _renk = v)),
+          const SizedBox(height: 16),
+          AnaDugme('Ekle', onTap: _ad.text.trim().isEmpty ? null : _ekle),
+        ],
+      ),
+    );
+  }
+}
+
+/// Sekiz uygulama renginin yan yana sırası.
+class RenkSirasi extends StatelessWidget {
+  const RenkSirasi({
+    super.key,
+    required this.secili,
+    required this.onSec,
+    this.renkler = VurguRenk.values,
+  });
+
+  final VurguRenk secili;
+  final ValueChanged<VurguRenk> onSec;
+  final List<VurguRenk> renkler;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      for (final v in renkler)
+        RenkDairesi(
+          renk: v.acikTon,
+          etiket: 'Renk: ${v.ad}',
+          secili: v == secili,
+          onTap: () => onSec(v),
+        ),
+    ],
+  );
+}

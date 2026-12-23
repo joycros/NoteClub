@@ -192,12 +192,14 @@ class AnaDugme extends StatelessWidget {
     required this.onTap,
     this.ikincil = false,
     this.renk,
+    this.yaziRengi,
   });
 
   final String metin;
   final VoidCallback? onTap;
   final bool ikincil;
   final Color? renk;
+  final Color? yaziRengi;
 
   @override
   Widget build(BuildContext context) {
@@ -223,7 +225,57 @@ class AnaDugme extends StatelessWidget {
             style: TextStyle(
               fontSize: 16.5,
               fontWeight: FontWeight.w600,
-              color: ikincil ? r.yazi : r.vurguUstu,
+              color: yaziRengi ?? (ikincil ? r.yazi : r.vurguUstu),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Aç/kapa tuşu: açıkken koyu temada beyaz, açık temada siyah; kapalıyken gri.
+class Anahtar extends StatelessWidget {
+  const Anahtar({
+    super.key,
+    required this.acik,
+    required this.etiket,
+    required this.onDegis,
+  });
+
+  final bool acik;
+  final String etiket;
+  final ValueChanged<bool> onDegis;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    return Semantics(
+      toggled: acik,
+      label: etiket,
+      onTap: () => onDegis(!acik),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => onDegis(!acik),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 9),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            width: 50,
+            height: 30,
+            padding: const EdgeInsets.all(3),
+            alignment: acik ? Alignment.centerRight : Alignment.centerLeft,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(15),
+              color: acik ? r.vurgu : r.silik.withValues(alpha: .55),
+            ),
+            child: Container(
+              width: 24,
+              height: 24,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: r.koyu && acik ? const Color(0xFF111111) : Colors.white,
+              ),
             ),
           ),
         ),

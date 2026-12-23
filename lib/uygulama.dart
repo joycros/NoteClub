@@ -2,7 +2,7 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'kitaplik/not_listesi.dart';
+import 'ana/kabuk.dart';
 import 'ortak/cihaz.dart';
 import 'ortak/renkler.dart';
 import 'ortak/tema.dart';
@@ -60,7 +60,7 @@ class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
           AppFlowyEditorLocalizations.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        home: const NotListesi(),
+        home: const Kabuk(),
       ),
     ),
   );

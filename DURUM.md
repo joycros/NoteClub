@@ -6,6 +6,10 @@
 - **Sürüm:** v0.0.1 hazırlanıyor. Henüz yayımlanmış sürüm yok.
 - **Sıradaki adım:** v0.0.1'i GitHub Actions'ta derle, emülatörde dene, yayımla.
 
+## Tarif
+- Geçerli tarif: kullanıcının 24 Aralık 00:57 tarihli yeni "Noteclub is tarifi.md" dosyası (sohbete eklediği "Noteclub degisiklikler.zip"; proje klasöründe `/mnt/project-files/noteclub/`). İlk paketteki eski tarifin yerine geçer. İlk paketin resimleri hâlâ geçerli, çelişirse yeni tarif kazanır. Tarif ve tasarım resimleri depoya konmaz.
+- Yeni tarifle değişenler: aç kapa tuşları beyaz/siyah (yeşil değil), simge değiştirme yok, geliştirici adı "Zencros Labs", Ayarlar/Lisanslar/Kilit için yeni resimler, v0.0.9 kilit ayrıntıları (tek sayfa ve klasör kilidi dahil).
+
 ## Kullanıcının sonradan istedikleri
 - [ ] v0.0.2: çalışma alanını yeniden adlandırma, simgesini değiştirme, silme (24 Aralık). Silmeden önce içinde kaç sayfa olduğu söylenip onay istenir, son kalan alan silinemez.
 - [ ] İki ayrı çöp kutusu (24 Aralık):

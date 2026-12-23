@@ -87,3 +87,20 @@ int turkceSirala(String a, String b) {
   }
   return x.length - y.length;
 }
+
+/// "42:10" ya da bir saatten uzunsa "1:05:09".
+String sureYazisi(Duration d) {
+  final s = d.inSeconds;
+  String iki(int n) => n.toString().padLeft(2, '0');
+  return s >= 3600
+      ? '${s ~/ 3600}:${iki(s ~/ 60 % 60)}:${iki(s % 60)}'
+      : '${s ~/ 60}:${iki(s % 60)}';
+}
+
+/// "23 Aralık, Çarşamba"
+String uzunGun(DateTime t) =>
+    '${t.day} ${aylar[t.month - 1]}, ${gunler[t.weekday - 1]}';
+
+/// Haftanın Pazartesi günü.
+DateTime haftaBasi(DateTime t) =>
+    DateTime(t.year, t.month, t.day - (t.weekday - 1));

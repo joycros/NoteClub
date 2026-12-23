@@ -1,0 +1,109 @@
+part of 'depo.dart';
+
+extension DepoSayfalar on Depo {
+  bool _copte(Sayfa s) => s.silinme != null || _klasorCopte(s.klasorId);
+
+  Sayfa? sayfa(String id) => _sayfalar[id];
+
+  /// Açık alanın görünen bütün sayfaları, son değişen üstte.
+  List<Sayfa> get sayfalar {
+    final a = alan.id;
+    return _sayfalar.values.where((s) => s.alanId == a && !_copte(s)).toList()
+      ..sort((a, b) => b.degisme.compareTo(a.degisme));
+  }
+
+  /// Yalnız bu klasörün (boşsa kitaplığın) kendi sayfaları.
+  List<Sayfa> klasorSayfalari(String? klasorId) => [
+    for (final s in sayfalar)
+      if (s.klasorId == klasorId) s,
+  ];
+
+  List<Sayfa> get kaldiginYer =>
+      (sayfalar.where((s) => s.acilma != null).toList()
+            ..sort((a, b) => b.acilma!.compareTo(a.acilma!)))
+          .take(8)
+          .toList();
+
+  List<Sayfa> get sabitlenenler => sayfalar.where((s) => s.sabit).toList();
+
+  Future<Sayfa> sayfaEkle(
+    SayfaTuru tur, {
+    String? klasorId,
+    String baslik = '',
+    String icerik = '',
+    String ozet = '',
+    Map<String, Object?> ek = const {},
+  }) async {
+    final t = Depo._simdi();
+    final m = <String, Object?>{
+      'id': yeniKimlik(),
+      'alan_id': _klasorler[klasorId]?.alanId ?? alan.id,
+      'klasor_id': klasorId,
+      'tur': tur.kod,
+      'baslik': baslik,
+      'icerik': icerik,
+      'ozet': ozet,
+      'simge': null,
+      'renk': null,
+      'sabit': 0,
+      'ek': jsonEncode(ek),
+      'olusturma': t,
+      'degisme': t,
+      'acilma': t,
+      'silinme': null,
+    };
+    await _db.insert('sayfalar', m);
+    final s = _sayfalar[m['id']! as String] = Sayfa.oku(m);
+    _bildir();
+    return s;
+  }
+
+  Future<String> icerikOku(String id) async {
+    final l = await _db.query(
+      'sayfalar',
+      columns: ['icerik'],
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    return l.isEmpty ? '' : l.first['icerik']! as String;
+  }
+
+  Future<void> sayfaKaydet(
+    String id, {
+    String? baslik,
+    String? icerik,
+    String? ozet,
+    Map<String, Object?>? ek,
+  }) => _sayfaYaz(id, {
+    'baslik': ?baslik,
+    'icerik': ?icerik,
+    'ozet': ?ozet,
+    if (ek != null) 'ek': jsonEncode(ek),
+    'degisme': Depo._simdi(),
+  });
+
+  /// "Kaldığın yer" sırası için açılma zamanı; değişme zamanını etkilemez.
+  Future<void> sayfaAcildi(String id) =>
+      _sayfaYaz(id, {'acilma': Depo._simdi()});
+
+  Future<void> sayfaSabitle(String id, bool sabit) =>
+      _sayfaYaz(id, {'sabit': sabit ? 1 : 0});
+
+  Future<void> sayfaSil(String id) => _sayfaYaz(id, {'silinme': Depo._simdi()});
+
+  Future<void> sayfaGeriGetir(String id) => _sayfaYaz(id, {'silinme': null});
+
+  /// Boş bırakılan yeni sayfayı iz bırakmadan kaldırır.
+  Future<void> sayfaYokEt(String id) async {
+    await _db.delete('sayfalar', where: 'id = ?', whereArgs: [id]);
+    _sayfalar.remove(id);
+    _bildir();
+  }
+
+  Future<void> _sayfaYaz(String id, Map<String, Object?> m) async {
+    final y = await _satirYaz('sayfalar', id, m, sutunlar: Sayfa.sutunlar);
+    if (y == null) return;
+    _sayfalar[id] = Sayfa.oku(y);
+    _bildir();
+  }
+}

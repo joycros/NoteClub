@@ -3,9 +3,12 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noteclub/ortak/parcalar.dart';
 import 'package:noteclub/uygulama.dart';
 import 'package:noteclub/veri/depo.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+export 'package:noteclub/veri/depo.dart';
 
 const telefon = Size(390, 844);
 
@@ -48,6 +51,15 @@ Future<Depo> depoAc([Directory? klasor]) {
   );
 }
 
+/// Etiketiyle düğme bulur.
+Finder dugme(Pattern etiket) => find.byWidgetPredicate(
+  (w) =>
+      w is Dokun &&
+      (etiket is String
+          ? w.etiket == etiket
+          : (w.etiket ?? '').contains(etiket)),
+);
+
 extension Kolaylik on WidgetTester {
   /// Uygulamayı verilen ekran boyutunda, çentikli bir telefon gibi açar.
   Future<void> uygulamayiAc(
@@ -64,6 +76,17 @@ extension Kolaylik on WidgetTester {
     addTearDown(view.reset);
     await pumpWidget(NoteclubUygulamasi(depo: depo));
     await pumpAndSettle();
+  }
+
+  /// + menüsünden yeni not açar.
+  Future<void> yeniNot([String yer = 'Kişisel kitaplığı']) async {
+    await tap(dugme('Ekle'));
+    await pumpAndSettle();
+    await tap(dugme('Not'));
+    await pumpAndSettle();
+    await tap(dugme(yer));
+    await bekle();
+    await bekle();
   }
 
   void klavye(double yukseklik) {

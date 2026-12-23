@@ -1,33 +1,84 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter/services.dart' show rootBundle;
 
-import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
-import '../ortak/simgeler.dart';
-import '../ortak/tema.dart';
+import '../ortak/surum.dart';
+import 'ayar_parcalari.dart';
+
+const _yaziTipleri = {
+  'Baloo 2': 'baloo2',
+  'Inter': 'inter',
+  'Caveat': 'caveat',
+};
 
 /// Yazı tiplerinin lisansları pakette gelmediği için elle eklenir.
 void yaziTipiLisanslariniEkle() {
   LicenseRegistry.addLicense(() async* {
-    for (final (ad, dosya) in [
-      ('Baloo 2', 'baloo2'),
-      ('Inter', 'inter'),
-      ('Caveat', 'caveat'),
-    ]) {
+    for (final MapEntry(key: ad, value: dosya) in _yaziTipleri.entries) {
       yield LicenseEntryWithLineBreaks([
-        '$ad (yazı tipi)',
+        ad,
       ], await rootBundle.loadString('assets/lisanslar/OFL-$dosya.txt'));
     }
   });
 }
 
+/// Üstte duran ana parçalar; kalan paketler alfabetik sırayla altlarındadır.
+const _once = ['appflowy_editor', 'flutter', 'Baloo 2', 'Inter', 'Caveat'];
+
+const _adlar = {'appflowy_editor': 'AppFlowy Editor', 'flutter': 'Flutter'};
+
 /// Bazı paketler iki lisans seçeneği sunar; Noteclub'ın seçtiği burada yazar.
 const _secimler = {
   'appflowy_editor':
-      'Noteclub bu paketi MPL-2.0 seçeneğiyle, değiştirmeden kullanır. '
+      'Noteclub bu paketi Mozilla Public License 2.0 seçeneğiyle, '
+      'değiştirmeden kullanır.\n'
       'Kaynak kodu: github.com/AppFlowy-IO/appflowy-editor',
 };
+
+/// Lisans metninden kısa adını bulur.
+String lisansTuru(String ad, String metin) {
+  if (ad == 'appflowy_editor') return 'MPL 2.0';
+  final m = metin.replaceAll(RegExp(r'\s+'), ' ');
+  if (m.contains('SIL OPEN FONT LICENSE')) return 'SIL Open Font 1.1';
+  if (m.contains('Apache License')) return 'Apache 2.0';
+  if (m.contains('Mozilla Public License')) return 'MPL 2.0';
+  if (m.contains('Redistribution and use in source and binary')) {
+    return m.contains('Neither the name') ||
+            m.contains('may not be used to endorse') ||
+            m.contains('used to endorse or promote')
+        ? 'BSD 3-Clause'
+        : 'BSD 2-Clause';
+  }
+  if (m.contains('Permission is hereby granted, free of charge')) return 'MIT';
+  if (m.contains('Permission to use, copy, modify')) return 'ISC';
+  if (m.contains('freely') && m.contains('altered source versions')) {
+    return 'zlib';
+  }
+  return 'Açık kaynak';
+}
+
+typedef _Paket = ({String ad, String tur, List<String> metinler});
+
+Future<List<_Paket>> _topla() async {
+  final m = <String, List<String>>{};
+  await for (final l in LicenseRegistry.licenses) {
+    final metin = l.paragraphs.map((p) => p.text).join('\n\n');
+    for (final p in l.packages) {
+      (m[p] ??= []).add(metin);
+    }
+  }
+  final adlar = m.keys.toList()
+    ..sort((a, b) {
+      final x = _once.indexOf(a), y = _once.indexOf(b);
+      if (x >= 0 || y >= 0) return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
+      return a.toLowerCase().compareTo(b.toLowerCase());
+    });
+  return [
+    for (final a in adlar)
+      (ad: a, tur: lisansTuru(a, m[a]!.first), metinler: m[a]!),
+  ];
+}
 
 /// Uygulamaya gömülü, internetsiz açılan lisans listesi.
 class LisanslarSayfasi extends StatefulWidget {
@@ -38,157 +89,71 @@ class LisanslarSayfasi extends StatefulWidget {
 }
 
 class _LisanslarSayfasiState extends State<LisanslarSayfasi> {
-  late final Future<Map<String, List<LicenseEntry>>> _liste = _topla();
-
-  static Future<Map<String, List<LicenseEntry>>> _topla() async {
-    final m = <String, List<LicenseEntry>>{};
-    await for (final l in LicenseRegistry.licenses) {
-      for (final p in l.packages) {
-        (m[p] ??= []).add(l);
-      }
-    }
-    final adlar = m.keys.toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-    return {for (final a in adlar) a: m[a]!};
-  }
-
-  @override
-  Widget build(BuildContext context) => _Kabuk(
-    baslik: 'Lisanslar',
-    child: FutureBuilder(
-      future: _liste,
-      builder: (context, d) {
-        final m = d.data;
-        if (m == null) return const SizedBox.shrink();
-        final r = context.renk;
-        final adlar = m.keys.toList();
-        return ListView.builder(
-          padding: EdgeInsets.fromLTRB(
-            16,
-            0,
-            16,
-            MediaQuery.paddingOf(context).bottom + 24,
-          ),
-          itemCount: adlar.length + 1,
-          itemBuilder: (_, i) {
-            if (i == 0) {
-              return Padding(
-                padding: const EdgeInsets.fromLTRB(6, 0, 6, 14),
-                child: Text(
-                  'Noteclub © 2026 Zencros. Tüm hakları saklıdır.\n'
-                  'Kullanılan açık kaynak paketler:',
-                  style: TextStyle(
-                    fontSize: 14,
-                    height: 1.45,
-                    color: r.ikincil,
-                  ),
-                ),
-              );
-            }
-            final ad = adlar[i - 1];
-            return Dokun(
-              kucul: .985,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => _LisansMetni(ad, m[ad]!),
-                ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 13,
-                  horizontal: 6,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        ad,
-                        style: TextStyle(
-                          fontSize: 15.5,
-                          fontWeight: FontWeight.w500,
-                          color: r.yazi,
-                        ),
-                      ),
-                    ),
-                    Simge(S.ileriOk, boyut: 18, renk: r.silik),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      },
-    ),
-  );
-}
-
-class _LisansMetni extends StatelessWidget {
-  const _LisansMetni(this.ad, this.lisanslar);
-  final String ad;
-  final List<LicenseEntry> lisanslar;
+  late final Future<List<_Paket>> _liste = _topla();
 
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
-    final parcalar = [
-      ?_secimler[ad],
-      for (final l in lisanslar) l.paragraphs.map((p) => p.text).join('\n\n'),
-    ];
-    return _Kabuk(
-      baslik: ad,
-      child: SelectionArea(
-        child: ListView.separated(
-          padding: EdgeInsets.fromLTRB(
-            22,
-            0,
-            22,
-            MediaQuery.paddingOf(context).bottom + 24,
-          ),
-          itemCount: parcalar.length,
-          separatorBuilder: (_, _) => Divider(height: 40, color: r.cizgi),
-          itemBuilder: (_, i) => Text(
-            parcalar[i],
-            style: TextStyle(fontSize: 13.5, height: 1.5, color: r.yazi),
-          ),
+    return FutureBuilder(
+      future: _liste,
+      builder: (context, d) => AltSayfa(
+        baslik: 'Lisanslar',
+        alt: Text(
+          'Noteclub $uygulamaSurumu\n$gelistirici. Tüm hakları saklıdır.',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 13.5, height: 1.6, color: r.ikincil),
         ),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 20),
+            child: Text(
+              'Noteclub bu açık kaynak parçalarla yapıldı. İnternet olmadan da '
+              'okunur.',
+              style: TextStyle(fontSize: 14, height: 1.4, color: r.ikincil),
+            ),
+          ),
+          if (d.data case final l?)
+            AyarKarti(
+              cizgiBasi: 16,
+              children: [
+                for (final p in l)
+                  AyarSatiri(
+                    ad: _adlar[p.ad] ?? p.ad,
+                    aciklama: p.tur,
+                    ok: true,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => _LisansMetni(p)),
+                    ),
+                  ),
+              ],
+            ),
+        ],
       ),
     );
   }
 }
 
-class _Kabuk extends StatelessWidget {
-  const _Kabuk({required this.baslik, required this.child});
-  final String baslik;
-  final Widget child;
+class _LisansMetni extends StatelessWidget {
+  const _LisansMetni(this.paket);
+  final _Paket paket;
 
   @override
-  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
-    value: sistemCubugu(context.renk),
-    child: Scaffold(
-      body: Column(
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    return SelectionArea(
+      child: AltSayfa(
+        baslik: _adlar[paket.ad] ?? paket.ad,
         children: [
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              12,
-              MediaQuery.paddingOf(context).top + 14,
-              16,
-              14,
+          for (final m in [?_secimler[paket.ad], ...paket.metinler])
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 28),
+              child: Text(
+                m,
+                style: TextStyle(fontSize: 13.5, height: 1.5, color: r.yazi),
+              ),
             ),
-            child: Row(
-              children: [
-                YuvarlakDugme(
-                  simge: S.geri,
-                  etiket: 'Geri',
-                  onTap: () => Navigator.of(context).maybePop(),
-                ),
-                const SizedBox(width: 14),
-                Expanded(child: BuyukBaslik(baslik, boyut: 26)),
-              ],
-            ),
-          ),
-          Expanded(child: child),
         ],
       ),
-    ),
-  );
+    );
+  }
 }

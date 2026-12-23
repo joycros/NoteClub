@@ -94,22 +94,18 @@ void main() {
   testWidgets('boş bırakılan yeni not listede kalmaz', (t) async {
     final depo = (await t.runAsync(depoAc))!;
     await t.uygulamayiAc(depo);
-    await t.tap(find.bySemanticsLabel('Yeni not'));
-    await t.bekle();
-    await t.bekle();
+    await t.yeniNot();
     expect(find.byType(AppFlowyEditor), findsOneWidget);
-    await t.tap(find.bySemanticsLabel('Geri'));
+    await t.tap(dugme('Geri'));
     await t.bekle();
     expect(depo.sayfalar, isEmpty);
-    expect(find.text('Henüz not yok'), findsOneWidget);
+    expect(find.text('Açtığın son sayfalar burada görünür'), findsOneWidget);
   });
 
   testWidgets('başlık ve yazı kaydedilir, silinip geri gelir', (t) async {
     final depo = (await t.runAsync(depoAc))!;
     await t.uygulamayiAc(depo);
-    await t.tap(find.bySemanticsLabel('Yeni not'));
-    await t.bekle();
-    await t.bekle();
+    await t.yeniNot();
     await t.enterText(find.byType(TextField), 'Çok İyi Not');
     final e = t.widget<AppFlowyEditor>(find.byType(AppFlowyEditor)).editorState;
     e.selection = Selection.collapsed(Position(path: [0]));
@@ -119,7 +115,7 @@ void main() {
     expect(depo.sayfalar.single.baslik, 'Çok İyi Not');
     expect(depo.sayfalar.single.ozet, 'ilk satır');
 
-    await t.tap(find.bySemanticsLabel('Notu sil'));
+    await t.tap(dugme('Notu sil'));
     await t.bekle();
     expect(depo.sayfalar, isEmpty);
     await t.tap(find.text('Geri al'));
@@ -131,13 +127,13 @@ void main() {
     final depo = (await t.runAsync(depoAc))!;
     final s = (await t.runAsync(() => depo.sayfaEkle(SayfaTuru.not)))!;
     await t.uygulamayiAc(depo);
-    await t.tap(find.text('Adsız not'));
+    await t.tap(find.text('Adsız not').first);
     await t.bekle();
     await t.bekle();
     final e = t.widget<AppFlowyEditor>(find.byType(AppFlowyEditor)).editorState;
     e.selection = Selection.collapsed(Position(path: [0]));
     await e.insertTextAtCurrentSelection('son harf');
-    await t.tap(find.bySemanticsLabel('Geri'));
+    await t.tap(dugme('Geri'));
     await t.bekle();
     expect(depo.sayfa(s.id)!.ozet, 'son harf');
   });

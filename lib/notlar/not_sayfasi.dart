@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../ortak/parcalar.dart';
+import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
@@ -156,18 +157,12 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     final id = widget.id;
     final mesaj = ScaffoldMessenger.of(context);
     Navigator.of(context).pop();
-    mesaj
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: const Text('Not silindi'),
-          behavior: SnackBarBehavior.floating,
-          action: SnackBarAction(
-            label: 'Geri al',
-            onPressed: () => depo.sayfaGeriGetir(id),
-          ),
-        ),
-      );
+    bildirimGoster(
+      mesaj,
+      'Not silindi',
+      eylem: 'Geri al',
+      onEylem: () => depo.sayfaGeriGetir(id),
+    );
   }
 
   @override
@@ -230,7 +225,17 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
         autoScrollEdgeOffset: 90,
         header: Padding(
           padding: EdgeInsets.fromLTRB(22, ust + 74, 22, 12),
-          child: _baslikAlani(r),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _baslikAlani(r),
+              const SizedBox(height: 3),
+              Text(
+                context.depo.yolYazisi(_sayfa?.alanId ?? '', _sayfa?.klasorId),
+                style: TextStyle(fontSize: 14, color: r.ikincil),
+              ),
+            ],
+          ),
         ),
         footer: GestureDetector(
           behavior: HitTestBehavior.opaque,

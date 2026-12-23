@@ -56,6 +56,21 @@ ThemeData temaYap(Renkler r) {
       selectionColor: r.yaziSecim,
       selectionHandleColor: VurguRenk.mavi.acikTon,
     ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: r.koyu
+          ? const Color(0xFF3A3A3D)
+          : const Color(0xFF262628),
+      contentTextStyle: const TextStyle(
+        fontFamily: arayuzYazi,
+        fontSize: 15,
+        color: Color(0xFFF2F2F3),
+      ),
+      actionTextColor: VurguRenk.mavi.acikTon,
+      elevation: 0,
+      insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+    ),
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {
         TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),

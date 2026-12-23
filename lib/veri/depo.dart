@@ -1,9 +1,16 @@
+import 'dart:convert';
+
 import 'package:flutter/widgets.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../ortak/renkler.dart';
 import 'kimlik.dart';
 import 'modeller.dart';
 import 'veritabani.dart';
+
+part 'depo_alanlar.dart';
+part 'depo_klasorler.dart';
+part 'depo_sayfalar.dart';
 
 /// Uygulamanın tek kayıt kapısı. Ekranlar veritabanına yalnız buradan ulaşır;
 /// v2'de eşitleme eklenirken değişecek yer burasıdır.
@@ -11,6 +18,8 @@ class Depo extends ChangeNotifier {
   Depo._(this._db);
 
   final Database _db;
+  final Map<String, Alan> _alanlar = {};
+  final Map<String, Klasor> _klasorler = {};
   final Map<String, Sayfa> _sayfalar = {};
   final Map<String, String> _ayarlar = {};
 
@@ -21,9 +30,18 @@ class Depo extends ChangeNotifier {
   }
 
   Future<void> _yukle() async {
+    _alanlar.clear();
+    _klasorler.clear();
+    _sayfalar.clear();
+    _ayarlar.clear();
+    for (final m in await _db.query('alanlar')) {
+      _alanlar[m['id']! as String] = Alan.oku(m);
+    }
+    for (final m in await _db.query('klasorler')) {
+      _klasorler[m['id']! as String] = Klasor.oku(m);
+    }
     for (final m in await _db.query('sayfalar', columns: Sayfa.sutunlar)) {
-      final s = Sayfa.oku(m);
-      _sayfalar[s.id] = s;
+      _sayfalar[m['id']! as String] = Sayfa.oku(m);
     }
     for (final m in await _db.query('ayarlar')) {
       _ayarlar[m['anahtar']! as String] = m['deger']! as String;
@@ -33,6 +51,8 @@ class Depo extends ChangeNotifier {
   Future<void> kapat() => _db.close();
 
   static int _simdi() => DateTime.now().millisecondsSinceEpoch;
+
+  void _bildir() => notifyListeners();
 
   // Ayarlar
 
@@ -49,83 +69,27 @@ class Depo extends ChangeNotifier {
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
-  // Sayfalar
-
-  /// Silinmemiş sayfalar, son değişen üstte.
-  List<Sayfa> get sayfalar =>
-      _sayfalar.values.where((s) => s.silinme == null).toList()
-        ..sort((a, b) => b.degisme.compareTo(a.degisme));
-
-  Sayfa? sayfa(String id) => _sayfalar[id];
-
-  Future<Sayfa> sayfaEkle(SayfaTuru tur) async {
-    final t = _simdi();
-    final m = <String, Object?>{
-      'id': yeniKimlik(),
-      'tur': tur.kod,
-      'baslik': '',
-      'icerik': '',
-      'ozet': '',
-      'olusturma': t,
-      'degisme': t,
-      'silinme': null,
-    };
-    await _db.insert('sayfalar', m);
-    final s = Sayfa.oku(m);
-    _sayfalar[s.id] = s;
-    notifyListeners();
-    return s;
-  }
-
-  Future<String> icerikOku(String id) async {
-    final l = await _db.query(
-      'sayfalar',
-      columns: ['icerik'],
-      where: 'id = ?',
-      whereArgs: [id],
-    );
-    return l.isEmpty ? '' : l.first['icerik']! as String;
-  }
-
-  Future<void> sayfaKaydet(
-    String id, {
-    String? baslik,
-    String? icerik,
-    String? ozet,
-  }) => _guncelle(id, {
-    'baslik': ?baslik,
-    'icerik': ?icerik,
-    'ozet': ?ozet,
-    'degisme': _simdi(),
-  });
-
-  Future<void> sayfaSil(String id) => _guncelle(id, {'silinme': _simdi()});
-
-  Future<void> sayfaGeriGetir(String id) => _guncelle(id, {'silinme': null});
-
-  /// Boş bırakılan yeni sayfayı iz bırakmadan kaldırır.
-  Future<void> sayfaYokEt(String id) async {
-    await _db.delete('sayfalar', where: 'id = ?', whereArgs: [id]);
-    _sayfalar.remove(id);
-    notifyListeners();
-  }
-
-  Future<void> _guncelle(String id, Map<String, Object?> alanlar) async {
+  /// Satırı değiştirir ve bellekteki kopyayı yeniler. Satır yoksa boş döner.
+  Future<Map<String, Object?>?> _satirYaz(
+    String tablo,
+    String id,
+    Map<String, Object?> alanlar, {
+    List<String>? sutunlar,
+  }) async {
     final n = await _db.update(
-      'sayfalar',
+      tablo,
       alanlar,
       where: 'id = ?',
       whereArgs: [id],
     );
-    if (n == 0) return;
+    if (n == 0) return null;
     final l = await _db.query(
-      'sayfalar',
-      columns: Sayfa.sutunlar,
+      tablo,
+      columns: sutunlar,
       where: 'id = ?',
       whereArgs: [id],
     );
-    _sayfalar[id] = Sayfa.oku(l.first);
-    notifyListeners();
+    return l.firstOrNull;
   }
 }
 
