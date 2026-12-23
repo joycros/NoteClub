@@ -79,6 +79,12 @@ jobs:
           [[ "$SENARYO" =~ ^dene_[a-z0-9_]+\.py$ ]] || exit 1
           python3 "araclar/$SENARYO" deneme.apk
 
+      - name: Ekranları kayda yaz
+        if: always()
+        run: |
+          python3 -m venv /tmp/ortam && /tmp/ortam/bin/pip -q install pillow==11.3.0
+          /tmp/ortam/bin/python araclar/ekran_bas.py
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:

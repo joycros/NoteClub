@@ -43,14 +43,23 @@ class Dugum:
 
 
 def agac():
-    for _ in range(6):
+    for _ in range(12):
         c = kabuk("uiautomator dump /sdcard/a.xml >/dev/null 2>&1; cat /sdcard/a.xml; rm -f /sdcard/a.xml", sessiz=True)
         i = c.find("<?xml")
         if i >= 0:
             try:
-                return [Dugum(e) for e in ET.fromstring(c[i:].encode()).iter("node")]
+                l = [Dugum(e) for e in ET.fromstring(c[i:].encode()).iter("node")]
             except ET.ParseError:
-                pass
+                l = []
+            # Emülatörün kendi uygulamaları takılırsa pencereyi kapat;
+            # bizimki takılırsa bırak, deneme bunu hata saysın.
+            takilan = [d for d in l if "isn't responding" in d.hepsi]
+            if takilan and "Noteclub" not in takilan[0].hepsi:
+                for d in l:
+                    if d.hepsi == "Wait":
+                        kabuk(f"input tap {d.orta[0]} {d.orta[1]}")
+            elif l:
+                return l
         time.sleep(1)
     raise RuntimeError("Ekran okunamadı")
 
