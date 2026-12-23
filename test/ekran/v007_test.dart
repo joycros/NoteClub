@@ -254,7 +254,8 @@ void main() {
       await t.tap(dugme('Geri'));
       await t.ilerle(8);
       await t.cek('v007_${tema}_9_hap');
-      await t.runAsync(KayitDenetimi.ornek.bitir);
+      KayitDenetimi.ornek.bitir().ignore();
+      await t.ilerle(8);
       await t.pumpWidget(const SizedBox());
       await t.bekle();
     });

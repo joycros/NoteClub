@@ -895,7 +895,37 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     final kutu = k != null && d.gecici == null && _is == _Is.yok
         ? _ekranda(k)
         : null;
+    final pdf = d.belge.sayfalar.any((s) => s.arka != null);
     return [
+      if (pdf && d.belge.sayfalar.length > 1)
+        Positioned(
+          top: 14,
+          right: 14,
+          child: IgnorePointer(
+            child: Container(
+              height: 32,
+              padding: const EdgeInsets.symmetric(horizontal: 13),
+              decoration: BoxDecoration(
+                color: const Color(0xCC3A3A3C),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Center(
+                widthFactor: 1,
+                child: Text(
+                  '${g.ortadaki + 1} / ${d.belge.sayfalar.length}',
+                  semanticsLabel:
+                      '${d.belge.sayfalar.length} sayfadan '
+                      '${g.ortadaki + 1}.',
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
       if (altY < g.alan.height)
         Positioned(
           top: altY,
