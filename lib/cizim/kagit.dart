@@ -127,31 +127,34 @@ void _yazi(
 }
 
 /// Kâğıdı ve çizgilerini boyar. Çizgiler hep vektördür, yakınlaşınca net
-/// kalır. [gorunen] dışındaki çizgiler atlanır.
+/// kalır. [gorunen] dışındaki çizgiler atlanır. [ornek] küçük karede daha
+/// belirgin çizgi ister, yazıları koymaz.
 void kagitCiz(
   Canvas c,
   Size b,
   Kagit k, {
   Rect? gorunen,
   double kat = 1,
-  bool yazili = true,
+  bool ornek = false,
 }) {
   final alan = Offset.zero & b;
   final g = (gorunen ?? alan).intersect(alan);
   c.drawRect(alan, Paint()..color = k.renk.zemin);
   if (g.isEmpty) return;
   final ince = Paint()
-    ..color = k.renk.ince
+    ..color = ornek
+        ? Color.lerp(k.renk.ince, k.renk.kalin, .55)!
+        : k.renk.ince
     ..strokeWidth = 1 * kat;
   final kalin = Paint()
     ..color = k.renk.kalin
     ..strokeWidth = 1.2 * kat;
   final silik = Paint()
-    ..color = Color.lerp(k.renk.ince, k.renk.zemin, .45)!
+    ..color = Color.lerp(k.renk.ince, k.renk.zemin, ornek ? 0 : .45)!
     ..strokeWidth = .7 * kat;
   final a = k.aralik.kat;
   void yaz(String s, Offset o, double boyut, {bool orta = false}) {
-    if (yazili) _yazi(c, s, o, k.renk.kalin, boyut, orta: orta);
+    if (!ornek) _yazi(c, s, o, k.renk.kalin, boyut, orta: orta);
   }
 
   void yatay(double bas, double adim, double son, Paint p, {double sol = 0}) {

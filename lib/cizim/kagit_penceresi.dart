@@ -225,7 +225,6 @@ class _OrnekBoyaci extends CustomPainter {
   void paint(Canvas t, Size b) {
     final butun = const {
       KagitDeseni.cornell,
-      KagitDeseni.koordinat,
       KagitDeseni.haftalik,
       KagitDeseni.gunluk,
       KagitDeseni.zihin,
@@ -236,7 +235,7 @@ class _OrnekBoyaci extends CustomPainter {
     t.scale(olcek);
     // Küçük karede aralık sıkışmasın; ince çizgi de biraz belirginleşir.
     final ornek = butun ? k.degistir(aralik: Aralik.genis) : k;
-    kagitCiz(t, boy, ornek, kat: butun ? 4 : 1.6, yazili: false);
+    kagitCiz(t, boy, ornek, kat: butun ? 2.6 : 1.8, ornek: true);
   }
 
   @override
