@@ -294,4 +294,15 @@ void main() {
       expect(t.takeException(), isNull);
     });
   });
+  testWidgets('Lisanslar satırı ekran okuyucuda ayrı düğmedir', (t) async {
+    final h = t.ensureSemantics();
+    final d = await t.runAsync(depoAc) as Depo;
+    await t.uygulamayiAc(d);
+    await t.tap(dugme('Menü'));
+    await t.pumpAndSettle();
+    await t.tap(dugme(RegExp('Ayarlar')));
+    await t.pumpAndSettle();
+    expect(find.semantics.byLabel('Lisanslar'), findsOne);
+    h.dispose();
+  });
 }

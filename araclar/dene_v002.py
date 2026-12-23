@@ -107,6 +107,11 @@ def tema_ve_ayarlar():
     dokun("Ayarlar")
     cek("16_ayarlar")
     dokun("Lisanslar", bekle=2.5)
+    if not var("appflowy_editor"):
+        print("UYARI: Lisanslar ilk dokunuşta açılmadı")
+        cek("17_acilmadi")
+        dokun("Lisanslar", bekle=2.5)
+    bul("appflowy_editor")
     cek("17_lisanslar")
     geri()
     geri()

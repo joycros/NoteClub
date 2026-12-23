@@ -456,6 +456,42 @@ void main() {
       expect(href(), isNull);
     });
 
+    testWidgets('pencerenin klavyesi kapanınca imleç kaybolmaz', (t) async {
+      final d = (await t.runAsync(depoAc))!;
+      await t.uygulamayiAc(d);
+      await t.yeniNot();
+      await t.imlec([0]);
+      await t.tap(dugme('Ekle'));
+      await t.pumpAndSettle();
+      t.klavye(0);
+      await t.pumpAndSettle();
+      await t.ensureVisible(dugme('Formül'));
+      await t.pumpAndSettle();
+      await t.tap(dugme('Formül'));
+      await t.pumpAndSettle();
+      t.klavye(280);
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextField).last, 'a+b');
+      await t.pumpAndSettle();
+      await t.tap(dugme('Ekle').last);
+      await t.pump(const Duration(milliseconds: 100));
+      t.klavye(0);
+      await t.pump(const Duration(milliseconds: 100));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(t.editor.selection, isNotNull);
+      t.klavye(280);
+      await t.pumpAndSettle(const Duration(milliseconds: 300));
+      expect(t.editor.selection, isNotNull);
+      // Klavye gerçekten kapatılırsa şerit de kapanır.
+      await t.pump(const Duration(seconds: 1));
+      t.klavye(0);
+      await t.pumpAndSettle();
+      expect(t.editor.selection, isNull);
+      await t.pumpWidget(const SizedBox());
+      await t.bekle();
+      await t.runAsync(d.kapat);
+    });
+
     testWidgets('formül eklenir, değişir, boşaltılınca kalkar', (t) async {
       await ac(t);
       await t.tap(dugme('Ekle'));
