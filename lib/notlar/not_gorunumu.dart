@@ -1,11 +1,9 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
-import 'not_baglantisi.dart';
 import 'parcalar/ac_kapa_parcasi.dart';
 import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
@@ -64,14 +62,9 @@ EditorStyle notStili(Renkler r, {double boyut = 16}) => EditorStyle.mobile(
     applyHeightToLastDescent: true,
   ),
   textSpanDecorator: (context, node, index, text, before, after) {
-    final adres = text.attributes?[AppFlowyRichTextKeys.href] as String?;
     return TextSpan(
       text: before.text,
       children: before.children,
-      recognizer: adres == null
-          ? null
-          : (TapGestureRecognizer()
-              ..onTap = () => baglantiyiAc(context, adres)),
       style: _temayaUydur(before.style, text.attributes, r),
     );
   },

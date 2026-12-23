@@ -1,4 +1,5 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -65,6 +66,73 @@ Future<void> baglantiyiAc(BuildContext context, String adres) async {
     }
   }
   if (!acildi && context.mounted) bildir(context, 'Bağlantı açılamadı');
+}
+
+/// Ekranın bu noktasındaki bağlantı; yazının boşluğuna dokunulduysa boş.
+String? noktadakiBaglanti(EditorState e, Offset nokta) {
+  final yer = e.service.selectionService.getPositionInOffset(nokta);
+  final n = yer == null ? null : e.getNodeAtPath(yer.path);
+  final d = n?.delta, s = n?.selectable, kutu = n?.renderBox;
+  if (d == null || s == null || kutu == null) return null;
+  final yerel = kutu.globalToLocal(nokta);
+  var bas = 0;
+  for (final p in d) {
+    final son = bas + p.length;
+    final a = p.attributes?[AppFlowyRichTextKeys.href];
+    if (a is String && yer!.offset >= bas && yer.offset <= son) {
+      final l = s.getRectsInSelection(
+        Selection.single(path: n!.path, startOffset: bas, endOffset: son),
+        shiftWithBaseOffset: true,
+      );
+      if (l.any((r) => r.inflate(3).contains(yerel))) return a;
+    }
+    bas = son;
+  }
+  return null;
+}
+
+/// Nottaki bağlantılara dokunmayı yakalar. Dokunuş yazının kendisine
+/// bağlanmaz: öyle olunca imleç her yanıp söndüğünde ekran okuyucuya
+/// bildirim gidiyordu.
+class BaglantiAlani extends StatelessWidget {
+  const BaglantiAlani({super.key, required this.editor, required this.child});
+  final EditorState editor;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => RawGestureDetector(
+    excludeFromSemantics: true,
+    gestures: {
+      _BaglantiDokunusu:
+          GestureRecognizerFactoryWithHandlers<_BaglantiDokunusu>(
+            _BaglantiDokunusu.new,
+            (t) => t
+              ..bul = ((p) => noktadakiBaglanti(editor, p))
+              ..onTap = () => baglantiyiAc(context, t.adres!),
+          ),
+    },
+    child: child,
+  );
+}
+
+class _BaglantiDokunusu extends TapGestureRecognizer {
+  String? Function(Offset)? bul;
+  String? adres;
+
+  @override
+  bool isPointerAllowed(PointerDownEvent event) =>
+      super.isPointerAllowed(event) &&
+      (adres = bul?.call(event.position)) != null;
+
+  @override
+  void handlePrimaryPointer(PointerEvent event) {
+    super.handlePrimaryPointer(event);
+    // Parmak kalkınca imleç koyma hareketinden önce davranır.
+    if (event is PointerUpEvent) resolve(GestureDisposition.accepted);
+  }
+
+  @override
+  String get debugDescription => 'bağlantı';
 }
 
 typedef BaglantiSecimi = ({String? adres, String yazi});
