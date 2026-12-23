@@ -32,6 +32,14 @@ adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell settings put system screen_off_timeout 1800000
+# Yavaş makinede başka uygulamaların "yanıt vermiyor" pencereleri araya girmesin.
+adb shell settings put global hide_error_dialogs 1
 adb shell input keyevent 82
-sleep 8
+timeout 120 adb shell am wait-for-broadcast-idle >/dev/null 2>&1 || true
+for _ in $(seq 24); do
+  Y=$(adb shell cat /proc/loadavg | cut -d. -f1)
+  [ "${Y:-9}" -lt 4 ] && break
+  sleep 5
+done
+adb shell cat /proc/loadavg
 adb shell wm size
