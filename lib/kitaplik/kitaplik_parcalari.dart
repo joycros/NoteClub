@@ -297,12 +297,15 @@ class KlasorIzgarasi extends StatelessWidget {
       final n = (c.maxWidth / 175).round().clamp(2, 6);
       const ara = 8.0;
       final w = (c.maxWidth - ara * (n - 1)) / n;
-      return Wrap(
-        spacing: ara,
-        runSpacing: ara,
-        children: [
-          for (final k in klasorler) SizedBox(width: w, child: kart(k)),
-        ],
+      return SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          spacing: ara,
+          runSpacing: ara,
+          children: [
+            for (final k in klasorler) SizedBox(width: w, child: kart(k)),
+          ],
+        ),
       );
     },
   );
