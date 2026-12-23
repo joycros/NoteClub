@@ -95,7 +95,7 @@ extension DepoSayfalar on Depo {
 
   Future<void> sayfaSil(String id) => _sayfaYaz(id, {'silinme': Depo._simdi()});
 
-  Future<void> sayfaGeriGetir(String id) => _sayfaYaz(id, {'silinme': null});
+  Future<void> sayfaGeriGetir(String id) => geriGetir(Secim(sayfalar: {id}));
 
   /// Boş bırakılan yeni sayfayı iz bırakmadan kaldırır.
   Future<void> sayfaYokEt(String id) async {

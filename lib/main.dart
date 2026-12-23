@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 import 'ayarlar/lisanslar.dart';
+import 'ortak/hata.dart';
 import 'uygulama.dart';
 import 'veri/depo.dart';
 
@@ -18,7 +19,18 @@ Future<void> main() async {
     // Telefon yalnız dikey; tablet iki yönde de çalışır.
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   }
-  final klasor = await getDatabasesPath();
-  final depo = await Depo.ac(databaseFactory, p.join(klasor, 'noteclub.db'));
-  runApp(NoteclubUygulamasi(depo: depo));
+  hatalariDinle();
+  await _baslat();
+}
+
+Future<void> _baslat() async {
+  try {
+    final klasor = await getDatabasesPath();
+    final depo = await Depo.ac(databaseFactory, p.join(klasor, 'noteclub.db'));
+    runApp(NoteclubUygulamasi(depo: depo));
+  } on Object catch (e, iz) {
+    // Kayıt açılamazsa hiçbir şey silinmez; yalnız durum söylenir.
+    debugPrint('Kayıt açılamadı: $e\n$iz');
+    runApp(const AcilamadiEkrani(yeniden: _baslat));
+  }
 }

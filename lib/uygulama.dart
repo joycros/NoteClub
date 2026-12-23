@@ -3,8 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'ana/kabuk.dart';
+import 'kitaplik/kitaplik_parcalari.dart';
 import 'ortak/cihaz.dart';
+import 'ortak/hata.dart';
+import 'ortak/parcalar.dart';
 import 'ortak/renkler.dart';
+import 'ortak/simgeler.dart';
 import 'ortak/tema.dart';
 import 'veri/depo.dart';
 
@@ -49,6 +53,7 @@ class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
     child: Builder(
       builder: (context) => MaterialApp(
         title: 'Noteclub',
+        scaffoldMessengerKey: mesajAnahtari,
         debugShowCheckedModeBanner: false,
         theme: _acik,
         darkTheme: _koyu,
@@ -61,6 +66,42 @@ class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
           ...GlobalMaterialLocalizations.delegates,
         ],
         home: Kabuk(),
+      ),
+    ),
+  );
+}
+
+/// Kayıt dosyası açılamadığında (örneğin telefon tamamen doluyken) görünür.
+class AcilamadiEkrani extends StatelessWidget {
+  const AcilamadiEkrani({super.key, required this.yeniden});
+  final Future<void> Function() yeniden;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: temaYap(Renkler.acikTema),
+    darkTheme: temaYap(Renkler.koyuTema),
+    home: Scaffold(
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            children: [
+              const BosYazi(
+                simge: S.bilgi,
+                baslik: 'Notların açılamadı',
+                alt:
+                    'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden '
+                    'dene.',
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: 220,
+                child: AnaDugme('Yeniden dene', onTap: yeniden),
+              ),
+            ],
+          ),
+        ),
       ),
     ),
   );

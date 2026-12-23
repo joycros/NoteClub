@@ -4,6 +4,7 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../ortak/hata.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -42,6 +43,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   StreamSubscription<EditorTransactionValue>? _dinleyici;
   Timer? _kayitSaati;
   bool _degisti = false;
+  bool _yazilamadi = false;
   bool _bitti = false;
   double _oncekiKlavye = 0;
   final _kaydi = ValueNotifier<bool>(false);
@@ -82,12 +84,43 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     final e = _editor;
     if (!_degisti || e == null || _bitti) return;
     _degisti = false;
-    await _depo.sayfaKaydet(
-      widget.id,
-      baslik: _baslik.text.trim(),
-      icerik: belgeYaz(e.document),
-      ozet: belgeOzeti(e.document),
-    );
+    try {
+      await _depo.sayfaKaydet(
+        widget.id,
+        baslik: _baslik.text.trim(),
+        icerik: belgeYaz(e.document),
+        ozet: belgeOzeti(e.document),
+      );
+      if (mounted && _yazilamadi) setState(() => _yazilamadi = false);
+    } on Object catch (hata) {
+      // Yazı bellekte durur; yer açılınca kendiliğinden kaydedilir.
+      if (!kayitHatasi(hata)) rethrow;
+      _degisti = true;
+      if (!mounted) return;
+      _kayitSaati = Timer(const Duration(seconds: 4), _kaydet);
+      if (!_yazilamadi) {
+        setState(() => _yazilamadi = true);
+        bildir(context, kayitHatasiYazisi);
+      }
+    }
+  }
+
+  /// Son yazılanlar kaydedilemediyse sormadan çıkılmaz.
+  Future<void> _cikmakIstedi() async {
+    await _kaydet();
+    if (!mounted) return;
+    if (_yazilamadi) {
+      final evet = await onayla(
+        context,
+        baslik: 'Kaydedilmeden çıkılsın mı?',
+        metin:
+            'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların '
+            'kaybolur.',
+        evet: 'Yine de çık',
+      );
+      if (!evet || !mounted) return;
+    }
+    Navigator.of(context).pop();
   }
 
   /// Sayfadan çıkarken: boş kalan yeni not listede yer tutmasın.
@@ -172,34 +205,40 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     final altBosluk = MediaQuery.viewInsetsOf(context).bottom;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: sistemCubugu(r),
-      child: Scaffold(
-        resizeToAvoidBottomInset: false,
-        body: e == null
-            ? const SizedBox.expand()
-            : Column(
-                children: [
-                  Expanded(
-                    child: Stack(
-                      children: [
-                        Positioned.fill(child: _yaziAlani(r, e)),
-                        Positioned(
-                          left: 0,
-                          right: 0,
-                          top: 0,
-                          child: _ustCubuk(r, e),
-                        ),
-                      ],
+      child: PopScope(
+        canPop: !_yazilamadi,
+        onPopInvokedWithResult: (cikti, _) {
+          if (!cikti) _cikmakIstedi();
+        },
+        child: Scaffold(
+          resizeToAvoidBottomInset: false,
+          body: e == null
+              ? const SizedBox.expand()
+              : Column(
+                  children: [
+                    Expanded(
+                      child: Stack(
+                        children: [
+                          Positioned.fill(child: _yaziAlani(r, e)),
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            top: 0,
+                            child: _ustCubuk(r, e),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  ValueListenableBuilder(
-                    valueListenable: e.selectionNotifier,
-                    builder: (_, secim, _) => secim == null
-                        ? const SizedBox.shrink()
-                        : NotSeridi(editor: e, klavyeyiKapat: _klavyeyiKapat),
-                  ),
-                  SizedBox(height: altBosluk),
-                ],
-              ),
+                    ValueListenableBuilder(
+                      valueListenable: e.selectionNotifier,
+                      builder: (_, secim, _) => secim == null
+                          ? const SizedBox.shrink()
+                          : NotSeridi(editor: e, klavyeyiKapat: _klavyeyiKapat),
+                    ),
+                    SizedBox(height: altBosluk),
+                  ],
+                ),
+        ),
       ),
     );
   }

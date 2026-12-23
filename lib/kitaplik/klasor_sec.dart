@@ -39,7 +39,7 @@ class KlasorSecici extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 50),
         child: Padding(
-          padding: EdgeInsets.fromLTRB(8 + derinlik * 22, 4, 8, 4),
+          padding: EdgeInsets.fromLTRB(8 + derinlik.clamp(0, 6) * 22, 4, 8, 4),
           child: Row(
             children: [
               SizedBox(width: 38, child: Center(child: sol)),

@@ -87,13 +87,95 @@ void main() {
       expect(renk(f), VurguRenk.lila);
       await d.klasorDuzenle(a.id, ad: 'A', renk: VurguRenk.mavi);
 
-      // Taşınan rengini korur, yeni üstüyle birlikte değişmez.
+      // Taşınınca elle seçilmemiş renk yeni üstünkine uyar.
       await d.tasi(klasorSec([b]), klasorId: okul.id);
-      expect([b, c].map(renk), everyElement(VurguRenk.mavi));
+      expect([b, c].map(renk), everyElement(VurguRenk.sari));
       await d.klasorDuzenle(okul.id, ad: 'Okul', renk: VurguRenk.yesil);
-      expect([b, c].map(renk), everyElement(VurguRenk.mavi));
-      await d.klasorDuzenle(b.id, ad: 'B', renk: VurguRenk.sari);
-      expect(renk(c), VurguRenk.sari);
+      expect([b, c].map(renk), everyElement(VurguRenk.yesil));
+      // En üste çıkan rengini korur, elle seçilen hiç değişmez.
+      await d.tasi(klasorSec([b]));
+      expect([b, c].map(renk), everyElement(VurguRenk.yesil));
+      await d.klasorDuzenle(b.id, ad: 'B', renk: VurguRenk.pembe);
+      await d.tasi(klasorSec([b]), klasorId: okul.id);
+      expect([b, c].map(renk), everyElement(VurguRenk.pembe));
+    });
+
+    test('kendi altına taşımak hiçbir şeyi değiştirmez', () async {
+      for (final hedef in [okul, fizik, elektrik]) {
+        await d.tasi(
+          Secim(klasorler: {okul.id}, sayfalar: {}),
+          klasorId: hedef.id,
+        );
+        expect(d.klasorBul(okul.id)!.ustId, isNull);
+      }
+      expect(d.klasorYolu(elektrik.id).length, 3);
+    });
+
+    test('aynı, çok uzun ve emojili adlar sorun çıkarmaz', () async {
+      final uzun = 'çok uzun ad ' * 40;
+      for (final ad in ['Fizik', 'Fizik', '👩‍🔬🧪', "a'b\"%_\\", uzun]) {
+        await d.klasorEkle(ad);
+        await d.sayfaEkle(SayfaTuru.not, baslik: ad);
+      }
+      expect(d.klasorler().length, 6);
+      expect(d.ara('🧪').sayfalar.length, 1);
+      expect(d.ara('%_').sayfalar.length, 1);
+      final a = await d.alanEkle('Fizik'), b = await d.alanEkle('Fizik');
+      await d.alanSil(a.id);
+      await d.alanGeriGetir(a.id);
+      expect(d.alanlar.where((x) => x.ad == 'Fizik').length, 2);
+      expect(d.alan.id, b.id);
+      await d.alanSil(b.id);
+      expect(d.alan.id, isNot(b.id));
+    });
+
+    test('binlerce sayfa ve derin klasörler hızlı kalır', () async {
+      await d.db.transaction((t) async {
+        final b = t.batch();
+        String? ust;
+        for (var k = 0; k < 300; k++) {
+          b.insert('klasorler', {
+            'id': 'k$k',
+            'alan_id': d.alan.id,
+            'ust_id': k % 30 == 0 ? null : ust,
+            'ad': 'Klasör $k',
+            'renk': 'sari',
+            'olusturma': k,
+            'degisme': k,
+          });
+          ust = 'k$k';
+        }
+        for (var i = 0; i < 4000; i++) {
+          b.insert('sayfalar', {
+            'id': 's$i',
+            'alan_id': d.alan.id,
+            'klasor_id': 'k${i % 300}',
+            'tur': 'not',
+            'baslik': 'Sayfa $i',
+            'ozet': 'ders notu satırı ' * 60,
+            'olusturma': i,
+            'degisme': i,
+          });
+        }
+        await b.commit(noResult: true);
+      });
+      final s = Stopwatch()..start();
+      await d.geriGetir(const Secim());
+      final yukle = s.elapsedMilliseconds;
+      s.reset();
+      for (final k in d.klasorler()) {
+        d.klasorSayfaSayisi(k.id);
+      }
+      expect(d.klasorSayfaSayisi('k0'), greaterThan(300));
+      expect(d.klasorSayfalari('k5'), isNotEmpty);
+      final liste = s.elapsedMilliseconds;
+      s.reset();
+      expect(d.ara('satırı 3999').sayfalar.single.id, 's3999');
+      final ara = s.elapsedMilliseconds;
+      // ignore: avoid_print
+      print('yükleme $yukle ms, liste $liste ms, arama $ara ms');
+      expect(liste, lessThan(500));
+      expect(ara, lessThan(1500));
     });
 
     test('başka alana taşınan klasörün içi de o alana geçer', () async {
@@ -148,11 +230,11 @@ void main() {
       expect(d.sayfalar.single.id, ders.id);
     });
 
-    test('üst klasörü de çöpteyse en yakın sağlam yere döner', () async {
+    test('eski yeri çöpteyse kitaplığın en üstüne döner', () async {
       await d.sil(sayfaSec([ders]));
       await d.sil(klasorSec([fizik]));
       await d.geriGetir(sayfaSec([ders]));
-      expect(d.sayfa(ders.id)!.klasorId, okul.id);
+      expect(d.sayfa(ders.id)!.klasorId, isNull);
       await d.sil(klasorSec([okul]));
       await d.geriGetir(klasorSec([fizik]));
       expect(d.klasorBul(fizik.id)!.ustId, isNull);
@@ -361,6 +443,40 @@ void main() {
         expect(d.klasorBul(id)!.renk, VurguRenk.limon);
       });
       await t.pumpAndSettle();
+    });
+
+    testWidgets('çift dokunuş iki klasör ya da iki kopya eklemez', (t) async {
+      final d = await hazirla(t);
+      await t.tap(dugme('Kitaplık menüsü'));
+      await t.pumpAndSettle();
+      await t.tap(dugme('Klasör ekle'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextField), 'Kimya');
+      await t.pumpAndSettle();
+      await t.tap(find.text('Ekle').last);
+      await t.tap(find.text('Ekle').last, warnIfMissed: false);
+      await t.bekle();
+      expect(d.klasorler().length, 2);
+      expect(find.text('Kitaplık'), findsOneWidget);
+
+      await t.longPress(find.text('Liste'));
+      await t.pumpAndSettle();
+      final yer = t.getCenter(dugme('Kopyala'));
+      await t.tapAt(yer);
+      await t.tapAt(yer);
+      await t.bekle();
+      expect(d.sayfalar.length, 4);
+
+      await t.tap(dugme('Ekle'));
+      await t.pumpAndSettle();
+      await t.tap(dugme('Not'));
+      await t.pumpAndSettle();
+      final not = t.getCenter(dugme('Kişisel kitaplığı'));
+      await t.tapAt(not);
+      await t.tapAt(not);
+      await t.bekle();
+      await t.bekle();
+      expect(d.sayfalar.length, 5);
     });
 
     testWidgets('elle seçilen renkten üst klasörünkine dönülür', (t) async {

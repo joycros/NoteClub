@@ -32,14 +32,20 @@ extension DepoKlasorler on Depo {
   bool _klasorCopte(String? id) => klasorYolu(id).any((k) => k.silinme != null);
 
   /// Klasörün ve alt klasörlerinin çöpte olmayan sayfa sayısı.
-  int klasorSayfaSayisi(String id) => _sayfalar.values
-      .where(
-        (s) =>
-            !_copte(s) &&
-            s.klasorId != null &&
-            klasorYolu(s.klasorId).any((k) => k.id == id),
-      )
-      .length;
+  int klasorSayfaSayisi(String id) => (_sayilar ??= _say())[id] ?? 0;
+
+  Map<String, int> _say() {
+    final m = <String, int>{};
+    for (final s in _sayfalar.values) {
+      if (s.silinme != null) continue;
+      final yol = klasorYolu(s.klasorId);
+      if (yol.any((k) => k.silinme != null)) continue;
+      for (final k in yol) {
+        m[k.id] = (m[k.id] ?? 0) + 1;
+      }
+    }
+    return m;
+  }
 
   /// Yeni klasörün baştaki rengi. En üsttekilerde sekiz renk alan içinde
   /// sırayla gelir, alt klasör üst klasörünün rengini alır.

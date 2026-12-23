@@ -20,6 +20,7 @@ class EkleMenusu extends StatefulWidget {
 
 class _EkleMenusuState extends State<EkleMenusu> {
   SayfaTuru? _tur;
+  bool _ekleniyor = false;
 
   void _yakinda(String ne) {
     final k = Kabuk.of(context);
@@ -29,6 +30,8 @@ class _EkleMenusuState extends State<EkleMenusu> {
 
   /// Her yeni sayfada hangi klasöre gideceği sorulur.
   Future<void> _ekle(KlasorYeri yer) async {
+    if (_ekleniyor) return;
+    _ekleniyor = true;
     final k = Kabuk.of(context);
     final tur = _tur!;
     k.pencereKapat();

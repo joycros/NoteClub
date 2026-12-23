@@ -13,7 +13,7 @@ on:
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: yayinla
@@ -94,6 +94,67 @@ jobs:
           "$ARAC/aapt2" dump badging "$APK" | grep -E "^package|targetSdk|minSdk|uses-permission|native-code"
           ls -l "$APK"
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: Noteclub-v*.apk
+          retention-days: 3
+
+      - name: Artık bırakma
+        if: always()
+        run: rm -f "$RUNNER_TEMP/yayin.bin"
+
+  # İmzalı APK emülatörde açılmadan, bir önceki sürümün üstüne kurulup
+  # notlar durmadan yayımlanmaz.
+  guncelleme:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SURUM: ${{ inputs.surum || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      - name: Önceki sürümü indir
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ONCEKI=$(gh release list --limit 50 --json tagName --jq '.[].tagName' | grep -vx "$SURUM" | sort -V | tail -1 || true)
+          echo "Önceki: ${ONCEKI:-yok}"
+          [ -z "$ONCEKI" ] || gh release download "$ONCEKI" --pattern '*.apk' --output eski.apk
+      - name: Emülatörü aç
+        env:
+          API: "35"
+          PROFIL: pixel_6
+        run: bash araclar/emulator_ac.sh
+      - name: Dene
+        run: |
+          if [ -f eski.apk ]; then
+            python3 araclar/dene_guncelleme.py "Noteclub-$SURUM.apk" eski.apk
+          else
+            python3 araclar/dene_guncelleme.py "Noteclub-$SURUM.apk"
+          fi
+      - name: Ekranları kayda yaz
+        if: always()
+        run: |
+          python3 -m venv /tmp/ortam && /tmp/ortam/bin/pip -q install pillow==11.3.0
+          /tmp/ortam/bin/python araclar/ekran_bas.py
+
+  yayimla:
+    needs: guncelleme
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      SURUM: ${{ inputs.surum || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
       - name: Releases'a koy
         env:
           GH_TOKEN: ${{ github.token }}
@@ -103,7 +164,3 @@ jobs:
           [ -f "$NOT" ] || { echo "$NOT yok"; exit 1; }
           gh release create "$SURUM" "Noteclub-$SURUM.apk" \
             --target "$GITHUB_SHA" --prerelease --title "Noteclub $SURUM" --notes-file "$NOT"
-
-      - name: Artık bırakma
-        if: always()
-        run: rm -f "$RUNNER_TEMP/yayin.bin"

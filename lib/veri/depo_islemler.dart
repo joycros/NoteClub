@@ -25,6 +25,10 @@ class CopOgesi {
       : Secim(klasorler: {klasor!.id});
 }
 
+/// Harfleri sadeleştirilmiş metin sayfa başına bir kez hazırlanır; sayfa
+/// değişince nesnesi de yenilendiği için eskisi kullanılmaz.
+final _aramaMetni = Expando<({String ad, String hepsi})>();
+
 /// Taşıma, kopyalama, silme ve çöp kutusu. Hepsi tek seferde yazılır:
 /// yarıda kesilirse hiçbiri uygulanmaz.
 extension DepoIslemler on Depo {
@@ -45,21 +49,17 @@ extension DepoIslemler on Depo {
 
   Future<void> sil(Secim s) => _topluYaz(s, {'silinme': Depo._simdi()});
 
-  /// Üst klasörü de çöpteyse öğe, çöpte olmayan en yakın yere döner.
   Future<void> geriGetir(Secim s) async {
     await _db.transaction((t) async {
       for (final id in s.klasorler) {
         final yer = _saglamYer(_klasorler[id]?.ustId);
         await t.update(
           'klasorler',
-          {
-            'silinme': null,
-            'ust_id': yer,
-            'renk_elle': _yeniYerdeElle(id, yer),
-          },
+          {'silinme': null, 'ust_id': yer},
           where: 'id = ?',
           whereArgs: [id],
         );
+        await _rengiUydur(t, id, yer);
       }
     });
     await _klasorleriYukle();
@@ -77,12 +77,10 @@ extension DepoIslemler on Depo {
     _bildir();
   }
 
-  String? _saglamYer(String? klasorId) {
-    final yol = klasorYolu(klasorId);
-    final i = yol.indexWhere((k) => k.silinme != null);
-    if (i < 0) return klasorId;
-    return i == 0 ? null : yol[i - 1].id;
-  }
+  /// Eski klasörü ya da üstlerinden biri çöpteyse öğe kitaplığın en üstüne
+  /// döner; böylece her zaman görünür bir yere gelir.
+  String? _saglamYer(String? klasorId) =>
+      _klasorCopte(klasorId) ? null : klasorId;
 
   /// Kalıcı siler. Klasörün içinden daha önce ayrıca silinmiş sayfalar
   /// çöpte kalır, onlarla birlikte gitmez.
@@ -143,14 +141,11 @@ extension DepoIslemler on Depo {
         if (altlar.contains(klasorId)) continue;
         await t.update(
           'klasorler',
-          {
-            'ust_id': klasorId,
-            'renk_elle': _yeniYerdeElle(id, klasorId),
-            'degisme': Depo._simdi(),
-          },
+          {'ust_id': klasorId, 'degisme': Depo._simdi()},
           where: 'id = ?',
           whereArgs: [id],
         );
+        await _rengiUydur(t, id, klasorId);
         if (_klasorler[id]?.alanId == hedefAlan) continue;
         for (final alt in altlar) {
           await t.update(
@@ -320,12 +315,19 @@ extension DepoIslemler on Depo {
     }
   }
 
-  /// Klasör yeni yerinde rengini korur; yeni üstünden farklıysa artık onu
-  /// izlemez.
-  int _yeniYerdeElle(String id, String? ustId) {
+  /// Elle seçilmiş renk taşınınca kalır; seçilmemişse klasör, içindekilerle
+  /// birlikte yeni üstünün rengini alır. En üste çıkan rengini korur.
+  Future<void> _rengiUydur(DatabaseExecutor t, String id, String? ustId) async {
     final k = _klasorler[id], ust = _klasorler[ustId];
-    if (k == null) return 0;
-    return k.renkElle || (ust != null && ust.renk != k.renk) ? 1 : 0;
+    if (k == null || ust == null || k.renkElle || ust.renk == k.renk) return;
+    for (final alt in [id, ..._renginiIzleyenler(id)]) {
+      await t.update(
+        'klasorler',
+        {'renk': ust.renk.ad},
+        where: 'id = ?',
+        whereArgs: [alt],
+      );
+    }
   }
 
   Future<void> _topluYaz(Secim s, Map<String, Object?> m) async {
@@ -350,16 +352,17 @@ extension DepoIslemler on Depo {
       metin,
     ).split(RegExp(r'\s+')).where((k) => k.isNotEmpty).toList();
     if (kelimeler.isEmpty) return (klasorler: const [], sayfalar: const []);
-    bool uyar(String s) {
-      final h = aramaHali(s);
-      return kelimeler.every(h.contains);
-    }
+    bool uyar(String h) => kelimeler.every(h.contains);
 
     final adla = <Sayfa>[], icerikle = <Sayfa>[];
     for (final s in sayfalar) {
-      if (uyar(s.gorunenAd)) {
+      final m = _aramaMetni[s] ??= (
+        ad: aramaHali(s.gorunenAd),
+        hepsi: aramaHali('${s.baslik}\n${s.ozet}'),
+      );
+      if (uyar(m.ad)) {
         adla.add(s);
-      } else if (uyar('${s.baslik}\n${s.ozet}')) {
+      } else if (uyar(m.hepsi)) {
         icerikle.add(s);
       }
     }
@@ -367,7 +370,7 @@ extension DepoIslemler on Depo {
     return (
       klasorler: [
         for (final k in _klasorler.values)
-          if (k.alanId == a && !_klasorCopte(k.id) && uyar(k.ad)) k,
+          if (k.alanId == a && !_klasorCopte(k.id) && uyar(aramaHali(k.ad))) k,
       ],
       sayfalar: [...adla, ...icerikle],
     );

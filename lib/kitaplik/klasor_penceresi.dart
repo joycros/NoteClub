@@ -34,6 +34,7 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
 
   /// Kullanıcı bir renge dokunana kadar boş kalır.
   VurguRenk? _secilen;
+  bool _kaydediliyor = false;
   VurguRenk get _renk =>
       _secilen ??
       widget.klasor?.renk ??
@@ -46,21 +47,24 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
   }
 
   Future<void> _ekle() async {
-    if (_ad.text.trim().isEmpty) return;
+    // Çift dokunuş iki klasör eklemesin.
+    if (_ad.text.trim().isEmpty || _kaydediliyor) return;
+    _kaydediliyor = true;
     final gezgin = Navigator.of(context);
     final depo = context.depoOku;
     final eski = widget.klasor;
-    if (eski != null) {
-      await depo.klasorDuzenle(eski.id, ad: _ad.text, renk: _secilen);
-      gezgin.pop(depo.klasorBul(eski.id));
-      return;
+    try {
+      if (eski != null) {
+        await depo.klasorDuzenle(eski.id, ad: _ad.text, renk: _secilen);
+        gezgin.pop(depo.klasorBul(eski.id));
+      } else {
+        gezgin.pop(
+          await depo.klasorEkle(_ad.text, renk: _secilen, ustId: widget.ustId),
+        );
+      }
+    } finally {
+      _kaydediliyor = false;
     }
-    final k = await depo.klasorEkle(
-      _ad.text,
-      renk: _secilen,
-      ustId: widget.ustId,
-    );
-    gezgin.pop(k);
   }
 
   @override

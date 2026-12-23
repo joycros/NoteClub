@@ -6,6 +6,8 @@ import 'package:noteclub/notlar/not_islemleri.dart';
 import 'package:noteclub/ortak/renkler.dart';
 import 'package:noteclub/veri/modeller.dart';
 
+import 'package:noteclub/ortak/hata.dart';
+
 import 'yardimci.dart';
 
 void main() {
@@ -121,6 +123,42 @@ void main() {
     await t.tap(find.text('Geri al'));
     await t.bekle();
     expect(find.text('Çok İyi Not'), findsOneWidget);
+  });
+
+  testWidgets('kaydedilemezse söylenir, yazı durur, yer açılınca kaydolur', (
+    t,
+  ) async {
+    final d = (await t.runAsync(depoAc))!;
+    await t.uygulamayiAc(d);
+    await t.yeniNot();
+    await t.enterText(find.byType(TextField).first, 'İlk');
+    await t.pump(const Duration(milliseconds: 600));
+    await t.bekle();
+    expect(d.sayfalar.single.baslik, 'İlk');
+    await t.runAsync(
+      () => d.db.execute(
+        'CREATE TRIGGER dolu BEFORE UPDATE ON sayfalar '
+        "BEGIN SELECT RAISE(FAIL, 'database or disk is full'); END",
+      ),
+    );
+    await t.enterText(find.byType(TextField).first, 'İkinci');
+    await t.pump(const Duration(milliseconds: 600));
+    await t.bekle();
+    expect(find.text(kayitHatasiYazisi), findsOneWidget);
+    await t.tap(dugme('Geri'));
+    await t.bekle();
+    await t.bekle();
+    expect(find.text('Kaydedilmeden çıkılsın mı?'), findsOneWidget);
+    await t.tap(find.text('Vazgeç'));
+    await t.pumpAndSettle();
+    expect(find.text('İkinci'), findsWidgets);
+    await t.runAsync(() => d.db.execute('DROP TRIGGER dolu'));
+    await t.pump(const Duration(seconds: 5));
+    await t.bekle();
+    expect(d.sayfalar.single.baslik, 'İkinci');
+    await t.tap(dugme('Geri'));
+    await t.bekle();
+    expect(find.text('Bugün'), findsWidgets);
   });
 
   testWidgets('kaydetme beklenmeden çıkılırsa yazı kaybolmaz', (t) async {

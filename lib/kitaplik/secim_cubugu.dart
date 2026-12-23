@@ -154,9 +154,11 @@ class SecimCubugu extends StatelessWidget {
                     S.kopyala,
                     'Kopyala',
                     eylem(() async {
-                      if (await secimiKopyala(context, secim.secim)) {
-                        secim.bitir();
-                      }
+                      // Seçim hemen kapanır ki çift dokunuş iki kopya
+                      // çıkarmasın.
+                      final s = secim.secim;
+                      secim.bitir();
+                      await secimiKopyala(context, s);
                     }),
                   ),
                   dugme(

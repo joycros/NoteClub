@@ -20,6 +20,10 @@ class Depo extends ChangeNotifier {
   Depo._(this._db);
 
   final Database _db;
+
+  @visibleForTesting
+  Database get db => _db;
+
   final Map<String, Alan> _alanlar = {};
   final Map<String, Klasor> _klasorler = {};
   final Map<String, Sayfa> _sayfalar = {};
@@ -66,7 +70,13 @@ class Depo extends ChangeNotifier {
 
   static int _simdi() => DateTime.now().millisecondsSinceEpoch;
 
-  void _bildir() => notifyListeners();
+  /// Klasör başına sayfa sayısı; veri değişince baştan hesaplanır.
+  Map<String, int>? _sayilar;
+
+  void _bildir() {
+    _sayilar = null;
+    notifyListeners();
+  }
 
   // Ayarlar
 
@@ -75,7 +85,7 @@ class Depo extends ChangeNotifier {
   Future<void> ayarYaz(String anahtar, String deger) async {
     if (_ayarlar[anahtar] == deger) return;
     _ayarlar[anahtar] = deger;
-    notifyListeners();
+    _bildir();
     await _db.insert('ayarlar', {
       'anahtar': anahtar,
       'deger': deger,
