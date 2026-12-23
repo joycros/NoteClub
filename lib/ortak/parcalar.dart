@@ -40,6 +40,8 @@ class _DokunState extends State<Dokun> {
   Widget build(BuildContext context) {
     final etkin = widget.onTap != null || widget.onLongPress != null;
     return Semantics(
+      // Ayrı durmazsa komşu yazılarla birleşir, ekran okuyucu düğmeyi bulamaz.
+      container: true,
       button: true,
       enabled: etkin,
       label: widget.etiket,
