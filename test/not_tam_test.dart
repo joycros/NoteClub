@@ -393,6 +393,69 @@ void main() {
       expect(turler(t.editor), ['paragraph']);
     });
 
+    testWidgets('imleç yanıp sönerken ekran okuyucuya bildirim gitmez', (
+      t,
+    ) async {
+      final a = t.ensureSemantics();
+      await ac(t);
+      final e = t.editor;
+      final p = e.transaction
+        ..insertTextDelta(
+          e.document.root.children.first,
+          0,
+          Delta()
+            ..insert('düz ')
+            ..insert('bağlantı', attributes: {'href': 'https://ornek.com'})
+            ..insert(' son'),
+        );
+      await e.apply(p);
+      await t.imlec([0], 14);
+      await t.pump(const Duration(seconds: 3));
+      var n = 0;
+      final sahip = t.binding.renderViews.first.owner!.semanticsOwner!;
+      void say() => n++;
+      sahip.addListener(say);
+      for (var i = 0; i < 40; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      sahip.removeListener(say);
+      expect(n, 0);
+      a.dispose();
+    });
+
+    testWidgets('bağlantıya dokununca açılır, yanına dokununca açılmaz', (
+      t,
+    ) async {
+      final d = await ac(t);
+      final h = (await t.runAsync(
+        () => d.sayfaEkle(SayfaTuru.not, baslik: 'Ohm yasası'),
+      ))!;
+      final e = t.editor;
+      await e.apply(
+        e.transaction..insertTextDelta(
+          e.document.root.children.first,
+          0,
+          Delta()
+            ..insert('önce ')
+            ..insert('bağlantı', attributes: {'href': sayfaAdresi(h.id)}),
+        ),
+      );
+      await t.pumpAndSettle();
+      final k = t.getRect(
+        find.textContaining('bağlantı', findRichText: true).last,
+      );
+      Offset yer(double dx) => Offset(k.left + dx, k.top + 14);
+      expect(noktadakiBaglanti(e, yer(8)), isNull);
+      expect(noktadakiBaglanti(e, yer(60)), sayfaAdresi(h.id));
+      expect(noktadakiBaglanti(e, yer(220)), isNull);
+      await t.tapAt(yer(8));
+      await t.pumpAndSettle();
+      expect(find.text('Ohm yasası'), findsNothing);
+      await t.tapAt(yer(60));
+      await t.pumpAndSettle();
+      expect(find.text('Ohm yasası'), findsWidgets);
+    });
+
     testWidgets('sayfaya bağlantı verilir, dokununca açılır', (t) async {
       final d = await ac(t);
       await t.runAsync(() => d.sayfaEkle(SayfaTuru.not, baslik: 'Ohm yasası'));

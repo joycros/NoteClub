@@ -465,54 +465,60 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       floatingToolbarHeight: 42,
       toolbarBuilder: (context, yer, kapat) =>
           _SecimBaloncugu(editor: e, yer: yer, kapat: kapat),
-      child: AppFlowyEditor(
-        editorState: e,
-        editorScrollController: _kaydirma,
-        focusNode: _yaziOdagi,
-        editorStyle: notStili(r),
-        blockComponentBuilders: notParcalari(r, ipucu: 'Yazmaya başla'),
-        characterShortcutEvents: [
-          notYeniSatir,
-          for (final k in standardCharacterShortcutEvents)
-            if (k != slashCommand) k,
-        ],
-        autoScrollEdgeOffset: 90,
-        header: Padding(
-          padding: EdgeInsets.fromLTRB(22, ust + 74, 22, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (secilenSimgeler[_sayfa?.simge] case final i?)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Dokun(
-                    etiket: 'Simgeyi değiştir',
-                    onTap: () => sayfaSimgesiSec(context, widget.id),
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Simge(
-                        i,
-                        boyut: 38,
-                        renk: _sayfa?.renk == null
-                            ? r.yazi
-                            : r.ton(VurguRenk.bul(_sayfa!.renk)),
+      child: BaglantiAlani(
+        editor: e,
+        child: AppFlowyEditor(
+          editorState: e,
+          editorScrollController: _kaydirma,
+          focusNode: _yaziOdagi,
+          editorStyle: notStili(r),
+          blockComponentBuilders: notParcalari(r, ipucu: 'Yazmaya başla'),
+          characterShortcutEvents: [
+            notYeniSatir,
+            for (final k in standardCharacterShortcutEvents)
+              if (k != slashCommand) k,
+          ],
+          autoScrollEdgeOffset: 90,
+          header: Padding(
+            padding: EdgeInsets.fromLTRB(22, ust + 74, 22, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (secilenSimgeler[_sayfa?.simge] case final i?)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Dokun(
+                      etiket: 'Simgeyi değiştir',
+                      onTap: () => sayfaSimgesiSec(context, widget.id),
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Simge(
+                          i,
+                          boyut: 38,
+                          renk: _sayfa?.renk == null
+                              ? r.yazi
+                              : r.ton(VurguRenk.bul(_sayfa!.renk)),
+                        ),
                       ),
                     ),
                   ),
+                _baslikAlani(r),
+                const SizedBox(height: 3),
+                Text(
+                  context.depo.yolYazisi(
+                    _sayfa?.alanId ?? '',
+                    _sayfa?.klasorId,
+                  ),
+                  style: TextStyle(fontSize: 14, color: r.ikincil),
                 ),
-              _baslikAlani(r),
-              const SizedBox(height: 3),
-              Text(
-                context.depo.yolYazisi(_sayfa?.alanId ?? '', _sayfa?.klasorId),
-                style: TextStyle(fontSize: 14, color: r.ikincil),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        footer: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: _sonaGit,
-          child: const SizedBox(height: 320),
+          footer: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: _sonaGit,
+            child: const SizedBox(height: 320),
+          ),
         ),
       ),
     );

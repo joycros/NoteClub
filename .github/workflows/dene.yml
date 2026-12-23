@@ -85,6 +85,10 @@ jobs:
           python3 -m venv /tmp/ortam && /tmp/ortam/bin/pip -q install pillow==11.3.0
           /tmp/ortam/bin/python araclar/ekran_bas.py
 
+      - name: Emülatör kaydı
+        if: failure()
+        run: tail -60 cikti/emulator.log || true
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
