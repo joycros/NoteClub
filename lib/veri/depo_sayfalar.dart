@@ -21,6 +21,10 @@ extension DepoSayfalar on Depo {
       if (s.klasorId == klasorId) s,
   ];
 
+  /// Ham ses kaydı bu olan sayfa; çöpte olsa da bulunur.
+  Sayfa? hamKayitli(String ham) =>
+      _sayfalar.values.where((s) => s.ek['ham'] == ham).firstOrNull;
+
   List<Sayfa> get kaldiginYer =>
       (sayfalar.where((s) => s.acilma != null).toList()
             ..sort((a, b) => b.acilma!.compareTo(a.acilma!)))

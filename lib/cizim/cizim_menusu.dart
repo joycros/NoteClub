@@ -37,6 +37,7 @@ Future<CizimIsi?> cizimMenusu(
   required double ust,
   required bool gomulu,
   required bool parmakla,
+  bool kagit = true,
 }) => ustMenu<CizimIsi>(
   context,
   ust: ust,
@@ -68,7 +69,7 @@ Future<CizimIsi?> cizimMenusu(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          satir(_kagitSimgesi, 'Kâğıt', CizimIsi.kagit),
+          if (kagit) satir(_kagitSimgesi, 'Kâğıt', CizimIsi.kagit),
           satir(_sayfalarSimgesi, 'Sayfalar', CizimIsi.sayfalar),
           satir(
             _parmakSimgesi,

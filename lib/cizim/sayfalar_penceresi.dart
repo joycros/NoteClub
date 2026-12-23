@@ -7,7 +7,6 @@ import '../ortak/simgeler.dart';
 import 'cizim_belgesi.dart';
 import 'cizim_boyaci.dart';
 import 'cizim_denetimi.dart';
-import 'kagit.dart';
 
 /// Bütün kâğıtların küçük resimleri: dokununca gidilir, seçili kâğıt
 /// taşınır, kopyalanır, silinir.
@@ -187,7 +186,7 @@ class _Kucuk extends CustomPainter {
     t
       ..clipRect(Offset.zero & b)
       ..scale(k);
-    kagitCiz(t, s.boyut, s.kagit, kat: 1.8);
+    zeminCiz(t, s, resimler, olcek: k * 2, kat: 1.8);
     for (final o in s.ogeler) {
       ogeCiz(t, o, s.kagit.renk, resimler);
     }

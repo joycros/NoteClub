@@ -15,6 +15,7 @@ class Izinler(private val a: Activity) {
 
     private fun adi(kisa: String) = when (kisa) {
         "mikrofon" -> Manifest.permission.RECORD_AUDIO
+        "kamera" -> Manifest.permission.CAMERA
         "sesler" ->
             if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_AUDIO
             else Manifest.permission.READ_EXTERNAL_STORAGE

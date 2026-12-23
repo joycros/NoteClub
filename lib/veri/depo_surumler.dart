@@ -16,7 +16,7 @@ extension DepoSurumler on Depo {
       '''
       INSERT INTO surumler (id, sayfa_id, baslik, icerik, ozet, zaman, alinma)
       SELECT ?, id, baslik, icerik, ozet, degisme, ?
-      FROM sayfalar WHERE id = ? AND icerik <> ''
+      FROM sayfalar WHERE id = ? AND tur = 'not' AND icerik <> ''
         AND NOT EXISTS (
           SELECT 1 FROM surumler WHERE sayfa_id = ? AND alinma > ?)''',
       [

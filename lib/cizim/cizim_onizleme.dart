@@ -40,13 +40,19 @@ Future<CizimResmi?> cizimResmi(
   final k = await depo.cizimOku(cizimId);
   if (k == null) return null;
   final b = CizimBelgesi.oku(k.yapi, k.kagitlar, yoksa: const Kagit());
-  final s = b.sayfalar.where((s) => !s.bos).firstOrNull;
+  // PDF'in kendisi görünür, üstüne ilk yazılan sayfa değil.
+  final s = b.sayfalar.first.arka == null
+      ? b.sayfalar.where((s) => !s.bos).firstOrNull
+      : null;
   if (s == null && !kutu) return null;
   final sayfa = s ?? b.sayfalar.first;
-  if (s == null && sayfa.kagit.desen == KagitDeseni.duz) return null;
+  if (s == null && sayfa.arka == null && sayfa.kagit.desen == KagitDeseni.duz) {
+    return null;
+  }
   final resimler = ResimBellegi(depo.dosyalar);
   try {
-    var ust = 0.0, alt = sayfa.boyut.width * 1.1;
+    var ust = 0.0;
+    var alt = math.min(sayfa.boyut.width * 1.1, sayfa.boyut.height);
     if (s != null) {
       final dolu = s.ogeler
           .map((o) => o.sinir)

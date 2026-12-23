@@ -15,7 +15,6 @@ import 'cizim_araclari.dart';
 import 'cizim_boyaci.dart';
 import 'cizim_denetimi.dart';
 import 'gorunum.dart';
-import 'kagit.dart';
 import 'murekkep.dart';
 import 'ogeler.dart';
 import 'sekiller.dart';
@@ -1084,10 +1083,11 @@ class _KagitBoyaci extends CustomPainter {
         ..clipRect(ekran)
         ..translate(ekran.left, ekran.top)
         ..scale(k);
-      kagitCiz(
+      zeminCiz(
         t,
-        sayfa.boyut,
-        sayfa.kagit,
+        sayfa,
+        s.widget.resimler,
+        olcek: k * oran,
         gorunen: gorunen,
         // Çizgi inceliği ekranda sabit kalır.
         kat: (1 / k).clamp(.12, 1.2),

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui';
 
+import '../pdf/pdf_bellegi.dart';
 import '../veri/kimlik.dart';
 import 'cizim_kodu.dart';
 import 'kagit.dart';
@@ -17,6 +18,7 @@ class CizimSayfa {
     this.kagit = const Kagit(),
     this.boyut = a4,
     this.ogeler = const [],
+    this.arka,
   });
 
   factory CizimSayfa.yeni(Kagit k, {Size boyut = a4}) =>
@@ -27,6 +29,9 @@ class CizimSayfa {
   final Size boyut;
   final List<Oge> ogeler;
 
+  /// Doluysa kâğıt deseni yerine PDF sayfası görünür.
+  final PdfArka? arka;
+
   bool get bos => ogeler.isEmpty;
 
   CizimSayfa degistir({String? id, Kagit? kagit, List<Oge>? ogeler}) =>
@@ -35,6 +40,7 @@ class CizimSayfa {
         kagit: kagit ?? this.kagit,
         boyut: boyut,
         ogeler: ogeler ?? this.ogeler,
+        arka: arka,
       );
 }
 
@@ -55,7 +61,7 @@ class CizimBelgesi {
       final m = jsonDecode(yapi) as Map;
       for (final s in m['sayfalar'] as List) {
         final id = (s as Map)['id'] as String;
-        final b = s['b'] as List?;
+        final b = s['b'] as List?, p = s['p'] as List?;
         l.add(
           CizimSayfa(
             id: id,
@@ -64,6 +70,7 @@ class CizimBelgesi {
                 ? a4
                 : Size((b[0] as num).toDouble(), (b[1] as num).toDouble()),
             ogeler: veriler[id] == null ? const [] : ogeleriOku(veriler[id]!),
+            arka: p == null ? null : PdfArka(p[0] as String, p[1] as int),
           ),
         );
       }
@@ -81,7 +88,7 @@ class CizimBelgesi {
 
   final List<CizimSayfa> sayfalar;
 
-  bool get bos => sayfalar.every((s) => s.bos);
+  bool get bos => sayfalar.every((s) => s.bos && s.arka == null);
 
   static bool kilitOku(String yapi) {
     try {
@@ -101,12 +108,15 @@ class CizimBelgesi {
           'id': s.id,
           'k': s.kagit.yaz,
           if (s.boyut != a4) 'b': [s.boyut.width, s.boyut.height],
+          if (s.arka case final a?) 'p': [a.dosya, a.sayfa],
         },
     ],
     'dosyalar': {
-      for (final s in sayfalar)
+      for (final s in sayfalar) ...[
+        ?s.arka?.dosya,
         for (final o in s.ogeler)
           if (o is ResimOge) o.dosya,
+      ],
     }.toList(),
   });
 

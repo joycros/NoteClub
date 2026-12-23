@@ -12,6 +12,7 @@ class MainActivity : FlutterActivity() {
     private val secici = DosyaSecici(this)
     private var ses: SesKanali? = null
     private var pdf: PdfKanali? = null
+    private var kamera: KameraKanali? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -40,11 +41,13 @@ class MainActivity : FlutterActivity() {
         }
         ses = SesKanali(applicationContext, m)
         pdf = PdfKanali(m)
+        kamera = KameraKanali(this, m, flutterEngine.renderer)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         ses?.birak()
         pdf?.birak()
+        kamera?.birak()
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

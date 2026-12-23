@@ -17,7 +17,7 @@ import 'cizim_boyaci.dart';
 /// kalır.
 List<CizimSayfa> paylasilacaklar(CizimBelgesi b) {
   final l = [...b.sayfalar];
-  while (l.length > 1 && l.last.bos) {
+  while (l.length > 1 && l.last.bos && l.last.arka == null) {
     l.removeLast();
   }
   return l;

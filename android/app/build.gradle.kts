@@ -50,6 +50,13 @@ android {
 }
 
 dependencies {
+    // Belge tarama: Android'in kendi kamera kitaplığı (Apache 2.0).
+    val camerax = "1.6.0"
+    implementation("androidx.camera:camera-core:$camerax")
+    implementation("androidx.camera:camera-camera2:$camerax")
+    implementation("androidx.camera:camera-lifecycle:$camerax")
+    implementation("com.google.guava:listenablefuture:1.0")
+
     // Zamanlı bildirimler eski Android'lerde bunu ister.
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

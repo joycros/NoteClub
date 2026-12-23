@@ -22,6 +22,23 @@ class Dosyalar {
   Future<String> ekle(File kaynak, {String? uzanti}) =>
       _yaz(uzanti ?? p.extension(kaynak.path), (g) => kaynak.copy(g.path));
 
+  /// Uygulamanın geçici klasöründeki dosyayı buraya taşır.
+  Future<String> tasi(File kaynak, {String? uzanti}) =>
+      _yaz(uzanti ?? p.extension(kaynak.path), (g) async {
+        try {
+          return await kaynak.rename(g.path);
+        } on FileSystemException {
+          final y = await kaynak.copy(g.path);
+          await kaynak.delete();
+          return y;
+        }
+      });
+
+  Future<void> sil(String ad) async {
+    final f = dosya(ad);
+    if (f.existsSync()) await f.delete();
+  }
+
   Future<String> ekleBayt(List<int> b, String uzanti) =>
       _yaz(uzanti, (g) => g.writeAsBytes(b, flush: true));
 

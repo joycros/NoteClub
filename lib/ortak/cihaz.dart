@@ -1,7 +1,27 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Android tarafındaki küçük işlere açılan kapı.
-abstract final class Cihaz {
+import 'pencere.dart';
+
+enum Izin {
+  mikrofon('Mikrofon'),
+  sesler('Ses dosyaları'),
+  kamera('Kamera');
+
+  const Izin(this.ad);
+  final String ad;
+}
+
+enum IzinDurumu { var_, yok, kapali }
+
+typedef GelenDosya = ({File dosya, String ad});
+typedef TelefonSesi = ({String adres, String ad, Duration sure});
+
+/// Android tarafındaki küçük işlere açılan kapı. Denemelerde sahtesi konur.
+class Cihaz {
+  static Cihaz ornek = Cihaz();
   static const _kanal = MethodChannel('noteclub/cihaz');
 
   /// Android 12 ve sonrasında açılış ekranını uygulama temasına uydurur.
@@ -14,4 +34,65 @@ abstract final class Cihaz {
       // Denemelerde Android tarafı yoktur.
     }
   }
+
+  Future<bool> izinVar(Izin i) async =>
+      await _kanal.invokeMethod<bool>('izinVar', i.name) ?? false;
+
+  Future<IzinDurumu> izinIste(Izin i) async =>
+      switch (await _kanal.invokeMethod<String>('izinIste', i.name)) {
+        'var' => IzinDurumu.var_,
+        'kapali' => IzinDurumu.kapali,
+        _ => IzinDurumu.yok,
+      };
+
+  Future<void> ayarlariAc() => _kanal.invokeMethod<void>('ayarlar');
+
+  /// Telefonun dosya seçicisini açar; vazgeçilirse liste boştur. Dönen
+  /// dosyalar geçici kopyalardır.
+  Future<List<GelenDosya>> dosyaSec(
+    List<String> turler, {
+    bool coklu = false,
+  }) async => _dosyalar(
+    await _kanal.invokeListMethod<Object?>('dosyaSec', {
+      'turler': turler,
+      'coklu': coklu,
+    }),
+  );
+
+  Future<List<TelefonSesi>> telefondakiSesler() async => [
+    for (final m
+        in await _kanal.invokeListMethod<Object?>('telefondakiSesler') ??
+            const [])
+      if (m is Map)
+        (
+          adres: m['adres'] as String,
+          ad: m['ad'] as String,
+          sure: Duration(milliseconds: m['sure'] as int),
+        ),
+  ];
+
+  Future<GelenDosya> sesAl(TelefonSesi s) async => _dosyalar(
+    await _kanal.invokeListMethod<Object?>('sesAl', s.adres),
+  ).single;
+
+  static List<GelenDosya> _dosyalar(List<Object?>? l) => [
+    for (final m in l ?? const [])
+      if (m is Map) (dosya: File(m['yol'] as String), ad: m['ad'] as String),
+  ];
+}
+
+/// İzni ister; verilmezse ne olduğunu söyler. Artık sorulamıyorsa telefonun
+/// ayarlarına götüren düğme çıkar.
+Future<bool> izinAl(BuildContext context, Izin i, String neden) async {
+  final d = await Cihaz.ornek.izinIste(i);
+  if (d == IzinDurumu.var_) return true;
+  if (context.mounted) {
+    bildir(
+      context,
+      '${i.ad} izni olmadan $neden',
+      eylem: d == IzinDurumu.kapali ? 'Ayarlar' : null,
+      onEylem: d == IzinDurumu.kapali ? Cihaz.ornek.ayarlariAc : null,
+    );
+  }
+  return false;
 }

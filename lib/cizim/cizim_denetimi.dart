@@ -123,7 +123,10 @@ class CizimDenetimi extends ChangeNotifier {
     belgeYaz(
       CizimBelgesi([
         ..._belge.sayfalar.take(i + 1),
-        CizimSayfa.yeni(onceki.kagit).degistir(ogeler: ogeler),
+        CizimSayfa.yeni(
+          onceki.kagit,
+          boyut: onceki.boyut,
+        ).degistir(ogeler: ogeler),
         ..._belge.sayfalar.skip(i + 1),
       ]),
     );
@@ -166,7 +169,7 @@ class CizimDenetimi extends ChangeNotifier {
 
   void kagitYaz(int i, Kagit k) {
     final s = _belge.sayfalar[i];
-    if (s.kagit == k) return;
+    if (s.kagit == k || s.arka != null) return;
     belgeYaz(_belge.sayfaDegistir(s.degistir(kagit: k)));
   }
 

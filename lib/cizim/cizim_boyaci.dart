@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 
+import '../pdf/pdf_bellegi.dart';
 import '../veri/dosyalar.dart';
 import 'cizim_belgesi.dart';
 import 'kagit.dart';
@@ -16,6 +17,11 @@ class ResimBellegi extends ChangeNotifier {
   ResimBellegi(this.dosyalar);
 
   final Dosyalar dosyalar;
+
+  /// Çizim PDF'in üstündeyse sayfalarının resimleri.
+  late final pdf = PdfBellegi(dosyalar, () {
+    if (!_bitti) notifyListeners();
+  });
   final _resimler = <String, ui.Image?>{};
   final _yuklenen = <String, Future<void>>{};
   bool _bitti = false;
@@ -64,7 +70,43 @@ class ResimBellegi extends ChangeNotifier {
     for (final r in _resimler.values) {
       r?.dispose();
     }
+    pdf.dispose();
     super.dispose();
+  }
+}
+
+/// Kâğıdın kendisi: desen ya da PDF sayfası. [olcek]: bir birimin kaç gerçek
+/// piksel olduğu.
+void zeminCiz(
+  Canvas t,
+  CizimSayfa s,
+  ResimBellegi resimler, {
+  required double olcek,
+  Rect? gorunen,
+  double kat = 1,
+}) {
+  final a = s.arka;
+  if (a == null) {
+    kagitCiz(t, s.boyut, s.kagit, gorunen: gorunen, kat: kat);
+    return;
+  }
+  final alan = Offset.zero & s.boyut;
+  t.drawRect(alan, Paint()..color = const Color(0xFFFFFFFF));
+  final r = resimler.pdf.al(a, s.boyut.width * olcek);
+  if (r != null) {
+    t.drawImageRect(
+      r,
+      Offset.zero & Size(r.width.toDouble(), r.height.toDouble()),
+      alan,
+      Paint()..filterQuality = FilterQuality.medium,
+    );
+  } else if (resimler.pdf.bozuk(a)) {
+    final p = Paint()
+      ..color = const Color(0xFFC9C9CE)
+      ..strokeWidth = 1;
+    t
+      ..drawLine(alan.topLeft, alan.bottomRight, p)
+      ..drawLine(alan.topRight, alan.bottomLeft, p);
   }
 }
 
@@ -283,6 +325,7 @@ Future<ui.Image> kagitResmi(
   Rect? bolge,
 }) async {
   await resimler.hepsiniYukle(s.ogeler);
+  if (s.arka case final a?) await resimler.pdf.bekle(a, en);
   final b = bolge ?? (Offset.zero & s.boyut);
   final kat = en / b.width;
   final c = ui.PictureRecorder();
@@ -290,7 +333,7 @@ Future<ui.Image> kagitResmi(
     ..scale(kat)
     ..translate(-b.left, -b.top)
     ..clipRect(Offset.zero & s.boyut);
-  kagitCiz(t, s.boyut, s.kagit);
+  zeminCiz(t, s, resimler, olcek: kat);
   for (final o in s.ogeler) {
     ogeCiz(t, o, s.kagit.renk, resimler);
   }
