@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
+import 'not_baglantisi.dart';
 import 'not_gorunumu.dart';
 import 'not_islemleri.dart';
+import 'not_panelleri.dart';
+import 'parcalar/tablo_parcasi.dart';
 
 /// Klavyenin üstündeki düz şerit. Yazı seçilince yazı biçimi düğmelerine,
 /// renk düğmelerine basınca renk sırasına dönüşür.
@@ -13,10 +16,20 @@ class NotSeridi extends StatefulWidget {
   const NotSeridi({
     super.key,
     required this.editor,
+    required this.eylemler,
+    required this.panel,
+    required this.panelAc,
     required this.klavyeyiKapat,
   });
 
   final EditorState editor;
+  final NotEylemleri eylemler;
+
+  /// Klavyenin yerinde açık olan panel.
+  final NotPaneli? panel;
+
+  /// Boş verilirse panel kapanır, klavye geri gelir.
+  final ValueChanged<NotPaneli?> panelAc;
   final VoidCallback klavyeyiKapat;
 
   static const yukseklik = 50.0;
@@ -24,6 +37,9 @@ class NotSeridi extends StatefulWidget {
   @override
   State<NotSeridi> createState() => _NotSeridiState();
 }
+
+/// Klavyenin yerine açılan paneller.
+enum NotPaneli { ekle, yazi }
 
 enum _Sira { ana, bicim, yaziRengi, vurguRengi }
 
@@ -101,64 +117,121 @@ class _NotSeridiState extends State<NotSeridi> {
             ),
           ),
           Container(width: 1, color: r.cizgi),
-          _Tus(
-            etiket: 'Klavyeyi kapat',
-            onTap: widget.klavyeyiKapat,
-            genislik: 52,
-            child: Simge(S.klavye, renk: r.yazi.withValues(alpha: .85)),
-          ),
+          if (widget.panel == null)
+            _Tus(
+              etiket: 'Klavyeyi kapat',
+              onTap: widget.klavyeyiKapat,
+              genislik: 52,
+              child: Simge(S.klavye, renk: r.yazi.withValues(alpha: .85)),
+            )
+          else
+            _Tus(
+              etiket: 'Paneli kapat',
+              onTap: () => widget.panelAc(null),
+              genislik: 52,
+              child: Simge(S.carpi, renk: r.yazi.withValues(alpha: .85)),
+            ),
         ],
       ),
     );
   }
 
-  List<Widget> _ana() => [
-    _yaziTus(
-      'Aa',
-      'Başlık',
-      _baslikDongusu,
-      acik: e.turMu(HeadingBlockKeys.type),
-    ),
-    _simgeTus(
-      S.yapilacak,
-      'Yapılacak',
-      e.yapilacakYap,
-      acik: e.turMu(TodoListBlockKeys.type),
-    ),
-    _simgeTus(
-      S.liste,
-      'Maddeli liste',
-      () => e.turDegistir(BulletedListBlockKeys.type),
-      acik: e.turMu(BulletedListBlockKeys.type),
-    ),
-    _kalin(),
-    _simgeTus(
-      S.vurgula,
-      'Vurgu rengi',
-      () => setState(() => _sira = _Sira.vurguRengi),
-      acik: e.secimRengi(AppFlowyRichTextKeys.backgroundColor) != null,
-    ),
-    _simgeTus(
-      S.numarali,
-      'Numaralı liste',
-      () => e.turDegistir(NumberedListBlockKeys.type),
-      acik: e.turMu(NumberedListBlockKeys.type),
-    ),
-    _simgeTus(S.girinti, 'Girintiyi artır', () => indentCommand.execute(e)),
-    _simgeTus(
-      S.girintiAzalt,
-      'Girintiyi azalt',
-      () => outdentCommand.execute(e),
-    ),
-  ];
+  void _panel(NotPaneli p) => widget.panelAc(widget.panel == p ? null : p);
 
-  Future<void> _baslikDongusu() async {
-    final p = e.secilenParca;
-    final duzey = p?.type == HeadingBlockKeys.type
-        ? (p!.attributes[HeadingBlockKeys.level] as int? ?? 1)
-        : 0;
-    // Düz yazı > büyük başlık > orta > küçük > düz yazı
-    await e.baslikYap(duzey == 3 ? 3 : duzey + 1);
+  List<Widget> _ana() {
+    final y = widget.eylemler;
+    return [
+      _simgeTus(
+        S.arti,
+        'Ekle',
+        () => _panel(NotPaneli.ekle),
+        acik: widget.panel == NotPaneli.ekle,
+      ),
+      _yaziTus(
+        'Aa',
+        'Yazı boyu',
+        () => _panel(NotPaneli.yazi),
+        acik: widget.panel == NotPaneli.yazi,
+      ),
+      if (e.secilenHucre != null) ..._tablo(),
+      _simgeTus(
+        S.yapilacak,
+        'Yapılacak',
+        e.yapilacakYap,
+        acik: e.turMu(TodoListBlockKeys.type),
+      ),
+      _simgeTus(
+        S.liste,
+        'Maddeli liste',
+        () => e.turDegistir(BulletedListBlockKeys.type),
+        acik: e.turMu(BulletedListBlockKeys.type),
+      ),
+      _kalin(),
+      _simgeTus(
+        S.vurgula,
+        'Vurgu rengi',
+        () => setState(() => _sira = _Sira.vurguRengi),
+        acik: e.secimRengi(AppFlowyRichTextKeys.backgroundColor) != null,
+      ),
+      _simgeTus(S.resim, 'Resim', y.resim),
+      _simgeTus(S.ses, 'Ses', y.ses),
+      _simgeTus(S.cizim, 'Çizim', y.cizim),
+      _simgeTus(S.baglanti, 'Bağlantı', y.baglanti),
+      _simgeTus(S.girinti, 'Girintiyi artır', () => indentCommand.execute(e)),
+      _simgeTus(
+        S.girintiAzalt,
+        'Girintiyi azalt',
+        () => outdentCommand.execute(e),
+      ),
+    ];
+  }
+
+  List<Widget> _tablo() {
+    Widget tus(
+      String yazi,
+      String etiket,
+      VoidCallback f, {
+      bool sil = false,
+    }) => Dokun(
+      etiket: etiket,
+      onTap: f,
+      child: Container(
+        height: 36,
+        margin: const EdgeInsets.symmetric(horizontal: 3),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: context.renk.panelKutu,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Text(
+          yazi,
+          textScaler: TextScaler.noScaling,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+            color: sil ? context.renk.sil : context.renk.yazi,
+          ),
+        ),
+      ),
+    );
+    return [
+      tus('+ Satır', 'Satır ekle', () => e.tabloEkle(TableDirection.row)),
+      tus('+ Sütun', 'Sütun ekle', () => e.tabloEkle(TableDirection.col)),
+      tus(
+        '− Satır',
+        'Satırı sil',
+        () => e.tabloSil(TableDirection.row),
+        sil: true,
+      ),
+      tus(
+        '− Sütun',
+        'Sütunu sil',
+        () => e.tabloSil(TableDirection.col),
+        sil: true,
+      ),
+      tus('Tabloyu sil', 'Tabloyu sil', e.tabloyuKaldir, sil: true),
+    ];
   }
 
   Widget _kalin() => _yaziTus(
@@ -219,6 +292,12 @@ class _NotSeridiState extends State<NotSeridi> {
         'Vurgu rengi',
         () => setState(() => _sira = _Sira.vurguRengi),
         acik: e.secimRengi(AppFlowyRichTextKeys.backgroundColor) != null,
+      ),
+      _simgeTus(
+        S.baglanti,
+        'Bağlantı',
+        widget.eylemler.baglanti,
+        acik: e.selection != null && secilenBaglanti(e, e.selection!) != null,
       ),
     ];
   }

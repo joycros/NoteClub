@@ -1,10 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
+import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 import '../ortak/bicim.dart';
 import '../ortak/renkler.dart';
+import 'dosyalar.dart';
 import 'kimlik.dart';
 import 'modeller.dart';
 import 'veritabani.dart';
@@ -13,11 +15,14 @@ part 'depo_alanlar.dart';
 part 'depo_islemler.dart';
 part 'depo_klasorler.dart';
 part 'depo_sayfalar.dart';
+part 'depo_surumler.dart';
 
 /// Uygulamanın tek kayıt kapısı. Ekranlar veritabanına yalnız buradan ulaşır;
 /// v2'de eşitleme eklenirken değişecek yer burasıdır.
 class Depo extends ChangeNotifier {
-  Depo._(this._db);
+  Depo._(this._db, this.dosyalar);
+
+  final Dosyalar dosyalar;
 
   final Database _db;
 
@@ -30,7 +35,10 @@ class Depo extends ChangeNotifier {
   final Map<String, String> _ayarlar = {};
 
   static Future<Depo> ac(DatabaseFactory fabrika, String yol) async {
-    final d = Depo._(await veritabaniAc(fabrika, yol));
+    final d = Depo._(
+      await veritabaniAc(fabrika, yol),
+      Dosyalar(p.join(p.dirname(yol), 'dosyalar')),
+    );
     await d._yukle();
     return d;
   }

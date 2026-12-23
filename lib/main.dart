@@ -28,6 +28,14 @@ Future<void> _baslat() async {
     final klasor = await getDatabasesPath();
     final depo = await Depo.ac(databaseFactory, p.join(klasor, 'noteclub.db'));
     runApp(NoteclubUygulamasi(depo: depo));
+    // Açılışı yavaşlatmasın diye biraz sonra.
+    Future<void>.delayed(const Duration(seconds: 12), () async {
+      try {
+        await depo.dosyalariTemizle();
+      } on Object catch (e) {
+        debugPrint('Temizlik yarım kaldı: $e');
+      }
+    });
   } on Object catch (e, iz) {
     // Kayıt açılamazsa hiçbir şey silinmez; yalnız durum söylenir.
     debugPrint('Kayıt açılamadı: $e\n$iz');

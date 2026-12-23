@@ -1,9 +1,16 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
+import 'not_baglantisi.dart';
+import 'parcalar/ac_kapa_parcasi.dart';
+import 'parcalar/formul_parcasi.dart';
+import 'parcalar/kutu_parca.dart';
+import 'parcalar/resim_parcasi.dart';
+import 'parcalar/tablo_parcasi.dart';
 
 /// Renk seçimi nota açık tonuyla yazılır; ekranda temaya göre çevrilir.
 String renkKodu(VurguRenk r) =>
@@ -55,12 +62,18 @@ EditorStyle notStili(Renkler r, {double boyut = 16}) => EditorStyle.mobile(
     applyHeightToFirstAscent: true,
     applyHeightToLastDescent: true,
   ),
-  textSpanDecorator: (context, node, index, text, before, after) => TextSpan(
-    text: before.text,
-    children: before.children,
-    recognizer: before.recognizer,
-    style: _temayaUydur(before.style, text.attributes, r),
-  ),
+  textSpanDecorator: (context, node, index, text, before, after) {
+    final adres = text.attributes?[AppFlowyRichTextKeys.href] as String?;
+    return TextSpan(
+      text: before.text,
+      children: before.children,
+      recognizer: adres == null
+          ? null
+          : (TapGestureRecognizer()
+              ..onTap = () => baglantiyiAc(context, adres)),
+      style: _temayaUydur(before.style, text.attributes, r),
+    );
+  },
 );
 
 /// Notun içindeki parçaların (paragraf, liste, başlık...) görünüşü.
@@ -79,6 +92,13 @@ Map<String, BlockComponentBuilder> notParcalari(
   final liste = duz.copyWith(
     padding: (_) => const EdgeInsets.symmetric(vertical: 3),
   );
+  final kutu = duz.copyWith(
+    padding: (_) => const EdgeInsets.symmetric(vertical: 8),
+  );
+  // Başında silme tuşuna basınca aç kapa da düz yazıya dönsün.
+  if (!convertibleBlockTypes.contains(AcKapa.tur)) {
+    convertibleBlockTypes.add(AcKapa.tur);
+  }
   return {
     PageBlockKeys.type: PageBlockComponentBuilder(),
     ParagraphBlockKeys.type: ParagraphBlockComponentBuilder(
@@ -154,6 +174,19 @@ Map<String, BlockComponentBuilder> notParcalari(
         color: r.koyu ? Colors.white : r.yazi,
       ),
     ),
+    AcKapa.tur: AcKapaBuilder(
+      configuration: duz.copyWith(
+        placeholderText: (_) => 'Başlık',
+        indentPadding: (_, _) => const EdgeInsets.only(left: 30),
+      ),
+    ),
+    ResimParcasi.tur: KutuParcaBuilder(configuration: kutu, yap: resimYap),
+    FormulParcasi.tur: KutuParcaBuilder(configuration: kutu, yap: formulYap),
+    TableBlockKeys.type: TabloBuilder(
+      configuration: kutu,
+      cizgi: r.silik.withValues(alpha: .45),
+    ),
+    TableCellBlockKeys.type: HucreBuilder(),
     DividerBlockKeys.type: DividerBlockComponentBuilder(
       configuration: duz,
       lineColor: r.silik.withValues(alpha: .5),

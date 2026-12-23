@@ -307,6 +307,7 @@ class YaziKutusu extends StatelessWidget {
     this.degisince,
     this.enFazla,
     this.odakDugumu,
+    this.duzYazi = false,
   });
 
   final TextEditingController denetleyici;
@@ -316,6 +317,9 @@ class YaziKutusu extends StatelessWidget {
   final ValueChanged<String>? degisince;
   final int? enFazla;
   final FocusNode? odakDugumu;
+
+  /// Adres ve formül gibi yazılar: büyük harf, düzeltme ve öneri yok.
+  final bool duzYazi;
 
   @override
   Widget build(BuildContext context) {
@@ -327,7 +331,13 @@ class YaziKutusu extends StatelessWidget {
       onSubmitted: bitince,
       onChanged: degisince,
       maxLength: enFazla,
-      textCapitalization: TextCapitalization.sentences,
+      textCapitalization: duzYazi
+          ? TextCapitalization.none
+          : TextCapitalization.sentences,
+      autocorrect: !duzYazi,
+      enableSuggestions: !duzYazi,
+      smartDashesType: SmartDashesType.disabled,
+      smartQuotesType: SmartQuotesType.disabled,
       textInputAction: TextInputAction.done,
       style: TextStyle(fontSize: 17, color: r.yazi),
       decoration: InputDecoration(

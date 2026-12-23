@@ -180,3 +180,27 @@ class Sayfa {
 
   String get gorunenAd => baslik.trim().isEmpty ? tur.adsiz : baslik.trim();
 }
+
+/// Sayfanın eski bir hali; yazısı ayrıca okunur.
+class Surum {
+  const Surum({
+    required this.id,
+    required this.baslik,
+    required this.ozet,
+    required this.zaman,
+  });
+
+  factory Surum.oku(Map<String, Object?> m) => Surum(
+    id: m['id']! as String,
+    baslik: m['baslik']! as String,
+    ozet: m['ozet']! as String,
+    zaman: _an(m['zaman']),
+  );
+
+  final String id;
+  final String baslik;
+  final String ozet;
+  final DateTime zaman;
+}
+
+DateTime _an(Object? ms) => zaman(ms);

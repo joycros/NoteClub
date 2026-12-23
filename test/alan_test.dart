@@ -154,7 +154,7 @@ void main() {
       await t.enterText(find.byType(TextField), 'Üniversite');
       await t.tap(
         find.byWidgetPredicate(
-          (w) => w is Semantics && w.properties.label == 'Simge: sapka',
+          (w) => w is Semantics && w.properties.label == 'Simge: Mezuniyet',
         ),
       );
       await t.pump();

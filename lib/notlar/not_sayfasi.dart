@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../ortak/hata.dart';
 import '../ortak/parcalar.dart';
@@ -12,9 +15,20 @@ import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
 import '../veri/depo.dart';
 import '../veri/modeller.dart';
+import '../kitaplik/kitaplik_islemleri.dart';
+import '../ortak/resim_goster.dart';
+import '../ortak/secilen_simgeler.dart';
+import 'not_baglantisi.dart';
 import 'not_gorunumu.dart';
 import 'not_icerigi.dart';
+import 'not_islemleri.dart';
+import 'not_menusu.dart';
+import 'not_panelleri.dart';
+import 'not_paylas.dart';
 import 'not_seridi.dart';
+import 'parcalar/formul_parcasi.dart';
+import 'parcalar/resim_parcasi.dart';
+import 'surum_gecmisi.dart';
 
 /// Not yazma sayfası. Değişiklikler kendiliğinden kaydedilir.
 class NotSayfasi extends StatefulWidget {
@@ -33,7 +47,7 @@ class NotSayfasi extends StatefulWidget {
 
 class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   late final Depo _depo = context.depoOku;
-  late final Sayfa? _sayfa = _depo.sayfa(widget.id);
+  Sayfa? get _sayfa => _depo.sayfa(widget.id);
   late final _baslik = TextEditingController(text: _sayfa?.baslik ?? '');
   final _baslikOdagi = FocusNode();
   final _yaziOdagi = FocusNode(debugLabel: 'not');
@@ -48,6 +62,10 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   double _oncekiKlavye = 0;
   final _kaydi = ValueNotifier<bool>(false);
 
+  /// Klavyenin yerinde açık olan panel.
+  NotPaneli? _panel;
+  double _klavyeBoyu = 0;
+
   @override
   void initState() {
     super.initState();
@@ -58,6 +76,8 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   Future<void> _ac() async {
     final belge = belgeOku(await _depo.icerikOku(widget.id));
     if (!mounted) return;
+    final eski = _editor, eskiKaydirma = _kaydirma;
+    await _dinleyici?.cancel();
     final e = EditorState(document: belge);
     _dinleyici = e.transactionStream.listen((d) {
       if (d.$1 == TransactionTime.after) _kaydetSonra();
@@ -66,11 +86,28 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     k.offsetNotifier.addListener(
       () => _kaydi.value = k.offsetNotifier.value > 74,
     );
+    if (!mounted) return e.dispose();
     setState(() {
       _editor = e;
       _kaydirma = k;
+      _panel = null;
     });
-    if (widget.yeni) _baslikOdagi.requestFocus();
+    if (eski != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        eskiKaydirma?.dispose();
+        eski.dispose();
+      });
+    } else if (widget.yeni) {
+      _baslikOdagi.requestFocus();
+    }
+  }
+
+  /// Sürüm geçmişinden dönünce sayfayı baştan okur.
+  Future<void> _yenidenOku() async {
+    _kayitSaati?.cancel();
+    _degisti = false;
+    _baslik.text = _sayfa?.baslik ?? '';
+    await _ac();
   }
 
   void _kaydetSonra() {
@@ -148,12 +185,37 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final h = View.of(context).viewInsets.bottom;
-      if (h == 0 && _oncekiKlavye > 0) _klavyeyiKapat();
+      if (h == 0 && _oncekiKlavye > 0 && _panel == null) _klavyeyiKapat();
+      // Yazıya dokununca klavye gelir, panel yerini ona bırakır.
+      if (h > _oncekiKlavye && _panel != null && _panelAcildi) {
+        setState(() => _panel = null);
+      }
+      if (h == 0) _panelAcildi = _panel != null;
+      if (h > _klavyeBoyu) _klavyeBoyu = h;
       _oncekiKlavye = h;
     });
   }
 
+  /// Panel açıldıktan sonra klavye tamamen kapandı mı.
+  bool _panelAcildi = false;
+
+  void _panelAc(NotPaneli? p) {
+    final e = _editor;
+    final s = e?.selection;
+    if (e == null || s == null) return;
+    setState(() => _panel = p);
+    if (p != null) {
+      _panelAcildi = View.of(context).viewInsets.bottom == 0;
+      e.selectionExtraInfo = klavyeAcma;
+      e.service.keyboardService?.closeKeyboard();
+    } else {
+      e.selectionExtraInfo = null;
+      e.service.keyboardService?.enableKeyBoard(s);
+    }
+  }
+
   void _klavyeyiKapat() {
+    if (_panel != null) setState(() => _panel = null);
     _editor?.selection = null;
     FocusScope.of(context).unfocus();
   }
@@ -198,6 +260,112 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     );
   }
 
+  late final _eylemler = NotEylemleri(
+    resim: _resimEkle,
+    cizim: () => _yakinda('Çizim'),
+    ses: () => _yakinda('Ses'),
+    tara: () => _yakinda('Belge tarama'),
+    baglanti: () =>
+        _pencereyle((e, s) => baglantiEkle(context, e, s, buSayfa: widget.id)),
+    formul: () => _pencereyle((e, s) async {
+      final y = await formulSor(context);
+      if (y != null && y.isNotEmpty) {
+        await e.parcaEkle(formulDugumu(y), yer: s);
+      }
+    }),
+  );
+
+  void _yakinda(String ne) =>
+      bildir(context, '$ne sonraki sürümlerde buradan eklenecek');
+
+  /// İmleci saklar, klavyeyi kapatıp pencere açan işi yapar; vazgeçilirse
+  /// imleç eski yerine döner.
+  Future<void> _pencereyle(
+    Future<void> Function(EditorState e, Selection s) is_,
+  ) async {
+    final e = _editor;
+    final s = e?.selection;
+    if (e == null || s == null) return;
+    _klavyeyiKapat();
+    await is_(e, s);
+    if (!mounted || e.isDisposed || e.selection != null) return;
+    if (e.getNodeAtPath(s.start.path) != null &&
+        e.getNodeAtPath(s.end.path) != null) {
+      e.updateSelectionWithReason(s, reason: SelectionUpdateReason.uiEvent);
+    }
+  }
+
+  Future<void> _resimEkle() => _pencereyle((e, s) async {
+    try {
+      final l = await ImagePicker().pickMultiImage(
+        maxWidth: 2400,
+        maxHeight: 2400,
+        imageQuality: 90,
+        requestFullMetadata: false,
+      );
+      final dugumler = <Node>[];
+      for (final x in l) {
+        final f = File(x.path);
+        final b = await resimBoyutu(f);
+        final ad = await _depo.dosyalar.ekle(f);
+        dugumler.add(
+          resimDugumu(ad, en: b.width.round(), boy: b.height.round()),
+        );
+      }
+      if (mounted) await e.parcalariEkle(dugumler, yer: s);
+    } on Object catch (hata, iz) {
+      debugPrint('Resim eklenemedi: $hata\n$iz');
+      if (mounted) {
+        bildir(
+          context,
+          kayitHatasi(hata) ? kayitHatasiYazisi : 'Resim eklenemedi',
+        );
+      }
+    }
+  });
+
+  Future<void> _menu() async {
+    final s = _sayfa;
+    if (s == null) return;
+    _klavyeyiKapat();
+    final is_ = await sayfaMenusu(
+      context,
+      s,
+      ust: MediaQuery.paddingOf(context).top + 64,
+    );
+    if (is_ == null || !mounted) return;
+    await _kaydet();
+    if (!mounted) return;
+    final secim = Secim(sayfalar: {widget.id});
+    switch (is_) {
+      case SayfaIsi.simge:
+        await sayfaSimgesiSec(context, widget.id);
+      case SayfaIsi.sabitle:
+        await _depo.sayfaSabitle(widget.id, !s.sabit);
+        if (mounted) {
+          bildir(context, s.sabit ? 'Sabitleme kaldırıldı' : 'Sabitlendi');
+        }
+      case SayfaIsi.tasi:
+        await secimiTasi(context, secim);
+      case SayfaIsi.paylas:
+        await notuPaylas(context, _sayfa ?? s);
+      case SayfaIsi.kopyala:
+        await secimiKopyala(context, secim);
+      case SayfaIsi.gecmis:
+        final dondu = await Navigator.of(
+          context,
+        ).push(SurumGecmisi.yol(widget.id));
+        if (dondu == true && mounted) await _yenidenOku();
+      case SayfaIsi.sil:
+        await _sil();
+    }
+  }
+
+  double _panelBoyu(BuildContext context) {
+    final m = MediaQuery.sizeOf(context).height;
+    return (_klavyeBoyu < 200 ? 392.0 : _klavyeBoyu).clamp(240.0, m * .5);
+  }
+
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
@@ -206,9 +374,10 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: sistemCubugu(r),
       child: PopScope(
-        canPop: !_yazilamadi,
+        canPop: !_yazilamadi && _panel == null,
         onPopInvokedWithResult: (cikti, _) {
-          if (!cikti) _cikmakIstedi();
+          if (cikti) return;
+          _panel != null ? _klavyeyiKapat() : _cikmakIstedi();
         },
         child: Scaffold(
           resizeToAvoidBottomInset: false,
@@ -233,9 +402,33 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
                       valueListenable: e.selectionNotifier,
                       builder: (_, secim, _) => secim == null
                           ? const SizedBox.shrink()
-                          : NotSeridi(editor: e, klavyeyiKapat: _klavyeyiKapat),
+                          : NotSeridi(
+                              editor: e,
+                              eylemler: _eylemler,
+                              panel: _panel,
+                              panelAc: _panelAc,
+                              klavyeyiKapat: _klavyeyiKapat,
+                            ),
                     ),
-                    SizedBox(height: altBosluk),
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 180),
+                      curve: Curves.easeOutCubic,
+                      alignment: Alignment.topCenter,
+                      child: _panel == null
+                          ? SizedBox(height: altBosluk, width: double.infinity)
+                          : Container(
+                              height: math.max(altBosluk, _panelBoyu(context)),
+                              width: double.infinity,
+                              color: r.panel,
+                              child: _panel == NotPaneli.ekle
+                                  ? EklePaneli(
+                                      editor: e,
+                                      eylemler: _eylemler,
+                                      klavyeyeDon: () => _panelAc(null),
+                                    )
+                                  : YaziPaneli(editor: e),
+                            ),
+                    ),
                   ],
                 ),
         ),
@@ -258,6 +451,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
         editorStyle: notStili(r),
         blockComponentBuilders: notParcalari(r, ipucu: 'Yazmaya başla'),
         characterShortcutEvents: [
+          notYeniSatir,
           for (final k in standardCharacterShortcutEvents)
             if (k != slashCommand) k,
         ],
@@ -267,6 +461,24 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (secilenSimgeler[_sayfa?.simge] case final i?)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Dokun(
+                    etiket: 'Simgeyi değiştir',
+                    onTap: () => sayfaSimgesiSec(context, widget.id),
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Simge(
+                        i,
+                        boyut: 38,
+                        renk: _sayfa?.renk == null
+                            ? r.yazi
+                            : r.ton(VurguRenk.bul(_sayfa!.renk)),
+                      ),
+                    ),
+                  ),
+                ),
               _baslikAlani(r),
               const SizedBox(height: 3),
               Text(
@@ -349,7 +561,12 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
             YuvarlakDugme(
               simge: S.geri,
               etiket: 'Geri',
-              onTap: () => Navigator.of(context).maybePop(),
+              onTap: () {
+                if (_panel != null) _klavyeyiKapat();
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) Navigator.of(context).maybePop();
+                });
+              },
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -377,7 +594,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
             const SizedBox(width: 8),
             _GeriYinele(editor: e),
             const SizedBox(width: 8),
-            YuvarlakDugme(simge: S.cop, etiket: 'Notu sil', onTap: _sil),
+            YuvarlakDugme(simge: S.ucNokta, etiket: 'Menü', onTap: _menu),
           ],
         ),
       ),

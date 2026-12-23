@@ -55,7 +55,7 @@ def alanlar():
     cek("08_alanlar")
     dokun("Yeni çalışma alanı")
     yaz("Okul")
-    dokun("Simge: sapka")
+    dokun("Simge: Mezuniyet")
     dokun("Renk: mavi")
     cek("09_yeni_alan")
     if klavye_acik():

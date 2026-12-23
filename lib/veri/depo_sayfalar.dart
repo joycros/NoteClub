@@ -1,6 +1,9 @@
 part of 'depo.dart';
 
 extension DepoSayfalar on Depo {
+  /// Kendisi ya da klasörü çöpte mi?
+  bool coptemi(Sayfa s) => _copte(s);
+
   bool _copte(Sayfa s) => s.silinme != null || _klasorCopte(s.klasorId);
 
   Sayfa? sayfa(String id) => _sayfalar[id];
@@ -74,13 +77,36 @@ extension DepoSayfalar on Depo {
     String? icerik,
     String? ozet,
     Map<String, Object?>? ek,
-  }) => _sayfaYaz(id, {
-    'baslik': ?baslik,
-    'icerik': ?icerik,
-    'ozet': ?ozet,
-    if (ek != null) 'ek': jsonEncode(ek),
-    'degisme': Depo._simdi(),
-  });
+  }) async {
+    await _db.transaction((t) async {
+      if (baslik != null || icerik != null) await _surumAl(t, id);
+      await t.update(
+        'sayfalar',
+        {
+          'baslik': ?baslik,
+          'icerik': ?icerik,
+          'ozet': ?ozet,
+          if (ek != null) 'ek': jsonEncode(ek),
+          'degisme': Depo._simdi(),
+        },
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+    });
+    await _sayfaYenile(id);
+  }
+
+  Future<void> _sayfaYenile(String id) async {
+    final l = await _db.query(
+      'sayfalar',
+      columns: Sayfa.sutunlar,
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    if (l.isEmpty) return;
+    _sayfalar[id] = Sayfa.oku(l.first);
+    _bildir();
+  }
 
   /// "Kaldığın yer" sırası için açılma zamanı; değişme zamanını etkilemez.
   Future<void> sayfaAcildi(String id) =>

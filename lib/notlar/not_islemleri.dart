@@ -2,6 +2,12 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 
 import '../ortak/renkler.dart';
 import 'not_gorunumu.dart';
+import 'parcalar/ac_kapa_parcasi.dart';
+import 'parcalar/tablo_parcasi.dart';
+
+/// Panel açıkken biçim değişince klavye kendiliğinden açılmasın diye
+/// editörün [EditorState.selectionExtraInfo] alanına yazılır.
+const klavyeAcma = {selectionExtraInfoDoNotAttachTextService: true};
 
 /// Yazı şeridindeki düğmelerin yaptığı işler.
 extension NotIslemleri on EditorState {
@@ -30,7 +36,15 @@ extension NotIslemleri on EditorState {
                 if (!ayni) ...ek,
               },
             ),
+      selectionExtraInfo: selectionExtraInfo,
     );
+  }
+
+  Future<void> duzYaziYap() async {
+    final p = secilenParca;
+    if (p == null || p.type == ParagraphBlockKeys.type) return;
+    // Aynı türü yeniden istemek düz yazıya döndürür.
+    await turDegistir(p.type);
   }
 
   Future<void> yapilacakYap() => turDegistir(
@@ -78,4 +92,81 @@ extension NotIslemleri on EditorState {
     }
     await formatDelta(s, {anahtar: kod});
   }
+
+  /// Yazı olmayan bir parçayı ya da tabloyu [yer]e (boşsa imlece) ekler.
+  /// Boş satırdaysa onun yerine, doluysa altına gelir; altında yazılacak bir
+  /// satır hep bulunur.
+  Future<void> parcaEkle(Node n, {Selection? yer}) =>
+      parcalariEkle([n], yer: yer);
+
+  Future<void> parcalariEkle(List<Node> l, {Selection? yer}) async {
+    if (l.isEmpty) return;
+    final s = yer ?? selection;
+    var simdiki = s == null ? null : getNodeAtPath(s.end.path);
+    // Tablo hücresinin içine parça konmaz, tablonun altına gelir.
+    final tablo = hucresi(simdiki)?.parent;
+    if (tablo != null) simdiki = tablo;
+    final sonda = document.root.children.length;
+    final t = transaction;
+    final bos =
+        simdiki != null &&
+        simdiki.type == ParagraphBlockKeys.type &&
+        (simdiki.delta?.isEmpty ?? false) &&
+        simdiki.children.isEmpty;
+    final yol = simdiki == null
+        ? [sonda]
+        : bos
+        ? simdiki.path
+        : simdiki.path.next;
+    final sonrasi = simdiki?.next;
+    final yaziVar = sonrasi?.delta != null;
+    t.insertNodes(yol, [...l, if (!yaziVar) paragraphNode()]);
+    if (bos) t.deleteNode(simdiki);
+    final tabloMu = l.length == 1 && l.first.type == TableBlockKeys.type;
+    final son = [...yol]..last += l.length;
+    t.afterSelection = Selection.collapsed(
+      Position(path: tabloMu ? [...yol, 0, 0] : son),
+    );
+    await apply(t);
+  }
 }
+
+/// Enter: tablo hücresinde sonraki hücreye geçer, aç kapa başlığında içine
+/// satır açar, aç kapanın son boş satırında dışarı çıkar.
+final notYeniSatir = CharacterShortcutEvent(
+  key: 'noteclub yeni satır',
+  character: '\n',
+  handler: (e) async {
+    if (!(e.selection?.isCollapsed ?? false)) return false;
+    if (e.secilenHucre != null) {
+      e.sonrakiHucre();
+      return true;
+    }
+    final n = e.secilenParca;
+    if (n == null) return false;
+    final bos = n.delta?.isEmpty ?? false;
+    if (n.type == AcKapa.tur) {
+      if (bos && n.children.isEmpty) {
+        await e.duzYaziYap();
+        return true;
+      }
+      return acKapadaYeniSatir(e);
+    }
+    final ust = n.parent;
+    if (n.type == ParagraphBlockKeys.type &&
+        bos &&
+        n.children.isEmpty &&
+        ust?.type == AcKapa.tur &&
+        n.next == null) {
+      final yol = ust!.path.next;
+      await e.apply(
+        e.transaction
+          ..deleteNode(n)
+          ..insertNode(yol, paragraphNode())
+          ..afterSelection = Selection.collapsed(Position(path: yol)),
+      );
+      return true;
+    }
+    return false;
+  },
+);

@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:appflowy_editor/appflowy_editor.dart';
 
+import 'parcalar/formul_parcasi.dart';
+
 /// Kayıtlı yazıyı belgeye çevirir. Kayıt bozuksa yazı kaybolmasın diye
 /// ham metin tek paragraf olarak gösterilir.
 Document belgeOku(String icerik) {
@@ -23,7 +25,10 @@ String belgeYaz(Document d) => jsonEncode(d.toJson());
 String belgeOzeti(Document d) {
   final b = StringBuffer();
   void gez(Node n) {
-    final yazi = n.delta?.toPlainText().trim() ?? '';
+    final yazi =
+        (n.delta?.toPlainText() ??
+                (n.type == FormulParcasi.tur ? formulYazisi(n) : ''))
+            .trim();
     if (yazi.isNotEmpty) {
       if (b.isNotEmpty) b.write('\n');
       b.write(yazi);

@@ -117,7 +117,9 @@ void main() {
     expect(depo.sayfalar.single.baslik, 'Çok İyi Not');
     expect(depo.sayfalar.single.ozet, 'ilk satır');
 
-    await t.tap(dugme('Notu sil'));
+    await t.tap(dugme('Menü'));
+    await t.pumpAndSettle();
+    await t.tap(dugme('Sil'));
     await t.bekle();
     expect(depo.sayfalar, isEmpty);
     await t.tap(find.text('Geri al'));

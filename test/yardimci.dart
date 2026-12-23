@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -98,6 +99,21 @@ extension Kolaylik on WidgetTester {
   /// Gerçek zamanda çalışan kayıt işlerinin bitmesini bekler.
   Future<void> bekle([int ms = 60]) async {
     await runAsync(() => Future<void>.delayed(Duration(milliseconds: ms)));
+    await pumpAndSettle();
+  }
+
+  EditorState get editor =>
+      widget<AppFlowyEditor>(find.byType(AppFlowyEditor)).editorState;
+
+  /// İmleci koyar ve klavyeyi açılmış gibi gösterir.
+  Future<void> imlec(Path yol, [int yer = 0, int? son]) async {
+    klavye(280);
+    editor.updateSelectionWithReason(
+      son == null
+          ? Selection.collapsed(Position(path: yol, offset: yer))
+          : Selection.single(path: yol, startOffset: yer, endOffset: son),
+      reason: SelectionUpdateReason.uiEvent,
+    );
     await pumpAndSettle();
   }
 

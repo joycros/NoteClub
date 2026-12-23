@@ -7,9 +7,10 @@ import '../ortak/surum.dart';
 import 'ayar_parcalari.dart';
 
 const _yaziTipleri = {
-  'Baloo 2': 'baloo2',
-  'Inter': 'inter',
-  'Caveat': 'caveat',
+  'Baloo 2': 'OFL-baloo2',
+  'Inter': 'OFL-inter',
+  'Caveat': 'OFL-caveat',
+  'KaTeX yazı tipleri': 'katex',
 };
 
 /// Yazı tiplerinin lisansları pakette gelmediği için elle eklenir.
@@ -18,7 +19,7 @@ void yaziTipiLisanslariniEkle() {
     for (final MapEntry(key: ad, value: dosya) in _yaziTipleri.entries) {
       yield LicenseEntryWithLineBreaks([
         ad,
-      ], await rootBundle.loadString('assets/lisanslar/OFL-$dosya.txt'));
+      ], await rootBundle.loadString('assets/lisanslar/$dosya.txt'));
     }
   });
 }
