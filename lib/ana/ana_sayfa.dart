@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../alanlar/alan_menusu.dart';
 import '../alanlar/alan_rozeti.dart';
+import '../kitaplik/arama_sayfasi.dart';
 import '../kitaplik/kitaplik_parcalari.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../ortak/parcalar.dart';
@@ -115,7 +116,7 @@ class _UstSira extends StatelessWidget {
             etiket: 'Ara',
             boyut: 50,
             simgeBoyut: 25,
-            onTap: () => yakinda(context, 'Arama'),
+            onTap: () => Navigator.of(context).push(AramaSayfasi.yol()),
           ),
         ],
       ),
@@ -209,10 +210,7 @@ class _KitaplikBolumu extends StatelessWidget {
         BolumBasligi(
           'Kitaplık',
           sag: 'Hepsi',
-          onSag: () {
-            kabuk.acikKlasor.value = null;
-            kabuk.sekmeSec(Sekme.kitaplik);
-          },
+          onSag: () => kabuk.klasorAc(null),
         ),
         if (l.isEmpty)
           const BolumBos('Klasörlerin burada görünür')
@@ -221,13 +219,7 @@ class _KitaplikBolumu extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: KlasorIzgarasi(
               klasorler: l,
-              kart: (k) => KlasorKarti(
-                k,
-                onTap: () {
-                  kabuk.acikKlasor.value = k.id;
-                  kabuk.sekmeSec(Sekme.kitaplik);
-                },
-              ),
+              kart: (k) => KlasorKarti(k, onTap: () => kabuk.klasorAc(k.id)),
             ),
           ),
         const SizedBox(height: 24),

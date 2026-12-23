@@ -5,117 +5,287 @@ import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
 import '../veri/depo.dart';
+import '../veri/modeller.dart';
+import 'arama_sayfasi.dart';
+import 'kitaplik_ayari.dart';
+import 'kitaplik_menusu.dart';
 import 'kitaplik_parcalari.dart';
 import 'klasor_penceresi.dart';
 import 'klasor_simgesi.dart';
 import 'sayfa_ac.dart';
+import 'sayfa_kutusu.dart';
 
-/// Kitaplık sekmesi: klasör kartları ve altında kutusuz sayfa satırları.
+/// Kitaplık sekmesi. Klasörler iç içedir; açık klasörü [KabukState] tutar.
 class KitaplikSayfasi extends StatelessWidget {
   const KitaplikSayfasi({super.key});
 
   @override
   Widget build(BuildContext context) {
     final kabuk = Kabuk.of(context);
-    return ValueListenableBuilder(
-      valueListenable: kabuk.acikKlasor,
-      builder: (context, id, _) {
-        final depo = context.depo;
-        final k = depo.klasorBul(id);
-        // Alan değişince başka alanın klasöründe kalınmaz.
-        final klasor = k != null && k.alanId == depo.alan.id ? k : null;
-        return _Icerik(
-          klasorId: klasor?.id,
-          onKlasor: (v) => kabuk.acikKlasor.value = v,
-        );
-      },
+    return ListenableBuilder(
+      listenable: Listenable.merge([kabuk.acikKlasor, kabuk.secim]),
+      builder: (context, _) => _Icerik(
+        // Klasör değişince kaydırma başa döner, süzgeç sıfırlanır.
+        key: ValueKey((context.depo.alan.id, kabuk.gecerliKlasor)),
+        klasorId: kabuk.gecerliKlasor,
+      ),
     );
   }
 }
 
-class _Icerik extends StatelessWidget {
-  const _Icerik({required this.klasorId, required this.onKlasor});
+class _Icerik extends StatefulWidget {
+  const _Icerik({super.key, required this.klasorId});
   final String? klasorId;
-  final ValueChanged<String?> onKlasor;
+
+  @override
+  State<_Icerik> createState() => _IcerikState();
+}
+
+class _IcerikState extends State<_Icerik> {
+  SayfaTuru? _suzgec;
+
+  static const _suzgecler = {
+    null: 'Tümü',
+    SayfaTuru.not: 'Notlar',
+    SayfaTuru.cizim: 'Çizimler',
+    SayfaTuru.ses: 'Sesler',
+    SayfaTuru.resim: 'Resimler',
+    SayfaTuru.pdf: 'PDF’ler',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final depo = context.depo;
+    final kabuk = Kabuk.of(context);
+    final secim = kabuk.secim;
+    final id = widget.klasorId;
+    final klasor = depo.klasorBul(id);
+    final klasorler = _suzgec == null
+        ? depo.siraliKlasor(depo.klasorler(ustId: id))
+        : const <Klasor>[];
+    final sayfalar = depo.sirali(
+      _suzgec == null
+          ? depo.klasorSayfalari(id)
+          : depo.turunSayfalari(_suzgec!, id),
+    );
+    final kutular = depo.gorunum == Gorunum.kutular;
+
+    void sayfayaDokun(Sayfa s) =>
+        secim.acik ? secim.sayfaDegis(s.id) : sayfaAc(context, s.id);
+
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top + 10),
+          sliver: SliverList.list(
+            children: [
+              _UstSira(
+                klasorId: id,
+                onMenu: () => kitaplikMenusuAc(
+                  context,
+                  ust: MediaQuery.paddingOf(context).top + 68,
+                  klasorEkle: () => klasorPenceresi(context, ustId: id),
+                  sec: secim.baslat,
+                ),
+              ),
+              const SizedBox(height: 12),
+              _Baslik(klasor),
+              const SizedBox(height: 14),
+              SizedBox(
+                height: 44,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  children: [
+                    for (final MapEntry(:key, :value) in _suzgecler.entries)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: Cip(
+                          value,
+                          secili: _suzgec == key,
+                          onTap: () => setState(() => _suzgec = key),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 18),
+              if (klasorler.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: KlasorIzgarasi(
+                    klasorler: klasorler,
+                    kart: (k) => KlasorKarti(
+                      k,
+                      secimde: secim.acik,
+                      secili: secim.klasorSecili(k.id),
+                      onTap: () => secim.acik
+                          ? secim.klasorDegis(k.id)
+                          : kabuk.acikKlasor.value = k.id,
+                      onBasili: () => secim.klasorDegis(k.id),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        if (kutular)
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            sliver: SliverGrid.builder(
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 210,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                mainAxisExtent:
+                    150 + MediaQuery.textScalerOf(context).scale(52),
+              ),
+              itemCount: sayfalar.length,
+              itemBuilder: (_, i) => SayfaKutusu(
+                sayfalar[i],
+                secimde: secim.acik,
+                secili: secim.sayfaSecili(sayfalar[i].id),
+                onTap: () => sayfayaDokun(sayfalar[i]),
+                onBasili: () => secim.sayfaDegis(sayfalar[i].id),
+              ),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            sliver: SliverList.builder(
+              itemCount: sayfalar.length,
+              itemBuilder: (_, i) => SayfaSatiri(
+                sayfalar[i],
+                secimde: secim.acik,
+                secili: secim.sayfaSecili(sayfalar[i].id),
+                onTap: () => sayfayaDokun(sayfalar[i]),
+                onBasili: () => secim.sayfaDegis(sayfalar[i].id),
+              ),
+            ),
+          ),
+        if (klasorler.isEmpty && sayfalar.isEmpty)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 100, 24, 0),
+              child: BosYazi(
+                simge: _suzgec == null ? S.kitaplik : turSimgesi(_suzgec!),
+                baslik: _suzgec != null
+                    ? '${_suzgecler[_suzgec]} burada yok'
+                    : klasor == null
+                    ? 'Kitaplığın boş'
+                    : 'Bu klasör boş',
+                alt: 'Eklemek için + düğmesine dokun',
+              ),
+            ),
+          ),
+        SliverToBoxAdapter(child: SizedBox(height: altMenuBoslugu(context))),
+      ],
+    );
+  }
+}
+
+/// Dokunulabilir klasör yolu, arama ve ⋯ düğmeleri.
+class _UstSira extends StatelessWidget {
+  const _UstSira({required this.klasorId, required this.onMenu});
+  final String? klasorId;
+  final VoidCallback onMenu;
 
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
     final depo = context.depo;
-    final klasor = depo.klasorBul(klasorId);
-    final klasorler = depo.klasorler(ustId: klasorId);
-    final sayfalar = depo.klasorSayfalari(klasorId);
-    return ListView(
-      padding: EdgeInsets.fromLTRB(
-        16,
-        MediaQuery.paddingOf(context).top + 10,
-        16,
-        altMenuBoslugu(context),
+    final kabuk = Kabuk.of(context);
+    final yol = depo.klasorYolu(klasorId);
+    Widget parca(String ad, String? id, bool son) => Dokun(
+      etiket: son ? ad : '$ad klasörüne git',
+      onTap: son ? null : () => kabuk.acikKlasor.value = id,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 13),
+        child: Text(
+          ad,
+          style: TextStyle(
+            fontSize: 15.5,
+            fontWeight: son && id != null ? FontWeight.w500 : FontWeight.w400,
+            color: son ? r.yazi : r.yazi.withValues(alpha: .72),
+          ),
+        ),
       ),
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(left: 8),
-                child: Text(
-                  depo.yolYazisi(depo.alan.id, klasorId),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 15.5, color: r.yazi),
-                ),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 0, 16, 0),
+      child: Row(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              reverse: yol.isNotEmpty,
+              child: Row(
+                children: [
+                  parca(depo.alan.ad, null, yol.isEmpty),
+                  for (final (i, k) in yol.indexed) ...[
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Simge(S.ileriOk, boyut: 14, renk: r.ikincil),
+                    ),
+                    parca(k.ad, k.id, i == yol.length - 1),
+                  ],
+                ],
               ),
             ),
-            YuvarlakDugme(
-              simge: S.klasorEkle,
-              etiket: 'Klasör ekle',
-              boyut: 48,
-              onTap: () => klasorPenceresi(context, ustId: klasorId),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            if (klasor != null) ...[
-              Dokun(
-                etiket: 'Üst klasöre dön',
-                onTap: () => onKlasor(klasor.ustId),
-                child: const SizedBox(
-                  width: 38,
-                  height: 44,
-                  child: Center(child: Simge(S.geri)),
-                ),
-              ),
-              const SizedBox(width: 12),
-              KlasorSimgesi(klasor.renk, genislik: 38),
-              const SizedBox(width: 14),
-            ] else
-              const SizedBox(width: 5),
-            Expanded(child: BuyukBaslik(klasor?.ad ?? 'Kitaplık')),
-          ],
-        ),
-        const SizedBox(height: 14),
-        if (klasorler.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 14),
-            child: KlasorIzgarasi(
-              klasorler: klasorler,
-              kart: (k) => KlasorKarti(k, onTap: () => onKlasor(k.id)),
+          ),
+          const SizedBox(width: 10),
+          YuvarlakDugme(
+            simge: S.ara,
+            etiket: 'Ara',
+            boyut: 48,
+            onTap: () => Navigator.of(context).push(AramaSayfasi.yol()),
+          ),
+          const SizedBox(width: 8),
+          YuvarlakDugme(
+            simge: S.ucNokta,
+            etiket: 'Kitaplık menüsü',
+            boyut: 48,
+            onTap: onMenu,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Baslik extends StatelessWidget {
+  const _Baslik(this.klasor);
+  final Klasor? klasor;
+
+  @override
+  Widget build(BuildContext context) {
+    final k = klasor;
+    if (k == null) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(horizontal: 21),
+        child: BuyukBaslik('Kitaplık'),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+      child: Row(
+        children: [
+          Dokun(
+            etiket: 'Üst klasöre dön',
+            onTap: () => Kabuk.of(context).acikKlasor.value = k.ustId,
+            child: const SizedBox(
+              width: 34,
+              height: 44,
+              child: Center(child: Simge(S.geri)),
             ),
           ),
-        for (final s in sayfalar)
-          SayfaSatiri(s, onTap: () => sayfaAc(context, s.id)),
-        if (klasorler.isEmpty && sayfalar.isEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 130),
-            child: BosYazi(
-              simge: S.kitaplik,
-              baslik: klasor == null ? 'Kitaplığın boş' : 'Bu klasör boş',
-              alt: 'Eklemek için + düğmesine dokun',
-            ),
-          ),
-      ],
+          const SizedBox(width: 17),
+          KlasorSimgesi(k.renk, genislik: 38),
+          const SizedBox(width: 14),
+          Expanded(child: BuyukBaslik(k.ad)),
+        ],
+      ),
     );
   }
 }

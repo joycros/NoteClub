@@ -8,21 +8,31 @@ import '../veri/depo.dart';
 import '../veri/modeller.dart';
 import 'klasor_simgesi.dart';
 
-/// Yeni klasör ekler; vazgeçilirse boş döner.
-Future<Klasor?> klasorPenceresi(BuildContext context, {String? ustId}) =>
-    altPencere<Klasor>(context, icerik: (_) => _KlasorPenceresi(ustId: ustId));
+/// Yeni klasör ekler ya da [klasor] verilirse onu düzenler.
+/// Vazgeçilirse boş döner.
+Future<Klasor?> klasorPenceresi(
+  BuildContext context, {
+  String? ustId,
+  Klasor? klasor,
+}) => altPencere<Klasor>(
+  context,
+  icerik: (_) =>
+      _KlasorPenceresi(ustId: klasor?.ustId ?? ustId, klasor: klasor),
+);
 
 class _KlasorPenceresi extends StatefulWidget {
-  const _KlasorPenceresi({this.ustId});
+  const _KlasorPenceresi({this.ustId, this.klasor});
   final String? ustId;
+  final Klasor? klasor;
 
   @override
   State<_KlasorPenceresi> createState() => _KlasorPenceresiState();
 }
 
 class _KlasorPenceresiState extends State<_KlasorPenceresi> {
-  final _ad = TextEditingController();
+  late final _ad = TextEditingController(text: widget.klasor?.ad ?? '');
   late VurguRenk _renk =
+      widget.klasor?.renk ??
       VurguRenk.values[context.depoOku.klasorler(ustId: widget.ustId).length %
           VurguRenk.values.length];
 
@@ -35,11 +45,14 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
   Future<void> _ekle() async {
     if (_ad.text.trim().isEmpty) return;
     final gezgin = Navigator.of(context);
-    final k = await context.depoOku.klasorEkle(
-      _ad.text,
-      renk: _renk,
-      ustId: widget.ustId,
-    );
+    final depo = context.depoOku;
+    final eski = widget.klasor;
+    if (eski != null) {
+      await depo.klasorDuzenle(eski.id, ad: _ad.text, renk: _renk);
+      gezgin.pop(depo.klasorBul(eski.id));
+      return;
+    }
+    final k = await depo.klasorEkle(_ad.text, renk: _renk, ustId: widget.ustId);
     gezgin.pop(k);
   }
 
@@ -53,7 +66,7 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           PencereBasligi(
-            'Yeni klasör',
+            widget.klasor == null ? 'Yeni klasör' : 'Klasörü düzenle',
             alt: depo.yolYazisi(depo.alan.id, widget.ustId),
           ),
           const SizedBox(height: 14),
@@ -65,7 +78,7 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
                 child: YaziKutusu(
                   denetleyici: _ad,
                   ipucu: 'Klasör adı',
-                  odak: true,
+                  odak: widget.klasor == null,
                   enFazla: 60,
                   degisince: (_) => setState(() {}),
                   bitince: (_) => _ekle(),
@@ -76,7 +89,10 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
           const SizedBox(height: 14),
           RenkSirasi(secili: _renk, onSec: (v) => setState(() => _renk = v)),
           const SizedBox(height: 16),
-          AnaDugme('Ekle', onTap: _ad.text.trim().isEmpty ? null : _ekle),
+          AnaDugme(
+            widget.klasor == null ? 'Ekle' : 'Kaydet',
+            onTap: _ad.text.trim().isEmpty ? null : _ekle,
+          ),
         ],
       ),
     );

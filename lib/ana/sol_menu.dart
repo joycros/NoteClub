@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../ayarlar/ayarlar_sayfasi.dart';
+import '../kitaplik/cop_sayfasi.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
 import '../veri/depo.dart';
-import 'kabuk.dart';
 import 'ozellestir.dart';
 
 /// Sol üstteki kutucuk düğmesinin menüsü.
@@ -46,7 +46,11 @@ Future<void> solMenuAc(BuildContext context, {required double ust}) {
             MenuSatiri(
               simge: S.cop,
               ad: 'Çöp kutusu',
-              onTap: () => kapatVe(() => yakinda(kok, 'Çöp kutusu')),
+              onTap: () => kapatVe(
+                () => Navigator.of(kok).push(
+                  MaterialPageRoute<void>(builder: (_) => const CopSayfasi()),
+                ),
+              ),
             ),
             MenuSatiri(
               simge: S.cark,

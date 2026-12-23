@@ -100,18 +100,40 @@ String sayfaAltYazisi(Sayfa s) {
 
 /// Kitaplıktaki kutusuz sayfa satırı.
 class SayfaSatiri extends StatelessWidget {
-  const SayfaSatiri(this.sayfa, {super.key, required this.onTap});
+  const SayfaSatiri(
+    this.sayfa, {
+    super.key,
+    required this.onTap,
+    this.onBasili,
+    this.secimde = false,
+    this.secili = false,
+    this.altYazi,
+  });
   final Sayfa sayfa;
   final VoidCallback onTap;
+  final VoidCallback? onBasili;
+
+  /// Seçim açıkken sağda yuvarlak görünür.
+  final bool secimde;
+  final bool secili;
+
+  /// Tarih yerine gösterilecek yazı (aramada bulunan satır gibi).
+  final InlineSpan? altYazi;
 
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
     return Dokun(
       onTap: onTap,
+      onLongPress: onBasili,
+      secili: secimde ? secili : null,
       kucul: .985,
-      child: ConstrainedBox(
+      child: Container(
         constraints: const BoxConstraints(minHeight: 64),
+        decoration: BoxDecoration(
+          color: secili ? r.kart : null,
+          borderRadius: BorderRadius.circular(22),
+        ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 6),
           child: Row(
@@ -134,8 +156,10 @@ class SayfaSatiri extends StatelessWidget {
                         color: r.yazi,
                       ),
                     ),
-                    Text(
-                      sayfaAltYazisi(sayfa),
+                    Text.rich(
+                      altYazi ?? TextSpan(text: sayfaAltYazisi(sayfa)),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 13.5,
                         height: 1.4,
@@ -145,6 +169,11 @@ class SayfaSatiri extends StatelessWidget {
                   ],
                 ),
               ),
+              if (secimde)
+                Padding(
+                  padding: const EdgeInsets.only(left: 10),
+                  child: SecimYuvarlagi(secili),
+                ),
             ],
           ),
         ),
@@ -155,21 +184,37 @@ class SayfaSatiri extends StatelessWidget {
 
 /// Klasör kartı: solda klasör, sağda ad ve sayfa sayısı.
 class KlasorKarti extends StatelessWidget {
-  const KlasorKarti(this.klasor, {super.key, required this.onTap});
+  const KlasorKarti(
+    this.klasor, {
+    super.key,
+    required this.onTap,
+    this.onBasili,
+    this.secimde = false,
+    this.secili = false,
+  });
   final Klasor klasor;
   final VoidCallback onTap;
+  final VoidCallback? onBasili;
+  final bool secimde;
+  final bool secili;
 
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
     return Dokun(
       onTap: onTap,
+      onLongPress: onBasili,
+      secili: secimde ? secili : null,
       child: Container(
         constraints: const BoxConstraints(minHeight: 70),
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
         decoration: BoxDecoration(
           color: r.kart,
           borderRadius: BorderRadius.circular(22),
+          border: Border.all(
+            width: 1.6,
+            color: secili ? r.vurgu : r.vurgu.withValues(alpha: 0),
+          ),
         ),
         child: Row(
           children: [
@@ -202,9 +247,36 @@ class KlasorKarti extends StatelessWidget {
                 ],
               ),
             ),
+            if (secimde) SecimYuvarlagi(secili, boyut: 22),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Seçim yuvarlağı: boşken halka, seçiliyken dolu ve tikli.
+class SecimYuvarlagi extends StatelessWidget {
+  const SecimYuvarlagi(this.secili, {super.key, this.boyut = 26});
+  final bool secili;
+  final double boyut;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 140),
+      width: boyut,
+      height: boyut,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: secili ? r.vurgu : r.vurgu.withValues(alpha: 0),
+        border: Border.all(width: 1.8, color: secili ? r.vurgu : r.silik),
+      ),
+      child: secili
+          ? Simge(S.tik, boyut: boyut * .62, kalinlik: 2.6, renk: r.vurguUstu)
+          : null,
     );
   }
 }

@@ -60,7 +60,7 @@ class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
           AppFlowyEditorLocalizations.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
-        home: const Kabuk(),
+        home: Kabuk(),
       ),
     ),
   );

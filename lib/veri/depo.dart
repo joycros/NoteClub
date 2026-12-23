@@ -3,12 +3,14 @@ import 'dart:convert';
 import 'package:flutter/widgets.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../ortak/bicim.dart';
 import '../ortak/renkler.dart';
 import 'kimlik.dart';
 import 'modeller.dart';
 import 'veritabani.dart';
 
 part 'depo_alanlar.dart';
+part 'depo_islemler.dart';
 part 'depo_klasorler.dart';
 part 'depo_sayfalar.dart';
 
@@ -31,21 +33,33 @@ class Depo extends ChangeNotifier {
 
   Future<void> _yukle() async {
     _alanlar.clear();
-    _klasorler.clear();
-    _sayfalar.clear();
-    _ayarlar.clear();
     for (final m in await _db.query('alanlar')) {
       _alanlar[m['id']! as String] = Alan.oku(m);
     }
-    for (final m in await _db.query('klasorler')) {
-      _klasorler[m['id']! as String] = Klasor.oku(m);
-    }
-    for (final m in await _db.query('sayfalar', columns: Sayfa.sutunlar)) {
-      _sayfalar[m['id']! as String] = Sayfa.oku(m);
-    }
+    _ayarlar.clear();
     for (final m in await _db.query('ayarlar')) {
       _ayarlar[m['anahtar']! as String] = m['deger']! as String;
     }
+    await _klasorleriYukle();
+    await _sayfalariYukle();
+  }
+
+  Future<void> _klasorleriYukle() async {
+    final l = await _db.query('klasorler');
+    _klasorler
+      ..clear()
+      ..addEntries([
+        for (final m in l) MapEntry(m['id']! as String, Klasor.oku(m)),
+      ]);
+  }
+
+  Future<void> _sayfalariYukle() async {
+    final l = await _db.query('sayfalar', columns: Sayfa.sutunlar);
+    _sayfalar
+      ..clear()
+      ..addEntries([
+        for (final m in l) MapEntry(m['id']! as String, Sayfa.oku(m)),
+      ]);
   }
 
   Future<void> kapat() => _db.close();

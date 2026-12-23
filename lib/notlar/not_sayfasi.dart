@@ -159,7 +159,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     Navigator.of(context).pop();
     bildirimGoster(
       mesaj,
-      'Not silindi',
+      'Not çöpe atıldı',
       eylem: 'Geri al',
       onEylem: () => depo.sayfaGeriGetir(id),
     );

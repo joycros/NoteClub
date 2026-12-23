@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 
 import '../gorevler/gorevler_sayfasi.dart';
 import '../kitaplik/kitaplik_sayfasi.dart';
+import '../kitaplik/secim_cubugu.dart';
+import '../kitaplik/secim_denetimi.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -15,7 +17,9 @@ import 'ekle_menusu.dart';
 
 /// Dört ana sekmeyi, alt menüyü ve + penceresini taşıyan ana iskelet.
 class Kabuk extends StatefulWidget {
-  const Kabuk({super.key});
+  Kabuk() : super(key: anahtar);
+
+  static final anahtar = GlobalKey<KabukState>();
 
   static KabukState of(BuildContext context) =>
       context.findAncestorStateOfType<KabukState>()!;
@@ -34,10 +38,46 @@ class KabukState extends State<Kabuk> {
   /// Kitaplıkta açık olan klasör; yeni sayfa için hazır seçenek olur.
   final ValueNotifier<String?> acikKlasor = ValueNotifier(null);
 
+  final secim = SecimDenetimi();
+
   Sekme get sekme => _sekme;
+
+  /// Açık klasör; silinmiş ya da başka alanda kalmışsa boş.
+  String? get gecerliKlasor {
+    final d = context.depoOku;
+    final yol = d.klasorYolu(acikKlasor.value);
+    if (yol.isEmpty ||
+        yol.last.alanId != d.alan.id ||
+        yol.any((k) => k.silinme != null)) {
+      return null;
+    }
+    return yol.last.id;
+  }
+
+  void klasorAc(String? id) {
+    acikKlasor.value = id;
+    sekmeSec(Sekme.kitaplik);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    acikKlasor.addListener(secim.bitir);
+    secim.addListener(() => setState(() {}));
+  }
+
+  void _tumunuSec() {
+    final d = context.depoOku;
+    final k = gecerliKlasor;
+    secim.hepsi(
+      d.klasorSayfalari(k).map((s) => s.id),
+      d.klasorler(ustId: k).map((k) => k.id),
+    );
+  }
 
   void sekmeSec(Sekme s) {
     pencereKapat();
+    secim.bitir();
     if (s == _sekme) return;
     setState(() => _sekme = s);
     _sayfa.animateToPage(
@@ -60,14 +100,15 @@ class KabukState extends State<Kabuk> {
   void dispose() {
     _sayfa.dispose();
     acikKlasor.dispose();
+    secim.dispose();
     super.dispose();
   }
 
   void _geri() {
     if (_pencere != null) return pencereKapat();
-    if (_sekme == Sekme.kitaplik && acikKlasor.value != null) {
-      final k = context.depoOku.klasorBul(acikKlasor.value);
-      acikKlasor.value = k?.ustId;
+    if (secim.acik) return secim.bitir();
+    if (_sekme == Sekme.kitaplik && gecerliKlasor != null) {
+      acikKlasor.value = context.depoOku.klasorBul(gecerliKlasor)?.ustId;
       return;
     }
     if (_sekme != Sekme.ana) return sekmeSec(Sekme.ana);
@@ -118,13 +159,18 @@ class KabukState extends State<Kabuk> {
                 left: 16,
                 right: 16,
                 bottom: altBosluk,
-                child: AltMenu(
-                  sekme: _sekme,
-                  onSekme: sekmeSec,
-                  acik: _pencere != null,
-                  onArti: () => _pencere == null
-                      ? pencereAc(const EkleMenusu())
-                      : pencereKapat(),
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  child: secim.acik
+                      ? SecimCubugu(secim, tumunuSec: _tumunuSec)
+                      : AltMenu(
+                          sekme: _sekme,
+                          onSekme: sekmeSec,
+                          acik: _pencere != null,
+                          onArti: () => _pencere == null
+                              ? pencereAc(const EkleMenusu())
+                              : pencereKapat(),
+                        ),
                 ),
               ),
             ],

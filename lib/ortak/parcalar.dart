@@ -283,3 +283,49 @@ class Anahtar extends StatelessWidget {
     );
   }
 }
+
+/// Süzgeç ve gün seçiminde kullanılan hap düğme.
+class Cip extends StatelessWidget {
+  const Cip(
+    this.metin, {
+    super.key,
+    required this.secili,
+    required this.onTap,
+    this.zemin,
+  });
+
+  final String metin;
+  final bool secili;
+  final VoidCallback onTap;
+  final Color? zemin;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    return Dokun(
+      etiket: metin,
+      secili: secili,
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        height: 44,
+        padding: const EdgeInsets.symmetric(horizontal: 18),
+        decoration: BoxDecoration(
+          color: secili ? r.vurgu : zemin ?? r.cip,
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Center(
+          widthFactor: 1,
+          child: Text(
+            metin,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: secili ? FontWeight.w600 : FontWeight.w500,
+              color: secili ? r.vurguUstu : r.yazi,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,323 @@
+part of 'depo.dart';
+
+/// Bir seferde işlem gören sayfa ve klasörler.
+class Secim {
+  const Secim({this.sayfalar = const {}, this.klasorler = const {}});
+
+  final Set<String> sayfalar;
+  final Set<String> klasorler;
+
+  int get adet => sayfalar.length + klasorler.length;
+  bool get bos => adet == 0;
+}
+
+/// Çöp kutusundaki bir satır: ya sayfa ya klasör.
+class CopOgesi {
+  const CopOgesi({this.sayfa, this.klasor});
+
+  final Sayfa? sayfa;
+  final Klasor? klasor;
+
+  DateTime get silinme => (sayfa?.silinme ?? klasor?.silinme)!;
+  String get ad => sayfa?.gorunenAd ?? klasor!.ad;
+  Secim get secim => sayfa != null
+      ? Secim(sayfalar: {sayfa!.id})
+      : Secim(klasorler: {klasor!.id});
+}
+
+/// Taşıma, kopyalama, silme ve çöp kutusu. Hepsi tek seferde yazılır:
+/// yarıda kesilirse hiçbiri uygulanmaz.
+extension DepoIslemler on Depo {
+  /// Klasörün kendisi ve altındaki bütün klasörler.
+  Set<String> altKlasorler(String id) {
+    final s = {id};
+    var buyudu = true;
+    while (buyudu) {
+      buyudu = false;
+      for (final k in _klasorler.values) {
+        if (k.ustId != null && s.contains(k.ustId) && s.add(k.id)) {
+          buyudu = true;
+        }
+      }
+    }
+    return s;
+  }
+
+  Future<void> sil(Secim s) => _topluYaz(s, {'silinme': Depo._simdi()});
+
+  /// Üst klasörü de çöpteyse öğe, çöpte olmayan en yakın yere döner.
+  Future<void> geriGetir(Secim s) async {
+    await _db.transaction((t) async {
+      for (final id in s.klasorler) {
+        await t.update(
+          'klasorler',
+          {'silinme': null, 'ust_id': _saglamYer(_klasorler[id]?.ustId)},
+          where: 'id = ?',
+          whereArgs: [id],
+        );
+      }
+    });
+    await _klasorleriYukle();
+    await _db.transaction((t) async {
+      for (final id in s.sayfalar) {
+        await t.update(
+          'sayfalar',
+          {'silinme': null, 'klasor_id': _saglamYer(_sayfalar[id]?.klasorId)},
+          where: 'id = ?',
+          whereArgs: [id],
+        );
+      }
+    });
+    await _sayfalariYukle();
+    _bildir();
+  }
+
+  String? _saglamYer(String? klasorId) {
+    final yol = klasorYolu(klasorId);
+    final i = yol.indexWhere((k) => k.silinme != null);
+    if (i < 0) return klasorId;
+    return i == 0 ? null : yol[i - 1].id;
+  }
+
+  /// Kalıcı siler. Klasörün içinden daha önce ayrıca silinmiş sayfalar
+  /// çöpte kalır, onlarla birlikte gitmez.
+  Future<void> yokEt(Secim s) async {
+    await _db.transaction((t) async {
+      for (final id in s.klasorler) {
+        for (final alt in altKlasorler(id)) {
+          await t.update(
+            'sayfalar',
+            {'klasor_id': null},
+            where: 'klasor_id = ? AND silinme IS NOT NULL',
+            whereArgs: [alt],
+          );
+          if (alt != id) {
+            await t.update(
+              'klasorler',
+              {'ust_id': null},
+              where: 'id = ? AND silinme IS NOT NULL',
+              whereArgs: [alt],
+            );
+          }
+        }
+        await t.delete('klasorler', where: 'id = ?', whereArgs: [id]);
+      }
+      for (final id in s.sayfalar) {
+        await t.delete('sayfalar', where: 'id = ?', whereArgs: [id]);
+      }
+    });
+    await _klasorleriYukle();
+    await _sayfalariYukle();
+    _bildir();
+  }
+
+  /// Açık çalışma alanının çöpü, son silinen üstte.
+  List<CopOgesi> get cop {
+    final a = alan.id;
+    return [
+      for (final k in _klasorler.values)
+        if (k.alanId == a && k.silinme != null) CopOgesi(klasor: k),
+      for (final s in _sayfalar.values)
+        if (s.alanId == a && s.silinme != null) CopOgesi(sayfa: s),
+    ]..sort((x, y) => y.silinme.compareTo(x.silinme));
+  }
+
+  Future<void> copuBosalt() => yokEt(
+    Secim(
+      sayfalar: {for (final o in cop) ?o.sayfa?.id},
+      klasorler: {for (final o in cop) ?o.klasor?.id},
+    ),
+  );
+
+  /// [klasorId] boşsa alanın kitaplığına taşır. Klasör kendi içine taşınmaz.
+  Future<void> tasi(Secim s, {String? klasorId, String? alanId}) async {
+    final hedefAlan = _klasorler[klasorId]?.alanId ?? alanId ?? alan.id;
+    await _db.transaction((t) async {
+      for (final id in s.klasorler) {
+        final altlar = altKlasorler(id);
+        if (altlar.contains(klasorId)) continue;
+        await t.update(
+          'klasorler',
+          {'ust_id': klasorId, 'degisme': Depo._simdi()},
+          where: 'id = ?',
+          whereArgs: [id],
+        );
+        if (_klasorler[id]?.alanId == hedefAlan) continue;
+        for (final alt in altlar) {
+          await t.update(
+            'klasorler',
+            {'alan_id': hedefAlan},
+            where: 'id = ?',
+            whereArgs: [alt],
+          );
+          await t.update(
+            'sayfalar',
+            {'alan_id': hedefAlan},
+            where: 'klasor_id = ?',
+            whereArgs: [alt],
+          );
+        }
+      }
+      for (final id in s.sayfalar) {
+        await t.update(
+          'sayfalar',
+          {'klasor_id': klasorId, 'alan_id': hedefAlan},
+          where: 'id = ?',
+          whereArgs: [id],
+        );
+      }
+    });
+    await _klasorleriYukle();
+    await _sayfalariYukle();
+    _bildir();
+  }
+
+  /// Kopyaları aynı yere koyar; klasör içindekilerle birlikte kopyalanır.
+  /// Yeni oluşan üst düzey öğeleri döndürür.
+  Future<Secim> kopyala(Secim s) async {
+    final yeniSayfalar = <String>{}, yeniKlasorler = <String>{};
+    await _db.transaction((t) async {
+      for (final id in s.klasorler) {
+        final k = _klasorler[id];
+        if (k == null) continue;
+        yeniKlasorler.add(
+          await _klasorKopyala(t, k, k.ustId, '${k.ad} (kopya)'),
+        );
+      }
+      for (final id in s.sayfalar) {
+        final p = _sayfalar[id];
+        if (p == null) continue;
+        yeniSayfalar.add(
+          await _sayfaKopyala(t, p, p.klasorId, '${p.gorunenAd} (kopya)'),
+        );
+      }
+    });
+    await _klasorleriYukle();
+    await _sayfalariYukle();
+    _bildir();
+    return Secim(sayfalar: yeniSayfalar, klasorler: yeniKlasorler);
+  }
+
+  Future<String> _klasorKopyala(
+    DatabaseExecutor t,
+    Klasor k,
+    String? ustId,
+    String ad,
+  ) async {
+    final id = yeniKimlik(), z = Depo._simdi();
+    await t.insert('klasorler', {
+      'id': id,
+      'alan_id': k.alanId,
+      'ust_id': ustId,
+      'ad': ad,
+      'renk': k.renk.ad,
+      'olusturma': z,
+      'degisme': z,
+    });
+    for (final alt in klasorler(ustId: k.id, alanId: k.alanId)) {
+      await _klasorKopyala(t, alt, id, alt.ad);
+    }
+    for (final p in _sayfalar.values.toList()) {
+      if (p.klasorId == k.id && p.silinme == null) {
+        await _sayfaKopyala(t, p, id, p.baslik);
+      }
+    }
+    return id;
+  }
+
+  Future<String> _sayfaKopyala(
+    DatabaseExecutor t,
+    Sayfa p,
+    String? klasorId,
+    String baslik,
+  ) async {
+    final id = yeniKimlik(), z = Depo._simdi();
+    await t.rawInsert(
+      '''
+      INSERT INTO sayfalar
+        (id, alan_id, klasor_id, tur, baslik, icerik, ozet, simge, renk,
+         sabit, ek, olusturma, degisme, acilma, silinme)
+      SELECT ?, alan_id, ?, tur, ?, icerik, ozet, simge, renk,
+         0, ek, ?, degisme, NULL, NULL
+      FROM sayfalar WHERE id = ?''',
+      [id, klasorId, baslik, z, p.id],
+    );
+    return id;
+  }
+
+  /// Seçilenlerin kapladığı yaklaşık yer (bayt).
+  Future<int> boyut(Secim s) async {
+    final klasorler = {for (final k in s.klasorler) ...altKlasorler(k)};
+    var toplam = 0;
+    for (final p in _sayfalar.values) {
+      if (s.sayfalar.contains(p.id) || klasorler.contains(p.klasorId)) {
+        final l = await _db.rawQuery(
+          'SELECT length(CAST(icerik AS BLOB)) AS b FROM sayfalar WHERE id = ?',
+          [p.id],
+        );
+        toplam += (l.first['b'] as int?) ?? 0;
+      }
+    }
+    return toplam;
+  }
+
+  Future<void> klasorDuzenle(
+    String id, {
+    required String ad,
+    required VurguRenk renk,
+  }) async {
+    final y = await _satirYaz('klasorler', id, {
+      'ad': ad.trim(),
+      'renk': renk.ad,
+      'degisme': Depo._simdi(),
+    });
+    if (y == null) return;
+    _klasorler[id] = Klasor.oku(y);
+    _bildir();
+  }
+
+  Future<void> _topluYaz(Secim s, Map<String, Object?> m) async {
+    await _db.transaction((t) async {
+      for (final (tablo, idler) in [
+        ('klasorler', s.klasorler),
+        ('sayfalar', s.sayfalar),
+      ]) {
+        for (final id in idler) {
+          await t.update(tablo, m, where: 'id = ?', whereArgs: [id]);
+        }
+      }
+    });
+    await _klasorleriYukle();
+    await _sayfalariYukle();
+    _bildir();
+  }
+
+  /// Açık alanda ada, içeriğe ve klasör adına göre arar.
+  ({List<Klasor> klasorler, List<Sayfa> sayfalar}) ara(String metin) {
+    final kelimeler = aramaHali(
+      metin,
+    ).split(RegExp(r'\s+')).where((k) => k.isNotEmpty).toList();
+    if (kelimeler.isEmpty) return (klasorler: const [], sayfalar: const []);
+    bool uyar(String s) {
+      final h = aramaHali(s);
+      return kelimeler.every(h.contains);
+    }
+
+    final adla = <Sayfa>[], icerikle = <Sayfa>[];
+    for (final s in sayfalar) {
+      if (uyar(s.gorunenAd)) {
+        adla.add(s);
+      } else if (uyar('${s.baslik}\n${s.ozet}')) {
+        icerikle.add(s);
+      }
+    }
+    final a = alan.id;
+    return (
+      klasorler: [
+        for (final k in _klasorler.values)
+          if (k.alanId == a && !_klasorCopte(k.id) && uyar(k.ad)) k,
+      ],
+      sayfalar: [...adla, ...icerikle],
+    );
+  }
+}
