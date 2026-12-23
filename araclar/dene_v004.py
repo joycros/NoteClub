@@ -143,7 +143,7 @@ def baglanti():
     nokta(d.kutu[0] + 80, d.orta[1], bekle=2)
     bul("hedef yazi", tam=False)
     dokun("Geri")
-    bul("Butun parcalar", tam=False)
+    bul("tablodan sonra")
 
 
 def menu():
