@@ -4,7 +4,7 @@ import 'kimlik.dart';
 
 /// Veri düzeninin sürümü. Her değişiklikte bir artar ve [_gecisler]
 /// listesine yeni bir adım eklenir; eski adımlar asla değiştirilmez.
-const veriSurumu = 5;
+const veriSurumu = 6;
 
 typedef _Gecis = Future<void> Function(DatabaseExecutor db);
 
@@ -16,6 +16,7 @@ final Map<int, _Gecis> _gecisler = {
   3: _surum3,
   4: _surum4,
   5: _surum5,
+  6: _surum6,
 };
 
 Future<void> _surum1(DatabaseExecutor db) async {
@@ -150,6 +151,24 @@ Future<void> _surum5(DatabaseExecutor db) async {
       id TEXT NOT NULL,
       veri BLOB NOT NULL,
       PRIMARY KEY (cizim_id, id)
+    )''');
+}
+
+/// v0.0.6: görevler ve etkinlikler. Gün yazı olarak durur ("2026-12-24");
+/// saat dilimi değişse de aynı gün kalır.
+Future<void> _surum6(DatabaseExecutor db) async {
+  await db.execute('''
+    CREATE TABLE gorevler (
+      id TEXT PRIMARY KEY NOT NULL,
+      no INTEGER NOT NULL,
+      tur TEXT NOT NULL,
+      ad TEXT NOT NULL,
+      gun TEXT NOT NULL,
+      saat INTEGER,
+      renk TEXT NOT NULL,
+      tamam INTEGER,
+      olusturma INTEGER NOT NULL,
+      degisme INTEGER NOT NULL
     )''');
 }
 

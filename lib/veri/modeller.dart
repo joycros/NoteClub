@@ -204,3 +204,73 @@ class Surum {
 }
 
 DateTime _an(Object? ms) => zaman(ms);
+
+/// Görev ya da etkinlik. Çalışma alanlarından bağımsızdır.
+class Gorev {
+  const Gorev({
+    required this.id,
+    required this.no,
+    required this.etkinlik,
+    required this.ad,
+    required this.gun,
+    required this.saat,
+    required this.renk,
+    required this.tamam,
+    required this.olusturma,
+  });
+
+  factory Gorev.oku(Map<String, Object?> m) => Gorev(
+    id: m['id']! as String,
+    no: m['no']! as int,
+    etkinlik: m['tur'] == 'etkinlik',
+    ad: m['ad']! as String,
+    gun: gunOku(m['gun']! as String),
+    saat: m['saat'] as int?,
+    renk: VurguRenk.bul(m['renk'] as String?),
+    tamam: zamanYa(m['tamam']),
+    olusturma: zaman(m['olusturma']),
+  );
+
+  static String gunYaz(DateTime g) =>
+      '${g.year.toString().padLeft(4, '0')}-'
+      '${g.month.toString().padLeft(2, '0')}-'
+      '${g.day.toString().padLeft(2, '0')}';
+
+  static DateTime gunOku(String s) {
+    final d = DateTime.tryParse(s) ?? DateTime(2000);
+    return DateTime(d.year, d.month, d.day);
+  }
+
+  final String id;
+
+  /// Bildirimin numarası; her görevde ayrıdır.
+  final int no;
+  final bool etkinlik;
+  final String ad;
+  final DateTime gun;
+
+  /// Gece yarısından beri geçen dakika; boşsa saatsiz.
+  final int? saat;
+  final VurguRenk renk;
+  final DateTime? tamam;
+  final DateTime olusturma;
+
+  bool get bitti => tamam != null;
+
+  /// Hatırlatma anı. Yaz saatine geçişte atlanan saat ileri kayar.
+  DateTime? get an => saat == null
+      ? null
+      : DateTime(gun.year, gun.month, gun.day, saat! ~/ 60, saat! % 60);
+
+  Map<String, Object?> get yaz => {
+    'id': id,
+    'no': no,
+    'tur': etkinlik ? 'etkinlik' : 'gorev',
+    'ad': ad,
+    'gun': gunYaz(gun),
+    'saat': saat,
+    'renk': renk.ad,
+    'tamam': tamam?.millisecondsSinceEpoch,
+    'olusturma': olusturma.millisecondsSinceEpoch,
+  };
+}

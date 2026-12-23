@@ -104,3 +104,21 @@ String uzunGun(DateTime t) =>
 /// Haftanın Pazartesi günü.
 DateTime haftaBasi(DateTime t) =>
     DateTime(t.year, t.month, t.day - (t.weekday - 1));
+
+/// Dakikayı "17:00" biçiminde yazar.
+String saatYazisi(int dk) =>
+    '${'${dk ~/ 60}'.padLeft(2, '0')}:${'${dk % 60}'.padLeft(2, '0')}';
+
+/// Görevlerde gün: "Bugün", "Yarın", "Dün", "26 Aralık, Cumartesi".
+String isGunu(DateTime gun, {DateTime? simdi}) {
+  final n = simdi ?? DateTime.now();
+  return switch (gunFarki(n, gun)) {
+    0 => 'Bugün',
+    1 => 'Yarın',
+    -1 => 'Dün',
+    _ =>
+      gun.year == n.year || gunFarki(n, gun).abs() < 60
+          ? uzunGun(gun)
+          : '${gun.day} ${aylar[gun.month - 1]} ${gun.year}',
+  };
+}

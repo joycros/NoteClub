@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../gorevler/gorev_penceresi.dart';
 import '../kitaplik/klasor_sec.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../ortak/parcalar.dart';
@@ -26,6 +27,16 @@ class _EkleMenusuState extends State<EkleMenusu> {
     final k = Kabuk.of(context);
     k.pencereKapat();
     yakinda(k.context, ne);
+  }
+
+  void _is({required bool etkinlik}) {
+    final k = Kabuk.of(context);
+    k.pencereAc(
+      GorevPenceresi(
+        etkinlik: etkinlik,
+        gun: k.sekme == Sekme.takvim ? k.takvimGunu.value : null,
+      ),
+    );
   }
 
   /// Her yeni sayfada hangi klasöre gideceği sorulur.
@@ -108,11 +119,11 @@ class _EkleMenusuState extends State<EkleMenusu> {
           Row(
             children: [
               _buyuk(r, S.gorevler, 'Görev', VurguRenk.yesil, () {
-                _yakinda('Görevler');
+                _is(etkinlik: false);
               }),
               const SizedBox(width: 8),
               _buyuk(r, S.takvim, 'Etkinlik', VurguRenk.mercan, () {
-                _yakinda('Etkinlikler');
+                _is(etkinlik: true);
               }),
             ],
           ),

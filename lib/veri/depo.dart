@@ -15,6 +15,7 @@ import 'veritabani.dart';
 
 part 'depo_alanlar.dart';
 part 'depo_cizimler.dart';
+part 'depo_gorevler.dart';
 part 'depo_islemler.dart';
 part 'depo_klasorler.dart';
 part 'depo_sayfalar.dart';
@@ -35,6 +36,7 @@ class Depo extends ChangeNotifier {
   final Map<String, Alan> _alanlar = {};
   final Map<String, Klasor> _klasorler = {};
   final Map<String, Sayfa> _sayfalar = {};
+  final Map<String, Gorev> _gorevler = {};
   final Map<String, String> _ayarlar = {};
 
   /// Çizim her yazıldığında artar; önizlemeler buna bakıp yenilenir.
@@ -60,6 +62,7 @@ class Depo extends ChangeNotifier {
     }
     await _klasorleriYukle();
     await _sayfalariYukle();
+    await _gorevleriYukle();
   }
 
   Future<void> _klasorleriYukle() async {
@@ -86,6 +89,9 @@ class Depo extends ChangeNotifier {
 
   /// Klasör başına sayfa sayısı; veri değişince baştan hesaplanır.
   Map<String, int>? _sayilar;
+
+  /// Gün değişince "Bugün" yazan yerler yenilensin.
+  void gunDegisti() => _bildir();
 
   void _bildir() {
     _sayilar = null;

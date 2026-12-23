@@ -142,9 +142,7 @@ void kagitCiz(
   c.drawRect(alan, Paint()..color = k.renk.zemin);
   if (g.isEmpty) return;
   final ince = Paint()
-    ..color = ornek
-        ? Color.lerp(k.renk.ince, k.renk.kalin, .55)!
-        : k.renk.ince
+    ..color = ornek ? Color.lerp(k.renk.ince, k.renk.kalin, .55)! : k.renk.ince
     ..strokeWidth = 1 * kat;
   final kalin = Paint()
     ..color = k.renk.kalin

@@ -38,6 +38,9 @@ class KabukState extends State<Kabuk> {
   /// Kitaplıkta açık olan klasör; yeni sayfa için hazır seçenek olur.
   final ValueNotifier<String?> acikKlasor = ValueNotifier(null);
 
+  /// Takvimde seçili gün; boşsa bugün. Yeni iş bu güne eklenir.
+  final ValueNotifier<DateTime?> takvimGunu = ValueNotifier(null);
+
   final secim = SecimDenetimi();
 
   Sekme get sekme => _sekme;
@@ -100,6 +103,7 @@ class KabukState extends State<Kabuk> {
   void dispose() {
     _sayfa.dispose();
     acikKlasor.dispose();
+    takvimGunu.dispose();
     secim.dispose();
     super.dispose();
   }

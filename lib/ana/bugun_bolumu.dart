@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../gorevler/gorev_parcalari.dart';
 import '../ortak/bicim.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
+import '../veri/depo.dart';
+import '../veri/modeller.dart';
 import 'ana_sayfa.dart';
 
 /// Hafta şeridi ve seçilen günün görevleri.
@@ -22,6 +25,10 @@ class _BugunBolumuState extends State<BugunBolumu> {
     final bugun = gunBasi(DateTime.now());
     final gun = _secilen ?? bugun;
     final hafta = haftaBasi(bugun);
+    final renkler = context.depo.gunRenkleri(
+      hafta,
+      DateTime(hafta.year, hafta.month, hafta.day + 6),
+    );
     return Column(
       children: [
         Padding(
@@ -54,6 +61,13 @@ class _BugunBolumuState extends State<BugunBolumu> {
                 Expanded(
                   child: _Gun(
                     gun: DateTime(hafta.year, hafta.month, hafta.day + i),
+                    renkler:
+                        renkler[DateTime(
+                          hafta.year,
+                          hafta.month,
+                          hafta.day + i,
+                        )] ??
+                        const [],
                     secili: gunFarki(hafta, gun) == i,
                     onTap: () => setState(() {
                       final g = DateTime(
@@ -70,7 +84,7 @@ class _BugunBolumuState extends State<BugunBolumu> {
           ),
         ),
         const SizedBox(height: 8),
-        const BolumBos('Bu gün için görev yok'),
+        _Isler(gun),
         const SizedBox(height: 28),
       ],
     );
@@ -78,8 +92,14 @@ class _BugunBolumuState extends State<BugunBolumu> {
 }
 
 class _Gun extends StatelessWidget {
-  const _Gun({required this.gun, required this.secili, required this.onTap});
+  const _Gun({
+    required this.gun,
+    required this.renkler,
+    required this.secili,
+    required this.onTap,
+  });
   final DateTime gun;
+  final List<VurguRenk> renkler;
   final bool secili;
   final VoidCallback onTap;
 
@@ -119,10 +139,78 @@ class _Gun extends StatelessWidget {
                   color: c,
                 ),
               ),
+              const SizedBox(height: 2),
+              RenkNoktalari(renkler, koyuZemin: secili ? !r.koyu : r.koyu),
             ],
           ),
         ),
       ),
     );
   }
+}
+
+/// Seçili günün işleri tek kartta.
+class _Isler extends StatelessWidget {
+  const _Isler(this.gun);
+  final DateTime gun;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk, l = context.depo.gununIsleri(gun);
+    if (l.isEmpty) return const BolumBos('Bu gün için görev yok');
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      decoration: BoxDecoration(
+        color: r.kart,
+        borderRadius: BorderRadius.circular(26),
+      ),
+      child: Column(
+        children: [
+          for (final g in l)
+            Row(
+              children: [
+                g.etkinlik ? EtkinlikIsareti(g) : GorevKutusu(g),
+                Expanded(child: _satir(context, r, g)),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _satir(BuildContext context, Renkler r, Gorev g) => Dokun(
+    etiket: [
+      g.ad,
+      if (g.saat != null) saatYazisi(g.saat!),
+      'düzenle',
+    ].join(', '),
+    kucul: .98,
+    onTap: () => gorevAc(context, g),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 56),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(0, 6, 16, 6),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                g.ad,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: gorevYazisi(r, g),
+              ),
+            ),
+            if (g.saat != null && !g.bitti) ...[
+              const SizedBox(width: 10),
+              Text(
+                saatYazisi(g.saat!),
+                style: TextStyle(fontSize: 14.5, color: r.ikincil),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
 }

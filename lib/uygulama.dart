@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'ana/kabuk.dart';
+import 'gorevler/hatirlatici.dart';
 import 'kitaplik/kitaplik_parcalari.dart';
 import 'ortak/cihaz.dart';
 import 'ortak/hata.dart';
@@ -23,16 +26,35 @@ class NoteclubUygulamasi extends StatefulWidget {
 
 class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
   TemaSecimi? _bildirilen;
+  late final _hatirlatici = Hatirlatici(
+    widget.depo,
+    Bildirimler.ornek,
+    dokunuldu: _bildirimeDokunuldu,
+  );
+
+  /// Bildirim, işin durduğu sekmeyi açar.
+  void _bildirimeDokunuldu(String? yer) {
+    // Uygulama dururken çizim beklenirse geri çağrı hiç çalışmazdı.
+    WidgetsBinding.instance.ensureVisualUpdate();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final k = Kabuk.anahtar.currentState;
+      if (k == null) return;
+      Navigator.of(k.context).popUntil((r) => r.isFirst);
+      k.sekmeSec(yer == 'takvim' ? Sekme.takvim : Sekme.gorevler);
+    });
+  }
 
   @override
   void initState() {
     super.initState();
     widget.depo.addListener(_temaBildir);
     _temaBildir();
+    unawaited(_hatirlatici.basla());
   }
 
   @override
   void dispose() {
+    _hatirlatici.birak();
     widget.depo.removeListener(_temaBildir);
     super.dispose();
   }
