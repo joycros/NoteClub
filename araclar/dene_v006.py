@@ -63,9 +63,13 @@ def izin_reddi():
     d = [x for x in agac() if x.hepsi.lower().startswith("don") and "allow" in x.hepsi.lower()]
     assert d, "Reddet düğmesi yok"
     nokta(*d[0].orta, bekle=1.2)
-    bul("Bildirim izni kapalı", tam=False)
+    # Bildirim birkaç saniye durur; aranırken kaybolmasın diye ilk bakışta basılır.
     cek("06_red")
-    dokun("Ayarlar")
+    l = agac()
+    assert any("Bildirim izni kapalı" in x.hepsi for x in l), "Ret bildirimi yok"
+    d = [x for x in l if x.hepsi == "Ayarlar"]
+    assert d, "Ayarlar düğmesi yok"
+    nokta(*d[0].orta)
     time.sleep(1.5)
     cek("07_telefon_ayari")
     assert "com.android.settings" in kabuk("dumpsys activity activities | grep -m1 -i resumedactivity"), "Bildirim ayarı açılmadı"
