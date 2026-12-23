@@ -14,6 +14,8 @@ import '../veri/depo.dart';
 import 'not_gorunumu.dart';
 import 'parcalar/ac_kapa_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
+import '../cizim/cizim_onizleme.dart';
+import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/resim_parcasi.dart';
 
 /// Tablonun hücreleri, satır satır.
@@ -205,6 +207,9 @@ class _PdfYazici {
           );
         case FormulParcasi.tur:
           s.add(_kutu(await _formul(formulYazisi(n)), sol: sol, ust: 6));
+        case CizimParcasi.tur:
+          final r = await _cizim(n).onError((_, _) => null);
+          if (r != null) s.add(_kutu(r, sol: sol, ust: 5));
         case ResimParcasi.tur:
           final r = await _resim(n).onError((_, _) => null);
           if (r != null) s.add(_kutu(r, sol: sol, ust: 5));
@@ -293,6 +298,24 @@ class _PdfYazici {
       border: pw.TableBorder.all(color: _cizgi, width: .8),
       children: satirlar,
       defaultColumnWidth: const pw.FlexColumnWidth(),
+    );
+  }
+
+  Future<pw.Widget?> _cizim(Node n) async {
+    final r = await cizimResmi(depo, CizimParcasi.kimlik(n), 1400);
+    if (r == null) return null;
+    final b = await r.resim.toByteData(format: ui.ImageByteFormat.png);
+    const enCokEn = 499.0, enCokBoy = 680.0;
+    var en = enCokEn, boy = en * r.resim.height / r.resim.width;
+    if (boy > enCokBoy) {
+      en *= enCokBoy / boy;
+      boy = enCokBoy;
+    }
+    r.resim.dispose();
+    return pw.Image(
+      pw.MemoryImage(b!.buffer.asUint8List()),
+      width: en,
+      height: boy,
     );
   }
 

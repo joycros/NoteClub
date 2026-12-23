@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../cizim/cizim_onizleme.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/secilen_simgeler.dart';
@@ -112,7 +113,10 @@ class SayfaKutusu extends StatelessWidget {
 
   Widget _onizleme(Renkler r) => Container(
     margin: const EdgeInsets.fromLTRB(6, 6, 6, 0),
-    padding: const EdgeInsets.fromLTRB(11, 10, 11, 0),
+    padding: sayfa.tur == SayfaTuru.cizim
+        ? EdgeInsets.zero
+        : const EdgeInsets.fromLTRB(11, 10, 11, 0),
+    clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
       color: r.koyu ? const Color(0xFF262626) : const Color(0xFFF1F1F3),
       borderRadius: BorderRadius.circular(17),
@@ -134,6 +138,15 @@ class SayfaKutusu extends StatelessWidget {
                   color: r.yazi.withValues(alpha: .7),
                 ),
               ),
+            ),
+          )
+        : sayfa.tur == SayfaTuru.cizim
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: 1),
+            child: CizimOnizleme(
+              cizimId: sayfa.id,
+              kutu: true,
+              yoksa: Center(child: Simge(S.cizim, boyut: 36, renk: r.silik)),
             ),
           )
         : Center(child: Simge(turSimgesi(sayfa.tur), boyut: 36, renk: r.silik)),

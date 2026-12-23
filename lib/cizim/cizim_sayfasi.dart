@@ -1,0 +1,807 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../kitaplik/ad_penceresi.dart';
+import '../kitaplik/kitaplik_islemleri.dart';
+import '../notlar/not_menusu.dart';
+import '../ortak/hata.dart';
+import '../ortak/parcalar.dart';
+import '../ortak/pencere.dart';
+import '../ortak/renkler.dart';
+import '../ortak/resim_goster.dart';
+import '../ortak/simgeler.dart';
+import '../ortak/tema.dart';
+import '../veri/depo.dart';
+import '../veri/modeller.dart';
+import 'arac_kutusu.dart';
+import 'cetvel.dart';
+import 'cizim_alani.dart';
+import 'cizim_araclari.dart';
+import 'cizim_belgesi.dart';
+import 'cizim_boyaci.dart';
+import 'cizim_denetimi.dart';
+import 'cizim_kodu.dart';
+import 'cizim_menusu.dart';
+import 'cizim_paylas.dart';
+import 'cizim_seridi.dart';
+import 'kagit.dart';
+import 'kagit_penceresi.dart';
+import 'murekkep.dart';
+import 'ogeler.dart';
+import 'sayfalar_penceresi.dart';
+import 'yazi_penceresi.dart';
+
+/// Çizim sayfası. Notun içindeki çizim de aynı ekranda açılır; o zaman
+/// [cizimId] sayfanınkinden farklıdır.
+class CizimSayfasi extends StatefulWidget {
+  const CizimSayfasi({
+    super.key,
+    required this.id,
+    String? cizimId,
+    this.yeni = false,
+  }) : cizimId = cizimId ?? id;
+
+  final String id;
+  final String cizimId;
+  final bool yeni;
+
+  bool get gomulu => id != cizimId;
+
+  /// Notun içindeki çizimden dönünce: çizim boş kaldıysa doğru döner.
+  static Route<bool> yol(String id, {String? cizimId, bool yeni = false}) =>
+      MaterialPageRoute(
+        builder: (_) => CizimSayfasi(id: id, cizimId: cizimId, yeni: yeni),
+      );
+
+  @override
+  State<CizimSayfasi> createState() => _CizimSayfasiState();
+}
+
+enum _Panel { arac, ekle }
+
+class _CizimSayfasiState extends State<CizimSayfasi>
+    with WidgetsBindingObserver {
+  late final Depo _depo = context.depoOku;
+  late final _resimler = ResimBellegi(_depo.dosyalar);
+  final _cetvel = Cetvel();
+  CizimDenetimi? _d;
+  Sayfa? get _sayfa => _depo.sayfa(widget.id);
+
+  /// En son yazılan belge; ondan farklı kâğıtlar yazılacak demektir.
+  CizimBelgesi? _yazili;
+  bool _yaziliKilit = false;
+  bool _kilitli = false;
+  Timer? _kayitSaati;
+  Future<void>? _suren;
+  bool _yazilamadi = false;
+  bool _bitti = false;
+
+  _Panel? _panel;
+  String _balon = '';
+  bool _balonVurgu = false;
+  bool _balonAcik = false;
+  Timer? _balonSaati;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _ac();
+  }
+
+  Future<void> _ac() async {
+    final koyu = Theme.of(
+      Navigator.of(context, rootNavigator: true).context,
+    ).brightness;
+    final yoksa = Kagit(
+      renk: koyu == Brightness.dark ? KagitRengi.koyu : KagitRengi.beyaz,
+    );
+    final k = await _depo.cizimOku(widget.cizimId);
+    if (!mounted) return;
+    final b = k == null
+        ? CizimBelgesi.yeni(yoksa)
+        : CizimBelgesi.oku(k.yapi, k.kagitlar, yoksa: yoksa);
+    final d = CizimDenetimi(b, AracAyarlari.oku(_depo));
+    d.addListener(_degisti);
+    setState(() {
+      _d = d;
+      if (k != null) {
+        _yazili = b;
+        _kilitli = _yaziliKilit = CizimBelgesi.kilitOku(k.yapi);
+      }
+    });
+  }
+
+  // Kayıt
+
+  bool get _kirli {
+    final d = _d;
+    if (d == null) return false;
+    if (_yazili == null) return d.geriVar || d.ileriVar || _kilitli;
+    return !identical(d.belge, _yazili) || _kilitli != _yaziliKilit;
+  }
+
+  void _degisti() {
+    if (mounted) setState(() {});
+    if (!_kirli || _bitti) return;
+    // Hiç durmadan çizilse de en geç bir saniyede bir yazılır.
+    _kayitSaati ??= Timer(const Duration(milliseconds: 900), _kaydet);
+  }
+
+  Future<void> _kaydet() async {
+    _kayitSaati?.cancel();
+    _kayitSaati = null;
+    if (_suren != null) await _suren;
+    if (!_kirli || _bitti) return;
+    final is_ = _suren = _yaz();
+    await is_;
+    _suren = null;
+  }
+
+  Future<void> _yaz() async {
+    final d = _d!, b = d.belge, kilit = _kilitli;
+    final eski = {
+      for (final s in _yazili?.sayfalar ?? const <CizimSayfa>[]) s.id: s,
+    };
+    final degisen = <String, Uint8List>{
+      for (final s in b.sayfalar)
+        if (!identical(eski[s.id]?.ogeler, s.ogeler))
+          s.id: ogeleriYaz(s.ogeler),
+    };
+    try {
+      await _depo.cizimKaydet(
+        widget.cizimId,
+        sayfaId: widget.id,
+        yapi: b.yapi(kilitli: kilit),
+        degisen: degisen,
+        kalan: [for (final s in b.sayfalar) s.id],
+        ozet: widget.gomulu ? null : b.ozet,
+      );
+      _yazili = b;
+      _yaziliKilit = kilit;
+      if (mounted && _yazilamadi) setState(() => _yazilamadi = false);
+    } on Object catch (hata) {
+      // Çizim bellekte durur; yer açılınca kendiliğinden yazılır.
+      if (!kayitHatasi(hata)) rethrow;
+      if (!mounted) return;
+      _kayitSaati = Timer(const Duration(seconds: 4), _kaydet);
+      if (!_yazilamadi) {
+        setState(() => _yazilamadi = true);
+        bildir(context, kayitHatasiYazisi);
+      }
+    }
+  }
+
+  void _aracYaz() => unawaited(_d!.araclar.yaz(_depo));
+
+  Future<void> _cik() async {
+    await _kaydet();
+    if (!mounted) return;
+    if (_yazilamadi) {
+      final evet = await onayla(
+        context,
+        baslik: 'Kaydedilmeden çıkılsın mı?',
+        metin:
+            'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin '
+            'kaybolur.',
+        evet: 'Yine de çık',
+      );
+      if (!evet || !mounted) return;
+    }
+    Navigator.of(context).pop(_d?.belge.bos ?? true);
+  }
+
+  /// Hiç dokunulmamış yeni çizim listede yer tutmasın.
+  Future<void> _kapat() async {
+    final d = _d;
+    if (_bitti || d == null) return;
+    await _suren;
+    if (!widget.gomulu &&
+        widget.yeni &&
+        d.belge.bos &&
+        (_sayfa?.baslik ?? '').isEmpty) {
+      _bitti = true;
+      _kayitSaati?.cancel();
+      await _depo.sayfaYokEt(widget.id);
+      return;
+    }
+    await _kaydet();
+    _bitti = true;
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) unawaited(_kaydet());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _balonSaati?.cancel();
+    final d = _d;
+    d?.removeListener(_degisti);
+    unawaited(_kapat().whenComplete(() => d?.dispose()));
+    _resimler.dispose();
+    super.dispose();
+  }
+
+  // Balon ve paneller
+
+  void _bilgi(String metin, {bool vurgulu = false}) {
+    _balonSaati?.cancel();
+    setState(() {
+      _balon = metin;
+      _balonVurgu = vurgulu;
+      _balonAcik = true;
+    });
+    _balonSaati = Timer(const Duration(milliseconds: 1700), () {
+      if (mounted) setState(() => _balonAcik = false);
+    });
+  }
+
+  bool _panelKapat() {
+    if (_panel == null) return false;
+    setState(() => _panel = null);
+    return true;
+  }
+
+  void _aracaDokun(Arac a) {
+    final d = _d!;
+    if (d.araclar.arac == a) {
+      setState(() => _panel = _panel == _Panel.arac ? null : _Panel.arac);
+      return;
+    }
+    d.aracSec(a);
+    setState(() => _panel = null);
+    _aracYaz();
+  }
+
+  void _cetveleDokun() {
+    final d = _d!;
+    setState(() {
+      _panel = null;
+      _cetvel.acik ? _cetvel.acik = false : _cetvel.ac(d.gorunum.alan);
+    });
+    d.canli.ver();
+    _bilgi(_cetvel.acik ? 'Cetvelin kenarına yakın çiz' : 'Cetvel kapandı');
+  }
+
+  void _kilideDokun() {
+    _d!.secimiBirak();
+    setState(() {
+      _panel = null;
+      _kilitli = !_kilitli;
+    });
+    _degisti();
+    _bilgi(_kilitli ? 'Sayfa kilitlendi' : 'Kilit açıldı');
+  }
+
+  // Ekleme
+
+  /// Yeni öğe ekranda görünen yerin ortasına gelir.
+  (String, Offset, Size) _orta() {
+    final g = _d!.gorunum, i = g.ortadaki, s = _d!.belge.sayfalar[i];
+    final o = g.belgeye(g.alan.center(Offset.zero)) - g.yerler[i].topLeft;
+    return (
+      s.id,
+      Offset(
+        o.dx.clamp(60, s.boyut.width - 60),
+        o.dy.clamp(60, s.boyut.height - 60),
+      ),
+      s.boyut,
+    );
+  }
+
+  void _secimeGec(String sayfaId, List<Oge> l) {
+    final d = _d!;
+    if (l.isEmpty) return;
+    d
+      ..aracSec(Arac.sec)
+      ..ogeEkle(sayfaId, l)
+      ..sec(sayfaId, l);
+  }
+
+  Future<void> _resimEkle() async {
+    setState(() => _panel = null);
+    try {
+      final l = await ImagePicker().pickMultiImage(
+        maxWidth: 2400,
+        maxHeight: 2400,
+        imageQuality: 90,
+        requestFullMetadata: false,
+      );
+      if (!mounted || l.isEmpty) return;
+      final (sayfa, orta, kagit) = _orta();
+      final yeni = <Oge>[];
+      for (final (i, x) in l.indexed) {
+        final f = File(x.path);
+        final b = await resimBoyutu(f);
+        final ad = await _depo.dosyalar.ekle(f);
+        var en = kagit.width * .6;
+        var boy = en * b.height / b.width;
+        final enCok = kagit.height * .6;
+        if (boy > enCok) {
+          en *= enCok / boy;
+          boy = enCok;
+        }
+        yeni.add(
+          ResimOge(
+            dosya: ad,
+            merkez: orta + Offset(14.0 * (i % 8), 14.0 * (i % 8)),
+            en: en,
+            boy: boy,
+          ),
+        );
+      }
+      if (mounted) _secimeGec(sayfa, yeni);
+    } on Object catch (hata, iz) {
+      debugPrint('Resim eklenemedi: $hata\n$iz');
+      if (mounted) {
+        bildir(
+          context,
+          kayitHatasi(hata) ? kayitHatasiYazisi : 'Resim eklenemedi',
+        );
+      }
+    }
+  }
+
+  Future<void> _yaziEkle() async {
+    setState(() => _panel = null);
+    final (sayfa, orta, _) = _orta();
+    final y = await yaziSor(context);
+    if (y == null || y.isEmpty || !mounted) return;
+    _secimeGec(sayfa, [
+      YaziOge(
+        metin: y,
+        renk: Murekkep.ana,
+        boyut: 20,
+        merkez: orta,
+        enFazla: 340,
+      ),
+    ]);
+  }
+
+  Future<void> _yaziDuzenle(YaziOge o) async {
+    final d = _d!, sayfa = d.secimSayfasi;
+    if (sayfa == null) return;
+    final y = await yaziSor(context, ilk: o.metin);
+    if (y == null || y == o.metin || !mounted) return;
+    d.secimiBirak();
+    final yeni = [if (y.isNotEmpty) o.degistir(metin: y)];
+    d
+      ..ogeDegistir(sayfa, {o: yeni})
+      ..sec(sayfa, yeni);
+  }
+
+  void _sayfaEkle({bool sonda = false}) {
+    final d = _d!;
+    setState(() => _panel = null);
+    final i = d.sayfaEkle(sonra: sonda ? d.belge.sayfalar.length - 1 : null);
+    d.gorunum.sayfayaGit(i);
+  }
+
+  // Menü
+
+  Future<void> _menu() async {
+    final d = _d!, s = _sayfa;
+    if (s == null) return;
+    d.secimiBirak();
+    setState(() => _panel = null);
+    final is_ = await cizimMenusu(
+      context,
+      s,
+      gomulu: widget.gomulu,
+      parmakla: d.araclar.parmakCizer,
+      ust: MediaQuery.paddingOf(context).top + 64,
+    );
+    if (is_ == null || !mounted) return;
+    await _kaydet();
+    if (!mounted) return;
+    final secim = Secim(sayfalar: {widget.id});
+    switch (is_) {
+      case CizimIsi.kagit:
+        final i = d.gorunum.ortadaki;
+        d.isBasla();
+        await kagitSec(
+          context,
+          ilk: d.belge.sayfalar[i].kagit,
+          degisti: (k) => d.kagitYaz(i, k),
+        );
+        d.isBitir();
+      case CizimIsi.sayfalar:
+        await sayfalariGoster(context, d, _resimler);
+      case CizimIsi.parmak:
+        d.araclar.parmakla = !d.araclar.parmakCizer;
+        d.ayarDegisti();
+        _aracYaz();
+        _bilgi(
+          d.araclar.parmakCizer
+              ? 'Parmak da çiziyor'
+              : 'Parmak yalnız kaydırıyor',
+        );
+      case CizimIsi.simge:
+        await sayfaSimgesiSec(context, widget.id);
+      case CizimIsi.sabitle:
+        await _depo.sayfaSabitle(widget.id, !s.sabit);
+        if (mounted) {
+          bildir(context, s.sabit ? 'Sabitleme kaldırıldı' : 'Sabitlendi');
+        }
+      case CizimIsi.tasi:
+        await secimiTasi(context, secim);
+      case CizimIsi.paylas:
+        await cizimiPaylas(
+          context,
+          d.belge,
+          _resimler,
+          ad: s.gorunenAd,
+          sayfa: d.gorunum.ortadaki,
+        );
+      case CizimIsi.kopyala:
+        // Hiç yazılmamış boş çizimin kopyası da kâğıdıyla olsun.
+        await secimiKopyala(context, secim);
+      case CizimIsi.sil:
+        await _sil();
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _sil() async {
+    final depo = _depo, id = widget.id;
+    final mesaj = ScaffoldMessenger.of(context);
+    await depo.sayfaSil(id);
+    if (!mounted) return;
+    Navigator.of(context).pop();
+    bildirimGoster(
+      mesaj,
+      'Çizim çöpe atıldı',
+      eylem: 'Geri al',
+      onEylem: () => depo.sayfaGeriGetir(id),
+    );
+  }
+
+  Future<void> _adDegistir() async {
+    if (widget.gomulu) return;
+    _panelKapat();
+    final y = await adSor(
+      context,
+      baslik: 'Çizimin adı',
+      ilk: _sayfa?.baslik ?? '',
+      ipucu: 'Ad',
+    );
+    if (y == null || !mounted) return;
+    await _depo.sayfaKaydet(widget.id, baslik: y.trim());
+    if (mounted) setState(() {});
+  }
+
+  // Görünüm
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk, d = _d;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: sistemCubugu(r),
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (cikti, _) {
+          if (cikti) return;
+          if (_panelKapat()) return;
+          _cik();
+        },
+        child: Scaffold(
+          resizeToAvoidBottomInset: false,
+          body: Column(
+            children: [
+              _ustCubuk(r, d),
+              Expanded(
+                child: d == null
+                    ? const SizedBox.expand()
+                    : Stack(
+                        children: [
+                          Positioned.fill(
+                            child: CizimAlani(
+                              denetim: d,
+                              resimler: _resimler,
+                              kilitli: _kilitli,
+                              cetvel: _cetvel,
+                              bildir: _bilgi,
+                              dokunuldu: _panelKapat,
+                              sayfaEkle: () => _sayfaEkle(sonda: true),
+                              yaziDuzenle: _yaziDuzenle,
+                              ayarYaz: _aracYaz,
+                            ),
+                          ),
+                          _balonCiz(r),
+                          _panelCiz(d),
+                        ],
+                      ),
+              ),
+              if (d != null)
+                CizimSeridi(
+                  araclar: d.araclar,
+                  cetvel: _cetvel.acik,
+                  kilitli: _kilitli,
+                  ekle: () => setState(
+                    () => _panel = _panel == _Panel.ekle ? null : _Panel.ekle,
+                  ),
+                  arac: _aracaDokun,
+                  cetvelDegis: _cetveleDokun,
+                  kilitDegis: _kilideDokun,
+                ),
+              Container(
+                height: MediaQuery.paddingOf(context).bottom,
+                color: r.panel,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _balonCiz(Renkler r) => Positioned(
+    top: 14,
+    left: 0,
+    right: 0,
+    child: IgnorePointer(
+      child: AnimatedOpacity(
+        opacity: _balonAcik ? 1 : 0,
+        duration: const Duration(milliseconds: 250),
+        child: Center(
+          child: Semantics(
+            liveRegion: true,
+            child: Container(
+              height: 34,
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              decoration: BoxDecoration(
+                color: _balonVurgu ? const Color(0xFF5B8DF5) : r.baloncuk,
+                borderRadius: BorderRadius.circular(17),
+                boxShadow: [BoxShadow(color: r.golge, blurRadius: 12)],
+              ),
+              child: Center(
+                widthFactor: 1,
+                child: Text(
+                  _balon,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: _balonVurgu ? Colors.white : r.yazi,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget _panelCiz(CizimDenetimi d) => Positioned(
+    left: 0,
+    right: 0,
+    bottom: 16,
+    top: 8,
+    child: Align(
+      alignment: Alignment.bottomCenter,
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 240),
+        reverseDuration: const Duration(milliseconds: 140),
+        switchInCurve: const Cubic(.16, 1, .3, 1),
+        transitionBuilder: (w, a) => FadeTransition(
+          opacity: a,
+          child: SlideTransition(
+            position: Tween(
+              begin: const Offset(0, .05),
+              end: Offset.zero,
+            ).animate(a),
+            child: w,
+          ),
+        ),
+        child: switch (_panel) {
+          null => const SizedBox.shrink(),
+          _Panel.arac => SingleChildScrollView(
+            key: ValueKey(d.araclar.arac),
+            child: AracKutusu(
+              araclar: d.araclar,
+              degisti: () {
+                d.ayarDegisti();
+                _aracYaz();
+              },
+              kapat: _panelKapat,
+              hepsiniSil: () {
+                final i = d.gorunum.ortadaki;
+                final bos = d.belge.sayfalar[i].bos;
+                d.sayfayiBosalt(i);
+                _panelKapat();
+                _bilgi(
+                  bos
+                      ? 'Sayfa zaten boş'
+                      : 'Hepsi silindi, geri al ile dönebilirsin',
+                );
+              },
+              bildir: _bilgi,
+            ),
+          ),
+          _Panel.ekle => CizimEkleKutusu(
+            key: const ValueKey('ekle'),
+            resim: _resimEkle,
+            yazi: _yaziEkle,
+            sayfa: _sayfaEkle,
+          ),
+        },
+      ),
+    ),
+  );
+
+  Widget _ustCubuk(Renkler r, CizimDenetimi? d) {
+    final s = _sayfa;
+    Widget dugme(SimgeVeri i, String ad, bool acik, VoidCallback f) => Dokun(
+      etiket: ad,
+      onTap: acik ? f : null,
+      child: SizedBox(
+        width: 44,
+        height: 46,
+        child: Center(
+          child: Simge(i, renk: r.yazi.withValues(alpha: acik ? 1 : .35)),
+        ),
+      ),
+    );
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        12,
+        MediaQuery.paddingOf(context).top + 10,
+        12,
+        10,
+      ),
+      child: Row(
+        children: [
+          YuvarlakDugme(
+            simge: S.geri,
+            etiket: 'Geri',
+            onTap: () {
+              _panelKapat();
+              _cik();
+            },
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Dokun(
+              etiket: widget.gomulu
+                  ? 'Notun içindeki çizim'
+                  : 'Ad: ${s?.gorunenAd ?? ''}',
+              kucul: .98,
+              onTap: widget.gomulu ? null : _adDegistir,
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.2,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.gomulu ? 'Çizim' : s?.gorunenAd ?? '',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: baslikYazi,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 19,
+                        height: 20 / 19,
+                        color: r.yazi,
+                      ),
+                    ),
+                    Text(
+                      widget.gomulu
+                          ? s?.gorunenAd ?? ''
+                          : _depo.yolYazisi(s?.alanId ?? '', s?.klasorId),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12.5, color: r.ikincil),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Container(
+            decoration: BoxDecoration(
+              color: r.dugme.withValues(alpha: r.koyu ? .55 : 1),
+              borderRadius: BorderRadius.circular(23),
+              border: Border.all(color: r.camKenar),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                dugme(
+                  S.geriAl,
+                  'Geri al',
+                  (d?.geriVar ?? false) && !_kilitli,
+                  () => d!.geriAl(),
+                ),
+                dugme(
+                  S.yinele,
+                  'Yinele',
+                  (d?.ileriVar ?? false) && !_kilitli,
+                  () => d!.yinele(),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          YuvarlakDugme(
+            simge: S.ucNokta,
+            etiket: 'Menü',
+            onTap: d == null ? null : _menu,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// + düğmesinin açtığı küçük kutu.
+class CizimEkleKutusu extends StatelessWidget {
+  const CizimEkleKutusu({
+    super.key,
+    required this.resim,
+    required this.yazi,
+    required this.sayfa,
+  });
+  final VoidCallback resim;
+  final VoidCallback yazi;
+  final VoidCallback sayfa;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    Widget dugme(SimgeVeri s, String ad, VoidCallback f) => Expanded(
+      child: Dokun(
+        etiket: ad,
+        onTap: f,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              height: 52,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: r.panelKutu,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Simge(s, renk: r.yazi),
+            ),
+            const SizedBox(height: 6),
+            Text(ad, style: TextStyle(fontSize: 13.5, color: r.yazi)),
+          ],
+        ),
+      ),
+    );
+    return SizedBox(
+      width: math.min(306, MediaQuery.sizeOf(context).width - 24),
+      child: Cam(
+        kose: 30,
+        golge: true,
+        dolgu: const EdgeInsets.all(16),
+        child: Material(
+          type: MaterialType.transparency,
+          child: Row(
+            children: [
+              dugme(S.resim, 'Resim', resim),
+              const SizedBox(width: 10),
+              dugme(
+                const SimgeVeri('M5 7V5h14v2M12 5v14M9 19h6'),
+                'Yazı',
+                yazi,
+              ),
+              const SizedBox(width: 10),
+              dugme(S.notKagidi, 'Sayfa', sayfa),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

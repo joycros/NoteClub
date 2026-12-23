@@ -4,7 +4,7 @@ import 'kimlik.dart';
 
 /// Veri düzeninin sürümü. Her değişiklikte bir artar ve [_gecisler]
 /// listesine yeni bir adım eklenir; eski adımlar asla değiştirilmez.
-const veriSurumu = 4;
+const veriSurumu = 5;
 
 typedef _Gecis = Future<void> Function(DatabaseExecutor db);
 
@@ -15,6 +15,7 @@ final Map<int, _Gecis> _gecisler = {
   2: _surum2,
   3: _surum3,
   4: _surum4,
+  5: _surum5,
 };
 
 Future<void> _surum1(DatabaseExecutor db) async {
@@ -129,6 +130,27 @@ Future<void> _surum4(DatabaseExecutor db) async {
       alinma INTEGER NOT NULL
     )''');
   await db.execute('CREATE INDEX surum_yeri ON surumler (sayfa_id, zaman)');
+}
+
+/// v0.0.5: çizimler. Her kâğıt ayrı satırdır; yalnız değişen yazılır.
+/// Çizim sayfasında `id` sayfanın kendi kimliğidir, notun içindeki çizimde
+/// ayrı bir kimliktir.
+Future<void> _surum5(DatabaseExecutor db) async {
+  await db.execute('''
+    CREATE TABLE cizimler (
+      id TEXT PRIMARY KEY NOT NULL,
+      sayfa_id TEXT NOT NULL REFERENCES sayfalar (id) ON DELETE CASCADE,
+      yapi TEXT NOT NULL,
+      degisme INTEGER NOT NULL
+    )''');
+  await db.execute('CREATE INDEX cizim_yeri ON cizimler (sayfa_id)');
+  await db.execute('''
+    CREATE TABLE kagitlar (
+      cizim_id TEXT NOT NULL REFERENCES cizimler (id) ON DELETE CASCADE,
+      id TEXT NOT NULL,
+      veri BLOB NOT NULL,
+      PRIMARY KEY (cizim_id, id)
+    )''');
 }
 
 /// İlk açılışta hazır gelen çalışma alanının adı; kullanıcı değiştirebilir.

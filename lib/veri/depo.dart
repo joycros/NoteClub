@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 import 'package:path/path.dart' as p;
@@ -12,6 +14,7 @@ import 'modeller.dart';
 import 'veritabani.dart';
 
 part 'depo_alanlar.dart';
+part 'depo_cizimler.dart';
 part 'depo_islemler.dart';
 part 'depo_klasorler.dart';
 part 'depo_sayfalar.dart';
@@ -33,6 +36,9 @@ class Depo extends ChangeNotifier {
   final Map<String, Klasor> _klasorler = {};
   final Map<String, Sayfa> _sayfalar = {};
   final Map<String, String> _ayarlar = {};
+
+  /// Çizim her yazıldığında artar; önizlemeler buna bakıp yenilenir.
+  final Map<String, int> _cizimSayaci = {};
 
   static Future<Depo> ac(DatabaseFactory fabrika, String yol) async {
     final d = Depo._(

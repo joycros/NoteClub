@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../cizim/cizim_sayfasi.dart';
 import '../notlar/not_sayfasi.dart';
 import '../ortak/pencere.dart';
 import '../veri/depo.dart';
@@ -19,6 +20,10 @@ Future<void> sayfaAc(
       if (!yeni) await depo.sayfaAcildi(id);
       if (!context.mounted) return;
       await Navigator.of(context).push(NotSayfasi.yol(id, yeni: yeni));
+    case SayfaTuru.cizim:
+      if (!yeni) await depo.sayfaAcildi(id);
+      if (!context.mounted) return;
+      await Navigator.of(context).push(CizimSayfasi.yol(id, yeni: yeni));
     case _:
       bildir(context, '${s.tur.ad} sayfaları sonraki sürümlerde açılacak');
   }

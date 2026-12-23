@@ -247,6 +247,7 @@ extension DepoIslemler on Depo {
       FROM sayfalar WHERE id = ?''',
       [id, klasorId, baslik, z, p.id],
     );
+    await _cizimleriKopyala(t, p.id, id);
     return id;
   }
 
@@ -260,7 +261,13 @@ extension DepoIslemler on Depo {
           'SELECT length(CAST(icerik AS BLOB)) AS b FROM sayfalar WHERE id = ?',
           [p.id],
         );
-        toplam += (l.first['b'] as int?) ?? 0;
+        final c = await _db.rawQuery(
+          'SELECT total(length(veri)) AS b FROM kagitlar WHERE cizim_id IN '
+          '(SELECT id FROM cizimler WHERE sayfa_id = ?)',
+          [p.id],
+        );
+        toplam +=
+            ((l.first['b'] as int?) ?? 0) + (c.first['b']! as num).round();
       }
     }
     return toplam;

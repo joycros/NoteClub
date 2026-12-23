@@ -13,9 +13,10 @@ Future<T?> altPencere<T>(
   BuildContext context, {
   required WidgetBuilder icerik,
   double enFazla = 480,
+  Color? karartma,
 }) => Navigator.of(context, rootNavigator: true).push(
   _CamYolu<T>(
-    karartma: context.renk.karartma,
+    karartma: karartma ?? context.renk.karartma,
     icerik: (context, a) {
       final m = MediaQuery.of(context);
       return AnimatedPadding(

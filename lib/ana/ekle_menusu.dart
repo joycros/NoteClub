@@ -100,7 +100,7 @@ class _EkleMenusuState extends State<EkleMenusu> {
               }),
               const SizedBox(width: 8),
               _buyuk(r, S.cizim, 'Çizim', VurguRenk.mavi, () {
-                _yakinda('Çizim');
+                setState(() => _tur = SayfaTuru.cizim);
               }),
             ],
           ),

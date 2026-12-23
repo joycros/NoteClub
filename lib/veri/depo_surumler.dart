@@ -88,10 +88,12 @@ extension DepoSurumler on Depo {
   Future<void> dosyalariTemizle() async {
     final bugun = DateTime.now().toIso8601String().substring(0, 10);
     if (ayar('temizlik') == bugun) return;
+    await _sahipsizCizimleriSil();
     final kullanilan = <String>{};
     for (final (tablo, sutunlar) in [
       ('sayfalar', ['icerik', 'ek']),
       ('surumler', ['icerik']),
+      ('cizimler', ['yapi']),
     ]) {
       final idler = await _db.query(tablo, columns: ['id']);
       for (final m in idler) {

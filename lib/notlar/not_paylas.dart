@@ -13,6 +13,7 @@ import '../veri/modeller.dart';
 import 'not_icerigi.dart';
 import 'not_pdf.dart';
 import 'parcalar/ac_kapa_parcasi.dart';
+import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
 import 'parcalar/resim_parcasi.dart';
 
@@ -43,6 +44,8 @@ String belgeMetni(Document d) {
           b.add('$bosluk———');
         case ResimParcasi.tur:
           b.add('$bosluk[Resim]');
+        case CizimParcasi.tur:
+          b.add('$bosluk[Çizim]');
         case FormulParcasi.tur:
           b.add('$bosluk${formulYazisi(n)}');
         case TableBlockKeys.type:

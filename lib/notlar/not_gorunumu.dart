@@ -7,6 +7,7 @@ import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
 import 'not_baglantisi.dart';
 import 'parcalar/ac_kapa_parcasi.dart';
+import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
 import 'parcalar/kutu_parca.dart';
 import 'parcalar/resim_parcasi.dart';
@@ -181,6 +182,7 @@ Map<String, BlockComponentBuilder> notParcalari(
       ),
     ),
     ResimParcasi.tur: KutuParcaBuilder(configuration: kutu, yap: resimYap),
+    CizimParcasi.tur: KutuParcaBuilder(configuration: kutu, yap: cizimYap),
     FormulParcasi.tur: KutuParcaBuilder(configuration: kutu, yap: formulYap),
     TableBlockKeys.type: TabloBuilder(
       configuration: kutu,

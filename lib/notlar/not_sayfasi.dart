@@ -26,6 +26,7 @@ import 'not_menusu.dart';
 import 'not_panelleri.dart';
 import 'not_paylas.dart';
 import 'not_seridi.dart';
+import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
 import 'parcalar/resim_parcasi.dart';
 import 'surum_gecmisi.dart';
@@ -262,7 +263,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
 
   late final _eylemler = NotEylemleri(
     resim: _resimEkle,
-    cizim: () => _yakinda('Çizim'),
+    cizim: _cizimEkle,
     ses: () => _yakinda('Ses'),
     tara: () => _yakinda('Belge tarama'),
     baglanti: () =>
@@ -274,6 +275,28 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       }
     }),
   );
+
+  Future<void> _cizimEkle() async {
+    final e = _editor, s = e?.selection;
+    if (e == null || s == null) return;
+    _klavyeyiKapat();
+    await cizimEkle(
+      context,
+      widget.id,
+      (n) async {
+        await e.parcaEkle(n, yer: s);
+        await _kaydet();
+        return n;
+      },
+      (id) async {
+        if (e.isDisposed) return;
+        final n = e.document.root.children
+            .where((n) => CizimParcasi.kimlik(n) == id)
+            .firstOrNull;
+        if (n != null) await e.apply(e.transaction..deleteNode(n));
+      },
+    );
+  }
 
   void _yakinda(String ne) =>
       bildir(context, '$ne sonraki sürümlerde buradan eklenecek');
@@ -444,54 +467,60 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       floatingToolbarHeight: 42,
       toolbarBuilder: (context, yer, kapat) =>
           _SecimBaloncugu(editor: e, yer: yer, kapat: kapat),
-      child: AppFlowyEditor(
-        editorState: e,
-        editorScrollController: _kaydirma,
-        focusNode: _yaziOdagi,
-        editorStyle: notStili(r),
-        blockComponentBuilders: notParcalari(r, ipucu: 'Yazmaya başla'),
-        characterShortcutEvents: [
-          notYeniSatir,
-          for (final k in standardCharacterShortcutEvents)
-            if (k != slashCommand) k,
-        ],
-        autoScrollEdgeOffset: 90,
-        header: Padding(
-          padding: EdgeInsets.fromLTRB(22, ust + 74, 22, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (secilenSimgeler[_sayfa?.simge] case final i?)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Dokun(
-                    etiket: 'Simgeyi değiştir',
-                    onTap: () => sayfaSimgesiSec(context, widget.id),
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Simge(
-                        i,
-                        boyut: 38,
-                        renk: _sayfa?.renk == null
-                            ? r.yazi
-                            : r.ton(VurguRenk.bul(_sayfa!.renk)),
+      child: NotKimligi(
+        id: widget.id,
+        child: AppFlowyEditor(
+          editorState: e,
+          editorScrollController: _kaydirma,
+          focusNode: _yaziOdagi,
+          editorStyle: notStili(r),
+          blockComponentBuilders: notParcalari(r, ipucu: 'Yazmaya başla'),
+          characterShortcutEvents: [
+            notYeniSatir,
+            for (final k in standardCharacterShortcutEvents)
+              if (k != slashCommand) k,
+          ],
+          autoScrollEdgeOffset: 90,
+          header: Padding(
+            padding: EdgeInsets.fromLTRB(22, ust + 74, 22, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (secilenSimgeler[_sayfa?.simge] case final i?)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Dokun(
+                      etiket: 'Simgeyi değiştir',
+                      onTap: () => sayfaSimgesiSec(context, widget.id),
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Simge(
+                          i,
+                          boyut: 38,
+                          renk: _sayfa?.renk == null
+                              ? r.yazi
+                              : r.ton(VurguRenk.bul(_sayfa!.renk)),
+                        ),
                       ),
                     ),
                   ),
+                _baslikAlani(r),
+                const SizedBox(height: 3),
+                Text(
+                  context.depo.yolYazisi(
+                    _sayfa?.alanId ?? '',
+                    _sayfa?.klasorId,
+                  ),
+                  style: TextStyle(fontSize: 14, color: r.ikincil),
                 ),
-              _baslikAlani(r),
-              const SizedBox(height: 3),
-              Text(
-                context.depo.yolYazisi(_sayfa?.alanId ?? '', _sayfa?.klasorId),
-                style: TextStyle(fontSize: 14, color: r.ikincil),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        footer: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: _sonaGit,
-          child: const SizedBox(height: 320),
+          footer: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: _sonaGit,
+            child: const SizedBox(height: 320),
+          ),
         ),
       ),
     );
