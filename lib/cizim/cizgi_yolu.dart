@@ -35,6 +35,10 @@ bool _degisken(Cizgi c) {
 
 ({Path yol, bool dolgu}) cizgiYolu(Cizgi c) {
   if (c.adet == 0) return (yol: Path(), dolgu: true);
+  if (c.tur == CizgiTuru.kaligrafi &&
+      (c.hat == HatTuru.duz || c.hat == HatTuru.incelen)) {
+    return (yol: _kaligrafiYolu(c), dolgu: true);
+  }
   if (c.adet == 1) {
     final r = c.hat == HatTuru.incelen
         ? c.kalinlik / 2
@@ -94,6 +98,72 @@ Path _kes(Path p, double dolu, double bos) {
     }
   }
   return y;
+}
+
+/// Kaligrafi ucunun kâğıttaki açısı: sağ elle tutulan kesik uç gibi.
+const _ucAcisi = -40 * math.pi / 180;
+
+/// Kesik uçlu kalem: kalınlık yöne göre değişir. Uç, ince bir dikdörtgendir;
+/// yol boyunca süpürdüğü yer boyanır. Her adımın dört köşesi aynı yönde
+/// dizilir ki üst üste gelen yerler birbirini silmesin.
+Path _kaligrafiYolu(Cizgi c) {
+  final y = Path()..fillType = PathFillType.nonZero;
+  final aci = _ucAcisi + c.uc;
+  final uzun = Offset(math.cos(aci), math.sin(aci));
+  final dik = Offset(-uzun.dy, uzun.dx);
+  final yari = c.kalinlik / 2;
+  List<Offset> ucu(Offset o, double p) {
+    final r = c.hat == HatTuru.incelen ? yari * p : yari * (.75 + .5 * p);
+    final a = uzun * math.max(.2, r), b = dik * math.max(.12, r * .13);
+    return [o - a - b, o + a - b, o + a + b, o - a + b];
+  }
+
+  final p = <Offset>[], b = <double>[];
+  void ekle(Offset o, double s) {
+    if (p.isNotEmpty && (p.last - o).distanceSquared < .01) return;
+    p.add(o);
+    b.add(s);
+  }
+
+  final n = c.adet;
+  ekle(c.nokta(0), c.basinc(0));
+  for (var i = 1; i < n - 1; i++) {
+    final x = i == 1 ? c.nokta(0) : (c.nokta(i - 1) + c.nokta(i)) / 2;
+    final o = c.nokta(i), z = (o + c.nokta(i + 1)) / 2;
+    final adim = ((z - x).distance / 4).ceil().clamp(1, 4);
+    for (var s = 1; s <= adim; s++) {
+      final t = s / adim, u = 1 - t;
+      ekle(x * (u * u) + o * (2 * u * t) + z * (t * t), c.basinc(i));
+    }
+  }
+  if (n > 1) ekle(c.nokta(n - 1), c.basinc(n - 1));
+  if (p.length == 1) return y..addPolygon(ucu(p[0], b[0]), true);
+  var onceki = ucu(p[0], b[0]);
+  for (var i = 1; i < p.length; i++) {
+    final simdi = ucu(p[i], b[i]);
+    y.addPolygon(_kabuk([...onceki, ...simdi]), true);
+    onceki = simdi;
+  }
+  return y;
+}
+
+/// Noktaları saran en küçük çokgen, hep aynı dönüş yönünde.
+List<Offset> _kabuk(List<Offset> l) {
+  l.sort((a, b) => a.dx != b.dx ? a.dx.compareTo(b.dx) : a.dy.compareTo(b.dy));
+  double yon(Offset o, Offset a, Offset b) =>
+      (a.dx - o.dx) * (b.dy - o.dy) - (a.dy - o.dy) * (b.dx - o.dx);
+  List<Offset> yari(Iterable<Offset> x) {
+    final s = <Offset>[];
+    for (final o in x) {
+      while (s.length > 1 && yon(s[s.length - 2], s.last, o) <= 0) {
+        s.removeLast();
+      }
+      s.add(o);
+    }
+    return s..removeLast();
+  }
+
+  return [...yari(l), ...yari(l.reversed)];
 }
 
 /// Kalınlığı değişen çizginin dış sınırı: iki kenar, yuvarlak uçlar, keskin

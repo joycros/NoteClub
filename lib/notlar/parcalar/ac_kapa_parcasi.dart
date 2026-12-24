@@ -1,6 +1,7 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 
+import '../../ortak/parcalar.dart';
 import '../../ortak/renkler.dart';
 import '../../ortak/simgeler.dart';
 
@@ -8,6 +9,7 @@ import '../../ortak/simgeler.dart';
 abstract final class AcKapa {
   static const tur = 'ac_kapa';
   static const kapali = 'kapali';
+  static const bosYazisi = 'İçi boş. Yazmak için dokun.';
 
   static bool kapaliMi(Node n) => n.attributes[kapali] == true;
 }
@@ -116,10 +118,51 @@ class _AcKapaParcasiState extends State<AcKapaParcasi>
     e.apply(t);
   }
 
+  /// Boş aç kapanın içine ilk satırı açar, imleç oraya geçer.
+  void _iceYaz() {
+    if (node.children.isNotEmpty) return;
+    final yol = [...node.path, 0];
+    editorState
+      ..selectionExtraInfo = null
+      ..apply(
+        editorState.transaction
+          ..insertNode(yol, paragraphNode())
+          ..afterSelection = Selection.collapsed(Position(path: yol)),
+      );
+    // İmleç yokken dokunulduysa klavye de gelsin.
+    editorState.updateSelectionWithReason(
+      Selection.collapsed(Position(path: yol)),
+      reason: SelectionUpdateReason.uiEvent,
+    );
+  }
+
   @override
-  Widget build(BuildContext context) => _kapali || node.children.isEmpty
-      ? buildComponent(context)
-      : buildComponentWithChildren(context);
+  Widget build(BuildContext context) {
+    if (_kapali) return buildComponent(context);
+    if (node.children.isNotEmpty) return buildComponentWithChildren(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [buildComponent(context), _bosSatir(context)],
+    );
+  }
+
+  /// Açık ama içi boş listenin altında yazılacak yer.
+  Widget _bosSatir(BuildContext context) {
+    final yazi = editorState.editorStyle.textStyleConfiguration.text;
+    return Dokun(
+      etiket: AcKapa.bosYazisi,
+      kucul: 1,
+      onTap: _iceYaz,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.only(start: 30, top: 4, bottom: 6),
+        child: Text(
+          AcKapa.bosYazisi,
+          style: yazi.copyWith(height: 1.56, color: context.renk.silik),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget buildComponent(

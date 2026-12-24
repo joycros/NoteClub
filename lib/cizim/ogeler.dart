@@ -66,7 +66,9 @@ enum CizgiTuru {
   firca('Fırça', .2),
   fosforUclu('Uçlu fosforlu', .2),
   fosforYuvarlak('Yuvarlak fosforlu', .2),
-  sekil('Şekil', .09);
+  sekil('Şekil', .09),
+  // Kayıtta sıra numarası yazılır: yeni tür hep sona eklenir.
+  kaligrafi('Kaligrafi kalemi', .2);
 
   const CizgiTuru(this.ad, this.carpan);
   final String ad;
@@ -98,6 +100,7 @@ class Cizgi extends Oge {
     this.opaklik = 1,
     this.koseli = false,
     this.kapali = false,
+    this.uc = 0,
   });
 
   final CizgiTuru tur;
@@ -112,6 +115,10 @@ class Cizgi extends Oge {
   /// Köşeler yumuşatılmaz (dikdörtgen, ok gibi).
   final bool koseli;
   final bool kapali;
+
+  /// Kaligrafi ucunun kâğıda göre fazladan dönüklüğü (radyan, 0–π).
+  /// Çizgi döndürülünce ucu da döner, biçimi bozulmaz.
+  final double uc;
 
   int get adet => noktalar.length ~/ 3;
   Offset nokta(int i) => Offset(noktalar[i * 3], noktalar[i * 3 + 1]);
@@ -139,6 +146,7 @@ class Cizgi extends Oge {
     int? renk,
     double? kalinlik,
     bool? kapali,
+    double? uc,
   }) => Cizgi(
     tur: tur,
     hat: hat,
@@ -148,6 +156,7 @@ class Cizgi extends Oge {
     noktalar: noktalar ?? this.noktalar,
     koseli: koseli,
     kapali: kapali ?? this.kapali,
+    uc: uc ?? this.uc,
   );
 
   @override
@@ -159,7 +168,11 @@ class Cizgi extends Oge {
       n[i + 1] = d.b * x + d.d * y + d.f;
       n[i + 2] = noktalar[i + 2];
     }
-    return kopya(noktalar: n, kalinlik: math.max(.2, kalinlik * d.olcek));
+    return kopya(
+      noktalar: n,
+      kalinlik: math.max(.2, kalinlik * d.olcek),
+      uc: tur == CizgiTuru.kaligrafi ? (uc + d.aci) % math.pi : null,
+    );
   }
 
   @override
@@ -256,6 +269,22 @@ class Cizgi extends Oge {
           kopya(noktalar: Float32List.fromList(l), kapali: false),
     ];
   }
+}
+
+/// Bu sürümün tanımadığı öğe (daha yeni bir Noteclub'dan). Gösterilmez,
+/// seçilmez ama kaydı olduğu gibi durur; yeni sürümde açılınca yerindedir.
+class BilinmeyenOge extends Oge {
+  BilinmeyenOge(this.kayit);
+  final Uint8List kayit;
+
+  @override
+  Rect get sinir => Rect.zero;
+  @override
+  BilinmeyenOge donustur(Donusum d) => this;
+  @override
+  List<Offset> get ornekler => const [];
+  @override
+  bool yakin(Offset p, double pay) => false;
 }
 
 /// Döndürülebilen dikdörtgen öğelerin ortak yanı.

@@ -160,7 +160,20 @@ class _SayfalarState extends State<_Sayfalar> {
                             setState(() => _secili++);
                           },
                   ),
-                  dugme(S.cop, 'Sil', () {
+                  dugme(S.cop, 'Sil', () async {
+                    // Boş sayfada kaybolacak bir şey yok, sorulmaz.
+                    if (!(l[_secili].bos && l[_secili].arka == null) &&
+                        !await onayla(
+                          context,
+                          baslik: '${_secili + 1}. sayfa silinsin mi?',
+                          metin:
+                              'Sayfa, üstündeki her şeyle birlikte silinecek. '
+                              'Çizimden çıkmadan geri al ile dönebilir.',
+                          evet: 'Sil',
+                        )) {
+                      return;
+                    }
+                    if (!context.mounted) return;
                     d.sayfaSil(_secili);
                     bildir(context, 'Sayfa silindi, geri al ile döner');
                   }, c: r.sil),

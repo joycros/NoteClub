@@ -188,6 +188,31 @@ abstract final class S {
   static const girinti = SimgeVeri(
     'M4 6h16M11 12h9M4 18h16M4 9.500l3.500 2.500L4 14.500',
   );
+  static const bilgiKutusu = SimgeVeri(
+    'M7.500 4h9A3.500 3.500 0 0120 7.500v9a3.500 3.500 0 01-3.500 3.500h-9A3.500 3.500 0 014 16.500v-9A3.500 3.500 0 017.500 4zM12 11.500V16M12 8h.01',
+  );
+  static const damlalik = SimgeVeri(
+    'M13.500 6.500l4 4M15.500 8.500l2.700-2.700a1.900 1.900 0 00-2.700-2.700l-2.700 2.700M12 8L5.500 14.500 4.500 19.500l5-1L16 12',
+  );
+  static const seritDuzeni = SimgeVeri(
+    'M5 4.500h3.500A1 1 0 019.500 5.500V9a1 1 0 01-1 1H5a1 1 0 01-1-1V5.500a1 1 0 011-1zM15.500 4.500H19a1 1 0 011 1V9a1 1 0 01-1 1h-3.500a1 1 0 01-1-1V5.500a1 1 0 011-1zM5 14.500h3.500a1 1 0 011 1V19a1 1 0 01-1 1H5a1 1 0 01-1-1v-3.500a1 1 0 011-1zM17.200 14.500v5.500M14.500 17.200h5.500',
+  );
+  // Tablo menüsü
+  static const damla = SimgeVeri(
+    'M12 3.500c3.200 3.600 5.500 6.700 5.500 10a5.500 5.500 0 01-11 0c0-3.300 2.300-6.400 5.500-10z',
+  );
+  static const sagaOk = SimgeVeri('M5 12h14M13 6l6 6-6 6');
+  static const asagiOk = SimgeVeri('M12 5v14M6 13l6 6 6-6');
+  static const enineOk = SimgeVeri('M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4');
+  static const silgiKutu = SimgeVeri(
+    'M9.500 19H20M13.300 5.200l5.500 5.500a1.500 1.500 0 010 2.100L12.600 19H8.400l-3.200-3.200a1.500 1.500 0 010-2.100l6-8.500a1.500 1.500 0 012.100 0zM9 9.500l6.500 6.500',
+  );
+  static const baslikSatiri = SimgeVeri(
+    'M6 5h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2zM4 10.500h16',
+  );
+  static const altaYaz = SimgeVeri(
+    'M4 6h16M4 11h16M4 17h7M17.500 14v6M14.500 17h6',
+  );
   static const girintiAzalt = SimgeVeri(
     'M4 6h16M11 12h9M4 18h16M7.500 9.500L4 12l3.500 2.500',
   );

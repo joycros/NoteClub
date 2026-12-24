@@ -22,7 +22,19 @@ class KalemResmi extends StatelessWidget {
     duration: const Duration(milliseconds: 280),
     curve: const Cubic(.2, 1.3, .4, 1),
     builder: (_, s, _) =>
-        CustomPaint(size: const Size(50, 98), painter: _Boyaci(tur, renk, s)),
+        // Altı kalem dar kutuya sığsın diye resim yerinden biraz taşabilir.
+        SizedBox(
+          width: 34,
+          height: 98,
+          child: OverflowBox(
+            minWidth: 50,
+            maxWidth: 50,
+            child: CustomPaint(
+              size: const Size(50, 98),
+              painter: _Boyaci(tur, renk, s),
+            ),
+          ),
+        ),
   );
 }
 
@@ -94,6 +106,7 @@ class _Boyaci extends CustomPainter {
             CizgiTuru.tukenmez => 4,
             CizgiTuru.kursun => 2.5,
             CizgiTuru.firca => 5.5,
+            CizgiTuru.kaligrafi => 5,
             _ => 6,
           },
       );
@@ -113,6 +126,16 @@ class _Boyaci extends CustomPainter {
         d('M19 41h12v4H19z', const Color(0xFF3B3B3E));
         go('M17 47q0-3 3-3h10q3 0 3 3l.5 12h-17z', const Color(0xFFDEDEE0));
         go('M16.500 59h17v71h-17z', renk);
+      case CizgiTuru.kaligrafi:
+        g(
+          'M18.500 3L31.500 0l2.500 19c.5 7-2.500 12-4 17H20c-1.500-5-4-10-4-17z',
+          _metal,
+        );
+        c('M25 2v17', const Color(0xFF4E4E51));
+        c('M21 14v12M29 13v13', const Color(0x55333336));
+        d('M19 35.500h12v4H19z', const Color(0xFF3B3B3E));
+        go('M17 42q0-3 3-3h10q3 0 3 3l.5 13h-17z', const Color(0xFFDEDEE0));
+        go('M16.500 55h17v75h-17z', renk);
       case CizgiTuru.kursun:
         go('M25 0l3.500 11h-7z', renk);
         const ucu =

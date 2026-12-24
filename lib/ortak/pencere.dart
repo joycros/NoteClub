@@ -124,12 +124,96 @@ Future<T?> _ustMenuAc<T>(
   ),
 );
 
+/// [kaynak]ın yanında açılan küçük cam menü; altında yer yoksa üstüne çıkar.
+/// Klavyeye ve imlece dokunmaz, ekranı karartmaz.
+Future<T?> yanMenu<T>(
+  BuildContext context, {
+  required Rect kaynak,
+  required WidgetBuilder icerik,
+  double genislik = 250,
+}) {
+  final en = MediaQuery.textScalerOf(context).scale(genislik);
+  return Navigator.of(context, rootNavigator: true).push(
+    _CamYolu<T>(
+      karartma: Colors.transparent,
+      odakAl: false,
+      icerik: (context, a) {
+        final m = MediaQuery.of(context);
+        return CustomSingleChildLayout(
+          delegate: _YanYeri(
+            kaynak,
+            en,
+            EdgeInsets.fromLTRB(
+              12,
+              m.padding.top + 8,
+              12,
+              (m.viewInsets.bottom > 0
+                      ? m.viewInsets.bottom
+                      : m.padding.bottom) +
+                  8,
+            ),
+          ),
+          child: ScaleTransition(
+            scale: Tween(begin: .9, end: 1.0).animate(a),
+            child: Cam(
+              kose: 26,
+              golge: true,
+              renk: context.renk.koyu
+                  ? const Color(0xF2202021)
+                  : const Color(0xF7FFFFFF),
+              child: Material(
+                type: MaterialType.transparency,
+                child: icerik(context),
+              ),
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}
+
+class _YanYeri extends SingleChildLayoutDelegate {
+  _YanYeri(this.kaynak, this.en, this.kenar);
+  final Rect kaynak;
+  final double en;
+  final EdgeInsets kenar;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints c) => BoxConstraints(
+    minWidth: en.clamp(0, c.maxWidth - kenar.horizontal),
+    maxWidth: en.clamp(0, c.maxWidth - kenar.horizontal),
+    maxHeight: (c.maxHeight - kenar.vertical).clamp(0, double.infinity),
+  );
+
+  @override
+  Offset getPositionForChild(Size alan, Size kutu) {
+    final x = (kaynak.center.dx - kutu.width / 2).clamp(
+      kenar.left,
+      (alan.width - kenar.right - kutu.width).clamp(kenar.left, alan.width),
+    );
+    final altSinir = alan.height - kenar.bottom - kutu.height;
+    final alt = kaynak.bottom + 10, ust = kaynak.top - 10 - kutu.height;
+    final y = alt <= altSinir
+        ? alt
+        : ust >= kenar.top
+        ? ust
+        : altSinir.clamp(kenar.top, double.infinity);
+    return Offset(x, y);
+  }
+
+  @override
+  bool shouldRelayout(_YanYeri e) =>
+      e.kaynak != kaynak || e.en != en || e.kenar != kenar;
+}
+
 class _CamYolu<T> extends PopupRoute<T> {
   _CamYolu({
     required this.icerik,
     required this.karartma,
     this.disariKapatir = false,
-  });
+    bool odakAl = true,
+  }) : super(requestFocus: odakAl ? null : false);
 
   final Color karartma;
   final bool disariKapatir;

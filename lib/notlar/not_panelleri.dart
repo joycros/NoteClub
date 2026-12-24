@@ -8,6 +8,7 @@ import '../ortak/simgeler.dart';
 import 'not_gorunumu.dart';
 import 'not_islemleri.dart';
 import 'parcalar/ac_kapa_parcasi.dart';
+import 'parcalar/bilgi_kutusu.dart';
 import 'parcalar/tablo_parcasi.dart';
 
 /// Şeridin ve panelin sayfaya yaptırdığı, pencere açan işler.
@@ -29,8 +30,8 @@ class NotEylemleri {
   final VoidCallback formul;
 }
 
-/// Klavyenin yerine açılan "+" paneli.
-class EklePaneli extends StatefulWidget {
+/// Klavyenin yerine açılan "+" paneli: iki sütunlu, kutusuz liste.
+class EklePaneli extends StatelessWidget {
   const EklePaneli({
     super.key,
     required this.editor,
@@ -43,190 +44,157 @@ class EklePaneli extends StatefulWidget {
   final VoidCallback klavyeyeDon;
 
   @override
-  State<EklePaneli> createState() => _EklePaneliState();
-}
-
-class _EklePaneliState extends State<EklePaneli> {
-  final _kaydirma = ScrollController();
-  final _anahtarlar = List.generate(3, (_) => GlobalKey());
-  int _sekme = 0;
-
-  static const _adlar = ['Medya', 'Yazı', 'Listeler'];
-
-  @override
-  void dispose() {
-    _kaydirma.dispose();
-    super.dispose();
-  }
-
-  void _git(int i) {
-    setState(() => _sekme = i);
-    final c = _anahtarlar[i].currentContext;
-    if (c != null) {
-      Scrollable.ensureVisible(c, duration: const Duration(milliseconds: 260));
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
     final r = context.renk;
-    final e = widget.editor, y = widget.eylemler;
-    void cevir(Future<void> Function() f) {
+    final e = editor, y = eylemler;
+    VoidCallback cevir(Future<void> Function() f) => () {
       f();
-      widget.klavyeyeDon();
+      klavyeyeDon();
+    };
+    Widget harf(String h, [String? alt]) => SizedBox(
+      width: 24,
+      child: Text.rich(
+        TextSpan(
+          text: h,
+          children: [
+            if (alt != null)
+              WidgetSpan(
+                alignment: PlaceholderAlignment.bottom,
+                child: Transform.translate(
+                  offset: const Offset(1, 1),
+                  child: Text(
+                    alt,
+                    textScaler: TextScaler.noScaling,
+                    style: TextStyle(
+                      fontSize: 11,
+                      height: 1.2,
+                      fontWeight: FontWeight.w600,
+                      color: r.yazi,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        textAlign: TextAlign.center,
+        textScaler: TextScaler.noScaling,
+        style: TextStyle(
+          fontSize: 18,
+          height: 1.2,
+          fontWeight: FontWeight.w600,
+          color: r.yazi,
+        ),
+      ),
+    );
+    Widget simge(SimgeVeri s) => Simge(s, renk: r.yazi);
+
+    final temel = <(Widget, String, VoidCallback)>[
+      (harf('T'), 'Düz yazı', cevir(e.duzYaziYap)),
+      for (final d in const [1, 2, 3])
+        (harf('B', '$d'), 'Başlık $d', cevir(() => e.baslikEkle(d))),
+      (
+        simge(S.liste),
+        'Maddeli liste',
+        cevir(() => e.turEkle(BulletedListBlockKeys.type)),
+      ),
+      (
+        simge(S.numarali),
+        'Numaralı liste',
+        cevir(() => e.turEkle(NumberedListBlockKeys.type)),
+      ),
+      (
+        simge(S.yapilacak),
+        'Yapılacak',
+        cevir(
+          () => e.turEkle(
+            TodoListBlockKeys.type,
+            ek: {TodoListBlockKeys.checked: false},
+          ),
+        ),
+      ),
+      (
+        simge(S.acKapa),
+        'Aç kapa listesi',
+        cevir(() => e.turEkle(AcKapa.tur, ek: {AcKapa.kapali: false})),
+      ),
+      (simge(S.tablo), 'Tablo', cevir(() => e.parcaEkle(tabloDugumu()))),
+      (simge(S.alinti), 'Alıntı', cevir(() => e.turEkle(QuoteBlockKeys.type))),
+      (
+        simge(S.bilgiKutusu),
+        'Bilgi kutusu',
+        cevir(() => e.turEkle(BilgiKutusu.tur)),
+      ),
+      (simge(S.ayrac), 'Ayraç', cevir(() => e.parcaEkle(dividerNode()))),
+      (simge(S.formul), 'Formül', y.formul),
+      (simge(S.baglanti), 'Bağlantı', y.baglanti),
+    ];
+    final medya = <(Widget, String, VoidCallback)>[
+      (simge(S.resim), 'Resim', y.resim),
+      (simge(S.cizim), 'Çizim', y.cizim),
+      (simge(S.ses), 'Ses', y.ses),
+      (simge(S.tara), 'Belge tara', y.tara),
+    ];
+
+    Widget parca((Widget, String, VoidCallback) p) => Dokun(
+      etiket: p.$2,
+      onTap: p.$3,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 45),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Row(
+            children: [
+              p.$1,
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  p.$2,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 16, height: 1.2, color: r.yazi),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    Iterable<Widget> bolum(
+      String ad,
+      List<(Widget, String, VoidCallback)> l,
+    ) sync* {
+      yield Semantics(
+        header: true,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 14, bottom: 4),
+          child: Text(ad, style: TextStyle(fontSize: 13.5, color: r.ikincil)),
+        ),
+      );
+      for (var i = 0; i < l.length; i += 2) {
+        yield Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: parca(l[i])),
+            const SizedBox(width: 10),
+            Expanded(
+              child: i + 1 < l.length ? parca(l[i + 1]) : const SizedBox(),
+            ),
+          ],
+        );
+      }
     }
 
-    final gruplar = [
-      [
-        (S.resim, 'Resim', y.resim),
-        (S.cizim, 'Çizim', y.cizim),
-        (S.ses, 'Ses', y.ses),
-        (S.tara, 'Tara', y.tara),
-      ],
-      [
-        (
-          S.alinti,
-          'Alıntı',
-          () => cevir(() => e.turDegistir(QuoteBlockKeys.type)),
-        ),
-        (S.ayrac, 'Ayraç', () => cevir(() => e.parcaEkle(dividerNode()))),
-        (S.baglanti, 'Bağlantı', y.baglanti),
-        (S.tablo, 'Tablo', () => cevir(() => e.parcaEkle(tabloDugumu()))),
-        (S.formul, 'Formül', y.formul),
-      ],
-      [
-        (S.yapilacak, 'Yapılacak', () => cevir(e.yapilacakYap)),
-        (
-          S.liste,
-          'Maddeli',
-          () => cevir(() => e.turDegistir(BulletedListBlockKeys.type)),
-        ),
-        (
-          S.numarali,
-          'Numaralı',
-          () => cevir(() => e.turDegistir(NumberedListBlockKeys.type)),
-        ),
-        (
-          S.acKapa,
-          'Aç kapa',
-          () => cevir(
-            () => e.turDegistir(AcKapa.tur, ek: {AcKapa.kapali: false}),
-          ),
-        ),
-      ],
-    ];
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 12, bottom: 4),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Row(
-                children: [
-                  for (final (i, ad) in _adlar.indexed)
-                    Dokun(
-                      etiket: '$ad bölümü',
-                      secili: _sekme == i,
-                      onTap: () => _git(i),
-                      child: Container(
-                        height: 36,
-                        margin: const EdgeInsets.only(right: 4),
-                        padding: const EdgeInsets.symmetric(horizontal: 14),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: _sekme == i ? r.vurgu : null,
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                        child: Text(
-                          ad,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: _sekme == i ? r.vurguUstu : r.ikincil,
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        Expanded(
-          child: SingleChildScrollView(
-            controller: _kaydirma,
-            padding: EdgeInsets.fromLTRB(
-              14,
-              0,
-              14,
-              16 + MediaQuery.paddingOf(context).bottom,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final (i, g) in gruplar.indexed) ...[
-                  Padding(
-                    key: _anahtarlar[i],
-                    padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
-                    child: Text(
-                      _adlar[i],
-                      style: TextStyle(fontSize: 13, color: r.ikincil),
-                    ),
-                  ),
-                  LayoutBuilder(
-                    builder: (_, k) {
-                      final en = (k.maxWidth - 24) / 4;
-                      return Wrap(
-                        spacing: 8,
-                        runSpacing: 10,
-                        children: [
-                          for (final (s, ad, f) in g)
-                            Dokun(
-                              etiket: ad,
-                              onTap: f,
-                              child: SizedBox(
-                                width: en,
-                                child: Column(
-                                  children: [
-                                    Container(
-                                      height: 54,
-                                      alignment: Alignment.center,
-                                      decoration: BoxDecoration(
-                                        color: r.panelKutu,
-                                        borderRadius: BorderRadius.circular(18),
-                                      ),
-                                      child: Simge(
-                                        s,
-                                        renk: r.yazi.withValues(alpha: .9),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 6),
-                                    Text(
-                                      ad,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 12.5,
-                                        color: r.yazi.withValues(alpha: .9),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                        ],
-                      );
-                    },
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(
+        25,
+        2,
+        18,
+        16 + MediaQuery.paddingOf(context).bottom,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [...bolum('Temel', temel), ...bolum('Medya', medya)],
+      ),
     );
   }
 }

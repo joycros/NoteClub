@@ -13,7 +13,9 @@ import '../ortak/widget_resmi.dart';
 import '../veri/depo.dart';
 import 'not_gorunumu.dart';
 import 'parcalar/ac_kapa_parcasi.dart';
+import 'parcalar/bilgi_kutusu.dart';
 import 'parcalar/formul_parcasi.dart';
+import 'parcalar/tablo_islemleri.dart';
 import '../cizim/cizim_onizleme.dart';
 import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/resim_parcasi.dart';
@@ -199,6 +201,28 @@ class _PdfYazici {
               sol: sol,
             ),
           );
+        case BilgiKutusu.tur:
+          final z = renkBul(n.attributes[BilgiKutusu.renk]);
+          s.add(
+            _kutu(
+              pw.Container(
+                width: double.infinity,
+                padding: const pw.EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 9,
+                ),
+                decoration: pw.BoxDecoration(
+                  color: z == null
+                      ? const PdfColor.fromInt(0xFFF1F1F3)
+                      : _renk(m.Color.lerp(m.Colors.white, z.acikTon, .3)!),
+                  borderRadius: pw.BorderRadius.circular(8),
+                ),
+                child: await _satir(d),
+              ),
+              sol: sol,
+              ust: 4,
+            ),
+          );
         case DividerBlockKeys.type:
           s.add(
             _kutu(
@@ -287,14 +311,21 @@ class _PdfYazici {
     for (final satir in tabloHucreleri(n)) {
       final h = <pw.Widget>[];
       for (final x in satir) {
+        final baslik = x != null && baslikHucresi(x);
+        final z = renkBul(x?.attributes[Tablo.zemin]);
         h.add(
-          pw.Padding(
+          pw.Container(
+            color: z != null
+                ? _renk(m.Color.lerp(m.Colors.white, z.acikTon, .38)!)
+                : baslik
+                ? const PdfColor.fromInt(0xFFF1F1F3)
+                : null,
             padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 4),
             child: pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
                 for (final c in x?.children ?? const <Node>[])
-                  await _satir(c.delta ?? Delta()),
+                  await _satir(c.delta ?? Delta(), font: baslik ? kalin : null),
               ],
             ),
           ),
@@ -305,6 +336,7 @@ class _PdfYazici {
     return pw.Table(
       border: pw.TableBorder.all(color: _cizgi, width: .8),
       children: satirlar,
+      defaultVerticalAlignment: pw.TableCellVerticalAlignment.full,
       defaultColumnWidth: const pw.FlexColumnWidth(),
     );
   }

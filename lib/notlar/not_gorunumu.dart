@@ -6,6 +6,7 @@ import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
 import '../veri/depo.dart';
 import 'parcalar/ac_kapa_parcasi.dart';
+import 'parcalar/bilgi_kutusu.dart';
 import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
 import 'parcalar/kutu_parca.dart';
@@ -98,17 +99,23 @@ Map<String, BlockComponentBuilder> notParcalari(
     padding: (_) => const EdgeInsets.symmetric(vertical: 8),
   );
   // Başında silme tuşuna basınca aç kapa da düz yazıya dönsün.
-  if (!convertibleBlockTypes.contains(AcKapa.tur)) {
-    convertibleBlockTypes.add(AcKapa.tur);
+  for (final t in const [AcKapa.tur, BilgiKutusu.tur]) {
+    if (!convertibleBlockTypes.contains(t)) convertibleBlockTypes.add(t);
   }
   return {
     PageBlockKeys.type: PageBlockComponentBuilder(),
     ParagraphBlockKeys.type: ParagraphBlockComponentBuilder(
-      configuration: duz.copyWith(placeholderText: (_) => ipucu),
+      configuration: duz.copyWith(
+        placeholderText: (_) => ipucu,
+        textStyle: (n, {textSpan}) =>
+            n.parent != null && baslikHucresi(n.parent!)
+            ? const TextStyle(fontWeight: FontWeight.w600)
+            : const TextStyle(),
+      ),
       showPlaceholder: (editor, node) =>
-          node.path.equals([0]) &&
           node.delta?.isEmpty == true &&
-          editor.document.root.children.length == 1,
+          node.parent?.children.length == 1 &&
+          (node.path.length == 1 || node.parent?.type == AcKapa.tur),
     ),
     TodoListBlockKeys.type: TodoListBlockComponentBuilder(
       configuration: liste.copyWith(
@@ -180,6 +187,12 @@ Map<String, BlockComponentBuilder> notParcalari(
       configuration: duz.copyWith(
         placeholderText: (_) => 'Başlık',
         indentPadding: (_, _) => const EdgeInsets.only(left: 30),
+      ),
+    ),
+    BilgiKutusu.tur: BilgiKutusuBuilder(
+      configuration: duz.copyWith(
+        padding: (_) => const EdgeInsets.symmetric(vertical: 6),
+        placeholderText: (_) => 'Bilgi yaz',
       ),
     ),
     ResimParcasi.tur: KutuParcaBuilder(configuration: kutu, yap: resimYap),

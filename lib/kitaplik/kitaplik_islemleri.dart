@@ -4,6 +4,7 @@ import '../kilit/kilit_ekrani.dart';
 import '../ortak/pencere.dart';
 import '../veri/depo.dart';
 import 'klasor_sec.dart';
+import 'sil_onayi.dart';
 
 const _onayBoyutu = 50 * 1024 * 1024;
 
@@ -17,12 +18,13 @@ String secimYazisi(Depo d, Secim s) {
   return '${s.adet} öğe';
 }
 
-/// Çöpe atar ve "Geri al" gösterir.
-Future<void> secimiSil(BuildContext context, Secim s) async {
+/// Sorar, çöpe atar ve "Geri al" gösterir; vazgeçilirse yanlış döner.
+Future<bool> secimiSil(BuildContext context, Secim s) async {
   final depo = context.depoOku;
   final mesaj = ScaffoldMessenger.of(context);
   final ad = secimYazisi(depo, s);
-  if (!await kilitGec(context, s, alt: '$ad kilitli')) return;
+  if (!await copeOnayi(context, s) || !context.mounted) return false;
+  if (!await kilitGec(context, s, alt: '$ad kilitli')) return false;
   await depo.sil(s);
   bildirimGoster(
     mesaj,
@@ -30,6 +32,7 @@ Future<void> secimiSil(BuildContext context, Secim s) async {
     eylem: 'Geri al',
     onEylem: () => depo.geriGetir(s),
   );
+  return true;
 }
 
 /// Kopyalar; büyük kopyalarda önce sorar.

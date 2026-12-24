@@ -100,6 +100,15 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
   }
 
   Future<void> _sil(GaleriResmi x) async {
+    final evet = await onayla(
+      context,
+      baslik: 'Resim silinsin mi?',
+      metin:
+          'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile '
+          'dönebilir.',
+      evet: 'Sil',
+    );
+    if (!evet || !mounted) return;
     final sira = _i!.resimler.indexWhere((r) => r.id == x.id);
     await _yaz(_i!.sil(x.id));
     if (!mounted) return;

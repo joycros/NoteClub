@@ -6,6 +6,7 @@ import '../ortak/simgeler.dart';
 import 'cizim_araclari.dart';
 import 'cizim_simgeleri.dart';
 import 'murekkep.dart';
+import 'serit_duzeni.dart';
 
 /// Alttaki araç şeridi. İlk dokunuş aracı seçer, seçiliyken dokunmak
 /// kutusunu açar.
@@ -19,6 +20,7 @@ class CizimSeridi extends StatelessWidget {
     required this.arac,
     required this.cetvelDegis,
     required this.kilitDegis,
+    required this.duzenle,
     this.hap = false,
   });
 
@@ -29,23 +31,19 @@ class CizimSeridi extends StatelessWidget {
   final ValueChanged<Arac> arac;
   final VoidCallback cetvelDegis;
   final VoidCallback kilitDegis;
+  final VoidCallback duzenle;
 
   /// Tablette yüzen hap biçimi.
   final bool hap;
   static const hapBoyu = 55.0;
-  static const hapEni = 560.0;
+  static const hapEni = 590.0;
 
   /// Hapta aracın orta noktası; kutusu onun yanında açılır.
-  static double aracYeri(Arac? a) => switch (a) {
-    null => 34,
-    Arac.kalem => 85,
-    Arac.fosforlu => 136,
-    Arac.silgi => 187,
-    Arac.sec => 238,
-    Arac.lazer => 321,
-    Arac.stil => 372,
-    Arac.sekil => 423,
-  };
+  static double aracYeri(AracAyarlari a, {required bool ekle}) {
+    if (ekle) return 34;
+    final i = seritteki(a).indexWhere((x) => x.arac == a.arac);
+    return 85 + 51.0 * (i < 0 ? 0 : i);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,39 +66,42 @@ class CizimSeridi extends StatelessWidget {
         child: simge,
       ),
     );
-    Widget araci(Arac x, CizimSimgesi s, {Color? renk, Gradient? gecis}) =>
-        dugme(
-          x.ad,
-          CizimSimge(s, yazi: r.yazi, renk: renk, gecis: gecis),
-          a.arac == x,
-          () => arac(x),
-        );
+    Widget araci(SeritAraci x) {
+      final simge = CizimSimge(
+        x.simge,
+        yazi: r.yazi,
+        renk: switch (x) {
+          SeritAraci.kalem => c(a.kalem.renk),
+          SeritAraci.fosforlu => c(a.fosforlu.renk),
+          SeritAraci.lazer => c(a.lazerRengi),
+          SeritAraci.stil => c(a.stilRengi),
+          _ => null,
+        },
+        gecis: x == SeritAraci.lazer && a.gokkusagi ? gokkusagi : null,
+      );
+      return switch (x) {
+        SeritAraci.cetvel => dugme(x.ad, simge, cetvel, cetvelDegis),
+        SeritAraci.kilit => dugme(
+          kilitli ? 'Sayfanın kilidini aç' : 'Sayfayı kilitle',
+          simge,
+          kilitli,
+          kilitDegis,
+        ),
+        _ => dugme(x.ad, simge, a.arac == x.arac, () => arac(x.arac!)),
+      };
+    }
+
     final l = [
       dugme('Ekle', Simge(S.arti, boyut: 24, renk: r.yazi), false, ekle),
-      araci(Arac.kalem, CizimSimgesi.kalem, renk: c(a.kalem.renk)),
-      araci(Arac.fosforlu, CizimSimgesi.fosforlu, renk: c(a.fosforlu.renk)),
-      araci(Arac.silgi, CizimSimgesi.silgi),
-      araci(Arac.sec, CizimSimgesi.kement),
+      for (final x in seritteki(a)) araci(x),
+    ];
+    final son = [
       Container(width: 1, height: 24, color: r.panelSecili),
-      araci(
-        Arac.lazer,
-        CizimSimgesi.lazer,
-        renk: c(a.lazerRengi),
-        gecis: a.gokkusagi ? gokkusagi : null,
-      ),
-      araci(Arac.stil, CizimSimgesi.stil, renk: c(a.stilRengi)),
-      araci(Arac.sekil, CizimSimgesi.sekil),
       dugme(
-        'Cetvel',
-        CizimSimge(CizimSimgesi.cetvel, yazi: r.yazi),
-        cetvel,
-        cetvelDegis,
-      ),
-      dugme(
-        kilitli ? 'Sayfanın kilidini aç' : 'Sayfayı kilitle',
-        CizimSimge(CizimSimgesi.kilit, yazi: r.yazi),
-        kilitli,
-        kilitDegis,
+        'Araç şeridini düzenle',
+        Simge(S.seritDuzeni, boyut: 22, renk: r.yazi),
+        false,
+        duzenle,
       ),
     ];
     if (hap) {
@@ -116,15 +117,9 @@ class CizimSeridi extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 13),
               child: Row(
                 children: [
-                  for (final (i, w) in l.indexed) ...[
+                  for (final (i, w) in [...l, ...son].indexed) ...[
                     if (i > 0) const SizedBox(width: 9),
-                    if (i == 5)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        child: w,
-                      )
-                    else
-                      w,
+                    w,
                   ],
                 ],
               ),
@@ -145,7 +140,7 @@ class CizimSeridi extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                for (final (i, w) in l.indexed) ...[
+                for (final (i, w) in [...l, ...son].indexed) ...[
                   if (i > 0) const SizedBox(width: 7),
                   w,
                 ],

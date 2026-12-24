@@ -13,6 +13,7 @@ import '../veri/modeller.dart';
 import 'not_icerigi.dart';
 import 'not_pdf.dart';
 import 'parcalar/ac_kapa_parcasi.dart';
+import 'parcalar/bilgi_kutusu.dart';
 import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
 import 'parcalar/resim_parcasi.dart';
@@ -41,6 +42,8 @@ String belgeMetni(Document d) {
           b.addAll([if (b.isNotEmpty) '', '$bosluk$yazi']);
         case AcKapa.tur:
           b.add('$bosluk▸ $yazi');
+        case BilgiKutusu.tur:
+          b.add('$boslukⓘ ${yazi.replaceAll('\n', '\n$bosluk  ')}');
         case DividerBlockKeys.type:
           b.add('$bosluk———');
         case ResimParcasi.tur:

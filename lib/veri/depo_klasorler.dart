@@ -34,6 +34,18 @@ extension DepoKlasorler on Depo {
   /// Klasörün ve alt klasörlerinin çöpte olmayan sayfa sayısı.
   int klasorSayfaSayisi(String id) => (_sayilar ??= _say())[id] ?? 0;
 
+  /// Seçimle birlikte gidecek sayfalar; hem kendisi hem klasörü seçili olan
+  /// sayfa bir kez sayılır.
+  int secimSayfaSayisi(Secim s) => _sayfalar.values
+      .where(
+        (p) =>
+            p.silinme == null &&
+            !_klasorCopte(p.klasorId) &&
+            (s.sayfalar.contains(p.id) ||
+                klasorYolu(p.klasorId).any((k) => s.klasorler.contains(k.id))),
+      )
+      .length;
+
   Map<String, int> _say() {
     final m = <String, int>{};
     for (final s in _sayfalar.values) {

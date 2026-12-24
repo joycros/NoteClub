@@ -19,6 +19,7 @@ import '../veri/depo.dart';
 import '../veri/modeller.dart';
 import '../kilit/kilit_ekrani.dart';
 import '../kitaplik/kitaplik_islemleri.dart';
+import '../kitaplik/sil_onayi.dart';
 import '../kitaplik/yan_yana.dart';
 import '../ortak/resim_goster.dart';
 import '../ortak/secilen_simgeler.dart';
@@ -31,6 +32,7 @@ import 'not_menusu.dart';
 import 'not_panelleri.dart';
 import 'not_paylas.dart';
 import 'not_seridi.dart';
+import 'parcalar/ac_kapa_parcasi.dart';
 import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
 import 'parcalar/resim_parcasi.dart';
@@ -97,6 +99,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       () => _kaydi.value = k.offsetNotifier.value > 74,
     );
     if (!mounted) return e.dispose();
+    e.selectionNotifier.addListener(_secimIzle);
     setState(() {
       _editor = e;
       _kaydirma = k;
@@ -203,8 +206,13 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     // Klavye geri tuşuyla kapanınca şerit de kapansın.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final h = View.of(context).viewInsets.bottom;
+      final v = View.of(context);
+      final h = v.viewInsets.bottom / v.devicePixelRatio;
+      if (h > _oncekiKlavye) _iniyor = _inerkenIstendi = false;
+      if (h < _oncekiKlavye) _iniyor = true;
       if (h == 0 && _oncekiKlavye > 0 && _panel == null) _klavyeKapandi();
+      if (h >= 120) _klavyeAcildi = true;
+      if (h == 0) _iniyor = _klavyeAcildi = false;
       // Yazıya dokununca klavye gelir, panel yerini ona bırakır.
       if (h > _oncekiKlavye && _panel != null && _panelAcildi) {
         setState(() => _panel = null);
@@ -219,7 +227,17 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   /// Bir pencereden dönülünce önce pencerenin klavyesi kapanır, sonra notun
   /// klavyesi açılır; arada imleç kaybolmasın.
   void _klavyeKapandi() {
-    if (!_pencereden) return _klavyeyiKapat();
+    if (!_pencereden) {
+      if (_klavyeAcildi && !_inerkenIstendi) return _klavyeyiKapat();
+      // Bazı telefonlar (Samsung) klavye daha açılırken bir an "kapandı" der;
+      // kapanırken yazıya yeniden dokunulunca da öyle olur. İkisinde de imleç
+      // bırakılırsa klavye gelir gelmez kapanır. Gerçekten gelmediyse bırakılır.
+      _donusSaati?.cancel();
+      _donusSaati = Timer(const Duration(milliseconds: 900), () {
+        if (!_donusBitti()) _klavyeyiKapat();
+      });
+      return;
+    }
     _donusSaati?.cancel();
     // Yavaş telefonda klavye geç gelir; vazgeçmeden önce bir kez daha istenir.
     _donusSaati = Timer(const Duration(milliseconds: 900), () {
@@ -244,6 +262,22 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
 
   bool _pencereden = false;
   Timer? _donusSaati;
+
+  /// Klavye son istendiğinden beri gerçekten açıldı mı.
+  bool _klavyeAcildi = false;
+
+  /// Klavye aşağı iniyor mu ve inerken yazıya yeniden dokunuldu mu.
+  bool _iniyor = false;
+  bool _inerkenIstendi = false;
+
+  void _secimIzle() {
+    final e = _editor;
+    if (_iniyor &&
+        e?.selection != null &&
+        e?.selectionUpdateReason == SelectionUpdateReason.uiEvent) {
+      _inerkenIstendi = true;
+    }
+  }
 
   /// Klavye açılınca yazının yeri daralır; imleç şeridin altında kalmasın.
   void _imleciGoster() {
@@ -358,6 +392,8 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   Future<void> _sil() async {
     _klavyeyiKapat();
     await _kaydet();
+    if (!mounted) return;
+    if (!await copeOnayi(context, Secim(sayfalar: {widget.id}))) return;
     await _depo.sayfaSil(widget.id);
     if (!mounted) return;
     final depo = _depo;
@@ -769,7 +805,8 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   void _sonaGit() {
     final e = _editor!;
     final son = e.document.root.children.lastOrNull;
-    if (son == null || son.delta == null) {
+    // Aç kapanın altına dokunan başlığa değil, listenin altına yazmak ister.
+    if (son == null || son.delta == null || son.type == AcKapa.tur) {
       final t = e.transaction
         ..insertNode([e.document.root.children.length], paragraphNode())
         ..afterSelection = Selection.collapsed(

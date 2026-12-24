@@ -3,6 +3,7 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 import '../ortak/renkler.dart';
 import 'not_gorunumu.dart';
 import 'parcalar/ac_kapa_parcasi.dart';
+import 'parcalar/bilgi_kutusu.dart';
 import 'parcalar/tablo_parcasi.dart';
 
 /// Panel açıkken biçim değişince klavye kendiliğinden açılmasın diye
@@ -39,6 +40,34 @@ extension NotIslemleri on EditorState {
       selectionExtraInfo: selectionExtraInfo,
     );
   }
+
+  /// "+" menüsündeki gibi: satır zaten o türdeyse olduğu gibi kalır. Tablo
+  /// hücresinde ya da yazı olmayan parçada altına yeni satır açılır.
+  Future<void> turEkle(String tur, {Attributes ek = const {}}) async {
+    final p = secilenParca;
+    if (p == null) return;
+    if (p.delta == null || hucresi(p) != null) {
+      final n = Node(
+        type: tur,
+        attributes: {blockComponentDelta: Delta().toJson(), ...ek},
+      );
+      final ust = hucresi(p)?.parent ?? p;
+      final yol = ust.path.next;
+      await apply(
+        transaction
+          ..insertNode(yol, n)
+          ..afterSelection = Selection.collapsed(Position(path: yol)),
+      );
+      return;
+    }
+    final ayni =
+        p.type == tur &&
+        ek.entries.every((x) => p.attributes[x.key] == x.value);
+    if (!ayni) await turDegistir(tur, ek: ek);
+  }
+
+  Future<void> baslikEkle(int duzey) =>
+      turEkle(HeadingBlockKeys.type, ek: {HeadingBlockKeys.level: duzey});
 
   Future<void> duzYaziYap() async {
     final p = secilenParca;
@@ -132,7 +161,8 @@ extension NotIslemleri on EditorState {
 }
 
 /// Enter: tablo hücresinde sonraki hücreye geçer, aç kapa başlığında içine
-/// satır açar, aç kapanın son boş satırında dışarı çıkar.
+/// satır açar, aç kapanın son boş satırında dışarı çıkar; bilgi kutusunda
+/// kutunun içinde kalır.
 final notYeniSatir = CharacterShortcutEvent(
   key: 'noteclub yeni satır',
   character: '\n',
@@ -151,6 +181,13 @@ final notYeniSatir = CharacterShortcutEvent(
         return true;
       }
       return acKapadaYeniSatir(e);
+    }
+    if (n.type == BilgiKutusu.tur) {
+      if (bos) {
+        await e.duzYaziYap();
+        return true;
+      }
+      return bilgiKutusundaYeniSatir(e);
     }
     final ust = n.parent;
     if (n.type == ParagraphBlockKeys.type &&

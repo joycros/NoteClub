@@ -14,7 +14,9 @@ import 'cetvel.dart';
 import 'cizim_araclari.dart';
 import 'cizim_boyaci.dart';
 import 'cizim_denetimi.dart';
+import 'damlalik.dart';
 import 'gorunum.dart';
+import 'metin_bandi.dart';
 import 'murekkep.dart';
 import 'ogeler.dart';
 import 'sekiller.dart';
@@ -33,6 +35,7 @@ class CizimAlani extends StatefulWidget {
     required this.sayfaEkle,
     required this.yaziDuzenle,
     required this.ayarYaz,
+    required this.renkAlma,
   });
 
   final CizimDenetimi denetim;
@@ -49,6 +52,9 @@ class CizimAlani extends StatefulWidget {
   final VoidCallback sayfaEkle;
   final ValueChanged<YaziOge> yaziDuzenle;
   final VoidCallback ayarYaz;
+
+  /// Doluyken kâğıda dokunmak çizmez, renk alır.
+  final ValueNotifier<ValueChanged<int>?> renkAlma;
 
   @override
   State<CizimAlani> createState() => _CizimAlaniState();
@@ -87,6 +93,11 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
   bool _geciciSilgi = false;
   int? _kenar;
   Offset? _silgiYeri;
+
+  /// Fosforlunun uyduğu yazı satırı; PDF'te arkada aranır.
+  MetinBandi? _bant;
+  Future<MetinBandi?>? _bantIsi;
+  final _kagitAnahtari = GlobalKey();
 
   // Kaydırma, yakınlaştırma ve iki parmakla çevirme
   bool _kaydiriyor = false;
@@ -403,6 +414,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
         _is = a.arac == Arac.sekil ? _Is.sekil : _Is.ciz;
         _n.clear();
         if (_is == _Is.ciz) _kenar = widget.cetvel.kenar(p);
+        _bandiAra(p);
         _noktaEkle(p, _basinc);
       case Arac.silgi:
         _silmeyeBasla(p);
@@ -450,6 +462,30 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     }
     final s = _sayfada(p);
     _n.addAll([s.dx, s.dy, basinc]);
+  }
+
+  /// "Metin kalınlığını ayarla" açıksa parmağın değdiği satırı bulur.
+  void _bandiAra(Offset ekran) {
+    _bant = null;
+    _bantIsi = null;
+    if (_is != _Is.ciz || !a.etkinKalem.tur.fosforlu || !a.etkinKalem.metneUy) {
+      return;
+    }
+    final s = d.belge.sayfalar[_sayfa], p = _sayfada(ekran);
+    _bant = yaziBandi(s.ogeler, p);
+    final arka = s.arka;
+    if (_bant != null || arka == null) return;
+    final r = widget.resimler.pdf.al(arka, s.boyut.width * 1.7);
+    if (r == null) return;
+    final is_ = _bantIsi = pdfBandi(r, s.boyut, p);
+    unawaited(
+      is_.then((b) {
+        if (!identical(is_, _bantIsi)) return;
+        _bantIsi = null;
+        _bant = b;
+        d.canli.ver();
+      }),
+    );
   }
 
   double get _anlikKalinlik {
@@ -688,6 +724,8 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     _is = _Is.yok;
     _silgiYeri = null;
     _cercevesiz = false;
+    _bantIsi = null;
+    _bant = null;
     _n.clear();
     d.gecici = null;
     d.canli.ver();
@@ -707,6 +745,18 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
         final o = _anlikOge();
         final dokunus = _yol < 6;
         final sayfa = _sayfaId;
+        final bekle = _bantIsi;
+        if (bekle != null && !dokunus) {
+          // Satır daha bulunmadan parmak kalktı: bulununca eklenir.
+          final k = a.etkinKalem, n = [..._n];
+          _birak();
+          unawaited(
+            bekle.then((b) {
+              if (mounted) d.ogeEkle(sayfa, [_kalemOgesi(k, n, b)]);
+            }),
+          );
+          return;
+        }
         _birak();
         if (o == null || (dokunus && (_panelKapandi || is_ == _Is.sekil))) {
           return;
@@ -789,8 +839,16 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
         kalinlik: CizgiTuru.sekil.kalinlik(a.sekilKalinligi.toDouble()),
       );
     }
-    final k = a.etkinKalem;
-    var n = _n;
+    return _kalemOgesi(a.etkinKalem, _n, _bant);
+  }
+
+  Cizgi _kalemOgesi(KalemAyari k, List<double> n, MetinBandi? bant) {
+    if (k.metneUy && k.tur.fosforlu && bant != null) {
+      // Satırın üstünde dümdüz ve tam onun boyunda.
+      final x = [for (var i = 0; i < n.length; i += 3) n[i]];
+      final f = [n[0], bant.orta, .5, x.last, bant.orta, .5];
+      return _cizgi(k, Float32List.fromList(f), kalinlik: bant.boy);
+    }
     if (k.duzlestir && n.length > 6) {
       n = [...n.take(3), ...n.skip(n.length - 3)];
       if (k.tur != CizgiTuru.dolma) n[2] = n[5] = .5;
@@ -820,18 +878,12 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     return _cizgi(k, s);
   }
 
-  Cizgi _cizgi(KalemAyari k, Float32List n) => Cizgi(
+  Cizgi _cizgi(KalemAyari k, Float32List n, {double? kalinlik}) => Cizgi(
     tur: k.tur,
     hat: k.tur.fosforlu ? HatTuru.duz : k.hat,
     renk: k.renk,
-    kalinlik: _anlikKalinlik,
-    opaklik: k.tur.fosforlu
-        ? k.opaklik / 100
-        : k.tur == CizgiTuru.kursun
-        ? .75
-        : k.tur == CizgiTuru.firca
-        ? .9
-        : 1,
+    kalinlik: kalinlik ?? k.tur.kalinlik(k.kalinlik.toDouble()),
+    opaklik: k.etkinOpaklik,
     noktalar: n,
   );
 
@@ -856,18 +908,21 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
                   onPointerUp: _kalkti,
                   onPointerCancel: _iptal,
                   onPointerSignal: _tekerlek,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      RepaintBoundary(
-                        child: CustomPaint(
-                          painter: _KagitBoyaci(this, context.renk, oran),
+                  child: RepaintBoundary(
+                    key: _kagitAnahtari,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        RepaintBoundary(
+                          child: CustomPaint(
+                            painter: _KagitBoyaci(this, context.renk, oran),
+                          ),
                         ),
-                      ),
-                      RepaintBoundary(
-                        child: CustomPaint(painter: _UstBoyaci(this)),
-                      ),
-                    ],
+                        RepaintBoundary(
+                          child: CustomPaint(painter: _UstBoyaci(this)),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -876,6 +931,18 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
               ListenableBuilder(
                 listenable: Listenable.merge([g, d, d.canli]),
                 builder: (context, _) => Stack(children: _ustParcalar()),
+              ),
+              ValueListenableBuilder(
+                valueListenable: widget.renkAlma,
+                builder: (_, al, _) => al == null
+                    ? const SizedBox.shrink()
+                    : Damlalik(
+                        kagit: _kagitAnahtari,
+                        kagitRengi: (p) =>
+                            d.belge.sayfalar[g.sayfaSirasi(p)].kagit.renk,
+                        al: al,
+                        vazgec: () => widget.renkAlma.value = null,
+                      ),
               ),
             ],
           ),

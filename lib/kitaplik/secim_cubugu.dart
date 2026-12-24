@@ -179,9 +179,8 @@ class SecimCubugu extends StatelessWidget {
                     S.cop,
                     'Sil',
                     eylem(() async {
-                      final s = secim.secim;
-                      secim.bitir();
-                      await secimiSil(context, s);
+                      // Vazgeçilirse seçim olduğu gibi durur.
+                      if (await secimiSil(context, secim.secim)) secim.bitir();
                     }),
                     renk: r.sil,
                   ),

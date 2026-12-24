@@ -36,6 +36,7 @@ class KalemAyari {
     this.opaklik = 100,
     this.hat = HatTuru.duz,
     this.duzlestir = false,
+    this.metneUy = false,
   });
 
   static KalemAyari oku(Object? o, KalemAyari yoksa) {
@@ -47,11 +48,15 @@ class KalemAyari {
       tur: tur,
       kalinlik: sayi('w', yoksa.kalinlik).clamp(1, 100),
       renk: sayi('r', yoksa.renk),
-      opaklik: sayi('o', yoksa.opaklik).clamp(1, 100),
+      // Eski sürümde kalemin koyuluğu yoktu, hep 100 yazılırdı.
+      opaklik: yoksa.tur.fosforlu || o['y'] == 1
+          ? sayi('o', yoksa.opaklik).clamp(1, 100)
+          : yoksa.opaklik,
       hat:
           HatTuru.values.where((h) => h.name == o['h']).firstOrNull ??
           HatTuru.duz,
       duzlestir: o['d'] == true,
+      metneUy: o['m'] == true,
     );
   }
 
@@ -64,6 +69,19 @@ class KalemAyari {
   final HatTuru hat;
   final bool duzlestir;
 
+  /// Fosforlu: kalınlık, altındaki yazı satırının boyuna uyar.
+  final bool metneUy;
+
+  /// Koyuluğu elle ayarlanan kalemler.
+  bool get koyuluklu => tur.fosforlu || tur == CizgiTuru.kursun;
+
+  /// Çizginin gerçek koyuluğu, 0–1.
+  double get etkinOpaklik => koyuluklu
+      ? opaklik / 100
+      : tur == CizgiTuru.firca
+      ? .9
+      : 1;
+
   Map<String, Object?> get yaz => {
     't': tur.name,
     'w': kalinlik,
@@ -71,6 +89,8 @@ class KalemAyari {
     'o': opaklik,
     'h': hat.name,
     'd': duzlestir,
+    if (metneUy) 'm': true,
+    'y': 1,
   };
 
   KalemAyari degistir({
@@ -80,6 +100,7 @@ class KalemAyari {
     int? opaklik,
     HatTuru? hat,
     bool? duzlestir,
+    bool? metneUy,
   }) => KalemAyari(
     tur: tur ?? this.tur,
     kalinlik: kalinlik ?? this.kalinlik,
@@ -87,6 +108,7 @@ class KalemAyari {
     opaklik: opaklik ?? this.opaklik,
     hat: hat ?? this.hat,
     duzlestir: duzlestir ?? this.duzlestir,
+    metneUy: metneUy ?? this.metneUy,
   );
 
   @override
@@ -97,12 +119,19 @@ class KalemAyari {
       other.renk == renk &&
       other.opaklik == opaklik &&
       other.hat == hat &&
-      other.duzlestir == duzlestir;
+      other.duzlestir == duzlestir &&
+      other.metneUy == metneUy;
   @override
-  int get hashCode => Object.hash(tur, kalinlik, renk, opaklik, hat, duzlestir);
+  int get hashCode =>
+      Object.hash(tur, kalinlik, renk, opaklik, hat, duzlestir, metneUy);
 }
 
-const _ilkKalem = KalemAyari(tur: CizgiTuru.tukenmez, kalinlik: 40, renk: 0);
+const _ilkKalem = KalemAyari(
+  tur: CizgiTuru.tukenmez,
+  kalinlik: 40,
+  renk: 0,
+  opaklik: 75,
+);
 const _ilkFosfor = KalemAyari(
   tur: CizgiTuru.fosforUclu,
   kalinlik: 50,
@@ -142,6 +171,10 @@ class AracAyarlari {
 
   List<KalemAyari> hazirKalemler = [];
   List<int> sonRenkler = [];
+
+  /// Araç şeridinin sırası ve gizlenenler; boşsa ilk hali. Adlar saklanır.
+  List<String> seritSirasi = [];
+  Set<String> seritGizli = {};
 
   bool get parmakCizer => parmakla ?? !kalemGoruldu;
 
@@ -187,6 +220,8 @@ class AracAyarlari {
         for (final r in liste('sonRenkler'))
           if (r is int) r,
       ]
+      ..seritSirasi = [for (final x in liste('seritSirasi')) '$x']
+      ..seritGizli = {for (final x in liste('seritGizli')) '$x'}
       ..hazirKalemler = [
         for (final k in liste('hazirKalemler'))
           KalemAyari.oku(
@@ -220,6 +255,8 @@ class AracAyarlari {
       'parmakla': parmakla,
       'kalemGoruldu': kalemGoruldu,
       'sonRenkler': sonRenkler,
+      'seritSirasi': seritSirasi,
+      'seritGizli': [...seritGizli],
       'hazirKalemler': [for (final k in hazirKalemler) k.yaz],
     }),
   );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../ana/kabuk.dart';
+import '../kitaplik/sil_onayi.dart';
 import '../ortak/bicim.dart';
 import '../ortak/hata.dart';
 import '../ortak/parcalar.dart';
@@ -96,6 +97,8 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
 
   Future<void> _sil() async {
     final k = Kabuk.of(context), depo = context.depoOku, g = widget.gorev!;
+    _odak.unfocus();
+    if (!await gorevOnayi(context, g.ad, etkinlik: widget.etkinlik)) return;
     k.pencereKapat();
     await depo.gorevSil(g.id);
     if (!k.mounted) return;

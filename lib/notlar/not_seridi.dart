@@ -47,7 +47,7 @@ class NotSeridi extends StatefulWidget {
 /// Klavyenin yerine açılan paneller.
 enum NotPaneli { ekle, yazi }
 
-enum _Sira { ana, bicim, yaziRengi, vurguRengi }
+enum _Sira { ana, bicim, yaziRengi, vurguRengi, hucreRengi }
 
 class _NotSeridiState extends State<NotSeridi> {
   _Sira _sira = _Sira.ana;
@@ -63,12 +63,14 @@ class _NotSeridiState extends State<NotSeridi> {
     if (_onceki != null && !_onceki!.isCollapsed) _sira = _Sira.bicim;
     e.selectionNotifier.addListener(_secimDegisti);
     e.toggledStyleNotifier.addListener(_yenile);
+    e.hucreAraligi.addListener(_yenile);
   }
 
   @override
   void dispose() {
     e.selectionNotifier.removeListener(_secimDegisti);
     e.toggledStyleNotifier.removeListener(_yenile);
+    e.hucreAraligi.removeListener(_yenile);
     super.dispose();
   }
 
@@ -150,6 +152,7 @@ class _NotSeridiState extends State<NotSeridi> {
         _Sira.bicim => _bicim(r),
         _Sira.yaziRengi => _renkler(AppFlowyRichTextKeys.textColor, r),
         _Sira.vurguRengi => _renkler(AppFlowyRichTextKeys.backgroundColor, r),
+        _Sira.hucreRengi => _hucreRenkleri(r),
       })
         if (widget.hap)
           // Aralıklar açılır, on bir düğme hapa tam oturur.
@@ -242,6 +245,16 @@ class _NotSeridiState extends State<NotSeridi> {
       ),
     );
     return [
+      _simgeTus(
+        S.damla,
+        'Hücre rengi',
+        () => setState(() => _sira = _Sira.hucreRengi),
+      ),
+      if (e.hucreAraligi.value case final a? when !a.tek)
+        tus('Temizle', 'Seçili hücreleri temizle', () {
+          final t = e.secilenHucre?.parent;
+          if (t != null) e.tabloTemizle(t, a);
+        }),
       tus('+ Satır', 'Satır ekle', () => e.tabloEkle(TableDirection.row)),
       tus('+ Sütun', 'Sütun ekle', () => e.tabloEkle(TableDirection.col)),
       tus(
@@ -328,6 +341,20 @@ class _NotSeridiState extends State<NotSeridi> {
     ];
   }
 
+  List<Widget> _hucreRenkleri(Renkler r) {
+    final t = e.secilenHucre?.parent, a = e.gecerliAralik;
+    final secili = t == null || a == null
+        ? null
+        : tabloHucresi(t, a.x0, a.y0)?.attributes[Tablo.zemin];
+    void sec(VurguRenk? v) {
+      if (t == null || a == null) return;
+      e.tabloRenkVer(t, a, v == null ? null : renkKodu(v));
+      setState(() {});
+    }
+
+    return _renkSirasi(r, secili, sec);
+  }
+
   List<Widget> _renkler(String anahtar, Renkler r) {
     final secili = e.secimRengi(anahtar);
     void sec(VurguRenk? v) {
@@ -335,6 +362,14 @@ class _NotSeridiState extends State<NotSeridi> {
       setState(() {});
     }
 
+    return _renkSirasi(r, secili, sec);
+  }
+
+  List<Widget> _renkSirasi(
+    Renkler r,
+    Object? secili,
+    ValueChanged<VurguRenk?> sec,
+  ) {
     return [
       _simgeTus(
         S.araclaraDon,

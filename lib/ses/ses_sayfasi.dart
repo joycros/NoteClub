@@ -173,6 +173,15 @@ class _SesSayfasiState extends State<SesSayfasi> {
     );
     if (!mounted) return;
     if (is_ == 'sil') {
+      final evet = await onayla(
+        context,
+        baslik: 'Not silinsin mi?',
+        metin:
+            'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen '
+            'sonra “Geri al” ile dönebilir.',
+        evet: 'Sil',
+      );
+      if (!evet || !mounted) return;
       await _degistir((i) => i.notSil(n.id));
       if (!mounted) return;
       bildir(

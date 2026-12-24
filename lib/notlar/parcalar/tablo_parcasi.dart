@@ -1,190 +1,19 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-/// Kayıt biçimi AppFlowy'nin tablosuyla aynıdır; yalnız görünüşü ve parmakla
-/// kullanımı bize aittir.
-Node tabloDugumu({int satir = 3, int sutun = 2}) => TableNode.fromList([
-  for (var s = 0; s < sutun; s++) [for (var i = 0; i < satir; i++) ''],
-]).node;
+import '../../ortak/parcalar.dart';
+import '../../ortak/renkler.dart';
+import '../../ortak/simgeler.dart';
+import '../not_gorunumu.dart';
+import 'tablo_islemleri.dart';
+import 'tablo_menusu.dart';
 
-Node bosHucre() => tableCellNode('', 0, 0);
-
-/// Bir düğümün içinde durduğu tablo hücresi.
-Node? hucresi(Node? n) {
-  for (var x = n; x != null; x = x.parent) {
-    if (x.type == TableCellBlockKeys.type) return x;
-  }
-  return null;
-}
-
-int _sayi(Node n, String ad) => (n.attributes[ad] as num?)?.toInt() ?? 0;
-
-Node? _hucre(Node tablo, int sutun, int satir) => tablo.children
-    .where(
-      (h) =>
-          _sayi(h, TableCellBlockKeys.colPosition) == sutun &&
-          _sayi(h, TableCellBlockKeys.rowPosition) == satir,
-    )
-    .firstOrNull;
-
-/// Tablonun içindeyken şeritte çıkan işler.
-extension TabloIslemleri on EditorState {
-  Node? get secilenHucre =>
-      selection == null ? null : hucresi(getNodeAtPath(selection!.start.path));
-
-  void _hucreyeGit(Node? h, {bool sona = false}) {
-    final p = h?.children.firstOrNull;
-    if (p == null) return;
-    updateSelectionWithReason(
-      Selection.collapsed(
-        Position(path: p.path, offset: sona ? p.delta?.length ?? 0 : 0),
-      ),
-      reason: SelectionUpdateReason.uiEvent,
-    );
-  }
-
-  /// Sağdaki hücreye, satır bitince alttakine geçer; son hücreden sonra
-  /// tablonun altına iner.
-  void sonrakiHucre() {
-    final h = secilenHucre, tablo = h?.parent;
-    if (h == null || tablo == null) return;
-    var su = _sayi(h, TableCellBlockKeys.colPosition) + 1;
-    var sa = _sayi(h, TableCellBlockKeys.rowPosition);
-    if (su >= _sayi(tablo, TableBlockKeys.colsLen)) {
-      su = 0;
-      sa++;
-    }
-    if (sa < _sayi(tablo, TableBlockKeys.rowsLen)) {
-      _hucreyeGit(_hucre(tablo, su, sa), sona: true);
-      return;
-    }
-    final alt = tablo.next;
-    if (alt?.delta != null) {
-      updateSelectionWithReason(
-        Selection.collapsed(Position(path: alt!.path)),
-        reason: SelectionUpdateReason.uiEvent,
-      );
-      return;
-    }
-    final t = transaction
-      ..insertNode(tablo.path.next, paragraphNode())
-      ..afterSelection = Selection.collapsed(Position(path: tablo.path.next));
-    apply(t);
-  }
-
-  /// Tabloyu değişmiş haliyle tek işlemde yeniler; böylece "Geri al" bir
-  /// basışta geri alır ve ara durumlar ekrana yansımaz.
-  void _tabloDegis(
-    void Function(List<List<Node>> sutunlar) f, {
-    required int sutun,
-    required int satir,
-  }) {
-    final tablo = secilenHucre?.parent;
-    if (tablo == null) return;
-    final su = _sayi(tablo, TableBlockKeys.colsLen);
-    final sa = _sayi(tablo, TableBlockKeys.rowsLen);
-    final sutunlar = [
-      for (var x = 0; x < su; x++)
-        [
-          for (var y = 0; y < sa; y++)
-            _hucre(tablo, x, y)?.deepCopy() ?? bosHucre(),
-        ],
-    ];
-    f(sutunlar);
-    if (sutunlar.isEmpty || sutunlar.first.isEmpty) return tabloyuKaldir();
-    final yeni = Node(
-      type: TableBlockKeys.type,
-      attributes: {
-        ...tablo.attributes,
-        TableBlockKeys.colsLen: sutunlar.length,
-        TableBlockKeys.rowsLen: sutunlar.first.length,
-      },
-      children: [
-        for (final (x, l) in sutunlar.indexed)
-          for (final (y, h) in l.indexed)
-            h..updateAttributes({
-              TableCellBlockKeys.colPosition: x,
-              TableCellBlockKeys.rowPosition: y,
-            }),
-      ],
-    );
-    final x = sutun.clamp(0, sutunlar.length - 1);
-    final y = satir.clamp(0, sutunlar.first.length - 1);
-    final h = sutunlar[x][y];
-    final yol = tablo.path;
-    apply(
-      transaction
-        ..insertNode(yol, yeni)
-        ..deleteNode(tablo)
-        ..afterSelection = Selection.collapsed(
-          Position(
-            path: [...yol, x * sutunlar.first.length + y, 0],
-            offset: h.children.first.delta?.length ?? 0,
-          ),
-        ),
-    );
-  }
-
-  /// İmlecin olduğu satırın altına ya da sütunun sağına boş ekler.
-  void tabloEkle(TableDirection yon) {
-    final h = secilenHucre;
-    if (h == null) return;
-    final su = _sayi(h, TableCellBlockKeys.colPosition);
-    final sa = _sayi(h, TableCellBlockKeys.rowPosition);
-    yon == TableDirection.col
-        ? _tabloDegis(
-            (l) => l.insert(
-              su + 1,
-              List.generate(l.first.length, (_) => bosHucre()),
-            ),
-            sutun: su + 1,
-            satir: sa,
-          )
-        : _tabloDegis(
-            (l) {
-              for (final s in l) {
-                s.insert(sa + 1, bosHucre());
-              }
-            },
-            sutun: su,
-            satir: sa + 1,
-          );
-  }
-
-  /// Son satır ya da sütun silinince tablo da kalkar.
-  void tabloSil(TableDirection yon) {
-    final h = secilenHucre;
-    if (h == null) return;
-    final su = _sayi(h, TableCellBlockKeys.colPosition);
-    final sa = _sayi(h, TableCellBlockKeys.rowPosition);
-    _tabloDegis(
-      (l) {
-        if (yon == TableDirection.col) {
-          l.removeAt(su);
-        } else {
-          for (final s in l) {
-            s.removeAt(sa);
-          }
-        }
-      },
-      sutun: su,
-      satir: sa,
-    );
-  }
-
-  void tabloyuKaldir() {
-    final tablo = secilenHucre?.parent;
-    if (tablo == null) return;
-    final yol = tablo.path;
-    final t = transaction
-      ..insertNode(yol, paragraphNode())
-      ..deleteNode(tablo)
-      ..afterSelection = Selection.collapsed(Position(path: yol));
-    apply(t);
-  }
-}
+export 'tablo_islemleri.dart';
 
 class TabloBuilder extends BlockComponentBuilder {
   TabloBuilder({super.configuration, required this.cizgi});
@@ -203,9 +32,7 @@ class TabloBuilder extends BlockComponentBuilder {
   BlockComponentValidate get validate =>
       (n) =>
           n.children.isNotEmpty &&
-          n.children.length ==
-              _sayi(n, TableBlockKeys.colsLen) *
-                  _sayi(n, TableBlockKeys.rowsLen);
+          n.children.length == sutunSayisi(n) * satirSayisi(n);
 }
 
 class TabloParcasi extends BlockComponentStatefulWidget {
@@ -231,47 +58,251 @@ class _TabloParcasiState extends State<TabloParcasi>
   Node get node => widget.node;
 
   static const _enAz = 112.0;
+  static const _serbestEn = 170.0;
+
+  late final EditorState _e = context.read<EditorState>();
+  final _bag = LayerLink();
+  final _tablo = GlobalKey();
+  final _gorunen = GlobalKey();
+  final _ust = OverlayPortalController();
+  final _yatay = ScrollController();
+
+  /// Tablo bu tabloda seçili: tek hücre ya da parmakla seçilen aralık.
+  HucreAraligi? _aralik;
+  Selection? _sonSecim;
+
+  /// Tutamaçların çizildiği son ölçü; yazdıkça satırlar büyür.
+  _Olcu? _olcu;
+  bool _olcecek = false;
+
+  /// Parmakla seçerken başlanan hücre.
+  (int, int)? _basi;
+
+  @override
+  void initState() {
+    super.initState();
+    _sonSecim = _e.selection;
+    _e.selectionNotifier.addListener(_secimDegisti);
+    _e.hucreAraligi.addListener(_yenile);
+    _yatay.addListener(_olc);
+    _aralik = _hesapla();
+  }
+
+  @override
+  void dispose() {
+    _e.selectionNotifier.removeListener(_secimDegisti);
+    _e.hucreAraligi.removeListener(_yenile);
+    _yatay.dispose();
+    super.dispose();
+  }
+
+  HucreAraligi? _hesapla() {
+    final a = _e.gecerliAralik;
+    if (a == null || a.tablo != node.id) return null;
+    if (a.x1 >= sutunSayisi(node) || a.y1 >= satirSayisi(node)) return null;
+    // Tablodan dışarı taşan yazı seçiminde hücre çerçevesi çıkmaz.
+    final s = _e.selection;
+    if (s != null &&
+        !identical(hucresi(_e.getNodeAtPath(s.end.path))?.parent, node)) {
+      return null;
+    }
+    return a;
+  }
+
+  void _secimDegisti() {
+    if (!mounted) return;
+    final s = _e.selection;
+    if (s != _sonSecim) {
+      _sonSecim = s;
+      if (_e.hucreAraligi.value?.tablo == node.id) _e.hucreAraligi.value = null;
+    }
+    _yenile();
+  }
+
+  void _yenile() {
+    if (!mounted) return;
+    final a = _hesapla();
+    if (a != _aralik) {
+      // Seçim, çizim sürerken de değişebilir.
+      if (SchedulerBinding.instance.schedulerPhase ==
+          SchedulerPhase.persistentCallbacks) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _yenile());
+        return;
+      }
+      setState(() => _aralik = a);
+    }
+    _olc();
+  }
+
+  RenderTable? get _cizim =>
+      _tablo.currentContext?.findRenderObject() as RenderTable?;
+
+  /// Satırların yeri ancak çizimden sonra bellidir.
+  void _olc() {
+    if (_olcecek) return;
+    _olcecek = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _olcecek = false;
+      if (!mounted) return;
+      final t = _cizim;
+      final g = _gorunen.currentContext?.findRenderObject() as RenderBox?;
+      final a = _aralik;
+      if (a == null || t == null || g == null || !t.hasSize || !g.hasSize) {
+        if (_ust.isShowing) _ust.hide();
+        return;
+      }
+      final kose = t.localToGlobal(Offset.zero, ancestor: g);
+      final alan = _aralikYeri(t, a);
+      if (alan == null) return;
+      final yeni = _Olcu(alan.shift(kose), g.size);
+      if (!_ust.isShowing) _ust.show();
+      if (yeni != _olcu) setState(() => _olcu = yeni);
+    });
+  }
+
+  Rect? _aralikYeri(RenderTable t, HucreAraligi a) {
+    if (a.y1 >= t.rows || a.x1 >= t.columns) return null;
+    final en = t.size.width / t.columns;
+    final sagdan = t.textDirection == TextDirection.rtl;
+    final ilk = sagdan ? t.columns - 1 - a.x1 : a.x0;
+    return Rect.fromLTRB(
+      ilk * en,
+      t.getRowBox(a.y0).top,
+      (ilk + a.x1 - a.x0 + 1) * en,
+      t.getRowBox(a.y1).bottom,
+    );
+  }
+
+  /// Ekrandaki noktanın altındaki hücre; dışarı taşarsa kenardaki hücre.
+  (int, int) _hucreYeri(Offset genel) {
+    final t = _cizim!;
+    final p = t.globalToLocal(genel);
+    var x = (p.dx / (t.size.width / t.columns)).floor().clamp(0, t.columns - 1);
+    if (t.textDirection == TextDirection.rtl) x = t.columns - 1 - x;
+    var y = 0;
+    while (y < t.rows - 1 && p.dy > t.getRowBox(y).bottom) {
+      y++;
+    }
+    return (x, y);
+  }
+
+  void _surukle(Offset genel) {
+    final b = _basi;
+    if (b == null || _cizim == null) return;
+    final (x, y) = _hucreYeri(genel);
+    final a = HucreAraligi.kose(node.id, b.$1, b.$2, x, y);
+    if (a == _aralik) return;
+    HapticFeedback.selectionClick();
+    _e.hucreAraligi.value = a.tek ? null : a;
+  }
+
+  Rect _yer(BuildContext context) {
+    final b = context.findRenderObject()! as RenderBox;
+    return b.localToGlobal(Offset.zero) & b.size;
+  }
+
+  Future<void> _bolum(BuildContext dugme, TableDirection yon) async {
+    final a = _aralik;
+    if (a == null) return;
+    final onceki = _e.hucreAraligi.value;
+    // Bütün sütun ya da satır seçilir; menüdeki iş ona yapılır.
+    final tam = yon == TableDirection.col
+        ? HucreAraligi(node.id, a.x0, 0, a.x1, satirSayisi(node) - 1)
+        : HucreAraligi(node.id, 0, a.y0, sutunSayisi(node) - 1, a.y1);
+    _e.hucreAraligi.value = tam;
+    await bolumMenusu(
+      context,
+      editor: _e,
+      tablo: node,
+      yon: yon,
+      aralik: tam,
+      kaynak: _yer(dugme),
+    );
+    if (!_e.isDisposed && _e.hucreAraligi.value == tam) {
+      _e.hucreAraligi.value = onceki;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final e = context.read<EditorState>();
-    final sutun = _sayi(node, TableBlockKeys.colsLen);
-    final satir = _sayi(node, TableBlockKeys.rowsLen);
+    final sutun = sutunSayisi(node);
+    final satir = satirSayisi(node);
+    final r = context.renk;
+    if (_aralik != null) _olc();
     return BlockSelectionContainer(
       node: node,
       delegate: this,
-      listenable: e.selectionNotifier,
-      remoteSelection: e.remoteSelections,
-      blockColor: e.editorStyle.selectionColor,
+      listenable: _e.selectionNotifier,
+      remoteSelection: _e.remoteSelections,
+      blockColor: _e.editorStyle.selectionColor,
       supportTypes: const [BlockSelectionType.block],
       child: Padding(
         padding: padding,
         child: LayoutBuilder(
           builder: (context, k) {
-            final en = (k.maxWidth / sutun - 1).clamp(_enAz, 420.0);
+            final sigan = k.maxWidth / sutun;
+            final en = switch (node.attributes[Tablo.genislik]) {
+              Tablo.sayfa => sigan,
+              Tablo.serbest => _serbestEn,
+              _ => (sigan - 1).clamp(_enAz, 420.0),
+            };
+            final sigiyor = en * sutun <= k.maxWidth + 1;
             final kenar = BorderSide(color: widget.cizgi);
-            return SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: _SakinTablo(
-                defaultColumnWidth: FixedColumnWidth(en),
-                border: TableBorder(
-                  top: kenar,
-                  bottom: kenar,
-                  left: kenar,
-                  right: kenar,
-                  horizontalInside: kenar,
-                  verticalInside: kenar,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                children: [
-                  for (var i = 0; i < satir; i++)
-                    TableRow(
-                      children: [
-                        for (var s = 0; s < sutun; s++)
-                          _yap(context, e, _hucre(node, s, i)),
-                      ],
+            return CompositedTransformTarget(
+              link: _bag,
+              child: OverlayPortal(
+                controller: _ust,
+                overlayChildBuilder: (_) => _ustundekiler(r, sigiyor),
+                child: SizedBox(
+                  key: _gorunen,
+                  width: k.maxWidth,
+                  child: SingleChildScrollView(
+                    controller: _yatay,
+                    scrollDirection: Axis.horizontal,
+                    child: CustomPaint(
+                      painter: _Zeminler(
+                        tablo: () => _cizim,
+                        node: node,
+                        renkler: r,
+                        imza: _zeminImzasi(),
+                      ),
+                      foregroundPainter: _aralik == null
+                          ? null
+                          : _Cerceve(
+                              yer: () {
+                                final t = _cizim, a = _aralik;
+                                return t == null || a == null
+                                    ? null
+                                    : _aralikYeri(t, a);
+                              },
+                              aralik: _aralik!,
+                              renk: r.ton(VurguRenk.mavi),
+                            ),
+                      child: _SakinTablo(
+                        key: _tablo,
+                        defaultColumnWidth: FixedColumnWidth(en),
+                        border: TableBorder(
+                          top: kenar,
+                          bottom: kenar,
+                          left: kenar,
+                          right: kenar,
+                          horizontalInside: kenar,
+                          verticalInside: kenar,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                        children: [
+                          for (var i = 0; i < satir; i++)
+                            TableRow(
+                              children: [
+                                for (var s = 0; s < sutun; s++)
+                                  _yap(context, tabloHucresi(node, s, i)),
+                              ],
+                            ),
+                        ],
+                      ),
                     ),
-                ],
+                  ),
+                ),
               ),
             );
           },
@@ -280,8 +311,88 @@ class _TabloParcasiState extends State<TabloParcasi>
     );
   }
 
-  Widget _yap(BuildContext context, EditorState e, Node? h) =>
-      h == null ? const SizedBox(height: 40) : e.renderer.build(context, h);
+  /// Renkler değişince zemin yeniden boyansın diye kısa özet.
+  String _zeminImzasi() =>
+      '${node.attributes[Tablo.baslikSatiri]}'
+      '${node.attributes[Tablo.baslikSutunu]}'
+      '${[for (final h in node.children) h.attributes[Tablo.zemin]]}';
+
+  Widget _yap(BuildContext context, Node? h) =>
+      h == null ? const SizedBox(height: 40) : _e.renderer.build(context, h);
+
+  /// Tutamaçlar, seçme noktası ve köşedeki hap; editörün üst katmanındadır,
+  /// tablonun dışına taşan yerlerine de dokunulur.
+  Widget _ustundekiler(Renkler r, bool sigiyor) {
+    final o = _olcu;
+    if (o == null || _aralik == null) return const SizedBox.shrink();
+    final a = o.aralik, en = o.gorunen.width;
+    Widget koy(double x, double y, Widget w) => Positioned(
+      left: 0,
+      top: 0,
+      child: CompositedTransformFollower(
+        link: _bag,
+        showWhenUnlinked: false,
+        offset: Offset(x, y),
+        child: w,
+      ),
+    );
+    final orta = a.center.dx;
+    final sagda = Directionality.of(context) == TextDirection.rtl;
+    return Stack(
+      children: [
+        if (orta > 0 && orta < en)
+          koy(
+            orta - 24,
+            a.top - (a.top < 1 ? 20 : 20 + a.top),
+            _Tutamac(
+              etiket: 'Sütun menüsü',
+              yatay: true,
+              onTap: (c) => _bolum(c, TableDirection.col),
+            ),
+          ),
+        koy(
+          sagda ? en - 20 : -20,
+          a.center.dy - 24,
+          _Tutamac(
+            etiket: 'Satır menüsü',
+            yatay: false,
+            onTap: (c) => _bolum(c, TableDirection.row),
+          ),
+        ),
+        if (a.right > 0 && a.right < en + 2)
+          koy(
+            a.right - 18,
+            a.bottom - 18,
+            _SecmeNoktasi(
+              renk: r.ton(VurguRenk.mavi),
+              basla: () {
+                final s = _aralik!;
+                final h = _e.secilenHucre;
+                _basi = h != null && identical(h.parent, node)
+                    ? (hucreSutunu(h), hucreSatiri(h))
+                    : (s.x0, s.y0);
+              },
+              surukle: _surukle,
+              bitir: () => _basi = null,
+            ),
+          ),
+        koy(
+          sagda ? 0 : en - 88,
+          -50,
+          _TabloHapi(
+            sigiyor: sigiyor,
+            genislet: () => _e.tabloOzelligi(
+              node,
+              Tablo.genislik,
+              sigiyor ? Tablo.serbest : Tablo.sayfa,
+            ),
+            menu: (c) =>
+                tabloMenusu(context, editor: _e, tablo: node, kaynak: _yer(c)),
+          ),
+        ),
+      ],
+    );
+  }
 
   RenderBox get _render => context.findRenderObject()! as RenderBox;
 
@@ -325,11 +436,265 @@ class _TabloParcasiState extends State<TabloParcasi>
   CursorStyle get cursorStyle => CursorStyle.cover;
 }
 
+/// Seçili aralığın ve görünen alanın ölçüsü; köşe görünen alanın köşesidir.
+@immutable
+class _Olcu {
+  const _Olcu(this.aralik, this.gorunen);
+  final Rect aralik;
+  final Size gorunen;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _Olcu && other.aralik == aralik && other.gorunen == gorunen;
+
+  @override
+  int get hashCode => Object.hash(aralik, gorunen);
+}
+
+/// Başlık gölgesi ve hücre renkleri, yazıların altında.
+class _Zeminler extends CustomPainter {
+  _Zeminler({
+    required this.tablo,
+    required this.node,
+    required this.renkler,
+    required this.imza,
+  });
+
+  final RenderTable? Function() tablo;
+  final Node node;
+  final Renkler renkler;
+  final String imza;
+
+  @override
+  void paint(Canvas k, Size s) {
+    final t = tablo();
+    if (t == null) return;
+    final en = s.width / t.columns;
+    k
+      ..save()
+      ..clipRRect(
+        RRect.fromRectAndRadius(Offset.zero & s, const Radius.circular(3)),
+      );
+    for (final h in node.children) {
+      final y = hucreSatiri(h);
+      if (y >= t.rows) continue;
+      final x = t.textDirection == TextDirection.rtl
+          ? t.columns - 1 - hucreSutunu(h)
+          : hucreSutunu(h);
+      final satir = t.getRowBox(y);
+      final yer = Rect.fromLTWH(x * en, satir.top, en, satir.height);
+      if (baslikHucresi(h)) {
+        k.drawRect(yer, Paint()..color = renkler.panelKutu);
+      }
+      final z = renkBul(h.attributes[Tablo.zemin]);
+      if (z != null) {
+        k.drawRect(
+          yer,
+          Paint()
+            ..color = z.acikTon.withValues(alpha: renkler.koyu ? .26 : .38),
+        );
+      }
+    }
+    k.restore();
+  }
+
+  @override
+  bool shouldRepaint(_Zeminler e) =>
+      e.imza != imza || e.renkler != renkler || e.node != node;
+}
+
+/// Seçili hücrenin mavi çerçevesi; birden çok hücrede içi de hafif boyanır.
+class _Cerceve extends CustomPainter {
+  _Cerceve({required this.yer, required this.aralik, required this.renk});
+  final Rect? Function() yer;
+  final HucreAraligi aralik;
+  final Color renk;
+
+  @override
+  void paint(Canvas k, Size s) {
+    final y = yer()?.intersect(Offset.zero & s);
+    if (y == null) return;
+    if (!aralik.tek) {
+      k.drawRect(y, Paint()..color = renk.withValues(alpha: .14));
+    }
+    k.drawRect(
+      y.deflate(1),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = renk,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_Cerceve e) => e.aralik != aralik || e.renk != renk;
+}
+
+/// Sütunun üstündeki, satırın yanındaki altı noktalı tutamaç.
+class _Tutamac extends StatelessWidget {
+  const _Tutamac({
+    required this.etiket,
+    required this.yatay,
+    required this.onTap,
+  });
+  final String etiket;
+  final bool yatay;
+  final void Function(BuildContext) onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    return Builder(
+      builder: (c) => Dokun(
+        etiket: etiket,
+        onTap: () => onTap(c),
+        child: SizedBox(
+          width: yatay ? 48 : 40,
+          height: yatay ? 40 : 48,
+          child: Center(
+            child: Container(
+              width: yatay ? 28 : 15,
+              height: yatay ? 15 : 28,
+              decoration: BoxDecoration(
+                color: r.panelSecili,
+                borderRadius: BorderRadius.circular(5),
+              ),
+              child: CustomPaint(painter: _Noktalar(r.yazi, yatay)),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Noktalar extends CustomPainter {
+  _Noktalar(this.renk, this.yatay);
+  final Color renk;
+  final bool yatay;
+
+  @override
+  void paint(Canvas k, Size s) {
+    final p = Paint()..color = renk.withValues(alpha: .9);
+    for (final a in const [-1, 0, 1]) {
+      for (final b in const [-.5, .5]) {
+        k.drawCircle(
+          s.center(yatay ? Offset(a * 6.4, b * 6) : Offset(b * 6, a * 6.4)),
+          1.25,
+          p,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Noktalar e) => e.renk != renk || e.yatay != yatay;
+}
+
+/// Çerçevenin köşesindeki nokta; sürükleyince birden çok hücre seçilir.
+class _SecmeNoktasi extends StatelessWidget {
+  const _SecmeNoktasi({
+    required this.renk,
+    required this.basla,
+    required this.surukle,
+    required this.bitir,
+  });
+  final Color renk;
+  final VoidCallback basla;
+  final ValueChanged<Offset> surukle;
+  final VoidCallback bitir;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Hücre seçme noktası',
+    child: RawGestureDetector(
+      // Parmak değer değmez sürükleme bizimdir, sayfa kaymaz.
+      gestures: {
+        EagerGestureRecognizer:
+            GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
+              EagerGestureRecognizer.new,
+              (_) {},
+            ),
+      },
+      child: Listener(
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (_) => basla(),
+        onPointerMove: (d) => surukle(d.position),
+        onPointerUp: (_) => bitir(),
+        onPointerCancel: (_) => bitir(),
+        child: SizedBox(
+          width: 36,
+          height: 36,
+          child: Center(
+            child: Container(
+              width: 12,
+              height: 12,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: renk),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Tablonun sağ üst köşesi: sayfaya sığdır ve tablo menüsü.
+class _TabloHapi extends StatelessWidget {
+  const _TabloHapi({
+    required this.sigiyor,
+    required this.genislet,
+    required this.menu,
+  });
+  final bool sigiyor;
+  final VoidCallback genislet;
+  final void Function(BuildContext) menu;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    Widget dugme(SimgeVeri s, String ad, void Function(BuildContext) f) =>
+        Builder(
+          builder: (c) => Dokun(
+            etiket: ad,
+            onTap: () => f(c),
+            child: SizedBox(
+              width: 43,
+              height: 34,
+              child: Center(child: Simge(s, boyut: 20, renk: r.yazi)),
+            ),
+          ),
+        );
+    return Container(
+      decoration: BoxDecoration(
+        color: r.dugme,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: r.camKenar),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          dugme(
+            S.enineOk,
+            sigiyor ? 'Sütunları genişlet' : 'Sayfaya sığdır',
+            (_) => genislet(),
+          ),
+          dugme(S.ucNokta, 'Tablo menüsü', menu),
+        ],
+      ),
+    );
+  }
+}
+
 /// Flutter'ın tablosu imleç her yanıp söndüğünde ekran okuyucuya bütün
 /// tabloyu yeniden bildirir. Burada hücreler sıradan yazılar gibi okunur,
 /// boşuna bildirim gitmez.
 class _SakinTablo extends Table {
-  _SakinTablo({super.defaultColumnWidth, super.border, super.children});
+  _SakinTablo({
+    super.key,
+    super.defaultColumnWidth,
+    super.border,
+    super.children,
+  });
 
   @override
   RenderTable createRenderObject(BuildContext context) => _SakinTabloCizimi(
@@ -396,7 +761,16 @@ class HucreParcasi extends BlockComponentStatelessWidget {
     return GestureDetector(
       // Hücrenin boş yerine dokununca da yazıya başlanır.
       behavior: HitTestBehavior.translucent,
-      onTap: () => e._hucreyeGit(node, sona: true),
+      onTapUp: (d) {
+        final p = node.children.firstOrNull;
+        final yer = p?.selectable?.getPositionInOffset(d.globalPosition);
+        if (yer == null) return e.hucreyeGit(node, sona: true);
+        e.hucreAraligi.value = null;
+        e.updateSelectionWithReason(
+          Selection.collapsed(yer),
+          reason: SelectionUpdateReason.uiEvent,
+        );
+      },
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 42),
         child: Padding(

@@ -12,6 +12,7 @@ import '../ortak/tema.dart';
 import '../veri/depo.dart';
 import 'ad_penceresi.dart';
 import 'kitaplik_islemleri.dart';
+import 'sil_onayi.dart';
 import 'yan_yana.dart';
 
 /// Ses ve resim sayfalarının üstündeki geri ve ⋯ düğmeleri, altında ad ve yer.
@@ -155,6 +156,7 @@ Future<void> sayfaMenusuAc(
     case SayfaIsi.sil:
       final mesaj = ScaffoldMessenger.of(context);
       final yol = Navigator.of(context);
+      if (!await copeOnayi(context, secim)) return;
       await silmeden?.call();
       await depo.sayfaSil(id);
       if (yol.mounted) yol.pop();

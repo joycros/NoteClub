@@ -8,7 +8,7 @@ import 'cizim_simgeleri.dart';
 import 'kalem_resmi.dart';
 import 'murekkep.dart';
 import 'ogeler.dart';
-import 'renk_secici.dart';
+import 'palet.dart';
 
 const _hazirSimge = SimgeVeri(
   'M4.500 19.500l1-4.500L15 5.500a2 2 0 013 0M4.500 19.500l4-1M17 10l1.300 2.700 3 .4-2.200 2.100.5 3-2.600-1.400-2.700 1.400.5-3-2.100-2.100 2.900-.4z',
@@ -26,6 +26,7 @@ class AracKutusu extends StatefulWidget {
     required this.kapat,
     required this.hepsiniSil,
     required this.bildir,
+    required this.damlalik,
   });
 
   final AracAyarlari araclar;
@@ -33,6 +34,9 @@ class AracKutusu extends StatefulWidget {
   final VoidCallback kapat;
   final VoidCallback hepsiniSil;
   final ValueChanged<String> bildir;
+
+  /// Kâğıttan renk almayı başlatır; alınan renk geri çağrıya verilir.
+  final void Function(ValueChanged<int> al) damlalik;
 
   @override
   State<AracKutusu> createState() => _AracKutusuState();
@@ -243,83 +247,19 @@ class _AracKutusuState extends State<AracKutusu> {
     );
   }
 
-  Widget _renkler(int secili, ValueChanged<int> f) {
-    final r = context.renk;
-    Widget yuvarlak(String ad, Widget w, bool s, VoidCallback f) => Expanded(
-      child: Dokun(
-        etiket: ad,
-        secili: s,
-        onTap: f,
-        child: SizedBox(height: 40, child: Center(child: w)),
-      ),
-    );
-    final ozel = Murekkep.ozel(secili);
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Transform.translate(
-        offset: Offset.zero,
-        child: Row(
-          children: [
-            for (var i = 0; i < Murekkep.adlar.length; i++)
-              yuvarlak(
-                'Renk: ${Murekkep.adlar[i]}',
-                Container(
-                  width: 25,
-                  height: 25,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Murekkep.ornek(i, koyu: r.koyu),
-                  ),
-                  child: secili == i
-                      ? Center(
-                          child: Simge(
-                            S.tik,
-                            boyut: 18,
-                            kalinlik: 2,
-                            renk: r.koyu
-                                ? const Color(0xFF222222)
-                                : Colors.white,
-                          ),
-                        )
-                      : null,
-                ),
-                secili == i,
-                () => _yaz(() => f(i)),
-              ),
-            yuvarlak(
-              'Başka renk',
-              Container(
-                width: 25,
-                height: 25,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: ozel ? null : renkCarki,
-                  color: ozel ? Color(secili) : null,
-                  border: ozel ? Border.all(color: r.yazi, width: 2) : null,
-                ),
-              ),
-              ozel,
-              () async {
-                final y = await renkSec(
-                  context,
-                  ozel ? Color(secili) : Murekkep.ornek(secili, koyu: r.koyu),
-                  sonlar: a.sonRenkler,
-                );
-                if (y == null || !mounted) return;
-                _yaz(() {
-                  f(y);
-                  a.sonRenkler = [
-                    y,
-                    ...a.sonRenkler.where((x) => x != y),
-                  ].take(7).toList();
-                });
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget _renkler(int secili, ValueChanged<int> f) => RenkSirasi(
+    key: ValueKey(a.arac),
+    secili: secili,
+    araclar: a,
+    onSec: (c) => _yaz(() {
+      f(c);
+      renkKullanildi(a, c);
+    }),
+    damlalik: () => widget.damlalik((c) {
+      f(c);
+      renkKullanildi(a, c);
+    }),
+  );
 
   Widget _kaydirac(
     String ad,
@@ -348,6 +288,7 @@ class _AracKutusuState extends State<AracKutusu> {
         ? const [CizgiTuru.fosforUclu, CizgiTuru.fosforYuvarlak]
         : const [
             CizgiTuru.dolma,
+            CizgiTuru.kaligrafi,
             CizgiTuru.tukenmez,
             CizgiTuru.kursun,
             CizgiTuru.keceli,
@@ -406,14 +347,14 @@ class _AracKutusuState extends State<AracKutusu> {
           k.kalinlik,
           (v) => _kalemYaz(a.etkinKalem.degistir(kalinlik: v)),
         ),
-        if (fosfor)
+        if (k.koyuluklu)
           _kaydirac(
             'Koyuluk',
             k.opaklik,
             (v) => _kalemYaz(a.etkinKalem.degistir(opaklik: v)),
             opaklik: renk,
-          )
-        else
+          ),
+        if (!fosfor)
           _haplar(
             [for (final h in HatTuru.values) (h.ad, _HatOrnegi(h, r.yazi))],
             k.hat.index,
@@ -424,6 +365,12 @@ class _AracKutusuState extends State<AracKutusu> {
           k.duzlestir,
           (v) => _kalemYaz(k.degistir(duzlestir: v)),
         ),
+        if (fosfor)
+          _anahtar(
+            'Metin kalınlığını ayarla',
+            k.metneUy,
+            (v) => _kalemYaz(k.degistir(metneUy: v)),
+          ),
         _renkler(k.renk, (c) => _kalemYaz(a.etkinKalem.degistir(renk: c))),
       ]),
     ];
@@ -836,6 +783,9 @@ class _KaydiracBoyaci extends CustomPainter {
         ..restore();
     }
     final o = Offset(14 + (b.width - 28) * deger / 100, y);
+    final yuvarlak = opaklik == null
+        ? const Color(0xFF88888B)
+        : Color.lerp(const Color(0xFF88888B), opaklik, .45)!;
     t
       ..drawCircle(
         o.translate(0, 1),
@@ -844,7 +794,7 @@ class _KaydiracBoyaci extends CustomPainter {
           ..color = const Color(0x66000000)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2),
       )
-      ..drawCircle(o, 14, Paint()..color = const Color(0xFF88888B));
+      ..drawCircle(o, 14, Paint()..color = yuvarlak);
     final m = TextPainter(
       text: TextSpan(
         text: '$deger',
@@ -934,7 +884,7 @@ class _OrnekBoyaci extends CustomPainter {
       ..moveTo(6, b.height * .65)
       ..cubicTo(24, -4, 34, b.height + 6, b.width - 6, b.height * .3),
     Paint()
-      ..color = renk.withValues(alpha: k.opaklik / 100)
+      ..color = renk.withValues(alpha: k.etkinOpaklik)
       ..style = PaintingStyle.stroke
       ..strokeWidth = k.tur.kalinlik(k.kalinlik.toDouble()).clamp(1.2, 18)
       ..strokeCap = StrokeCap.round,

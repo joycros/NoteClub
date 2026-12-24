@@ -152,6 +152,8 @@ void ogeCiz(Canvas t, Oge o, KagitRengi k, ResimBellegi resimler) {
           ..drawLine(yer.topRight, yer.bottomLeft, p);
       }
       t.restore();
+    case BilinmeyenOge():
+      break;
     case YaziOge():
       t
         ..save()

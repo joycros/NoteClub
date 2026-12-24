@@ -9,6 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import '../kitaplik/ad_penceresi.dart';
 import '../kilit/kilit_ekrani.dart';
 import '../kitaplik/kitaplik_islemleri.dart';
+import '../kitaplik/sil_onayi.dart';
 import '../kitaplik/yan_yana.dart';
 import '../notlar/not_menusu.dart';
 import '../ortak/duzen.dart';
@@ -37,6 +38,7 @@ import 'kagit_penceresi.dart';
 import 'murekkep.dart';
 import 'ogeler.dart';
 import 'sayfalar_penceresi.dart';
+import 'serit_duzeni.dart';
 import 'yazi_penceresi.dart';
 
 /// Çizim sayfası. Notun içindeki çizim de aynı ekranda açılır; o zaman
@@ -113,6 +115,13 @@ class _CizimSayfasiState extends State<CizimSayfasi>
         : CizimBelgesi.oku(k.yapi, k.kagitlar, yoksa: yoksa);
     final d = CizimDenetimi(b, AracAyarlari.oku(_depo));
     d.addListener(_degisti);
+    if (b.sayfalar.any((s) => s.ogeler.any((o) => o is BilinmeyenOge))) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _bilgi('Bir kısmı daha yeni sürümden; görünmüyor ama duruyor');
+        }
+      });
+    }
     setState(() {
       _d = d;
       if (k != null) {
@@ -237,6 +246,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     d?.removeListener(_degisti);
     unawaited(_kapat().whenComplete(() => d?.dispose()));
     _resimler.dispose();
+    _renkAlma.dispose();
     super.dispose();
   }
 
@@ -289,6 +299,44 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     });
     _degisti();
     _bilgi(_kilitli ? 'Sayfa kilitlendi' : 'Kilit açıldı');
+  }
+
+  /// Gizlenen araç elde kalmaz: kaleme dönülür, cetvel kalkar, kilit açılır.
+  Future<void> _seridiDuzenle() async {
+    _panelKapat();
+    final d = _d!;
+    await seridiDuzenle(context, d.araclar, () {
+      d.ayarDegisti();
+      _aracYaz();
+    });
+    if (!mounted) return;
+    final l = seritteki(d.araclar);
+    if (!l.any((x) => x.arac == d.araclar.arac)) {
+      d.aracSec(Arac.kalem);
+      _aracYaz();
+    }
+    setState(() {
+      if (!l.contains(SeritAraci.cetvel)) _cetvel.acik = false;
+      if (!l.contains(SeritAraci.kilit)) _kilitli = false;
+    });
+    _degisti();
+    d.canli.ver();
+  }
+
+  final _renkAlma = ValueNotifier<ValueChanged<int>?>(null);
+
+  /// Kutu kapanır, kâğıttan alınan renkle geri açılır.
+  void _renkAl(ValueChanged<int> al) {
+    final d = _d!;
+    setState(() => _panel = null);
+    _bilgi('Renk almak için kâğıda dokun');
+    _renkAlma.value = (c) {
+      _renkAlma.value = null;
+      al(c);
+      d.ayarDegisti();
+      _aracYaz();
+      if (mounted) setState(() => _panel = _Panel.arac);
+    };
   }
 
   // Ekleme
@@ -476,6 +524,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
   Future<void> _sil() async {
     final depo = _depo, id = widget.id;
     final mesaj = ScaffoldMessenger.of(context);
+    if (!await copeOnayi(context, Secim(sayfalar: {id}))) return;
     await depo.sayfaSil(id);
     if (!mounted) return;
     Navigator.of(context).pop();
@@ -512,6 +561,10 @@ class _CizimSayfasiState extends State<CizimSayfasi>
         canPop: false,
         onPopInvokedWithResult: (cikti, _) {
           if (cikti) return;
+          if (_renkAlma.value != null) {
+            _renkAlma.value = null;
+            return;
+          }
           if (_panelKapat()) return;
           _cik();
         },
@@ -551,6 +604,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
                               sayfaEkle: () => _sayfaEkle(sonda: true),
                               yaziDuzenle: _yaziDuzenle,
                               ayarYaz: _aracYaz,
+                              renkAlma: _renkAlma,
                             ),
                           ),
                           _balonCiz(r, y),
@@ -629,6 +683,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     arac: _aracaDokun,
     cetvelDegis: _cetveleDokun,
     kilitDegis: _kilideDokun,
+    duzenle: _seridiDuzenle,
   );
 
   /// Yüzen araç hapı.
@@ -666,7 +721,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     final hap = math.min(CizimSeridi.hapEni, en - 32);
     final x =
         (en - hap) / 2 +
-        CizimSeridi.aracYeri(_panel == _Panel.ekle ? null : d.araclar.arac);
+        CizimSeridi.aracYeri(d.araclar, ekle: _panel == _Panel.ekle);
     return _panelYeri(
       d,
       sol: (x - (y == _HapYeri.ust ? 22 : 108)).clamp(
@@ -736,6 +791,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
                 );
               },
               bildir: _bilgi,
+              damlalik: _renkAl,
             ),
           ),
           _Panel.ekle => CizimEkleKutusu(

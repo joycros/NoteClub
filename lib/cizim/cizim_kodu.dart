@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
@@ -87,7 +88,7 @@ Uint8List _cevir(Oge o) {
         ..u8(1)
         ..u8(o.tur.index)
         ..u8(o.hat.index)
-        ..u8((o.koseli ? 1 : 0) | (o.kapali ? 2 : 0))
+        ..u8((o.koseli ? 1 : 0) | (o.kapali ? 2 : 0) | (_ucKodu(o.uc) << 2))
         ..u32(o.renk)
         ..f32(o.kalinlik)
         ..f32(o.opaklik)
@@ -119,9 +120,22 @@ Uint8List _cevir(Oge o) {
         ..f32(o.merkez.dx)
         ..f32(o.merkez.dy)
         ..f32(o.aci);
+    case BilinmeyenOge():
+      return o.kayit;
   }
   return y.al();
 }
+
+/// Uç açısı bayrak baytının boş altı bitine sığar: 64 adım, yarım tur.
+int _ucKodu(double aci) => (aci / math.pi * 64).round() & 63;
+
+/// Daha yeni sürümün öğesi mi, yoksa bozuk kayıt mı?
+bool _yeniSurumun(Uint8List b) =>
+    b.isNotEmpty &&
+    (b[0] > 3 ||
+        b[0] == 1 &&
+            b.length > 3 &&
+            (b[1] >= CizgiTuru.values.length || b[2] >= HatTuru.values.length));
 
 List<Oge> ogeleriOku(Uint8List b) {
   final l = <Oge>[];
@@ -133,6 +147,10 @@ List<Oge> ogeleriOku(Uint8List b) {
     o.yer = bas + n;
     try {
       final parca = Uint8List.sublistView(b, bas, bas + n);
+      if (_yeniSurumun(parca)) {
+        l.add(BilinmeyenOge(parca));
+        continue;
+      }
       final x = _ogeOku(_Okuyucu(parca));
       if (x == null) continue;
       _bellek[x] = parca;
@@ -166,6 +184,7 @@ Oge? _ogeOku(_Okuyucu o) {
         noktalar: p,
         koseli: bayrak & 1 != 0,
         kapali: bayrak & 2 != 0,
+        uc: (bayrak >> 2) / 64 * math.pi,
       );
     case 2:
       return ResimOge(
