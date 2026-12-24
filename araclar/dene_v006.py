@@ -83,7 +83,8 @@ def geri_don():
 
 
 def alarm():
-    return kabuk(f"dumpsys alarm | grep -c '{PAKET}.HATIRLAT'", sessiz=True).strip()
+    # "tag=" bekleyen alarmdır; geçmiş ve istatistik satırlarında yazmaz.
+    return kabuk(f"dumpsys alarm | grep -c 'tag=.*{PAKET}.HATIRLAT'", sessiz=True).strip()
 
 
 def hatirlatma():
@@ -145,7 +146,8 @@ def dilim():
 def yeniden_baslatma():
     """Telefon kapanıp açılınca yarınki etkinliğin alarmı yeniden kurulur."""
     oldur()
-    assert alarm() == "0", "Durdurulunca alarmlar silinmeliydi"
+    assert alarm() == "0", "Durdurulunca alarmlar silinmeliydi:\n" + kabuk(
+        f"dumpsys alarm | grep -B3 -A3 '{PAKET}.HATIRLAT' | head -40", sessiz=True)
     kabuk(f"am broadcast -a android.intent.action.BOOT_COMPLETED --include-stopped-packages -p {PAKET}")
     son = time.time() + 20
     while alarm() == "0":
