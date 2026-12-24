@@ -666,6 +666,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
             alignment: Alignment.bottomLeft,
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 180),
+              transitionBuilder: (c, a) => CamGecisi(gecis: a, child: c),
               child: _panel == null
                   ? const SizedBox.shrink()
                   : TapRegion(

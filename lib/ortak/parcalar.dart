@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -89,15 +90,29 @@ class Cam extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final gecis = CamGecisi._bul(context);
+    // İçerideki bir cam dıştakinin geçişini bir daha uygulamasın.
+    final ic = CamGecisi(gecis: null, child: child);
+    if (gecis == null) return _cam(context, 1, ic);
+    return AnimatedBuilder(
+      animation: gecis,
+      builder: (context, ic) => _cam(context, CamGecisi._gorunme(gecis), ic!),
+      child: FadeTransition(opacity: _IcerikGecisi(gecis), child: ic),
+    );
+  }
+
+  /// [g] camın görünmesi: 1 tam cam, 0 hiç yok.
+  Widget _cam(BuildContext context, double g, Widget ic) {
     final r = context.renk;
     final b = BorderRadius.circular(kose);
+    Color sol(Color c) => g == 1 ? c : c.withValues(alpha: c.a * g);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: b,
         boxShadow: golge
             ? [
                 BoxShadow(
-                  color: r.golge,
+                  color: sol(r.golge),
                   blurRadius: 34,
                   offset: const Offset(0, 12),
                 ),
@@ -107,20 +122,71 @@ class Cam extends StatelessWidget {
       child: ClipRRect(
         borderRadius: b,
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: bulanik, sigmaY: bulanik),
+          filter: ImageFilter.blur(sigmaX: bulanik * g, sigmaY: bulanik * g),
           child: Container(
             padding: dolgu,
             foregroundDecoration: BoxDecoration(
               borderRadius: b,
-              border: Border.all(color: r.camKenar),
+              border: Border.all(color: sol(r.camKenar)),
             ),
-            color: renk ?? r.cam,
-            child: child,
+            color: sol(renk ?? r.cam),
+            child: ic,
           ),
         ),
       ),
     );
   }
+}
+
+/// Açılıp kapanan menülerde [Cam]a geçişi bildirir.
+///
+/// Bulanıklık, saydamlaşan bir katmanın ([FadeTransition], [Opacity]) içinde
+/// arkadaki sayfayı göremez; cam ancak geçiş bitince buzlu olurdu. Bu yüzden
+/// menüler saydamlaştırılmaz: cam ilk kareden buzludur, yalnız içindekiler
+/// yumuşakça gelir. Kapanırken cam ile içindekiler birlikte gider.
+class CamGecisi extends InheritedWidget {
+  const CamGecisi({super.key, required this.gecis, required super.child});
+  final Animation<double>? gecis;
+
+  static Animation<double>? _bul(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<CamGecisi>()?.gecis;
+
+  static bool _kapaniyor(Animation<double> a) =>
+      a.status == AnimationStatus.reverse ||
+      a.status == AnimationStatus.dismissed;
+
+  static double _gorunme(Animation<double> a) =>
+      _kapaniyor(a) ? a.value.clamp(0, 1) : 1;
+
+  @override
+  bool updateShouldNotify(CamGecisi e) => e.gecis != gecis;
+}
+
+/// Menünün içindekiler: açılırken ilk yarıda gelir, kapanırken camla gider.
+class _IcerikGecisi extends Animation<double>
+    with AnimationWithParentMixin<double> {
+  _IcerikGecisi(this.parent);
+  @override
+  final Animation<double> parent;
+
+  @override
+  double get value {
+    final v = parent.value.clamp(0.0, 1.0);
+    return CamGecisi._kapaniyor(parent) ? v : math.min(1, .35 + v * 1.3);
+  }
+}
+
+/// Camın yanında duran, kendisi cam olmayan parça (+ düğmesi gibi) geçişte
+/// saydamlaşarak gider gelir.
+class GecisteSol extends StatelessWidget {
+  const GecisteSol({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: CamGecisi._bul(context) ?? kAlwaysCompleteAnimation,
+    child: child,
+  );
 }
 
 /// Üst köşelerdeki yuvarlak düğme.

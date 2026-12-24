@@ -765,8 +765,8 @@ class _CizimSayfasiState extends State<CizimSayfasi>
         duration: const Duration(milliseconds: 240),
         reverseDuration: const Duration(milliseconds: 140),
         switchInCurve: const Cubic(.16, 1, .3, 1),
-        transitionBuilder: (w, a) => FadeTransition(
-          opacity: a,
+        transitionBuilder: (w, a) => CamGecisi(
+          gecis: a,
           child: SlideTransition(
             position: Tween(
               begin: const Offset(0, .05),

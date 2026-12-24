@@ -265,7 +265,7 @@ class _CamYolu<T> extends PopupRoute<T> {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) => FadeTransition(opacity: animation, child: child);
+  ) => CamGecisi(gecis: animation, child: child);
 }
 
 /// Menü satırı: solda simge, ortada ad, istenirse sağda küçük bilgi.

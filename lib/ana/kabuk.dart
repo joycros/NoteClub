@@ -333,6 +333,7 @@ class KabukState extends State<Kabuk> {
             bottom: altBosluk,
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 200),
+              transitionBuilder: (c, a) => CamGecisi(gecis: a, child: c),
               child: secim.acik
                   ? SecimCubugu(secim, tumunuSec: _tumunuSec)
                   : menu,
@@ -375,8 +376,8 @@ class KabukState extends State<Kabuk> {
           alignment: Alignment.bottomCenter,
           children: [...eski, ?yeni],
         ),
-        transitionBuilder: (c, a) => FadeTransition(
-          opacity: a,
+        transitionBuilder: (c, a) => CamGecisi(
+          gecis: a,
           child: SlideTransition(
             position: Tween(
               begin: const Offset(0, .12),

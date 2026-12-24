@@ -91,19 +91,21 @@ class AltMenu extends StatelessWidget {
     );
   }
 
-  Widget _arti(Renkler r) => Dokun(
-    etiket: acik ? 'Kapat'.tr : 'Ekle'.tr,
-    onTap: onArti,
-    child: Container(
-      width: 66,
-      height: 66,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(color: r.vurgu, shape: BoxShape.circle),
-      child: AnimatedRotation(
-        turns: acik ? .125 : 0,
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOutCubic,
-        child: Simge(S.arti, boyut: 31, renk: r.vurguUstu),
+  Widget _arti(Renkler r) => GecisteSol(
+    child: Dokun(
+      etiket: acik ? 'Kapat'.tr : 'Ekle'.tr,
+      onTap: onArti,
+      child: Container(
+        width: 66,
+        height: 66,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: r.vurgu, shape: BoxShape.circle),
+        child: AnimatedRotation(
+          turns: acik ? .125 : 0,
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          child: Simge(S.arti, boyut: 31, renk: r.vurguUstu),
+        ),
       ),
     ),
   );
