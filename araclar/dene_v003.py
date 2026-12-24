@@ -15,8 +15,7 @@ def kurulum():
 
 
 def not_ekle(ad, yazi):
-    dokun("Ekle")
-    dokun("Not")
+    ekle("Not")
     dokun("Buraya ekle")
     time.sleep(2)
     yaz(ad)

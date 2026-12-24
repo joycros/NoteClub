@@ -180,6 +180,21 @@ def enter():
     tus(66, 0.5)
 
 
+def ekle(tur, bekle=0.9):
+    """+ menüsünden bir tür seçer. Emülatör dokunuşu yutarsa yeniden basar."""
+    for _ in range(3):
+        dokun("Ekle")
+        if var(tur):
+            return dokun(tur, bekle=bekle)
+        print("+ düğmesine dokunuş yutuldu", flush=True)
+    return dokun(tur, bekle=bekle)
+
+
+def kutudaki():
+    """Odaktaki yazı kutusunun içi."""
+    return next((d.yazi for d in agac() if d.odakta and d.sinif.endswith("EditText")), None)
+
+
 def klavye_acik():
     return "mInputShown=true" in kabuk("dumpsys input_method | grep mInputShown", sessiz=True)
 

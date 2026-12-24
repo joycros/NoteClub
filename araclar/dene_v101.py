@@ -20,6 +20,7 @@ def klasor(ad):
     dokun("Kitaplık menüsü")
     dokun("Klasör ekle")
     yaz(ad)
+    print("Kutuda:", kutudaki())
     enter()
     time.sleep(1)
     bul(ad, tam=False)
@@ -47,8 +48,7 @@ def icinden_ekle():
     """Açık klasörde başlar; içinde klasör açılıp oraya eklenir."""
     dokun("Fizik", tam=False)
     klasor("Elektrik")
-    dokun("Ekle")
-    dokun("Not")
+    ekle("Not")
     bul("Açık yer: Fizik")
     cek("02_nereye")
     dokun("Elektrik, ", tam=False)
@@ -77,8 +77,7 @@ def icinden_ekle():
 def ustten_basla():
     """Ana sayfadan en üstte başlar; geri tuşu Ekle menüsüne döner."""
     dokun("Ana sayfa")
-    dokun("Ekle")
-    dokun("Not")
+    ekle("Not")
     bul("Açık yer: Kişisel")
     geri()
     bul("Etkinlik")
@@ -105,10 +104,14 @@ def gecmis():
     dokun("Sürüm geçmişi", bekle=2)
     satirlar = [d for d in agac() if d.hepsi.startswith("Bugün, ")]
     print([d.hepsi for d in satirlar])
-    assert len(satirlar) == 2, "Çıkışta saklanan haller yok"
+    # İki çıkışın hali; yazmaya başlarkenki yalnız başlıklı hal de olabilir.
+    adet = len(satirlar)
+    assert adet in (2, 3), "Çıkışta saklanan haller yok"
     cek("04_gecmis")
     nokta(*satirlar[1].orta, bekle=2)
     bul("Bu hale dön")
+    bul("ilk hal", tam=False)
+    yok("ikinci", tam=False)
     cek("05_eski_hal")
     dokun("Geri", bekle=1.5)
     # Birini silmek için basılı tutulur.
@@ -117,7 +120,7 @@ def gecmis():
     time.sleep(1)
     bul("Bu eski hal silinsin mi?")
     dokun("Sil", bekle=1.5)
-    assert len([d for d in agac() if d.hepsi.startswith("Bugün, ")]) == 1
+    assert len([d for d in agac() if d.hepsi.startswith("Bugün, ")]) == adet - 1
     dokun("Geçmişi temizle")
     cek("06_temizle")
     dokun("Temizle", bekle=1.5)
@@ -172,8 +175,7 @@ def kapat_ac():
     geri()
     dokun("Kimya", tam=False)
     bul("Ohm", tam=False)
-    dokun("Ekle")
-    dokun("Not")
+    ekle("Not")
     bul("Açık yer: Kimya")
     cek("11_acik_nereye")
     dokun("Kişisel yerine dön")
