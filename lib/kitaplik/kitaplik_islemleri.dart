@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kilit/kilit_ekrani.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -23,6 +24,7 @@ Future<void> secimiSil(BuildContext context, Secim s) async {
   final depo = context.depoOku;
   final mesaj = ScaffoldMessenger.of(context);
   final ad = secimYazisi(depo, s);
+  if (!await kilitGec(context, s, alt: '$ad kilitli')) return;
   await depo.sil(s);
   bildirimGoster(
     mesaj,
@@ -56,9 +58,17 @@ Future<bool> secimiKopyala(BuildContext context, Secim s) async {
 }
 
 /// Hedefi sorar ve taşır; vazgeçilirse yanlış döner.
-Future<bool> secimiTasi(BuildContext context, Secim s) async {
+/// [acik] sayfanın kendi menüsünden: şifresi az önce girilmiştir.
+Future<bool> secimiTasi(
+  BuildContext context,
+  Secim s, {
+  bool acik = false,
+}) async {
   final depo = context.depoOku;
   final mesaj = ScaffoldMessenger.of(context);
+  final yazi = secimYazisi(depo, s);
+  if (!acik && !await kilitGec(context, s, alt: '$yazi kilitli')) return false;
+  if (!context.mounted) return false;
   final yer = await altPencere<_Hedef>(
     context,
     icerik: (_) => _TasiPenceresi(s),

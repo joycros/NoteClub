@@ -1,5 +1,5 @@
 /// Ekranda görünen sürüm. `test/surum_test.dart` pubspec.yaml ile aynı
 /// olduğunu denetler.
-const uygulamaSurumu = '0.0.8';
+const uygulamaSurumu = '0.0.9';
 
 const gelistirici = 'Zencros Labs';

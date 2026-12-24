@@ -6,11 +6,14 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'ana/kabuk.dart';
 import 'gorevler/hatirlatici.dart';
+import 'kilit/kilit.dart';
+import 'kilit/kilit_ekrani.dart';
 import 'kitaplik/kitaplik_parcalari.dart';
 import 'ortak/cihaz.dart';
 import 'ortak/duzen.dart';
 import 'ortak/hata.dart';
 import 'ortak/parcalar.dart';
+import 'ortak/pencere.dart';
 import 'ortak/renkler.dart';
 import 'ortak/simgeler.dart';
 import 'ortak/tema.dart';
@@ -27,6 +30,9 @@ class NoteclubUygulamasi extends StatefulWidget {
 
 class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
   TemaSecimi? _bildirilen;
+
+  // MaterialApp'ten önce kurulur ki kilitliyken geri tuşunu ilk o alsın.
+  late final Kilit _kilit;
   late final _hatirlatici = Hatirlatici(
     widget.depo,
     Bildirimler.ornek,
@@ -48,6 +54,7 @@ class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
   @override
   void initState() {
     super.initState();
+    _kilit = Kilit(widget.depo);
     widget.depo.addListener(_temaBildir);
     _temaBildir();
     unawaited(_hatirlatici.basla());
@@ -56,6 +63,7 @@ class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
   @override
   void dispose() {
     _hatirlatici.birak();
+    _kilit.dispose();
     widget.depo.removeListener(_temaBildir);
     super.dispose();
   }
@@ -90,12 +98,23 @@ class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
         ],
         builder: (context, child) => DuzenAlani(
           duzen: Duzen.bul(MediaQuery.sizeOf(context)),
-          child: child!,
+          child: KilitPerdesi(kilit: _kilit, child: child!),
         ),
         home: Kabuk(),
       ),
     ),
   );
+}
+
+/// Yedek geri yüklenince uygulama yeni kayıtlarla baştan kurulur.
+Future<void> uygulamayiYenile(Depo depo, String mesaj) async {
+  // Eski ekranlar tamamen kapansın diye araya bir kare girer.
+  runApp(const SizedBox.expand());
+  await WidgetsBinding.instance.endOfFrame;
+  runApp(NoteclubUygulamasi(key: ObjectKey(depo), depo: depo));
+  await WidgetsBinding.instance.endOfFrame;
+  final m = mesajAnahtari.currentState;
+  if (m != null) bildirimGoster(m, mesaj);
 }
 
 /// Kayıt dosyası açılamadığında (örneğin telefon tamamen doluyken) görünür.

@@ -162,7 +162,7 @@ class _AramaSayfasiState extends State<AramaSayfasi> {
   InlineSpan _parca(Sayfa s, String aranan, Renkler r, Depo depo) {
     final kelime = aramaHali(aranan.split(RegExp(r'\s+')).first);
     final metin = s.ozet.replaceAll('\n', ' ');
-    final i = aramaHali(metin).indexOf(kelime);
+    final i = s.kilitli ? -1 : aramaHali(metin).indexOf(kelime);
     if (i < 0 || metin.length != aramaHali(metin).length) {
       return TextSpan(text: depo.yolYazisi(s.alanId, s.klasorId));
     }

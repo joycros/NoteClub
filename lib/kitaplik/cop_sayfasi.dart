@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../ayarlar/ayar_parcalari.dart';
+import '../kilit/kilit_ekrani.dart';
 import '../ortak/bicim.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
@@ -53,7 +54,10 @@ class CopSayfasi extends StatelessWidget {
             '${secimYazisi(depo, o.secim)} silinecek. Bu işlem geri alınamaz.',
         evet: 'Kalıcı sil',
       );
-      if (evet) await depo.yokEt(o.secim);
+      if (!evet || !context.mounted) return;
+      if (await kilitGec(context, o.secim, alt: '“${o.ad}” kilitli')) {
+        await depo.yokEt(o.secim);
+      }
     }
   }
 
@@ -78,7 +82,14 @@ class CopSayfasi extends StatelessWidget {
       metin: '$adet öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.',
       evet: 'Boşalt',
     );
-    if (evet) await depo.copuBosalt();
+    if (!evet || !context.mounted) return;
+    final hepsi = Secim(
+      sayfalar: {for (final o in depo.cop) ?o.sayfa?.id},
+      klasorler: {for (final o in depo.cop) ?o.klasor?.id},
+    );
+    if (await kilitGec(context, hepsi, alt: 'Çöpte kilitli sayfa var')) {
+      await depo.copuBosalt();
+    }
   }
 
   @override

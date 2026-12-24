@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kilit/kilit_ekrani.dart';
 import '../notlar/not_menusu.dart';
 import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
@@ -142,7 +143,9 @@ Future<void> sayfaMenusuAc(
         bildir(context, s.sabit ? 'Sabitleme kaldırıldı' : 'Sabitlendi');
       }
     case SayfaIsi.tasi:
-      await secimiTasi(context, secim);
+      await secimiTasi(context, secim, acik: true);
+    case SayfaIsi.kilit:
+      await kilidiDegistir(context, secim, !s.kilitli, acik: true);
     case SayfaIsi.paylas:
       await paylas();
     case SayfaIsi.kopyala:

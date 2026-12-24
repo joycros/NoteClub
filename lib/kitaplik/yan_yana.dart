@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kilit/kilit_ekrani.dart';
 import '../ortak/bolme.dart';
 import '../ortak/duzen.dart';
 import '../ortak/pencere.dart';
@@ -57,7 +58,10 @@ Future<void> pencereIsiYap(
     return;
   }
   final d = await altPencere<Sayfa>(context, icerik: (_) => _SayfaSec(id));
-  if (d == null || !yol.mounted) return;
+  if (d == null || !yol.mounted || !context.mounted) return;
+  final secim = Secim(sayfalar: {d.id});
+  if (!await kilitGec(context, secim, alt: '“${d.gorunenAd}” kilitli')) return;
+  if (!yol.mounted) return;
   acikSayfayiKapat(d.id);
   yol.pop();
   await depo.sayfaAcildi(d.id);

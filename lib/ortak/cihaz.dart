@@ -8,7 +8,8 @@ import 'pencere.dart';
 enum Izin {
   mikrofon('Mikrofon'),
   sesler('Ses dosyaları'),
-  kamera('Kamera');
+  kamera('Kamera'),
+  depolama('Dosya');
 
   const Izin(this.ad);
   final String ad;
@@ -34,6 +35,10 @@ class Cihaz {
       // Denemelerde Android tarafı yoktur.
     }
   }
+
+  /// Belgeler klasörüne yazmak yalnız eski Android'de izin ister.
+  Future<bool> depolamaIzniGerek() async =>
+      await _kanal.invokeMethod<bool>('depolamaIzniGerek') ?? false;
 
   Future<bool> izinVar(Izin i) async =>
       await _kanal.invokeMethod<bool>('izinVar', i.name) ?? false;

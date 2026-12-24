@@ -17,6 +17,7 @@ part 'depo_alanlar.dart';
 part 'depo_cizimler.dart';
 part 'depo_gorevler.dart';
 part 'depo_islemler.dart';
+part 'depo_kilit.dart';
 part 'depo_klasorler.dart';
 part 'depo_sayfalar.dart';
 part 'depo_surumler.dart';
@@ -83,7 +84,20 @@ class Depo extends ChangeNotifier {
       ]);
   }
 
+  /// Kayıt dosyasının yeri.
+  String get yol => _db.path;
+
+  bool get kapandi => !_db.isOpen;
+
   Future<void> kapat() => _db.close();
+
+  /// Dosya bozuksa hata verir.
+  Future<void> saglamMi() async {
+    final l = await _db.rawQuery('PRAGMA quick_check(1)');
+    if (l.firstOrNull?.values.firstOrNull != 'ok') {
+      throw const FormatException('Kayıt dosyası bozuk');
+    }
+  }
 
   static int _simdi() => DateTime.now().millisecondsSinceEpoch;
 
@@ -99,6 +113,8 @@ class Depo extends ChangeNotifier {
   }
 
   // Ayarlar
+
+  Map<String, String> get ayarlar => Map.unmodifiable(_ayarlar);
 
   String? ayar(String anahtar) => _ayarlar[anahtar];
 

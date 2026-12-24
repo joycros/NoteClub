@@ -15,6 +15,14 @@
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
     <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+    <!-- Yedeği Belgeler klasörüne yazmak için yalnız eski Android ister. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28"/>
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <uses-permission
+        android:name="android.permission.USE_FINGERPRINT"
+        android:maxSdkVersion="28"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <!-- Hatırlatma tam saatinde gelsin; takvim uygulamalarına tanınan izin. -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
@@ -24,6 +32,7 @@
     <application
         android:label="Noteclub"
         android:allowBackup="false"
+        android:hasFragileUserData="true"
         android:enableOnBackInvokedCallback="true"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
@@ -49,6 +58,11 @@
             android:name=".KayitServisi"
             android:exported="false"
             android:foregroundServiceType="microphone"/>
+        <!-- Her gece otomatik yedek. -->
+        <service
+            android:name=".GeceYedegi"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
         <!-- Telefon yeniden açılınca, güncellemeden sonra ve saat ya da saat
              dilimi değişince hatırlatmalar yeniden kurulur. -->
         <receiver

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kilit/kilit_ekrani.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -23,6 +24,10 @@ class SecimCubugu extends StatelessWidget {
     final tek = s.adet == 1;
     final klasor = tek ? depo.klasorBul(s.klasorler.firstOrNull) : null;
     final sayfalar = [for (final id in s.sayfalar) ?depo.sayfa(id)];
+    final hepsiKilitli =
+        s.adet > 0 &&
+        sayfalar.every((p) => p.kilitli) &&
+        s.klasorler.every((k) => depo.klasorBul(k)?.kilitli ?? false);
     final hepsiSabit = sayfalar.isNotEmpty && sayfalar.every((p) => p.sabit);
     final is_ = await altPencere<String>(
       context,
@@ -51,6 +56,12 @@ class SecimCubugu extends StatelessWidget {
                 ad: hepsiSabit ? 'Sabitlemeyi kaldır' : 'Sabitle',
                 onTap: () => Navigator.pop(context, 'sabit'),
               ),
+            if (s.adet > 0)
+              MenuSatiri(
+                simge: hepsiKilitli ? S.kilitAcik : S.kilit,
+                ad: hepsiKilitli ? 'Kilidi kaldır' : 'Kilitle',
+                onTap: () => Navigator.pop(context, 'kilit'),
+              ),
             MenuSatiri(
               simge: S.secTik,
               ad: 'Tümünü seç',
@@ -68,6 +79,9 @@ class SecimCubugu extends StatelessWidget {
         for (final id in s.sayfalar) {
           await depo.sayfaSabitle(id, !hepsiSabit);
         }
+        secim.bitir();
+      case 'kilit':
+        await kilidiDegistir(context, s, !hepsiKilitli);
         secim.bitir();
       case 'renk':
         secim.bitir();

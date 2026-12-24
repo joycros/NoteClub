@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../ana/kabuk.dart';
 import '../cizim/cizim_sayfasi.dart';
+import '../kilit/kilit.dart';
+import '../kilit/kilit_ekrani.dart';
 import '../notlar/not_sayfasi.dart';
 import '../ortak/pencere.dart';
 import '../resim/resim_sayfasi.dart';
@@ -13,6 +17,10 @@ import '../veri/modeller.dart';
 /// üstüne yazmasın diye tutulur.
 final _acik = <String, Route<void>>{};
 
+/// Şu an açık olan sayfaların kimlikleri.
+Iterable<String> get acikSayfalar =>
+    _acik.entries.where((e) => e.value.isActive).map((e) => e.key);
+
 /// Açık sayfayı izleyen yol; kapanınca kayıttan düşer.
 Route<void> sayfaYolu(Sayfa s, {bool yeni = false}) {
   final Route<void> r = switch (s.tur) {
@@ -22,6 +30,14 @@ Route<void> sayfaYolu(Sayfa s, {bool yeni = false}) {
     SayfaTuru.resim => ResimSayfasi.yol(s.id),
   };
   _acik[s.id] = r;
+  // Kilitli sayfa açıkken son uygulamalarda içerik görünmez.
+  void uydur() => Kilit.ornek?.gizlemeyiUydur();
+  WidgetsBinding.instance.addPostFrameCallback((_) => uydur());
+  unawaited(
+    r.popped.whenComplete(
+      () => WidgetsBinding.instance.addPostFrameCallback((_) => uydur()),
+    ),
+  );
   return r;
 }
 
@@ -36,6 +52,12 @@ Future<void> sayfaAc(
   final s = depo.sayfa(id);
   if (s == null) return;
   if (_acikSayfayaDon(context, id)) return;
+  if (!yeni) {
+    final secim = Secim(sayfalar: {id});
+    if (!await kilitGec(context, secim, alt: '“${s.gorunenAd}” kilitli')) {
+      return;
+    }
+  }
   if (!yeni) await depo.sayfaAcildi(id);
   if (!context.mounted) return;
   final kabuk = Kabuk.anahtar.currentState;

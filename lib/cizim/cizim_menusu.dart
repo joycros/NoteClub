@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kilit/kilit_ekrani.dart';
 import '../kitaplik/yan_yana.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -15,6 +16,7 @@ enum CizimIsi {
   simge,
   sabitle,
   tasi,
+  kilit,
   paylas,
   kopyala,
   sil;
@@ -105,6 +107,8 @@ Future<CizimIsi?> cizimMenusu(
                 CizimIsi.sabitle,
               ),
               satir(S.tasi, 'Taşı', CizimIsi.tasi),
+              if (kilitYazisi(context, s) case final k?)
+                satir(s.kilitli ? S.kilitAcik : S.kilit, k, CizimIsi.kilit),
               cizgi(),
             ],
             satir(S.paylas, 'Paylaş', CizimIsi.paylas),

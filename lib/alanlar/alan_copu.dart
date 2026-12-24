@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kilit/kilit_ekrani.dart';
 import '../ortak/bicim.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
@@ -27,7 +28,12 @@ class _AlanCopu extends StatelessWidget {
           'Bu işlem geri alınamaz.',
       evet: 'Kalıcı sil',
     );
-    if (evet) await depo.alanYokEt(a.id);
+    if (!evet || !context.mounted) return;
+    if (depo.alandaKilitli(a.id) &&
+        !await sifreSor(context, alt: 'İçinde kilitli sayfa var')) {
+      return;
+    }
+    await depo.alanYokEt(a.id);
   }
 
   @override

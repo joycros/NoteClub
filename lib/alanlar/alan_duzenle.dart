@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kilit/kilit_ekrani.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -70,7 +71,12 @@ class _AlanPenceresiState extends State<_AlanPenceresi> {
           'gider, oradan geri getirebilirsin.',
       evet: 'Sil',
     );
-    if (!evet || !await depo.alanSil(a.id) || !kok.mounted) return;
+    if (!evet || !kok.mounted) return;
+    if (depo.alandaKilitli(a.id) &&
+        !await sifreSor(kok, alt: 'İçinde kilitli sayfa var')) {
+      return;
+    }
+    if (!await depo.alanSil(a.id) || !kok.mounted) return;
     bildir(
       kok,
       '“${a.ad}” silindi',

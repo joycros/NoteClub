@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../gorevler/gorevler_sayfasi.dart';
+import '../kilit/kilit.dart';
+import '../kilit/kilit_ekrani.dart';
 import '../kitaplik/kitaplik_parcalari.dart';
 import '../kitaplik/kitaplik_sayfasi.dart';
 import '../kitaplik/secim_cubugu.dart';
@@ -79,13 +81,25 @@ class KabukState extends State<Kabuk> {
     final yol = d.klasorYolu(acikKlasor.value);
     if (yol.isEmpty ||
         yol.last.alanId != d.alan.id ||
-        yol.any((k) => k.silinme != null)) {
+        yol.any((k) => k.silinme != null) ||
+        (Kilit.ornek?.klasorSorulur(yol.last.id) ?? false)) {
       return null;
     }
     return yol.last.id;
   }
 
-  void klasorAc(String? id) {
+  /// Kilitli klasörse önce şifre sorar.
+  Future<void> klasorAc(String? id) async {
+    if (id != null && (Kilit.ornek?.klasorSorulur(id) ?? false)) {
+      final ad = context.depoOku.klasorBul(id)?.ad;
+      if (!await (Kilit.ornek!.sifreVar
+          ? sifreSor(context, alt: '“$ad” kilitli')
+          : sifreOlustur(context))) {
+        return;
+      }
+      if (!mounted) return;
+      Kilit.ornek!.klasorAcildi(id);
+    }
     acikKlasor.value = id;
     sekmeSec(Sekme.kitaplik);
   }
@@ -93,7 +107,9 @@ class KabukState extends State<Kabuk> {
   @override
   void initState() {
     super.initState();
-    acikKlasor.addListener(secim.bitir);
+    acikKlasor
+      ..addListener(secim.bitir)
+      ..addListener(() => Kilit.ornek?.yalnizYol(acikKlasor.value));
     secim.addListener(() => setState(() {}));
   }
 
@@ -110,6 +126,8 @@ class KabukState extends State<Kabuk> {
     pencereKapat();
     secim.bitir();
     if (s == _sekme) return;
+    // Kitaplık'tan çıkınca kilitli klasör yeniden kilitlenir.
+    if (_sekme == Sekme.kitaplik) Kilit.ornek?.yalnizYol(null);
     setState(() => _sekme = s);
     _sayfa.animateToPage(
       s.index,

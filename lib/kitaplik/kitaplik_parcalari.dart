@@ -174,6 +174,11 @@ class SayfaSatiri extends StatelessWidget {
                   ],
                 ),
               ),
+              if (context.depo.sayfaKilitli(sayfa))
+                Padding(
+                  padding: const EdgeInsets.only(left: 10),
+                  child: KilitIsareti(boyut: 18),
+                ),
               if (secimde)
                 Padding(
                   padding: const EdgeInsets.only(left: 10),
@@ -252,12 +257,33 @@ class KlasorKarti extends StatelessWidget {
                 ],
               ),
             ),
-            if (secimde) SecimYuvarlagi(secili, boyut: 22),
+            if (klasor.kilitli)
+              const Padding(
+                padding: EdgeInsets.only(left: 6),
+                child: KilitIsareti(),
+              ),
+            if (secimde)
+              Padding(
+                padding: const EdgeInsets.only(left: 6),
+                child: SecimYuvarlagi(secili, boyut: 22),
+              ),
           ],
         ),
       ),
     );
   }
+}
+
+/// Kilitli sayfa ve klasörün yanındaki küçük kilit.
+class KilitIsareti extends StatelessWidget {
+  const KilitIsareti({super.key, this.boyut = 17});
+  final double boyut;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Kilitli',
+    child: Simge(S.kilit, boyut: boyut, renk: context.renk.ikincil),
+  );
 }
 
 /// Seçim yuvarlağı: boşken halka, seçiliyken dolu ve tikli.

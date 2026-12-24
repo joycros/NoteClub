@@ -6,6 +6,7 @@ import '../ortak/renkler.dart';
 import '../ortak/secilen_simgeler.dart';
 import '../ortak/simgeler.dart';
 import '../resim/resim_onizleme.dart';
+import '../veri/depo.dart';
 import '../veri/modeller.dart';
 import 'kitaplik_parcalari.dart';
 
@@ -52,7 +53,7 @@ class SayfaKutusu extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(child: _onizleme(r)),
+                Expanded(child: _onizleme(r, context.depo.sayfaKilitli(sayfa))),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(13, 10, 13, 12),
                   child: Row(
@@ -112,7 +113,8 @@ class SayfaKutusu extends StatelessWidget {
     );
   }
 
-  Widget _onizleme(Renkler r) => Container(
+  /// Kilitli sayfanın içeriği önizlemede görünmez.
+  Widget _onizleme(Renkler r, bool kilitli) => Container(
     margin: const EdgeInsets.fromLTRB(6, 6, 6, 0),
     padding: sayfa.tur == SayfaTuru.not
         ? const EdgeInsets.fromLTRB(11, 10, 11, 0)
@@ -122,7 +124,14 @@ class SayfaKutusu extends StatelessWidget {
       color: r.koyu ? const Color(0xFF262626) : const Color(0xFFF1F1F3),
       borderRadius: BorderRadius.circular(17),
     ),
-    child: sayfa.tur == SayfaTuru.not && sayfa.ozet.isNotEmpty
+    child: kilitli
+        ? Center(
+            child: Semantics(
+              label: 'Kilitli',
+              child: Simge(S.kilit, boyut: 34, renk: r.silik),
+            ),
+          )
+        : sayfa.tur == SayfaTuru.not && sayfa.ozet.isNotEmpty
         ? ClipRect(
             child: Align(
               alignment: Alignment.topLeft,

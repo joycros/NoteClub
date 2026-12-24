@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
+import '../veri/depo.dart';
 import 'parcalar/ac_kapa_parcasi.dart';
 import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
@@ -33,6 +34,11 @@ TextStyle? _temayaUydur(TextStyle? s, Attributes? a, Renkler r) {
     backgroundColor: arka?.acikTon.withValues(alpha: r.koyu ? .36 : .5),
   );
 }
+
+/// Ayarlar › Yazı boyutu.
+const yaziBoyutlari = {'kucuk': 14.5, 'orta': 16.0, 'buyuk': 18.5};
+
+double notBoyutu(Depo d) => yaziBoyutlari[d.ayar('yazi_boyutu')] ?? 16;
 
 EditorStyle notStili(Renkler r, {double boyut = 16, double yan = 22}) =>
     EditorStyle.mobile(

@@ -4,7 +4,7 @@ import 'kimlik.dart';
 
 /// Veri düzeninin sürümü. Her değişiklikte bir artar ve [_gecisler]
 /// listesine yeni bir adım eklenir; eski adımlar asla değiştirilmez.
-const veriSurumu = 6;
+const veriSurumu = 7;
 
 typedef _Gecis = Future<void> Function(DatabaseExecutor db);
 
@@ -17,6 +17,7 @@ final Map<int, _Gecis> _gecisler = {
   4: _surum4,
   5: _surum5,
   6: _surum6,
+  7: _surum7,
 };
 
 Future<void> _surum1(DatabaseExecutor db) async {
@@ -172,8 +173,22 @@ Future<void> _surum6(DatabaseExecutor db) async {
     )''');
 }
 
+/// v0.0.9: tek tek kilitlenen sayfa ve klasörler.
+Future<void> _surum7(DatabaseExecutor db) async {
+  for (final t in ['sayfalar', 'klasorler']) {
+    await db.execute(
+      'ALTER TABLE $t ADD COLUMN kilitli INTEGER NOT NULL DEFAULT 0',
+    );
+  }
+}
+
 /// İlk açılışta hazır gelen çalışma alanının adı; kullanıcı değiştirebilir.
 const ilkAlanAdi = 'Kişisel';
+
+/// Uygulamanın kullandığı veritabanı; denemelerde başkası konur.
+DatabaseFactory get veritabaniFabrikasi => _fabrika ?? databaseFactory;
+set veritabaniFabrikasi(DatabaseFactory? f) => _fabrika = f;
+DatabaseFactory? _fabrika;
 
 Future<Database> veritabaniAc(
   DatabaseFactory fabrika,

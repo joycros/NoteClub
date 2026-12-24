@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kilit/kilit_ekrani.dart';
 import '../kitaplik/yan_yana.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -14,6 +15,7 @@ enum SayfaIsi {
   simge,
   sabitle,
   tasi,
+  kilit,
   paylas,
   kopyala,
   gecmis,
@@ -74,6 +76,8 @@ Future<SayfaIsi?> sayfaMenusu(
               SayfaIsi.sabitle,
             ),
             satir(S.tasi, 'Taşı', SayfaIsi.tasi),
+            if (kilitYazisi(context, s) case final k?)
+              satir(s.kilitli ? S.kilitAcik : S.kilit, k, SayfaIsi.kilit),
             cizgi(),
             satir(S.paylas, 'Paylaş', SayfaIsi.paylas),
             satir(S.kopyala, 'Kopyala', SayfaIsi.kopyala),

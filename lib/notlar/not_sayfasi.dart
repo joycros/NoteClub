@@ -17,6 +17,7 @@ import '../ortak/tema.dart';
 import '../tara/tara_sayfasi.dart';
 import '../veri/depo.dart';
 import '../veri/modeller.dart';
+import '../kilit/kilit_ekrani.dart';
 import '../kitaplik/kitaplik_islemleri.dart';
 import '../kitaplik/yan_yana.dart';
 import '../ortak/resim_goster.dart';
@@ -455,7 +456,9 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
           bildir(context, s.sabit ? 'Sabitleme kaldırıldı' : 'Sabitlendi');
         }
       case SayfaIsi.tasi:
-        await secimiTasi(context, secim);
+        await secimiTasi(context, secim, acik: true);
+      case SayfaIsi.kilit:
+        await kilidiDegistir(context, secim, !s.kilitli, acik: true);
       case SayfaIsi.paylas:
         await notuPaylas(context, _sayfa ?? s);
       case SayfaIsi.kopyala:
@@ -623,6 +626,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
 
   Widget _yaziAlani(Renkler r, EditorState e) {
     final ust = MediaQuery.paddingOf(context).top;
+    final boyut = notBoyutu(context.depo);
     final yan = context.duzen.tablet
         ? yanBosluk(MediaQuery.sizeOf(context).width, enCok: 700, enAz: 43)
         : 22.0;
@@ -640,8 +644,12 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
             editorState: e,
             editorScrollController: _kaydirma,
             focusNode: _yaziOdagi,
-            editorStyle: notStili(r, yan: yan),
-            blockComponentBuilders: notParcalari(r, ipucu: 'Yazmaya başla'),
+            editorStyle: notStili(r, boyut: boyut, yan: yan),
+            blockComponentBuilders: notParcalari(
+              r,
+              boyut: boyut,
+              ipucu: 'Yazmaya başla',
+            ),
             characterShortcutEvents: [
               notYeniSatir,
               for (final k in standardCharacterShortcutEvents)

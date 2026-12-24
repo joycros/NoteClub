@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kilit/kilit.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
@@ -73,7 +74,10 @@ class KlasorSecici extends StatelessWidget {
             () => onSec((id: k.id)),
           ),
         );
-        ekle(k.id, derinlik + 1);
+        // Kilitli klasörün içi burada da görünmez.
+        if (!(Kilit.ornek?.klasorSorulur(k.id) ?? false)) {
+          ekle(k.id, derinlik + 1);
+        }
       }
     }
 

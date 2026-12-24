@@ -53,9 +53,11 @@ extension DepoIslemler on Depo {
     await _db.transaction((t) async {
       for (final id in s.klasorler) {
         final yer = _saglamYer(_klasorler[id]?.ustId);
+        // Kilitli klasörden çıkan öğenin kilidi üstünde kalır.
+        final kilit = yer == null && klasorKilitli(id);
         await t.update(
           'klasorler',
-          {'silinme': null, 'ust_id': yer},
+          {'silinme': null, 'ust_id': yer, if (kilit) 'kilitli': 1},
           where: 'id = ?',
           whereArgs: [id],
         );
@@ -65,9 +67,14 @@ extension DepoIslemler on Depo {
     await _klasorleriYukle();
     await _db.transaction((t) async {
       for (final id in s.sayfalar) {
+        final yer = _saglamYer(_sayfalar[id]?.klasorId);
         await t.update(
           'sayfalar',
-          {'silinme': null, 'klasor_id': _saglamYer(_sayfalar[id]?.klasorId)},
+          {
+            'silinme': null,
+            'klasor_id': yer,
+            if (yer == null && _kilitli(_sayfalar[id])) 'kilitli': 1,
+          },
           where: 'id = ?',
           whereArgs: [id],
         );
@@ -88,16 +95,17 @@ extension DepoIslemler on Depo {
     await _db.transaction((t) async {
       for (final id in s.klasorler) {
         for (final alt in altKlasorler(id)) {
+          final kilit = klasorKilitli(alt);
           await t.update(
             'sayfalar',
-            {'klasor_id': null},
+            {'klasor_id': null, if (kilit) 'kilitli': 1},
             where: 'klasor_id = ? AND silinme IS NOT NULL',
             whereArgs: [alt],
           );
           if (alt != id) {
             await t.update(
               'klasorler',
-              {'ust_id': null},
+              {'ust_id': null, if (kilit) 'kilitli': 1},
               where: 'id = ? AND silinme IS NOT NULL',
               whereArgs: [alt],
             );
@@ -135,13 +143,20 @@ extension DepoIslemler on Depo {
   /// [klasorId] boşsa alanın kitaplığına taşır. Klasör kendi içine taşınmaz.
   Future<void> tasi(Secim s, {String? klasorId, String? alanId}) async {
     final hedefAlan = _klasorler[klasorId]?.alanId ?? alanId ?? alan.id;
+    // Kilitli klasörden çıkan öğe açıkta kalmasın diye kendisi kilitlenir.
+    final hedefKilitli = klasorKilitli(klasorId);
     await _db.transaction((t) async {
       for (final id in s.klasorler) {
         final altlar = altKlasorler(id);
         if (altlar.contains(klasorId)) continue;
+        final kilit = klasorKilitli(id) && !hedefKilitli;
         await t.update(
           'klasorler',
-          {'ust_id': klasorId, 'degisme': Depo._simdi()},
+          {
+            'ust_id': klasorId,
+            'degisme': Depo._simdi(),
+            if (kilit) 'kilitli': 1,
+          },
           where: 'id = ?',
           whereArgs: [id],
         );
@@ -165,7 +180,11 @@ extension DepoIslemler on Depo {
       for (final id in s.sayfalar) {
         await t.update(
           'sayfalar',
-          {'klasor_id': klasorId, 'alan_id': hedefAlan},
+          {
+            'klasor_id': klasorId,
+            'alan_id': hedefAlan,
+            if (!hedefKilitli && _kilitli(_sayfalar[id])) 'kilitli': 1,
+          },
           where: 'id = ?',
           whereArgs: [id],
         );
@@ -216,6 +235,7 @@ extension DepoIslemler on Depo {
       'ad': ad,
       'renk': k.renk.ad,
       'renk_elle': k.renkElle ? 1 : 0,
+      'kilitli': k.kilitli ? 1 : 0,
       'olusturma': z,
       'degisme': z,
     });
@@ -241,9 +261,9 @@ extension DepoIslemler on Depo {
       '''
       INSERT INTO sayfalar
         (id, alan_id, klasor_id, tur, baslik, icerik, ozet, simge, renk,
-         sabit, ek, olusturma, degisme, acilma, silinme)
+         sabit, kilitli, ek, olusturma, degisme, acilma, silinme)
       SELECT ?, alan_id, ?, tur, ?, icerik, ozet, simge, renk,
-         0, ek, ?, degisme, NULL, NULL
+         0, kilitli, ek, ?, degisme, NULL, NULL
       FROM sayfalar WHERE id = ?''',
       [id, klasorId, baslik, z, p.id],
     );
@@ -366,7 +386,8 @@ extension DepoIslemler on Depo {
     _bildir();
   }
 
-  /// Açık alanda ada, içeriğe ve klasör adına göre arar.
+  /// Açık alanda ada, içeriğe ve klasör adına göre arar. Kilitli sayfa
+  /// yalnız adıyla bulunur, kilitli klasörün içindekiler hiç çıkmaz.
   ({List<Klasor> klasorler, List<Sayfa> sayfalar}) ara(String metin) {
     final kelimeler = aramaHali(
       metin,
@@ -376,13 +397,14 @@ extension DepoIslemler on Depo {
 
     final adla = <Sayfa>[], icerikle = <Sayfa>[];
     for (final s in sayfalar) {
+      if (klasorKilitli(s.klasorId)) continue;
       final m = _aramaMetni[s] ??= (
         ad: aramaHali(s.gorunenAd),
         hepsi: aramaHali('${s.baslik}\n${s.ozet}'),
       );
       if (uyar(m.ad)) {
         adla.add(s);
-      } else if (uyar(m.hepsi)) {
+      } else if (!s.kilitli && uyar(m.hepsi)) {
         icerikle.add(s);
       }
     }
@@ -390,7 +412,11 @@ extension DepoIslemler on Depo {
     return (
       klasorler: [
         for (final k in _klasorler.values)
-          if (k.alanId == a && !_klasorCopte(k.id) && uyar(aramaHali(k.ad))) k,
+          if (k.alanId == a &&
+              !_klasorCopte(k.id) &&
+              !klasorKilitli(k.ustId) &&
+              uyar(aramaHali(k.ad)))
+            k,
       ],
       sayfalar: [...adla, ...icerikle],
     );

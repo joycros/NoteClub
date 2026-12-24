@@ -190,8 +190,15 @@ class _OnizlemeState extends State<_Onizleme> {
                         editable: false,
                         disableSelectionService: true,
                         disableKeyboardService: true,
-                        editorStyle: notStili(r),
-                        blockComponentBuilders: notParcalari(r, ipucu: ''),
+                        editorStyle: notStili(
+                          r,
+                          boyut: notBoyutu(context.depo),
+                        ),
+                        blockComponentBuilders: notParcalari(
+                          r,
+                          boyut: notBoyutu(context.depo),
+                          ipucu: '',
+                        ),
                         header: Padding(
                           padding: const EdgeInsets.fromLTRB(22, 6, 22, 12),
                           child: BuyukBaslik(

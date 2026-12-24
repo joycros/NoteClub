@@ -143,7 +143,7 @@ class _IcerikState extends State<_Icerik> {
                       secili: secim.klasorSecili(k.id),
                       onTap: () => secim.acik
                           ? secim.klasorDegis(k.id)
-                          : kabuk.acikKlasor.value = k.id,
+                          : kabuk.klasorAc(k.id),
                       onBasili: () => secim.klasorDegis(k.id),
                     ),
                   ),

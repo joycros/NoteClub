@@ -47,6 +47,11 @@ String gunYazisi(DateTime t, {DateTime? simdi}) {
   return '${t.day} ${aylar[t.month - 1]}$yil';
 }
 
+/// "Dün 23:00" gibi.
+String gunSaatYazisi(DateTime t) =>
+    '${gunYazisi(t)} ${t.hour.toString().padLeft(2, '0')}:'
+    '${t.minute.toString().padLeft(2, '0')}';
+
 /// Türkçe kurallarla küçük harfe çevirir; aramada kullanılır.
 String kucukHarf(String s) =>
     s.replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase();

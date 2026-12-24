@@ -3,6 +3,7 @@ package com.zencros.noteclub
 import android.app.UiModeManager
 import android.content.Intent
 import android.os.Build
+import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -14,6 +15,8 @@ class MainActivity : FlutterActivity() {
     private var pdf: PdfKanali? = null
     private var kamera: KameraKanali? = null
     private var hatirlatma: HatirlatmaKanali? = null
+    private var kilit: KilitKanali? = null
+    private var yedek: YedekKanali? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -24,6 +27,7 @@ class MainActivity : FlutterActivity() {
                     temaBildir(cagri.arguments as? String)
                     sonuc.success(null)
                 }
+                "depolamaIzniGerek" -> sonuc.success(Build.VERSION.SDK_INT < 29)
                 "izinVar" -> sonuc.success(izinler.varMi(cagri.arguments as String))
                 "izinIste" -> izinler.iste(cagri.arguments as String, sonuc)
                 "ayarlar" -> {
@@ -41,6 +45,8 @@ class MainActivity : FlutterActivity() {
             }
         }
         hatirlatma = HatirlatmaKanali(this, m)
+        kilit = KilitKanali(this, m)
+        yedek = YedekKanali(this, m)
         ses = SesKanali(applicationContext, m)
         pdf = PdfKanali(m)
         kamera = KameraKanali(this, m, flutterEngine.renderer)
@@ -50,14 +56,28 @@ class MainActivity : FlutterActivity() {
         ses?.birak()
         pdf?.birak()
         kamera?.birak()
+        kilit?.birak()
+        yedek?.birak()
         super.cleanUpFlutterEngine(flutterEngine)
     }
 
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (secici.geldi(requestCode, resultCode, data)) return
+        if (kilit?.geldi(requestCode, resultCode) == true) return
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
+    }
+
+    /**
+     * Uygulamanın kendi açtığı galeri, dosya seçici ve paylaşma ekranlarından
+     * dönünce kilit sorulmasın diye haber verilir.
+     */
+    @Deprecated("Deprecated in Java")
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
+        if (KilitKanali.kendiEkrani(intent, requestCode)) kilit?.disari()
+        @Suppress("DEPRECATION")
+        super.startActivityForResult(intent, requestCode, options)
     }
 
     override fun onRequestPermissionsResult(

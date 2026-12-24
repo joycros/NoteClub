@@ -26,12 +26,15 @@ extension DepoSayfalar on Depo {
       _sayfalar.values.where((s) => s.ek['ham'] == ham).firstOrNull;
 
   List<Sayfa> get kaldiginYer =>
-      (sayfalar.where((s) => s.acilma != null).toList()
+      (sayfalar.where((s) => s.acilma != null && !sayfaKilitli(s)).toList()
             ..sort((a, b) => b.acilma!.compareTo(a.acilma!)))
           .take(8)
           .toList();
 
-  List<Sayfa> get sabitlenenler => sayfalar.where((s) => s.sabit).toList();
+  List<Sayfa> get sabitlenenler => [
+    for (final s in sayfalar)
+      if (s.sabit && !klasorKilitli(s.klasorId)) s,
+  ];
 
   Future<Sayfa> sayfaEkle(
     SayfaTuru tur, {
@@ -53,6 +56,7 @@ extension DepoSayfalar on Depo {
       'simge': null,
       'renk': null,
       'sabit': 0,
+      'kilitli': 0,
       'ek': jsonEncode(ek),
       'olusturma': t,
       'degisme': t,

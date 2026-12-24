@@ -11,6 +11,8 @@ import 'ortak/hata.dart';
 import 'ses/kayit_denetimi.dart';
 import 'uygulama.dart';
 import 'veri/depo.dart';
+import 'veri/veritabani.dart';
+import 'yedek/yedek.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,8 +31,15 @@ Future<void> main() async {
 Future<void> _baslat() async {
   try {
     final klasor = await getDatabasesPath();
-    final depo = await Depo.ac(databaseFactory, p.join(klasor, 'noteclub.db'));
+    final yol = p.join(klasor, 'noteclub.db');
+    yarimYuklemeyiToparla(yol);
+    final depo = await Depo.ac(veritabaniFabrikasi, yol);
     runApp(NoteclubUygulamasi(depo: depo));
+    unawaited(
+      YedekKapisi.ornek
+          .otomatik(depo.ayar('yedek_otomatik') != '0')
+          .onError((e, _) => debugPrint('Gece yedeği kurulamadı: $e')),
+    );
     // Kayıt sürerken uygulama kapandıysa ses kaybolmasın.
     unawaited(
       KayitDenetimi.ornek

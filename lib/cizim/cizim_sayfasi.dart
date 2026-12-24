@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../kitaplik/ad_penceresi.dart';
+import '../kilit/kilit_ekrani.dart';
 import '../kitaplik/kitaplik_islemleri.dart';
 import '../kitaplik/yan_yana.dart';
 import '../notlar/not_menusu.dart';
@@ -445,7 +446,9 @@ class _CizimSayfasiState extends State<CizimSayfasi>
           bildir(context, s.sabit ? 'Sabitleme kaldırıldı' : 'Sabitlendi');
         }
       case CizimIsi.tasi:
-        await secimiTasi(context, secim);
+        await secimiTasi(context, secim, acik: true);
+      case CizimIsi.kilit:
+        await kilidiDegistir(context, secim, !s.kilitli, acik: true);
       case CizimIsi.paylas:
         await cizimiPaylas(
           context,

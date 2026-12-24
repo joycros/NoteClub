@@ -47,14 +47,22 @@ extension DepoKlasorler on Depo {
     return m;
   }
 
-  /// Yeni klasörün baştaki rengi. En üsttekilerde sekiz renk alan içinde
-  /// sırayla gelir, alt klasör üst klasörünün rengini alır.
+  /// Yeni klasörün baştaki rengi. Ayarlar › Klasör renkleri belirler:
+  /// başta sekiz renk sırayla gelir, alt klasör üstünün rengini alır.
   VurguRenk yeniKlasorRengi(String? ustId, [String? alanId]) {
     final ust = _klasorler[ustId];
-    if (ust != null) return ust.renk;
+    if (ust != null && ayar('alt_klasor_rengi') != 'kendi') return ust.renk;
     final a = alanId ?? alan.id;
-    final n = _klasorler.values.where((k) => k.alanId == a && k.ustId == null);
-    return VurguRenk.values[n.length % VurguRenk.values.length];
+    final n = _klasorler.values
+        .where((k) => k.alanId == a && k.ustId == ustId)
+        .length;
+    const hepsi = VurguRenk.values;
+    return switch (ayar('klasor_rengi')) {
+      'ayni' => VurguRenk.bul(ayar('klasor_rengi_secilen')),
+      // Pencere açıkken renk zıplamasın diye rastgelelik sayıya bağlıdır.
+      'rastgele' => hepsi[math.Random(n * 31 + a.hashCode).nextInt(8)],
+      _ => hepsi[n % hepsi.length],
+    };
   }
 
   /// [renk] boşsa kendiliğinden gelen renk kullanılır.
@@ -72,6 +80,7 @@ extension DepoKlasorler on Depo {
       'ad': ad.trim(),
       'renk': (renk ?? yeniKlasorRengi(ustId, alanId)).ad,
       'renk_elle': renk == null ? 0 : 1,
+      'kilitli': 0,
       'olusturma': t,
       'degisme': t,
       'silinme': null,

@@ -67,6 +67,7 @@ class Klasor {
     required this.ad,
     required this.renk,
     required this.renkElle,
+    required this.kilitli,
     required this.olusturma,
     required this.degisme,
     this.silinme,
@@ -79,6 +80,7 @@ class Klasor {
     ad: m['ad']! as String,
     renk: VurguRenk.bul(m['renk'] as String?),
     renkElle: m['renk_elle'] == 1,
+    kilitli: m['kilitli'] == 1,
     olusturma: zaman(m['olusturma']),
     degisme: zaman(m['degisme']),
     silinme: zamanYa(m['silinme']),
@@ -92,6 +94,10 @@ class Klasor {
 
   /// Renk elle seçildi mi? Seçilmediyse alt klasör üstünün rengini izler.
   final bool renkElle;
+
+  /// Klasörün kendisi kilitli mi? İçindekilerin durumu için
+  /// [DepoKilit.klasorKilitli] kullanılır.
+  final bool kilitli;
   final DateTime olusturma;
   final DateTime degisme;
   final DateTime? silinme;
@@ -109,6 +115,7 @@ class Sayfa {
     required this.simge,
     required this.renk,
     required this.sabit,
+    required this.kilitli,
     required this.ek,
     required this.olusturma,
     required this.degisme,
@@ -126,6 +133,7 @@ class Sayfa {
     simge: m['simge'] as String?,
     renk: m['renk'] as String?,
     sabit: m['sabit'] == 1,
+    kilitli: m['kilitli'] == 1,
     ek: _ekOku(m['ek'] as String?),
     olusturma: zaman(m['olusturma']),
     degisme: zaman(m['degisme']),
@@ -152,6 +160,7 @@ class Sayfa {
     'simge',
     'renk',
     'sabit',
+    'kilitli',
     'ek',
     'olusturma',
     'degisme',
@@ -170,6 +179,10 @@ class Sayfa {
   final String? simge;
   final String? renk;
   final bool sabit;
+
+  /// Sayfanın kendisi kilitli mi? Klasöründen gelen kilit için
+  /// [DepoKilit.sayfaKilitli] kullanılır.
+  final bool kilitli;
 
   /// Türe özel küçük bilgiler (ses süresi, sayfa sayısı...).
   final Map<String, Object?> ek;
