@@ -23,6 +23,7 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 | Bağlı klavye kullanılınca ekranın çevresinde ince yeşil çizgi kalıyordu | v0.0.9'da düzeldi |
 | Çok büyük yazıda ve çok dar ekranda 8 yerde yazı ya da düğme sığmıyordu | v0.0.9'da düzeldi |
 | Bazı düğmelerin adı ekran okuyucuda iki kez ya da hiç okunmuyordu | v0.0.9'da düzeldi |
+| Nota formül ya da resim ekleyip dönünce "Yapıştır, Tümünü seç" kutusu kendiliğinden açılıyor, imleç bazen şeridin altında kalıyordu | v0.0.9'da düzeldi |
 
 ## Emülatörde denenen uzun senaryolar
 

@@ -107,6 +107,8 @@ def formul():
     d = [x for x in agac() if x.hepsi == "Ekle"][-1]
     nokta(*d.orta, bekle=1.5)
     cek("07_formul")
+    assert not var("Tümünü seç"), "Pencereden dönünce baloncuk kendiliğinden açıldı"
+    assert var("Bağlantı") or klavye_acik(), "Klavye geri gelmedi"
 
 
 def resim():

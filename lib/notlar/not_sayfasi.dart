@@ -197,6 +197,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       if (h > _oncekiKlavye && _panel != null && _panelAcildi) {
         setState(() => _panel = null);
       }
+      if (h > _oncekiKlavye) _imleciGoster();
       if (h == 0) _panelAcildi = _panel != null;
       if (h > _klavyeBoyu) _klavyeBoyu = h;
       _oncekiKlavye = h;
@@ -217,6 +218,33 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
 
   bool _pencereden = false;
   Timer? _donusSaati;
+
+  /// Klavye açılınca yazının yeri daralır; imleç şeridin altında kalmasın.
+  void _imleciGoster() {
+    _imlecSaati?.cancel();
+    _imlecSaati = Timer(const Duration(milliseconds: 150), () {
+      final e = _editor;
+      if (!mounted || e == null || e.isDisposed || _panel != null) return;
+      if (e.selection?.isCollapsed != true) return;
+      final yer = e.selectionRects().lastOrNull;
+      if (yer == null) {
+        // Eklenen parçalar uzunsa imleç daha çizilmemiş yerde kalmıştır.
+        // Listenin ilk sırasında başlık durur.
+        final k = _kaydirma?.itemScrollController;
+        if (k?.isAttached ?? false) {
+          k!.jumpTo(index: e.selection!.end.path.first + 1, alignment: .3);
+        }
+        return;
+      }
+      e.scrollService?.startAutoScroll(
+        yer.centerRight,
+        edgeOffset: e.autoScrollEdgeOffset,
+        duration: Duration.zero,
+      );
+    });
+  }
+
+  Timer? _imlecSaati;
 
   /// Panel açıldıktan sonra klavye tamamen kapandı mı.
   bool _panelAcildi = false;
@@ -280,6 +308,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _donusSaati?.cancel();
+    _imlecSaati?.cancel();
     unawaited(_kapat());
     _dinleyici?.cancel();
     _kaydirma?.dispose();
@@ -400,8 +429,14 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     }
     _pencereden = true;
     _klavyeKapandi();
-    e.updateSelectionWithReason(y, reason: SelectionUpdateReason.uiEvent);
+    e.updateSelectionWithReason(
+      y,
+      reason: SelectionUpdateReason.uiEvent,
+      // Yazıya dokunulmadı; "Yapıştır" baloncuğu kendiliğinden açılmasın.
+      extraInfo: const {selectionExtraInfoDisableFloatingToolbar: true},
+    );
     e.service.keyboardService?.enableKeyBoard(y);
+    _imleciGoster();
   }
 
   Future<void> _resimEkle() => _pencereyle((e, s) async {

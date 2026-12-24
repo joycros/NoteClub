@@ -555,6 +555,56 @@ void main() {
       await t.runAsync(d.kapat);
     });
 
+    testWidgets('pencereden dönünce baloncuk çıkmaz, imleç görünür', (t) async {
+      final d = (await t.runAsync(depoAc))!;
+      await t.uygulamayiAc(d);
+      await t.yeniNot();
+      await t.imlec([0]);
+      t.klavye(280);
+      await t.pumpAndSettle();
+      for (var i = 0; i < 12; i++) {
+        await t.editor.insertTextAtCurrentSelection('satır $i');
+        await t.editor.insertNewLine();
+      }
+      await t.pumpAndSettle();
+      Rect imlecYeri() => t.editor.selectionRects().last;
+      final sinir = t.view.physicalSize.height / t.view.devicePixelRatio - 280;
+      for (var i = 0; i < 3; i++) {
+        await t.tap(dugme('Ekle'));
+        await t.pumpAndSettle();
+        t.klavye(0);
+        await t.pumpAndSettle();
+        await t.ensureVisible(dugme('Formül'));
+        await t.pumpAndSettle();
+        await t.tap(dugme('Formül'));
+        await t.pumpAndSettle();
+        t.klavye(280);
+        await t.pumpAndSettle();
+        await t.enterText(find.byType(TextField).last, 'a+$i');
+        await t.pumpAndSettle();
+        await t.tap(dugme('Ekle').last);
+        for (var k = 0; k < 14; k++) {
+          await t.pump(const Duration(milliseconds: 50));
+          if (k == 2) t.klavye(0);
+          if (k == 8) t.klavye(280);
+          expect(find.text('Tümünü seç'), findsNothing, reason: '$i $k');
+        }
+        await t.pumpAndSettle();
+        expect(t.editor.selection, isNotNull);
+        expect(
+          t
+              .editor
+              .selectionExtraInfo?[selectionExtraInfoDisableFloatingToolbar],
+          isTrue,
+        );
+        expect(imlecYeri().bottom, lessThan(sinir - 40));
+        expect(imlecYeri().top, greaterThan(60));
+      }
+      await t.pumpWidget(const SizedBox());
+      await t.bekle();
+      await t.runAsync(d.kapat);
+    });
+
     testWidgets('formül eklenir, değişir, boşaltılınca kalkar', (t) async {
       await ac(t);
       await t.tap(dugme('Ekle'));
