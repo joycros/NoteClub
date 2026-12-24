@@ -75,6 +75,7 @@
 | Saat ya da saat dilimi değişir | Hatırlatma yazılan yerel saatte gelir | emülatör |
 | Saat dilimi değişir | Uygulama açılınca yeni yerel saate göre yeniden kurulur | elle |
 | 200'den çok saatli iş | En yakın 200'ü kurulur, kalanlar uygulama açıldıkça | `gorev_test` |
+| Notta her şey geri alınır, yeni şey yazılır, Yinele'ye basılır | Eski adım yeni yazıya karışmaz; Yinele bütün adımları sırayla getirir | `not_test` |
 | Günü geçen görev | "Bugün" grubunda kırmızı tarihle kalır | `gorev_test` |
 | Gece yarısı uygulama açıkken geçer | "Bugün" kendiliğinden yeni güne döner | elle |
 | Saat 23'ten sonra saat seçmek | Hazır gelen saat geçmişe düşmez | `gorev_test` |

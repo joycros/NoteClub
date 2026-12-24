@@ -188,7 +188,7 @@ def resim():
     ana()
 
 
-def dosya_sec(ad):
+def dosya_sec(ad, bekle=2):
     time.sleep(2.5)
     cek(f"16_dosya_{ad[:3]}")
     if not var(ad):
@@ -196,20 +196,25 @@ def dosya_sec(ad):
         dokun("Show roots")
         dokun("Downloads")
         time.sleep(1.5)
-    dokun(ad, bekle=2)
+    dokun(ad, bekle=bekle)
     # Çoklu seçicide tek dokunuş seçebilir; o zaman "Select" çıkar.
-    for d in agac():
+    l = agac()
+    for d in l:
         if d.hepsi in ("Select", "SELECT", "Open", "OPEN"):
-            nokta(*d.orta, bekle=2)
-            break
+            nokta(*d.orta, bekle=bekle)
+            return []
+    return l
 
 
 def pdfler():
     ekle("PDF")
-    dosya_sec("bozuk.pdf")
-    l = [d.hepsi for d in agac()]
+    l = dosya_sec("bozuk.pdf", bekle=0)
+    # Bildirim birkaç saniye durur; belirene kadar bakılır.
+    son = time.time() + 12
+    while not any("açılamadı" in d.hepsi for d in l):
+        assert time.time() < son, [d.hepsi for d in l]
+        l = agac()
     cek("17_bozuk")
-    assert any("açılamadı" in x for x in l), l
     ana()
     time.sleep(3)
     ekle("PDF")

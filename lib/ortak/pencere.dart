@@ -412,7 +412,10 @@ void bildirimGoster(
     ..showSnackBar(
       SnackBar(
         content: Text(metin),
-        duration: Duration(seconds: eylem == null ? 2 : 7),
+        duration: Duration(
+          // Uzun yazı okunacak kadar durur.
+          seconds: eylem != null ? 7 : (metin.length > 24 ? 4 : 2),
+        ),
         persist: false,
         margin: EdgeInsets.fromLTRB(yan, 0, yan, 100),
         action: eylem == null
