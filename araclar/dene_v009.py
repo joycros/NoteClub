@@ -139,7 +139,8 @@ def disaridan():
 
 def unuttum():
     kabuk("input keyevent 3")
-    time.sleep(1)
+    # Android, uygulamayı ancak yeni ekran oturunca arka plana alır.
+    time.sleep(4)
     ac()
     dokun("Şifremi unuttum", bekle=3)
     cek("10_telefon_kilidi")

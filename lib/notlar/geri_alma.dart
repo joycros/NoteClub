@@ -5,6 +5,8 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:appflowy_editor/src/history/undo_manager.dart';
 import 'package:flutter/widgets.dart';
 
+import 'parcalar/tablo_parcasi.dart';
+
 /// Editörün kendi "yinele"si iki yerde yanılır: bir adım yineleyince
 /// sıradakileri siler; her şey geri alındıktan sonra yeni bir şey yazılınca da
 /// eski adımları silmez, onlar yeni yazının üstüne biner ve notu bozar.
@@ -33,7 +35,8 @@ extension GeriAlma on EditorState {
   }
 }
 
-/// Bağlı klavyede Ctrl+Y ve Ctrl+Shift+Z.
+/// Bağlı klavyede Ctrl+Y ve Ctrl+Shift+Z ile yineleme; tabloda Enter, ekran
+/// klavyesindeki gibi sıradaki hücreye geçer.
 final notKisayollari = [
   for (final k in standardCommandShortcutEvents)
     if (k == redoCommand)
@@ -43,6 +46,17 @@ final notKisayollari = [
         command: 'ctrl+y,ctrl+shift+z',
         handler: (e) {
           e.yinele();
+          return KeyEventResult.handled;
+        },
+      )
+    else if (k == enterInTableCell)
+      CommandShortcutEvent(
+        key: k.key,
+        getDescription: () => 'Sıradaki hücre',
+        command: 'enter',
+        handler: (e) {
+          if (e.secilenHucre == null) return KeyEventResult.ignored;
+          e.sonrakiHucre();
           return KeyEventResult.handled;
         },
       )

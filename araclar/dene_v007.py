@@ -176,11 +176,18 @@ def resim():
     time.sleep(3)
     cek("11_secici")
     l = [d for d in agac() if d.hepsi.startswith(("Photo taken", "Image taken", "Media taken")) or "taken on" in d.hepsi]
-    assert len(l) >= 2, [d.hepsi for d in agac() if d.hepsi]
-    for d in l[:2]:
-        nokta(*d.orta)
+    if l:
+        assert len(l) >= 2, [d.hepsi for d in agac() if d.hepsi]
+        for d in l[:2]:
+            nokta(*d.orta)
+    else:
+        # Eski Android'de dosya seçici çıkar: basılı tutunca çoklu seçilir.
+        basili("bir.png")
+        dokun("iki.png")
     cek("12_secildi")
-    d = [x for x in agac() if x.hepsi.startswith(("Add", "Done"))]
+    d = [x for x in agac() if x.hepsi.startswith(("Add", "Open", "OPEN", "Select", "SELECT"))] or [
+        x for x in agac() if x.hepsi.startswith("Done")]
+    assert d, [x.hepsi for x in agac() if x.hepsi]
     nokta(*d[0].orta, bekle=3)
     bul("Resim ekle", sure=15)
     cek("13_resimler")
