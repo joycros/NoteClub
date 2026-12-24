@@ -143,28 +143,30 @@ def yaz(metin):
     while not klavye_acik() and time.time() < son:
         time.sleep(0.3)
     time.sleep(0.4)
-    for _ in range(3):
+    for deneme in range(4):
         for i, k in enumerate(metin.split(" ")):
             if i:
                 kabuk("input keyevent 62")
-            if k:
-                kabuk("input text '" + k.replace("'", "") + "'")
-        time.sleep(0.8)
-        if not _eksik(metin):
+            # Yavaş emülatörde harfler birbirine karışabiliyor; tek tek yazılır.
+            for p in [k] if deneme == 0 else list(k):
+                if p:
+                    kabuk("input text '" + p.replace("'", "") + "'")
+        time.sleep(0.8 + deneme)
+        yanlis = _yanlis(metin)
+        if yanlis is None:
             return
-        # Klavye ilk açılışta hazır olmadan gelen harfleri yutuyor; baştan yazılır.
-        print(f"Harfler yutuldu, yeniden yazılıyor: {metin}", flush=True)
-        kabuk("input keycombination 113 29")
-        kabuk("input keyevent 67")
+        print(f"Harfler karıştı ({yanlis!r}), yeniden yazılıyor: {metin}", flush=True)
+        kabuk("input keycombination 113 29", sessiz=True)
+        for _ in range(len(yanlis) + 2):
+            kabuk("input keyevent 67", sessiz=True)
 
 
-def _eksik(metin):
-    """Kutudaki yazı, yazılmak istenenin birkaç harfi eksik hali mi?"""
-    for d in agac():
-        if d.odakta and d.sinif.endswith("EditText"):
-            y = iter(metin)
-            return 0 < len(d.yazi) < len(metin) and all(h in y for h in d.yazi)
-    return False
+def _yanlis(metin):
+    """Kutuda yazılmak istenenin bozuk hali varsa onu döndürür."""
+    y = kutudaki()
+    if y and metin not in y and len(y) <= len(metin) + 2 and y[0] == metin[0]:
+        return y
+    return None
 
 
 def tus(kod, bekle=0.8):
