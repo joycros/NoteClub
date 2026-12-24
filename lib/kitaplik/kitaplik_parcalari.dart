@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../ortak/bicim.dart';
+import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/secilen_simgeler.dart';
@@ -108,6 +109,7 @@ class SayfaSatiri extends StatelessWidget {
     this.secimde = false,
     this.secili = false,
     this.altYazi,
+    this.acik = false,
   });
   final Sayfa sayfa;
   final VoidCallback onTap;
@@ -120,18 +122,21 @@ class SayfaSatiri extends StatelessWidget {
   /// Tarih yerine gösterilecek yazı (aramada bulunan satır gibi).
   final InlineSpan? altYazi;
 
+  /// Yandaki bölmede açık duran sayfa.
+  final bool acik;
+
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
     return Dokun(
       onTap: onTap,
       onLongPress: onBasili,
-      secili: secimde ? secili : null,
+      secili: secimde ? secili : (acik ? true : null),
       kucul: .985,
       child: Container(
         constraints: const BoxConstraints(minHeight: 64),
         decoration: BoxDecoration(
-          color: secili ? r.kart : null,
+          color: secili || acik ? r.kart : null,
           borderRadius: BorderRadius.circular(22),
         ),
         child: Padding(
@@ -293,8 +298,13 @@ class KlasorIzgarasi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-    builder: (_, c) {
-      final n = (c.maxWidth / 175).round().clamp(2, 6);
+    builder: (context, c) {
+      final n = context.duzen == Duzen.dikey
+          ? 3
+          : (c.maxWidth / (context.duzen.tablet ? 250 : 175)).round().clamp(
+              2,
+              6,
+            );
       const ara = 8.0;
       final w = (c.maxWidth - ara * (n - 1)) / n;
       return SizedBox(

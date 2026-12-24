@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../gorevler/gorevler_sayfasi.dart';
+import '../kitaplik/kitaplik_parcalari.dart';
 import '../kitaplik/kitaplik_sayfasi.dart';
 import '../kitaplik/secim_cubugu.dart';
 import '../kitaplik/secim_denetimi.dart';
+import '../ortak/bolme.dart';
+import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
+import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
 import '../ses/kayit_hapi.dart';
 import '../takvim/takvim_sayfasi.dart';
@@ -15,6 +19,7 @@ import '../veri/depo.dart';
 import 'alt_menu.dart';
 import 'ana_sayfa.dart';
 import 'ekle_menusu.dart';
+import 'sol_menu.dart';
 
 /// Dört ana sekmeyi, alt menüyü ve + penceresini taşıyan ana iskelet.
 class Kabuk extends StatefulWidget {
@@ -43,6 +48,28 @@ class KabukState extends State<Kabuk> {
   final ValueNotifier<DateTime?> takvimGunu = ValueNotifier(null);
 
   final secim = SecimDenetimi();
+
+  final _bolme = GlobalKey<BolmeState>();
+  BolmeState? get bolmeOku => _bolme.currentState;
+  BolmeState get bolme => _bolme.currentState!;
+
+  /// Bölmedeki sayfa değişince artar; liste açık olanı işaretler.
+  final ValueNotifier<int> bolmeSayaci = ValueNotifier(0);
+
+  /// Yatay tablette Kitaplık açıkken sayfalar listenin yanında açılır.
+  bool get bolmeli =>
+      _sekme == Sekme.kitaplik && context.duzenOku == Duzen.yatay;
+
+  /// Bu geçmişten açılacak sayfa bölmeye mi gelmeli?
+  bool bolmedeAcilir(NavigatorState n) =>
+      mounted &&
+      bolmeli &&
+      n == Navigator.of(context) &&
+      (ModalRoute.of(context)?.isCurrent ?? false);
+
+  /// Yatay tablette menünün kapladığı en ve Kitaplık listesinin bittiği yer.
+  static const menuEni = 88.0;
+  static const listeSonu = 494.0;
 
   Sekme get sekme => _sekme;
 
@@ -109,6 +136,7 @@ class KabukState extends State<Kabuk> {
     _sayfa.dispose();
     acikKlasor.dispose();
     takvimGunu.dispose();
+    bolmeSayaci.dispose();
     secim.dispose();
     super.dispose();
   }
@@ -116,6 +144,10 @@ class KabukState extends State<Kabuk> {
   void _geri() {
     if (_pencere != null) return pencereKapat();
     if (secim.acik) return secim.bitir();
+    if (_sekme == Sekme.kitaplik && (bolmeOku?.dolu ?? false)) {
+      bolme.geri();
+      return;
+    }
     if (_sekme == Sekme.kitaplik && gecerliKlasor != null) {
       acikKlasor.value = context.depoOku.klasorBul(gecerliKlasor)?.ustId;
       return;
@@ -126,9 +158,6 @@ class KabukState extends State<Kabuk> {
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
-    final m = MediaQuery.of(context);
-    final altBosluk = m.padding.bottom + 20;
-    final klavye = m.viewInsets.bottom;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: sistemCubugu(r),
       child: PopScope(
@@ -138,60 +167,147 @@ class KabukState extends State<Kabuk> {
         },
         child: Scaffold(
           resizeToAvoidBottomInset: false,
-          body: Stack(
-            children: [
-              PageView(
-                controller: _sayfa,
-                physics: const NeverScrollableScrollPhysics(),
-                children: const [
-                  _Canli(AnaSayfa()),
-                  _Canli(KitaplikSayfasi()),
-                  _Canli(GorevlerSayfasi()),
-                  _Canli(TakvimSayfasi()),
-                ],
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: AltGecis(yukseklik: altBosluk + 84),
-              ),
-              Positioned(
-                left: 16,
-                right: 16,
-                bottom: altBosluk + 66 + 12,
-                child: const Center(child: KayitHapi()),
-              ),
-              _karartma(r),
-              Positioned(
-                left: 12,
-                right: 12,
-                top: m.padding.top + 8,
-                bottom: klavye > 0 ? klavye + 8 : altBosluk + 66 + 16,
-                child: _pencereYeri(),
-              ),
-              Positioned(
-                left: 16,
-                right: 16,
-                bottom: altBosluk,
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  child: secim.acik
-                      ? SecimCubugu(secim, tumunuSec: _tumunuSec)
-                      : AltMenu(
-                          sekme: _sekme,
-                          onSekme: sekmeSec,
-                          acik: _pencere != null,
-                          onArti: () => _pencere == null
-                              ? pencereAc(const EkleMenusu())
-                              : pencereKapat(),
-                        ),
-                ),
-              ),
+          body: LayoutBuilder(builder: _govde),
+        ),
+      ),
+    );
+  }
+
+  Widget _govde(BuildContext context, BoxConstraints k) {
+    final r = context.renk;
+    final m = MediaQuery.of(context);
+    final altBosluk = m.padding.bottom + 20;
+    final klavye = m.viewInsets.bottom;
+    final yatay = context.duzen == Duzen.yatay;
+    final kitaplikta = _sekme == Sekme.kitaplik;
+    final dolu = bolmeOku?.dolu ?? false;
+    final listeSagi = yatay && kitaplikta ? k.maxWidth - listeSonu : 0.0;
+    void arti() =>
+        _pencere == null ? pencereAc(const EkleMenusu()) : pencereKapat();
+    final menu = AltMenu(
+      dikey: yatay,
+      sekme: _sekme,
+      onSekme: sekmeSec,
+      acik: _pencere != null,
+      onArti: arti,
+    );
+    return Stack(
+      children: [
+        Positioned.fill(
+          left: yatay ? menuEni : 0,
+          child: PageView(
+            controller: _sayfa,
+            physics: const NeverScrollableScrollPhysics(),
+            children: const [
+              _Canli(AnaSayfa()),
+              _Canli(KitaplikSayfasi()),
+              _Canli(GorevlerSayfasi()),
+              _Canli(TakvimSayfasi()),
             ],
           ),
         ),
-      ),
+        if (!yatay)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: AltGecis(yukseklik: altBosluk + 84),
+          ),
+        if (yatay && kitaplikta)
+          Positioned(
+            left: listeSonu - 1,
+            top: 0,
+            bottom: 0,
+            width: 1,
+            child: ColoredBox(color: r.cizgi),
+          ),
+        // Tablet döndürülünce açık sayfa kaybolmaz: dikeyde bütün ekranı
+        // kaplar, yatayda listenin yanına geçer.
+        if (context.duzen.tablet || dolu)
+          Positioned.fill(
+            key: const ValueKey('bolme'),
+            left: yatay ? listeSonu : 0,
+            child: Offstage(
+              offstage: !kitaplikta || (!yatay && !dolu),
+              child: TickerMode(
+                enabled: kitaplikta,
+                child: ExcludeFocus(
+                  excluding: !kitaplikta || (!yatay && !dolu),
+                  child: Bolme(
+                    key: _bolme,
+                    bosalinca: () => setState(() {}),
+                    degisince: () => bolmeSayaci.value++,
+                    bos: const _BosBolme(),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        if (yatay) ...[
+          Positioned(
+            left: 25,
+            top: m.padding.top + 10,
+            child: Builder(
+              builder: (context) => YuvarlakDugme(
+                simge: S.kutucuk,
+                etiket: 'Menü',
+                boyut: 51,
+                simgeBoyut: 27,
+                onTap: () => solMenuAc(context, ust: m.padding.top + 70),
+              ),
+            ),
+          ),
+          _karartma(r),
+          Positioned(
+            left: 18,
+            top: m.padding.top + 72,
+            bottom: m.padding.bottom + 12,
+            width: 66,
+            child: Center(
+              child: FittedBox(fit: BoxFit.scaleDown, child: menu),
+            ),
+          ),
+        ] else if (!(kitaplikta && dolu))
+          _karartma(r),
+        Positioned(
+          left: yatay ? menuEni : 16,
+          right: 16 + listeSagi,
+          bottom: yatay ? altBosluk : altBosluk + 66 + 12,
+          child: const Center(child: KayitHapi()),
+        ),
+        Positioned(
+          left: yatay ? 98 : 12,
+          right: 12,
+          top: m.padding.top + 8,
+          bottom: klavye > 0
+              ? klavye + 8
+              : yatay
+              ? altBosluk
+              : altBosluk + 66 + 16,
+          child: _pencereYeri(yatay),
+        ),
+        if (yatay)
+          Positioned(
+            left: menuEni + 16,
+            right: 16 + listeSagi,
+            bottom: altBosluk,
+            child: secim.acik
+                ? SecimCubugu(secim, tumunuSec: _tumunuSec)
+                : const SizedBox.shrink(),
+          )
+        else if (!(kitaplikta && dolu))
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: altBosluk,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 200),
+              child: secim.acik
+                  ? SecimCubugu(secim, tumunuSec: _tumunuSec)
+                  : menu,
+            ),
+          ),
+      ],
     );
   }
 
@@ -216,10 +332,10 @@ class KabukState extends State<Kabuk> {
     ),
   );
 
-  Widget _pencereYeri() => IgnorePointer(
+  Widget _pencereYeri(bool yatay) => IgnorePointer(
     ignoring: _pencere == null,
     child: Align(
-      alignment: Alignment.bottomCenter,
+      alignment: yatay ? const Alignment(-1, .35) : Alignment.bottomCenter,
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 260),
         reverseDuration: const Duration(milliseconds: 130),
@@ -279,4 +395,19 @@ class _CanliState extends State<_Canli> with AutomaticKeepAliveClientMixin {
 
 /// Ana sayfaların altında menü için bırakılan boşluk.
 double altMenuBoslugu(BuildContext context) =>
-    MediaQuery.paddingOf(context).bottom + 110;
+    MediaQuery.paddingOf(context).bottom +
+    (context.duzen == Duzen.yatay ? 28 : 110);
+
+/// Bölmede açık sayfa yokken.
+class _BosBolme extends StatelessWidget {
+  const _BosBolme();
+
+  @override
+  Widget build(BuildContext context) => const Center(
+    child: BosYazi(
+      simge: S.notKagidi,
+      baslik: 'Açık sayfa yok',
+      alt: 'Soldan bir sayfa seç',
+    ),
+  );
+}

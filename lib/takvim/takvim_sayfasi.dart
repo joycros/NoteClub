@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import '../ana/kabuk.dart';
 import '../gorevler/gorev_parcalari.dart';
 import '../ortak/bicim.dart';
+import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/tema.dart';
 import '../veri/depo.dart';
 import '../veri/modeller.dart';
 import 'ay_izgarasi.dart';
+import 'ay_tablosu.dart';
 
 class TakvimSayfasi extends StatefulWidget {
   const TakvimSayfasi({super.key});
@@ -25,9 +27,18 @@ class _TakvimSayfasiState extends State<TakvimSayfasi> {
     _ay = DateTime(a.year, a.month + n);
   });
 
+  /// Tablette tek hafta da gösterilebilir.
+  bool get _haftalik => context.depoOku.ayar('takvim') == 'hafta';
+  DateTime? _hafta;
+
+  void _haftaDegis(int n) => setState(() {
+    final h = _hafta ?? haftaBasi(DateTime.now());
+    _hafta = DateTime(h.year, h.month, h.day + n * 7);
+  });
+
   void _bugun() {
     Kabuk.of(context).takvimGunu.value = null;
-    setState(() => _ay = null);
+    setState(() => _ay = _hafta = null);
   }
 
   @override
@@ -41,6 +52,7 @@ class _TakvimSayfasiState extends State<TakvimSayfasi> {
         final ay = _ay ?? DateTime(gun.year, gun.month);
         final ilk = AyIzgarasi.ilkGun(ay);
         final isler = depo.gununIsleri(gun);
+        if (context.duzen.tablet) return _tablet(gun, ay, isler);
         return ListView(
           padding: EdgeInsets.fromLTRB(
             16,
@@ -113,24 +125,178 @@ class _TakvimSayfasiState extends State<TakvimSayfasi> {
                 ),
               ),
             ),
-            if (isler.isEmpty)
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: r.kart,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Text(
-                  'Bu gün için bir şey yok',
-                  style: TextStyle(fontSize: 15, color: r.ikincil),
-                ),
-              ),
+            if (isler.isEmpty) const _BosGun(),
             for (final g in isler) _Is(g, key: ValueKey(g.id)),
           ],
         );
       },
     );
   }
+
+  Widget _tablet(DateTime gun, DateTime ay, List<Gorev> isler) {
+    final r = context.renk, depo = context.depo, simdi = DateTime.now();
+    final kabuk = Kabuk.of(context), yatay = context.duzen == Duzen.yatay;
+    final haftalik = _haftalik;
+    final hafta = haftalik ? _hafta ?? haftaBasi(gun) : null;
+    // Hafta iki aya yayılırsa çoğunun olduğu ay yazılır.
+    final ad = hafta == null
+        ? ay
+        : DateTime(hafta.year, hafta.month, hafta.day + 3);
+    void kaydir(int n) => haftalik ? _haftaDegis(n) : _degis(n);
+    final ust = MediaQuery.paddingOf(context).top;
+
+    final baslik = Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            onIncrease: () => kaydir(1),
+            onDecrease: () => kaydir(-1),
+            child: Dokun(
+              etiket: '${aylar[ad.month - 1]} ${ad.year}, bugüne dön',
+              kucul: .99,
+              onTap: _bugun,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: BuyukBaslik('${aylar[ad.month - 1]} ${ad.year}'),
+              ),
+            ),
+          ),
+        ),
+        for (final (ad, h) in const [('Ay', false), ('Hafta', true)]) ...[
+          const SizedBox(width: 8),
+          Cip(
+            ad,
+            secili: haftalik == h,
+            onTap: () {
+              _ay = DateTime(gun.year, gun.month);
+              _hafta = null;
+              depo.ayarYaz('takvim', h ? 'hafta' : 'ay');
+            },
+          ),
+        ],
+      ],
+    );
+    final tablo = GestureDetector(
+      onHorizontalDragEnd: (d) {
+        final v = d.primaryVelocity ?? 0;
+        if (v.abs() > 150) kaydir(v < 0 ? 1 : -1);
+      },
+      child: AyTablosu(
+        ay: ay,
+        hafta: hafta,
+        secili: gun,
+        isler: depo.gununIsleri,
+        onSec: (g) {
+          kabuk.takvimGunu.value = gunFarki(g, simdi) == 0 ? null : g;
+          setState(() {
+            _ay = DateTime(g.year, g.month);
+            _hafta = haftaBasi(g);
+          });
+        },
+      ),
+    );
+    final yakin = gunFarki(simdi, gun).abs() < 2;
+    final gunBasligi = Padding(
+      padding: const EdgeInsets.fromLTRB(5, 0, 5, 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                yakin ? isGunu(gun) : gunler[gun.weekday - 1],
+                style: TextStyle(
+                  fontFamily: baslikYazi,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 22,
+                  height: 1.25,
+                  color: r.yazi,
+                ),
+              ),
+            ),
+          ),
+          Text(
+            '${gun.day} ${aylar[gun.month - 1]}',
+            style: TextStyle(fontSize: 15.5, color: r.ikincil),
+          ),
+        ],
+      ),
+    );
+    final liste = [
+      if (isler.isEmpty) const _BosGun(),
+      for (final g in isler) _Is(g, key: ValueKey(g.id)),
+    ];
+
+    if (yatay) {
+      return Padding(
+        padding: EdgeInsets.fromLTRB(16, ust + 10, 24, 0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              flex: 7,
+              child: Padding(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.paddingOf(context).bottom + 26,
+                ),
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left: 5),
+                      child: baslik,
+                    ),
+                    const SizedBox(height: 14),
+                    Expanded(child: tablo),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 24),
+            Expanded(
+              flex: 3,
+              child: ListView(
+                padding: const EdgeInsets.only(top: 74, bottom: 28),
+                children: [gunBasligi, ...liste],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    return ListView(
+      padding: EdgeInsets.fromLTRB(28, ust + 18, 28, altMenuBoslugu(context)),
+      children: [
+        baslik,
+        const SizedBox(height: 14),
+        SizedBox(
+          height: MediaQuery.sizeOf(context).height * (haftalik ? .4 : .56),
+          child: tablo,
+        ),
+        const SizedBox(height: 24),
+        gunBasligi,
+        ...liste,
+      ],
+    );
+  }
+}
+
+/// Gün boşken.
+class _BosGun extends StatelessWidget {
+  const _BosGun();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(20),
+    decoration: BoxDecoration(
+      color: context.renk.kart,
+      borderRadius: BorderRadius.circular(24),
+    ),
+    child: Text(
+      'Bu gün için bir şey yok',
+      style: TextStyle(fontSize: 15, color: context.renk.ikincil),
+    ),
+  );
 }
 
 class _Is extends StatelessWidget {

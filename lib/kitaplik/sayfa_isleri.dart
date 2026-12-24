@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../notlar/not_menusu.dart';
+import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -10,6 +11,7 @@ import '../ortak/tema.dart';
 import '../veri/depo.dart';
 import 'ad_penceresi.dart';
 import 'kitaplik_islemleri.dart';
+import 'yan_yana.dart';
 
 /// Ses ve resim sayfalarının üstündeki geri ve ⋯ düğmeleri, altında ad ve yer.
 class SayfaUstu extends StatelessWidget {
@@ -45,47 +47,54 @@ class SayfaUstu extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 11),
-          if (simge != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(6, 0, 6, 4),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Simge(
-                  simge,
-                  boyut: 36,
-                  renk: s?.renk == null
-                      ? r.yazi
-                      : r.ton(VurguRenk.bul(s!.renk)),
+          Ortala(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (simge != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(6, 0, 6, 4),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Simge(
+                        simge,
+                        boyut: 36,
+                        renk: s?.renk == null
+                            ? r.yazi
+                            : r.ton(VurguRenk.bul(s!.renk)),
+                      ),
+                    ),
+                  ),
+                Dokun(
+                  etiket: 'Ad: ${s?.gorunenAd ?? ''}',
+                  kucul: .98,
+                  onTap: () => _adDegistir(context),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Text(
+                      s?.gorunenAd ?? '',
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: baslikYazi,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 31,
+                        height: 1.18,
+                        color: r.yazi,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          Dokun(
-            etiket: 'Ad: ${s?.gorunenAd ?? ''}',
-            kucul: .98,
-            onTap: () => _adDegistir(context),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: Text(
-                s?.gorunenAd ?? '',
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: baslikYazi,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 31,
-                  height: 1.18,
-                  color: r.yazi,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: Text(
+                    depo.yolYazisi(s?.alanId ?? '', s?.klasorId),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 14, color: r.ikincil),
+                  ),
                 ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: Text(
-              depo.yolYazisi(s?.alanId ?? '', s?.klasorId),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 14, color: r.ikincil),
+              ],
             ),
           ),
         ],
@@ -123,6 +132,8 @@ Future<void> sayfaMenusuAc(
   if (is_ == null || !context.mounted) return;
   final secim = Secim(sayfalar: {id});
   switch (is_) {
+    case SayfaIsi.tamEkran || SayfaIsi.yanYana:
+      await pencereIsiYap(context, is_.pencere!, id);
     case SayfaIsi.simge:
       await sayfaSimgesiSec(context, id);
     case SayfaIsi.sabitle:

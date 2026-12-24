@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../ana/kabuk.dart';
 import '../kitaplik/kitaplik_parcalari.dart';
 import '../ortak/bicim.dart';
+import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -40,10 +41,11 @@ class _GorevlerSayfasiState extends State<GorevlerSayfasi> {
     final r = context.renk, simdi = DateTime.now();
     final g = context.depo.gorevGruplari(simdi);
     final biten = _hepsi ? g.biten : g.biten.take(_ilkBiten).toList();
-    final parcalar = <Widget>[
-      const BuyukBaslik('Görevler'),
-      const SizedBox(height: 16),
-      if (g.bugun.isEmpty && g.yaklasan.isEmpty && g.biten.isEmpty)
+    final yatay = context.duzen == Duzen.yatay;
+    final bos = g.bugun.isEmpty && g.yaklasan.isEmpty && g.biten.isEmpty;
+    const baslik = [BuyukBaslik('Görevler'), SizedBox(height: 16)];
+    final bugun = <Widget>[
+      if (bos)
         Padding(
           padding: EdgeInsets.only(top: MediaQuery.sizeOf(context).height * .2),
           child: const BosYazi(
@@ -61,6 +63,8 @@ class _GorevlerSayfasiState extends State<GorevlerSayfasi> {
           final alt = gorevAltYazisi(x, gunlu: gecti || x.saat == null);
           return GorevKarti(x, key: ValueKey(x.id), alt: alt, gecti: gecti);
         }(),
+    ];
+    final sonra = <Widget>[
       if (g.yaklasan.isNotEmpty) const _Grup('Yaklaşan'),
       for (final x in g.yaklasan)
         GorevKarti(x, key: ValueKey(x.id), alt: gorevAltYazisi(x)),
@@ -98,15 +102,41 @@ class _GorevlerSayfasiState extends State<GorevlerSayfasi> {
           ),
         ),
     ];
-    return ListView.builder(
-      padding: EdgeInsets.fromLTRB(
-        16,
-        MediaQuery.paddingOf(context).top + 18,
-        16,
-        altMenuBoslugu(context),
+    final dolgu = EdgeInsets.fromLTRB(
+      16,
+      MediaQuery.paddingOf(context).top + 18,
+      yatay ? 24 : 16,
+      altMenuBoslugu(context),
+    );
+    // Yatay tablet: solda bugün, sağda yaklaşan ve biten.
+    if (yatay && !bos) {
+      return ListView(
+        padding: dolgu,
+        children: [
+          ...baslik,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: Column(children: bugun)),
+              const SizedBox(width: 28),
+              Expanded(
+                child: Transform.translate(
+                  offset: const Offset(0, -22),
+                  child: Column(children: sonra),
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
+    }
+    final parcalar = [...baslik, ...bugun, ...sonra];
+    return Ortala(
+      child: ListView.builder(
+        padding: dolgu,
+        itemCount: parcalar.length,
+        itemBuilder: (_, i) => parcalar[i],
       ),
-      itemCount: parcalar.length,
-      itemBuilder: (_, i) => parcalar[i],
     );
   }
 }

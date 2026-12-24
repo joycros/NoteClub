@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../ortak/duzen.dart';
 import '../ortak/hata.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
@@ -17,6 +18,7 @@ import '../tara/tara_sayfasi.dart';
 import '../veri/depo.dart';
 import '../veri/modeller.dart';
 import '../kitaplik/kitaplik_islemleri.dart';
+import '../kitaplik/yan_yana.dart';
 import '../ortak/resim_goster.dart';
 import '../ortak/secilen_simgeler.dart';
 import 'not_baglantisi.dart';
@@ -217,10 +219,43 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   /// Panel açıldıktan sonra klavye tamamen kapandı mı.
   bool _panelAcildi = false;
 
+  /// Tabletin yüzen şeridi, imleç yokken son yazılan yerde çalışır.
+  Selection? _sonSecim;
+
+  void _secimiHazirla() {
+    final e = _editor;
+    if (e == null || e.selection != null) return;
+    final eski = _sonSecim;
+    var s = eski;
+    if (eski == null ||
+        e.getNodeAtPath(eski.start.path) == null ||
+        e.getNodeAtPath(eski.end.path) == null) {
+      final son = e.document.root.children.lastOrNull;
+      if (son == null) return;
+      s = Selection.collapsed(
+        Position(path: son.path, offset: son.delta?.length ?? 0),
+      );
+    }
+    e.updateSelectionWithReason(
+      s,
+      reason: SelectionUpdateReason.uiEvent,
+      extraInfo: klavyeAcma,
+    );
+  }
+
+  bool _klavyeliPanel = true;
+
   void _panelAc(NotPaneli? p) {
     final e = _editor;
     final s = e?.selection;
     if (e == null || s == null) return;
+    final klavyeVar = View.of(context).viewInsets.bottom > 0;
+    if (p != null && _panel == null) _klavyeliPanel = klavyeVar;
+    if (p == null && !_klavyeliPanel) {
+      // Klavyesiz açılan kutu kapanınca klavye çıkmasın.
+      setState(() => _panel = null);
+      return;
+    }
     setState(() => _panel = p);
     if (p != null) {
       _panelAcildi = View.of(context).viewInsets.bottom == 0;
@@ -234,6 +269,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
 
   void _klavyeyiKapat() {
     if (_panel != null) setState(() => _panel = null);
+    _sonSecim = _editor?.selection ?? _sonSecim;
     _editor?.selection = null;
     FocusScope.of(context).unfocus();
   }
@@ -346,12 +382,18 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     final e = _editor;
     final s = e?.selection;
     if (e == null || s == null) return;
+    final klavyesiz =
+        context.duzenOku.tablet && View.of(context).viewInsets.bottom == 0;
     _klavyeyiKapat();
     await is_(e, s);
     if (!mounted || e.isDisposed) return;
     final y = e.selection ?? s;
     if (e.getNodeAtPath(y.start.path) == null ||
         e.getNodeAtPath(y.end.path) == null) {
+      return;
+    }
+    if (klavyesiz) {
+      _sonSecim = y;
       return;
     }
     _pencereden = true;
@@ -403,6 +445,8 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     if (!mounted) return;
     final secim = Secim(sayfalar: {widget.id});
     switch (is_) {
+      case SayfaIsi.tamEkran || SayfaIsi.yanYana:
+        await pencereIsiYap(context, is_.pencere!, widget.id);
       case SayfaIsi.simge:
         await sayfaSimgesiSec(context, widget.id);
       case SayfaIsi.sabitle:
@@ -436,6 +480,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     final r = context.renk;
     final e = _editor;
     final altBosluk = MediaQuery.viewInsetsOf(context).bottom;
+    final hap = context.duzen.tablet && altBosluk == 0;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: sistemCubugu(r),
       child: PopScope(
@@ -460,12 +505,13 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
                             top: 0,
                             child: _ustCubuk(r, e),
                           ),
+                          if (hap) ..._yuzenSerit(e),
                         ],
                       ),
                     ),
                     ValueListenableBuilder(
                       valueListenable: e.selectionNotifier,
-                      builder: (_, secim, _) => secim == null
+                      builder: (_, secim, _) => secim == null || hap
                           ? const SizedBox.shrink()
                           : NotSeridi(
                               editor: e,
@@ -479,7 +525,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
                       duration: const Duration(milliseconds: 180),
                       curve: Curves.easeOutCubic,
                       alignment: Alignment.topCenter,
-                      child: _panel == null
+                      child: _panel == null || hap
                           ? SizedBox(height: altBosluk, width: double.infinity)
                           : Container(
                               height: math.max(altBosluk, _panelBoyu(context)),
@@ -501,8 +547,85 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     );
   }
 
+  /// Tablette klavye yokken: altta yüzen şerit, kutular düğmenin üstünde.
+  List<Widget> _yuzenSerit(EditorState e) {
+    final m = MediaQuery.of(context);
+    final en = math.min(NotSeridi.hapEni, m.size.width - 32);
+    final sol = (m.size.width - en) / 2;
+    final alt = m.padding.bottom + 20;
+    return [
+      Positioned(
+        left: sol,
+        width: math.min(402, m.size.width - sol - 16),
+        bottom: alt + NotSeridi.hapBoyu + 12,
+        top: m.padding.top + 12,
+        child: IgnorePointer(
+          ignoring: _panel == null,
+          child: Align(
+            alignment: Alignment.bottomLeft,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 180),
+              child: _panel == null
+                  ? const SizedBox.shrink()
+                  : TapRegion(
+                      groupId: _seritGrubu,
+                      onTapOutside: (_) => setState(() => _panel = null),
+                      child: SizedBox(
+                        height: 402,
+                        child: MediaQuery.removePadding(
+                          context: context,
+                          removeBottom: true,
+                          child: Cam(
+                            kose: 28,
+                            golge: true,
+                            child: Material(
+                              type: MaterialType.transparency,
+                              child: _panel == NotPaneli.ekle
+                                  ? EklePaneli(
+                                      editor: e,
+                                      eylemler: _eylemler,
+                                      klavyeyeDon: () =>
+                                          setState(() => _panel = null),
+                                    )
+                                  : YaziPaneli(editor: e),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+            ),
+          ),
+        ),
+      ),
+      Positioned(
+        left: sol,
+        width: en,
+        bottom: alt,
+        child: TapRegion(
+          groupId: _seritGrubu,
+          child: Listener(
+            onPointerDown: (_) => _secimiHazirla(),
+            child: NotSeridi(
+              hap: true,
+              editor: e,
+              eylemler: _eylemler,
+              panel: _panel,
+              panelAc: _panelAc,
+              klavyeyiKapat: _klavyeyiKapat,
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
+
+  final _seritGrubu = Object();
+
   Widget _yaziAlani(Renkler r, EditorState e) {
     final ust = MediaQuery.paddingOf(context).top;
+    final yan = context.duzen.tablet
+        ? yanBosluk(MediaQuery.sizeOf(context).width, enCok: 700, enAz: 43)
+        : 22.0;
     return MobileFloatingToolbar(
       editorState: e,
       editorScrollController: _kaydirma!,
@@ -517,7 +640,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
             editorState: e,
             editorScrollController: _kaydirma,
             focusNode: _yaziOdagi,
-            editorStyle: notStili(r),
+            editorStyle: notStili(r, yan: yan),
             blockComponentBuilders: notParcalari(r, ipucu: 'Yazmaya başla'),
             characterShortcutEvents: [
               notYeniSatir,
@@ -526,7 +649,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
             ],
             autoScrollEdgeOffset: 90,
             header: Padding(
-              padding: EdgeInsets.fromLTRB(22, ust + 74, 22, 12),
+              padding: EdgeInsets.fromLTRB(yan, ust + 74, yan, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../ana/kabuk.dart';
+import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
@@ -23,11 +24,25 @@ class KitaplikSayfasi extends StatelessWidget {
   Widget build(BuildContext context) {
     final kabuk = Kabuk.of(context);
     return ListenableBuilder(
-      listenable: Listenable.merge([kabuk.acikKlasor, kabuk.secim]),
-      builder: (context, _) => _Icerik(
-        // Klasör değişince kaydırma başa döner, süzgeç sıfırlanır.
-        key: ValueKey((context.depo.alan.id, kabuk.gecerliKlasor)),
-        klasorId: kabuk.gecerliKlasor,
+      listenable: Listenable.merge([
+        kabuk.acikKlasor,
+        kabuk.secim,
+        kabuk.bolmeSayaci,
+      ]),
+      builder: (context, _) => LayoutBuilder(
+        builder: (context, k) => Padding(
+          // Yatay tablette sağ taraf açık sayfanındır.
+          padding: EdgeInsets.only(
+            right: context.duzen == Duzen.yatay
+                ? k.maxWidth - (KabukState.listeSonu - KabukState.menuEni)
+                : 0,
+          ),
+          child: _Icerik(
+            // Klasör değişince kaydırma başa döner, süzgeç sıfırlanır.
+            key: ValueKey((context.depo.alan.id, kabuk.gecerliKlasor)),
+            klasorId: kabuk.gecerliKlasor,
+          ),
+        ),
       ),
     );
   }
@@ -69,6 +84,7 @@ class _IcerikState extends State<_Icerik> {
           : depo.turunSayfalari(_suzgec!, id),
     );
     final kutular = depo.gorunum == Gorunum.kutular;
+    final acik = context.duzen == Duzen.yatay ? bolmedekiSayfa() : null;
 
     void sayfayaDokun(Sayfa s) =>
         secim.acik ? secim.sayfaDegis(s.id) : sayfaAc(context, s.id);
@@ -153,10 +169,17 @@ class _IcerikState extends State<_Icerik> {
         else
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            sliver: SliverList.builder(
+            sliver: SliverGrid.builder(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                // Dikey tablette iki sütun.
+                crossAxisCount: context.duzen == Duzen.dikey ? 2 : 1,
+                crossAxisSpacing: 14,
+                mainAxisExtent: MediaQuery.textScalerOf(context).scale(43) + 21,
+              ),
               itemCount: sayfalar.length,
               itemBuilder: (_, i) => SayfaSatiri(
                 sayfalar[i],
+                acik: sayfalar[i].id == acik,
                 secimde: secim.acik,
                 secili: secim.sayfaSecili(sayfalar[i].id),
                 onTap: () => sayfayaDokun(sayfalar[i]),

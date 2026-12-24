@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../kitaplik/sayfa_ac.dart';
 import '../ortak/bicim.dart';
+import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
@@ -22,15 +23,27 @@ class KaldiginYer extends StatelessWidget {
         if (l.isEmpty)
           const BolumBos('Açtığın son sayfalar burada görünür')
         else
-          SizedBox(
-            height: 164,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: l.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 10),
-              itemBuilder: (_, i) => _Kart(l[i]),
-            ),
+          LayoutBuilder(
+            builder: (context, k) {
+              // Tablette kartlar satıra tam oturur: yatayda iki, dikeyde üç.
+              final n = switch (context.duzen) {
+                Duzen.telefon => 0,
+                Duzen.dikey => 3,
+                Duzen.yatay => k.maxWidth > 800 ? 4 : 2,
+              };
+              final ara = n == 0 ? 10.0 : 12.0;
+              final en = n == 0 ? 206.0 : (k.maxWidth - 32 - ara * (n - 1)) / n;
+              return SizedBox(
+                height: n == 0 ? 164 : 190,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  itemCount: l.length,
+                  separatorBuilder: (_, _) => SizedBox(width: ara),
+                  itemBuilder: (_, i) => _Kart(l[i], en),
+                ),
+              );
+            },
           ),
         const SizedBox(height: 26),
       ],
@@ -39,8 +52,9 @@ class KaldiginYer extends StatelessWidget {
 }
 
 class _Kart extends StatelessWidget {
-  const _Kart(this.sayfa);
+  const _Kart(this.sayfa, this.en);
   final Sayfa sayfa;
+  final double en;
 
   static const _yazi = Color(0xFF141414);
 
@@ -50,7 +64,7 @@ class _Kart extends StatelessWidget {
     child: ClipRRect(
       borderRadius: BorderRadius.circular(30),
       child: Container(
-        width: 206,
+        width: en,
         color: sayfa.tur.renk.acikTon,
         child: Stack(
           children: [

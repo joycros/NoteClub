@@ -5,6 +5,7 @@ import '../alanlar/alan_rozeti.dart';
 import '../kitaplik/arama_sayfasi.dart';
 import '../kitaplik/kitaplik_parcalari.dart';
 import '../kitaplik/sayfa_ac.dart';
+import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
@@ -26,31 +27,145 @@ class AnaSayfa extends StatelessWidget {
       for (final b in depo.anaBolumler)
         if (b.acik) b.bolum,
     ];
-    return ListView(
-      padding: EdgeInsets.only(
-        top: MediaQuery.paddingOf(context).top + 10,
-        bottom: altMenuBoslugu(context),
+    Widget parca(AnaBolum b) => switch (b) {
+      AnaBolum.bugun => const BugunBolumu(),
+      AnaBolum.kaldiginYer => const KaldiginYer(),
+      AnaBolum.kitaplik => const _KitaplikBolumu(),
+      AnaBolum.sabitlenenler => const _Sabitlenenler(),
+    };
+    const bosMu = Padding(
+      padding: EdgeInsets.only(top: 120),
+      child: BosYazi(
+        simge: S.surguler,
+        baslik: 'Bütün bölümler kapalı',
+        alt: 'Sol üstteki menüden açabilirsin',
       ),
+    );
+    final dolgu = EdgeInsets.only(
+      top: MediaQuery.paddingOf(context).top + 10,
+      bottom: altMenuBoslugu(context),
+    );
+    if (context.duzen != Duzen.yatay) {
+      return ListView(
+        padding: dolgu,
+        children: [
+          const _UstSira(),
+          const SizedBox(height: 26),
+          for (final b in bolumler) parca(b),
+          if (bolumler.isEmpty) bosMu,
+        ],
+      );
+    }
+    // Yatay tablet: solda gün ve klasörler, sağda sayfalar.
+    const solda = {AnaBolum.bugun, AnaBolum.kitaplik};
+    final sol = [
+      for (final b in bolumler)
+        if (solda.contains(b)) parca(b),
+    ];
+    final sag = [
+      for (final b in bolumler)
+        if (!solda.contains(b)) parca(b),
+    ];
+    return ListView(
+      padding: dolgu,
       children: [
-        const _UstSira(),
-        const SizedBox(height: 26),
-        for (final b in bolumler)
-          switch (b) {
-            AnaBolum.bugun => const BugunBolumu(),
-            AnaBolum.kaldiginYer => const KaldiginYer(),
-            AnaBolum.kitaplik => const _KitaplikBolumu(),
-            AnaBolum.sabitlenenler => const _Sabitlenenler(),
-          },
+        const _UstSiraYatay(),
+        const SizedBox(height: 22),
         if (bolumler.isEmpty)
-          const Padding(
-            padding: EdgeInsets.only(top: 120),
-            child: BosYazi(
-              simge: S.surguler,
-              baslik: 'Bütün bölümler kapalı',
-              alt: 'Sol üstteki menüden açabilirsin',
-            ),
+          bosMu
+        else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final l in [sol, sag])
+                if (l.isNotEmpty) Expanded(child: Column(children: l)),
+            ],
           ),
       ],
+    );
+  }
+}
+
+/// Çalışma alanının adı; dokununca alanlar menüsü açılır.
+class _AlanHapi extends StatelessWidget {
+  const _AlanHapi();
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk, a = context.depo.alan;
+    final ust = MediaQuery.paddingOf(context).top + 70;
+    return Dokun(
+      etiket: 'Çalışma alanı: ${a.ad}',
+      onTap: () => alanMenusuAc(context, ust: ust),
+      child: Container(
+        height: 50,
+        padding: const EdgeInsets.fromLTRB(9, 0, 21, 0),
+        decoration: BoxDecoration(
+          color: r.dugme.withValues(alpha: r.koyu ? .8 : 1),
+          borderRadius: BorderRadius.circular(25),
+          border: Border.all(color: r.camKenar),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AlanRozeti(ad: a.ad, simge: a.simge, renk: a.renk),
+            const SizedBox(width: 10),
+            Flexible(
+              child: Text(
+                a.ad,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.w600,
+                  color: r.yazi,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _UstSiraYatay extends StatelessWidget {
+  const _UstSiraYatay();
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 24, 0),
+      child: Row(
+        children: [
+          const Expanded(
+            child: Align(alignment: Alignment.centerLeft, child: _AlanHapi()),
+          ),
+          const SizedBox(width: 20),
+          Dokun(
+            etiket: 'Ara',
+            kucul: .985,
+            onTap: () => Navigator.of(context).push(AramaSayfasi.yol()),
+            child: Container(
+              width: 340,
+              height: 51,
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              decoration: BoxDecoration(
+                color: r.kart,
+                borderRadius: BorderRadius.circular(26),
+              ),
+              child: Row(
+                children: [
+                  Simge(S.ara, boyut: 21, renk: r.ikincil),
+                  const SizedBox(width: 12),
+                  Text('Ara', style: TextStyle(fontSize: 16, color: r.ikincil)),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -60,8 +175,6 @@ class _UstSira extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final r = context.renk;
-    final a = context.depo.alan;
     final menuUstu = MediaQuery.paddingOf(context).top + 70;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -74,40 +187,11 @@ class _UstSira extends StatelessWidget {
             simgeBoyut: 27,
             onTap: () => solMenuAc(context, ust: menuUstu),
           ),
-          Expanded(
+          const Expanded(
             child: Center(
-              child: Dokun(
-                etiket: 'Çalışma alanı: ${a.ad}',
-                onTap: () => alanMenusuAc(context, ust: menuUstu),
-                child: Container(
-                  height: 50,
-                  margin: const EdgeInsets.symmetric(horizontal: 12),
-                  padding: const EdgeInsets.fromLTRB(9, 0, 21, 0),
-                  decoration: BoxDecoration(
-                    color: r.dugme.withValues(alpha: r.koyu ? .8 : 1),
-                    borderRadius: BorderRadius.circular(25),
-                    border: Border.all(color: r.camKenar),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      AlanRozeti(ad: a.ad, simge: a.simge, renk: a.renk),
-                      const SizedBox(width: 10),
-                      Flexible(
-                        child: Text(
-                          a.ad,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 16.5,
-                            fontWeight: FontWeight.w600,
-                            color: r.yazi,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12),
+                child: _AlanHapi(),
               ),
             ),
           ),

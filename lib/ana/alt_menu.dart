@@ -13,6 +13,7 @@ class AltMenu extends StatelessWidget {
     required this.onSekme,
     required this.acik,
     required this.onArti,
+    this.dikey = false,
   });
 
   final Sekme sekme;
@@ -21,6 +22,9 @@ class AltMenu extends StatelessWidget {
   /// + penceresi açıkken düğme X olur.
   final bool acik;
   final VoidCallback onArti;
+
+  /// Yatay tabletin solunda duran biçim.
+  final bool dikey;
 
   static const _sekmeler = [
     (Sekme.ana, S.ev, 'Ana sayfa'),
@@ -32,6 +36,35 @@ class AltMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
+    final sekmeler = [
+      for (final (s, simge, ad) in _sekmeler)
+        if (dikey)
+          SizedBox(height: 69, child: _sekmeDugmesi(r, s, simge, ad))
+        else
+          Expanded(child: _sekmeDugmesi(r, s, simge, ad)),
+    ];
+    if (dikey) {
+      return SizedBox(
+        width: 66,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Cam(
+              kose: 33,
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: sekmeler,
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            _arti(r),
+          ],
+        ),
+      );
+    }
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 440),
@@ -44,41 +77,35 @@ class AltMenu extends StatelessWidget {
                   kose: 33,
                   child: Padding(
                     padding: const EdgeInsets.all(6),
-                    child: Row(
-                      children: [
-                        for (final (s, simge, ad) in _sekmeler)
-                          Expanded(child: _sekmeDugmesi(r, s, simge, ad)),
-                      ],
-                    ),
+                    child: Row(children: sekmeler),
                   ),
                 ),
               ),
               const SizedBox(width: 10),
-              Dokun(
-                etiket: acik ? 'Kapat' : 'Ekle',
-                onTap: onArti,
-                child: Container(
-                  width: 66,
-                  height: 66,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: r.vurgu,
-                    shape: BoxShape.circle,
-                  ),
-                  child: AnimatedRotation(
-                    turns: acik ? .125 : 0,
-                    duration: const Duration(milliseconds: 220),
-                    curve: Curves.easeOutCubic,
-                    child: Simge(S.arti, boyut: 31, renk: r.vurguUstu),
-                  ),
-                ),
-              ),
+              _arti(r),
             ],
           ),
         ),
       ),
     );
   }
+
+  Widget _arti(Renkler r) => Dokun(
+    etiket: acik ? 'Kapat' : 'Ekle',
+    onTap: onArti,
+    child: Container(
+      width: 66,
+      height: 66,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: r.vurgu, shape: BoxShape.circle),
+      child: AnimatedRotation(
+        turns: acik ? .125 : 0,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+        child: Simge(S.arti, boyut: 31, renk: r.vurguUstu),
+      ),
+    ),
+  );
 
   Widget _sekmeDugmesi(Renkler r, Sekme s, SimgeVeri simge, String ad) {
     final secili = s == sekme;

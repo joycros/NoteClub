@@ -8,7 +8,9 @@ import 'package:image_picker/image_picker.dart';
 
 import '../kitaplik/ad_penceresi.dart';
 import '../kitaplik/kitaplik_islemleri.dart';
+import '../kitaplik/yan_yana.dart';
 import '../notlar/not_menusu.dart';
+import '../ortak/duzen.dart';
 import '../ortak/hata.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
@@ -63,6 +65,8 @@ class CizimSayfasi extends StatefulWidget {
 }
 
 enum _Panel { arac, ekle }
+
+enum _HapYeri { cubuk, ust, alt }
 
 class _CizimSayfasiState extends State<CizimSayfasi>
     with WidgetsBindingObserver {
@@ -410,6 +414,9 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     if (!mounted) return;
     final secim = Secim(sayfalar: {widget.id});
     switch (is_) {
+      case CizimIsi.tamEkran || CizimIsi.yanYana:
+        await pencereIsiYap(context, is_.pencere!, widget.id);
+        return;
       case CizimIsi.kagit:
         final i = d.gorunum.ortadaki;
         d.isBasla();
@@ -495,7 +502,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
 
   @override
   Widget build(BuildContext context) {
-    final r = context.renk, d = _d;
+    final r = context.renk, d = _d, y = _hapYeri(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: sistemCubugu(r),
       child: PopScope(
@@ -509,7 +516,22 @@ class _CizimSayfasiState extends State<CizimSayfasi>
           resizeToAvoidBottomInset: false,
           body: Column(
             children: [
-              _ustCubuk(r, d),
+              if (y == _HapYeri.cubuk && d != null)
+                Stack(
+                  alignment: Alignment.bottomCenter,
+                  children: [
+                    _ustCubuk(r, d, ortaBos: true),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: SizedBox(
+                        width: CizimSeridi.hapEni,
+                        child: _serit(d, hap: true),
+                      ),
+                    ),
+                  ],
+                )
+              else
+                _ustCubuk(r, d),
               Expanded(
                 child: d == null
                     ? const SizedBox.expand()
@@ -528,27 +550,19 @@ class _CizimSayfasiState extends State<CizimSayfasi>
                               ayarYaz: _aracYaz,
                             ),
                           ),
-                          _balonCiz(r),
-                          _panelCiz(d),
+                          _balonCiz(r, y),
+                          if (y != null && y != _HapYeri.cubuk) _hapCiz(d, y),
+                          _panelCiz(d, y),
                         ],
                       ),
               ),
-              if (d != null)
-                CizimSeridi(
-                  araclar: d.araclar,
-                  cetvel: _cetvel.acik,
-                  kilitli: _kilitli,
-                  ekle: () => setState(
-                    () => _panel = _panel == _Panel.ekle ? null : _Panel.ekle,
-                  ),
-                  arac: _aracaDokun,
-                  cetvelDegis: _cetveleDokun,
-                  kilitDegis: _kilideDokun,
+              if (y == null) ...[
+                if (d != null) _serit(d),
+                Container(
+                  height: MediaQuery.paddingOf(context).bottom,
+                  color: r.panel,
                 ),
-              Container(
-                height: MediaQuery.paddingOf(context).bottom,
-                color: r.panel,
-              ),
+              ],
             ],
           ),
         ),
@@ -556,8 +570,8 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     );
   }
 
-  Widget _balonCiz(Renkler r) => Positioned(
-    top: 14,
+  Widget _balonCiz(Renkler r, _HapYeri? y) => Positioned(
+    top: y == _HapYeri.ust ? 82 : 14,
     left: 0,
     right: 0,
     child: IgnorePointer(
@@ -593,13 +607,92 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     ),
   );
 
-  Widget _panelCiz(CizimDenetimi d) => Positioned(
-    left: 0,
-    right: 0,
-    bottom: 16,
-    top: 8,
+  /// Tablette araç hapının yeri: geniş ekranda üst çubuğun ortasında, dikeyde
+  /// onun hemen altında, yan yana bölmede altta.
+  _HapYeri? _hapYeri(BuildContext context) {
+    if (!context.duzen.tablet) return null;
+    final en = MediaQuery.sizeOf(context).width;
+    if (en >= 1080) return _HapYeri.cubuk;
+    return context.duzen == Duzen.dikey ? _HapYeri.ust : _HapYeri.alt;
+  }
+
+  Widget _serit(CizimDenetimi d, {bool hap = false}) => CizimSeridi(
+    hap: hap,
+    araclar: d.araclar,
+    cetvel: _cetvel.acik,
+    kilitli: _kilitli,
+    ekle: () =>
+        setState(() => _panel = _panel == _Panel.ekle ? null : _Panel.ekle),
+    arac: _aracaDokun,
+    cetvelDegis: _cetveleDokun,
+    kilitDegis: _kilideDokun,
+  );
+
+  /// Yüzen araç hapı.
+  Widget _hapCiz(CizimDenetimi d, _HapYeri y) {
+    final en = MediaQuery.sizeOf(context).width;
+    return Positioned(
+      left: 16,
+      right: 16,
+      top: y == _HapYeri.ust ? 12 : null,
+      bottom: y == _HapYeri.alt
+          ? MediaQuery.paddingOf(context).bottom + 20
+          : null,
+      child: Center(
+        child: SizedBox(
+          width: math.min(CizimSeridi.hapEni, en - 32),
+          child: _serit(d, hap: true),
+        ),
+      ),
+    );
+  }
+
+  Widget _panelCiz(CizimDenetimi d, _HapYeri? y) {
+    if (y == null) {
+      return _panelYeri(
+        d,
+        sol: 0,
+        sag: 0,
+        ust: 8,
+        alt: 16,
+        yer: Alignment.bottomCenter,
+      );
+    }
+    // Kutu, açan düğmenin yanında durur.
+    final en = MediaQuery.sizeOf(context).width;
+    final hap = math.min(CizimSeridi.hapEni, en - 32);
+    final x =
+        (en - hap) / 2 +
+        CizimSeridi.aracYeri(_panel == _Panel.ekle ? null : d.araclar.arac);
+    return _panelYeri(
+      d,
+      sol: (x - 108).clamp(16, math.max(16, en - 306 - 16)),
+      ust: switch (y) {
+        _HapYeri.cubuk => 14,
+        _HapYeri.ust => 12 + CizimSeridi.hapBoyu + 12,
+        _HapYeri.alt => 8,
+      },
+      alt: y == _HapYeri.alt
+          ? MediaQuery.paddingOf(context).bottom + 20 + CizimSeridi.hapBoyu + 12
+          : 16,
+      yer: y == _HapYeri.alt ? Alignment.bottomLeft : Alignment.topLeft,
+    );
+  }
+
+  Widget _panelYeri(
+    CizimDenetimi d, {
+    required double sol,
+    double? sag,
+    required double ust,
+    required double alt,
+    required Alignment yer,
+  }) => Positioned(
+    left: sol,
+    right: sag,
+    bottom: alt,
+    top: ust,
     child: Align(
-      alignment: Alignment.bottomCenter,
+      alignment: yer,
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 240),
         reverseDuration: const Duration(milliseconds: 140),
@@ -650,8 +743,14 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     ),
   );
 
-  Widget _ustCubuk(Renkler r, CizimDenetimi? d) {
+  Widget _ustCubuk(Renkler r, CizimDenetimi? d, {bool ortaBos = false}) {
     final s = _sayfa;
+    final sagBosluk = ortaBos
+        ? MediaQuery.sizeOf(context).width / 2 +
+              CizimSeridi.hapEni / 2 +
+              14 -
+              170
+        : 0.0;
     Widget dugme(SimgeVeri i, String ad, bool acik, VoidCallback f) => Dokun(
       etiket: ad,
       onTap: acik ? f : null,
@@ -690,31 +789,38 @@ class _CizimSayfasiState extends State<CizimSayfasi>
               onTap: widget.gomulu ? null : _adDegistir,
               child: MediaQuery.withClampedTextScaling(
                 maxScaleFactor: 1.2,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.gomulu ? 'Çizim' : s?.gorunenAd ?? '',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: baslikYazi,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 19,
-                        height: 20 / 19,
-                        color: r.yazi,
+                child: Container(
+                  height: ortaBos ? 46 : null,
+                  alignment: Alignment.centerLeft,
+                  // Ortadaki araç hapının altına girmesin.
+                  padding: EdgeInsets.only(right: sagBosluk),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.gomulu ? 'Çizim' : s?.gorunenAd ?? '',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: baslikYazi,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 19,
+                          height: 20 / 19,
+                          color: r.yazi,
+                        ),
                       ),
-                    ),
-                    Text(
-                      widget.gomulu
-                          ? s?.gorunenAd ?? ''
-                          : '${_pdf ? 'PDF · ' : ''}'
-                                '${_depo.yolYazisi(s?.alanId ?? '', s?.klasorId)}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12.5, color: r.ikincil),
-                    ),
-                  ],
+                      Text(
+                        widget.gomulu
+                            ? s?.gorunenAd ?? ''
+                            : '${_pdf ? 'PDF · ' : ''}'
+                                  '${_depo.yolYazisi(s?.alanId ?? '', s?.klasorId)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 12.5, color: r.ikincil),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

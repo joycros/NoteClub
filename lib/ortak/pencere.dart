@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'bolme.dart';
+import 'duzen.dart';
 import 'parcalar.dart';
 import 'renkler.dart';
 import 'simgeler.dart';
@@ -29,7 +31,10 @@ Future<T?> altPencere<T>(
               (m.viewInsets.bottom > 0 ? 8 : m.padding.bottom + 12),
         ),
         child: Align(
-          alignment: Alignment.bottomCenter,
+          // Tablette pencere ekranın ortasında durur.
+          alignment: context.duzen.tablet
+              ? Alignment.center
+              : Alignment.bottomCenter,
           child: SlideTransition(
             position: Tween(
               begin: const Offset(0, .25),
@@ -61,7 +66,27 @@ Future<T?> ustMenu<T>(
   double? sol,
   double? sag,
   double? genislik,
-}) => Navigator.of(context, rootNavigator: true).push(
+}) {
+  // Bölmedeki sayfanın menüsü o bölmenin köşesinde açılır.
+  final yer = Bolme.of(context)?.yer;
+  if (yer != null) {
+    final en = MediaQuery.sizeOf(
+      Navigator.of(context, rootNavigator: true).context,
+    ).width;
+    if (sol != null) sol += yer.left;
+    if (sag != null) sag += en - yer.right;
+  }
+  return _ustMenuAc(context, icerik, ust, sol, sag, genislik);
+}
+
+Future<T?> _ustMenuAc<T>(
+  BuildContext context,
+  WidgetBuilder icerik,
+  double ust,
+  double? sol,
+  double? sag,
+  double? genislik,
+) => Navigator.of(context, rootNavigator: true).push(
   _CamYolu<T>(
     karartma: context.renk.karartma,
     icerik: (context, a) => Stack(

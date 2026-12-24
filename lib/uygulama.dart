@@ -8,6 +8,7 @@ import 'ana/kabuk.dart';
 import 'gorevler/hatirlatici.dart';
 import 'kitaplik/kitaplik_parcalari.dart';
 import 'ortak/cihaz.dart';
+import 'ortak/duzen.dart';
 import 'ortak/hata.dart';
 import 'ortak/parcalar.dart';
 import 'ortak/renkler.dart';
@@ -87,6 +88,10 @@ class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
           AppFlowyEditorLocalizations.delegate,
           ...GlobalMaterialLocalizations.delegates,
         ],
+        builder: (context, child) => DuzenAlani(
+          duzen: Duzen.bul(MediaQuery.sizeOf(context)),
+          child: child!,
+        ),
         home: Kabuk(),
       ),
     ),

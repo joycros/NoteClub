@@ -34,42 +34,43 @@ TextStyle? _temayaUydur(TextStyle? s, Attributes? a, Renkler r) {
   );
 }
 
-EditorStyle notStili(Renkler r, {double boyut = 16}) => EditorStyle.mobile(
-  padding: const EdgeInsets.symmetric(horizontal: 22),
-  cursorColor: VurguRenk.mavi.acikTon,
-  dragHandleColor: VurguRenk.mavi.acikTon,
-  selectionColor: r.yaziSecim,
-  cursorWidth: 2.2,
-  mobileDragHandleBallSize: const Size(12, 12),
-  textStyleConfiguration: TextStyleConfiguration(
-    text: TextStyle(
-      fontFamily: arayuzYazi,
-      fontSize: boyut,
-      color: r.yazi.withValues(alpha: .94),
-    ),
-    bold: const TextStyle(fontWeight: FontWeight.w700),
-    href: TextStyle(
-      color: r.ton(VurguRenk.mavi),
-      decoration: TextDecoration.underline,
-      decorationColor: r.ton(VurguRenk.mavi).withValues(alpha: .5),
-    ),
-    code: TextStyle(
-      fontFamily: 'monospace',
-      fontSize: boyut * .92,
-      backgroundColor: r.panelKutu,
-    ),
-    lineHeight: 1.56,
-    applyHeightToFirstAscent: true,
-    applyHeightToLastDescent: true,
-  ),
-  textSpanDecorator: (context, node, index, text, before, after) {
-    return TextSpan(
-      text: before.text,
-      children: before.children,
-      style: _temayaUydur(before.style, text.attributes, r),
+EditorStyle notStili(Renkler r, {double boyut = 16, double yan = 22}) =>
+    EditorStyle.mobile(
+      padding: EdgeInsets.symmetric(horizontal: yan),
+      cursorColor: VurguRenk.mavi.acikTon,
+      dragHandleColor: VurguRenk.mavi.acikTon,
+      selectionColor: r.yaziSecim,
+      cursorWidth: 2.2,
+      mobileDragHandleBallSize: const Size(12, 12),
+      textStyleConfiguration: TextStyleConfiguration(
+        text: TextStyle(
+          fontFamily: arayuzYazi,
+          fontSize: boyut,
+          color: r.yazi.withValues(alpha: .94),
+        ),
+        bold: const TextStyle(fontWeight: FontWeight.w700),
+        href: TextStyle(
+          color: r.ton(VurguRenk.mavi),
+          decoration: TextDecoration.underline,
+          decorationColor: r.ton(VurguRenk.mavi).withValues(alpha: .5),
+        ),
+        code: TextStyle(
+          fontFamily: 'monospace',
+          fontSize: boyut * .92,
+          backgroundColor: r.panelKutu,
+        ),
+        lineHeight: 1.56,
+        applyHeightToFirstAscent: true,
+        applyHeightToLastDescent: true,
+      ),
+      textSpanDecorator: (context, node, index, text, before, after) {
+        return TextSpan(
+          text: before.text,
+          children: before.children,
+          style: _temayaUydur(before.style, text.attributes, r),
+        );
+      },
     );
-  },
-);
 
 /// Notun içindeki parçaların (paragraf, liste, başlık...) görünüşü.
 Map<String, BlockComponentBuilder> notParcalari(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kitaplik/yan_yana.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
 import '../ortak/secilen_simgeler.dart';
@@ -7,7 +8,20 @@ import '../ortak/simgeler.dart';
 import '../veri/depo.dart';
 import '../veri/modeller.dart';
 
-enum SayfaIsi { simge, sabitle, tasi, paylas, kopyala, gecmis, sil }
+enum SayfaIsi {
+  tamEkran(PencereIsi.tamEkran),
+  yanYana(PencereIsi.yanYana),
+  simge,
+  sabitle,
+  tasi,
+  paylas,
+  kopyala,
+  gecmis,
+  sil;
+
+  const SayfaIsi([this.pencere]);
+  final PencereIsi? pencere;
+}
 
 /// Sayfanın sağ üstündeki ⋯ menüsü.
 Future<SayfaIsi?> sayfaMenusu(
@@ -15,53 +29,63 @@ Future<SayfaIsi?> sayfaMenusu(
   Sayfa s, {
   required double ust,
   bool gecmis = true,
-}) => ustMenu<SayfaIsi>(
-  context,
-  ust: ust,
-  sag: 12,
-  genislik: 228,
-  icerik: (context) {
-    final r = context.renk;
-    Widget satir(SimgeVeri i, String ad, SayfaIsi is_, {bool sil = false}) =>
-        MenuSatiri(
-          simge: i,
-          ad: ad,
-          sil: sil,
-          yukseklik: 44,
-          onTap: () => Navigator.pop(context, is_),
-        );
-    Widget cizgi() => Container(
-      height: 1,
-      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-      color: r.yazi.withValues(alpha: .2),
-    );
-    return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          satir(
-            S.gulen,
-            s.simge == null ? 'Simge ekle' : 'Simgeyi değiştir',
-            SayfaIsi.simge,
-          ),
-          satir(
-            S.igne,
-            s.sabit ? 'Sabitlemeyi kaldır' : 'Sabitle',
-            SayfaIsi.sabitle,
-          ),
-          satir(S.tasi, 'Taşı', SayfaIsi.tasi),
-          cizgi(),
-          satir(S.paylas, 'Paylaş', SayfaIsi.paylas),
-          satir(S.kopyala, 'Kopyala', SayfaIsi.kopyala),
-          if (gecmis) satir(S.gecmis, 'Sürüm geçmişi', SayfaIsi.gecmis),
-          cizgi(),
-          satir(S.cop, 'Sil', SayfaIsi.sil, sil: true),
-        ],
-      ),
-    );
-  },
-);
+}) {
+  final pencereler = pencereIsleri(context);
+  return ustMenu<SayfaIsi>(
+    context,
+    ust: ust,
+    sag: 12,
+    genislik: 228,
+    icerik: (context) {
+      final r = context.renk;
+      Widget satir(SimgeVeri i, String ad, SayfaIsi is_, {bool sil = false}) =>
+          MenuSatiri(
+            simge: i,
+            ad: ad,
+            sil: sil,
+            yukseklik: 44,
+            onTap: () => Navigator.pop(context, is_),
+          );
+      Widget cizgi() => Container(
+        height: 1,
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+        color: r.yazi.withValues(alpha: .2),
+      );
+      return SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final p in pencereler)
+              satir(
+                p.simge,
+                p.ad,
+                SayfaIsi.values.firstWhere((x) => x.pencere == p),
+              ),
+            if (pencereler.isNotEmpty) cizgi(),
+            satir(
+              S.gulen,
+              s.simge == null ? 'Simge ekle' : 'Simgeyi değiştir',
+              SayfaIsi.simge,
+            ),
+            satir(
+              S.igne,
+              s.sabit ? 'Sabitlemeyi kaldır' : 'Sabitle',
+              SayfaIsi.sabitle,
+            ),
+            satir(S.tasi, 'Taşı', SayfaIsi.tasi),
+            cizgi(),
+            satir(S.paylas, 'Paylaş', SayfaIsi.paylas),
+            satir(S.kopyala, 'Kopyala', SayfaIsi.kopyala),
+            if (gecmis) satir(S.gecmis, 'Sürüm geçmişi', SayfaIsi.gecmis),
+            cizgi(),
+            satir(S.cop, 'Sil', SayfaIsi.sil, sil: true),
+          ],
+        ),
+      );
+    },
+  );
+}
 
 /// Sayfanın simgesini ve rengini seçtirir; her dokunuş hemen uygulanır.
 Future<void> sayfaSimgesiSec(BuildContext context, String id) =>

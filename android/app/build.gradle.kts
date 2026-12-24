@@ -55,7 +55,7 @@ dependencies {
     implementation("androidx.camera:camera-camera2:$camerax")
     implementation("androidx.camera:camera-lifecycle:$camerax")
     // CameraX'in ListenableFuture türü; çalışırken zaten paketin içinde.
-    compileOnly("com.google.guava:guava:33.4.8-android")
+    compileOnly("com.google.guava:guava:28.1-android")
 }
 
 flutter {

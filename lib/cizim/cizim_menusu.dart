@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../kitaplik/yan_yana.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
 import '../veri/modeller.dart';
 
 enum CizimIsi {
+  tamEkran(PencereIsi.tamEkran),
+  yanYana(PencereIsi.yanYana),
   kagit,
   sayfalar,
   parmak,
@@ -14,7 +17,10 @@ enum CizimIsi {
   tasi,
   paylas,
   kopyala,
-  sil,
+  sil;
+
+  const CizimIsi([this.pencere]);
+  final PencereIsi? pencere;
 }
 
 const _kagitSimgesi = SimgeVeri(
@@ -38,68 +44,78 @@ Future<CizimIsi?> cizimMenusu(
   required bool gomulu,
   required bool parmakla,
   bool kagit = true,
-}) => ustMenu<CizimIsi>(
-  context,
-  ust: ust,
-  sag: 12,
-  genislik: 240,
-  icerik: (context) {
-    final r = context.renk;
-    Widget satir(
-      SimgeVeri i,
-      String ad,
-      CizimIsi is_, {
-      bool sil = false,
-      String? bilgi,
-    }) => MenuSatiri(
-      simge: i,
-      ad: ad,
-      bilgi: bilgi,
-      sil: sil,
-      yukseklik: 44,
-      onTap: () => Navigator.pop(context, is_),
-    );
-    Widget cizgi() => Container(
-      height: 1,
-      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-      color: r.yazi.withValues(alpha: .2),
-    );
-    return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (kagit) satir(_kagitSimgesi, 'Kâğıt', CizimIsi.kagit),
-          satir(_sayfalarSimgesi, 'Sayfalar', CizimIsi.sayfalar),
-          satir(
-            _parmakSimgesi,
-            'Parmakla çiz',
-            CizimIsi.parmak,
-            bilgi: parmakla ? 'Açık' : 'Kapalı',
-          ),
-          cizgi(),
-          if (!gomulu) ...[
+}) {
+  final pencereler = gomulu ? const <PencereIsi>[] : pencereIsleri(context);
+  return ustMenu<CizimIsi>(
+    context,
+    ust: ust,
+    sag: 12,
+    genislik: 240,
+    icerik: (context) {
+      final r = context.renk;
+      Widget satir(
+        SimgeVeri i,
+        String ad,
+        CizimIsi is_, {
+        bool sil = false,
+        String? bilgi,
+      }) => MenuSatiri(
+        simge: i,
+        ad: ad,
+        bilgi: bilgi,
+        sil: sil,
+        yukseklik: 44,
+        onTap: () => Navigator.pop(context, is_),
+      );
+      Widget cizgi() => Container(
+        height: 1,
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+        color: r.yazi.withValues(alpha: .2),
+      );
+      return SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final p in pencereler)
+              satir(
+                p.simge,
+                p.ad,
+                CizimIsi.values.firstWhere((x) => x.pencere == p),
+              ),
+            if (pencereler.isNotEmpty) cizgi(),
+            if (kagit) satir(_kagitSimgesi, 'Kâğıt', CizimIsi.kagit),
+            satir(_sayfalarSimgesi, 'Sayfalar', CizimIsi.sayfalar),
             satir(
-              S.gulen,
-              s.simge == null ? 'Simge ekle' : 'Simgeyi değiştir',
-              CizimIsi.simge,
+              _parmakSimgesi,
+              'Parmakla çiz',
+              CizimIsi.parmak,
+              bilgi: parmakla ? 'Açık' : 'Kapalı',
             ),
-            satir(
-              S.igne,
-              s.sabit ? 'Sabitlemeyi kaldır' : 'Sabitle',
-              CizimIsi.sabitle,
-            ),
-            satir(S.tasi, 'Taşı', CizimIsi.tasi),
             cizgi(),
+            if (!gomulu) ...[
+              satir(
+                S.gulen,
+                s.simge == null ? 'Simge ekle' : 'Simgeyi değiştir',
+                CizimIsi.simge,
+              ),
+              satir(
+                S.igne,
+                s.sabit ? 'Sabitlemeyi kaldır' : 'Sabitle',
+                CizimIsi.sabitle,
+              ),
+              satir(S.tasi, 'Taşı', CizimIsi.tasi),
+              cizgi(),
+            ],
+            satir(S.paylas, 'Paylaş', CizimIsi.paylas),
+            if (!gomulu) ...[
+              satir(S.kopyala, 'Kopyala', CizimIsi.kopyala),
+              cizgi(),
+              satir(S.cop, 'Sil', CizimIsi.sil, sil: true),
+            ],
           ],
-          satir(S.paylas, 'Paylaş', CizimIsi.paylas),
-          if (!gomulu) ...[
-            satir(S.kopyala, 'Kopyala', CizimIsi.kopyala),
-            cizgi(),
-            satir(S.cop, 'Sil', CizimIsi.sil, sil: true),
-          ],
-        ],
-      ),
-    );
-  },
-);
+        ),
+      );
+    },
+  );
+}

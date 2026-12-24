@@ -20,6 +20,7 @@ class NotSeridi extends StatefulWidget {
     required this.panel,
     required this.panelAc,
     required this.klavyeyiKapat,
+    this.hap = false,
   });
 
   final EditorState editor;
@@ -31,6 +32,11 @@ class NotSeridi extends StatefulWidget {
   /// Boş verilirse panel kapanır, klavye geri gelir.
   final ValueChanged<NotPaneli?> panelAc;
   final VoidCallback klavyeyiKapat;
+
+  /// Tablette klavye yokken altta yüzen biçim.
+  final bool hap;
+  static const hapBoyu = 55.0;
+  static const hapEni = 602.0;
 
   static const yukseklik = 50.0;
 
@@ -92,6 +98,19 @@ class _NotSeridiState extends State<NotSeridi> {
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
+    if (widget.hap) {
+      return Cam(
+        kose: NotSeridi.hapBoyu / 2,
+        golge: true,
+        child: SizedBox(
+          height: NotSeridi.hapBoyu,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(NotSeridi.hapBoyu / 2),
+            child: _liste(r, const EdgeInsets.symmetric(horizontal: 9)),
+          ),
+        ),
+      );
+    }
     return Container(
       height: NotSeridi.yukseklik,
       decoration: BoxDecoration(
@@ -100,22 +119,7 @@ class _NotSeridiState extends State<NotSeridi> {
       ),
       child: Row(
         children: [
-          Expanded(
-            child: ListView(
-              key: ValueKey(_sira),
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              children: switch (_sira) {
-                _Sira.ana => _ana(),
-                _Sira.bicim => _bicim(r),
-                _Sira.yaziRengi => _renkler(AppFlowyRichTextKeys.textColor, r),
-                _Sira.vurguRengi => _renkler(
-                  AppFlowyRichTextKeys.backgroundColor,
-                  r,
-                ),
-              },
-            ),
-          ),
+          Expanded(child: _liste(r, const EdgeInsets.symmetric(horizontal: 5))),
           Container(width: 1, color: r.cizgi),
           if (widget.panel == null)
             _Tus(
@@ -135,6 +139,28 @@ class _NotSeridiState extends State<NotSeridi> {
       ),
     );
   }
+
+  Widget _liste(Renkler r, EdgeInsets dolgu) => ListView(
+    key: ValueKey(_sira),
+    scrollDirection: Axis.horizontal,
+    padding: dolgu,
+    children: [
+      for (final w in switch (_sira) {
+        _Sira.ana => _ana(),
+        _Sira.bicim => _bicim(r),
+        _Sira.yaziRengi => _renkler(AppFlowyRichTextKeys.textColor, r),
+        _Sira.vurguRengi => _renkler(AppFlowyRichTextKeys.backgroundColor, r),
+      })
+        if (widget.hap)
+          // Aralıklar açılır, on bir düğme hapa tam oturur.
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4.6),
+            child: Center(child: w),
+          )
+        else
+          w,
+    ],
+  );
 
   void _panel(NotPaneli p) => widget.panelAc(widget.panel == p ? null : p);
 

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../ana/kabuk.dart';
 import '../ortak/bicim.dart';
+import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
@@ -48,107 +49,109 @@ class _AramaSayfasiState extends State<AramaSayfasi> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: sistemCubugu(r),
       child: Scaffold(
-        body: Column(
-          children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(16, m.padding.top + 10, 16, 10),
-              child: Row(
-                children: [
-                  YuvarlakDugme(
-                    simge: S.geri,
-                    etiket: 'Geri',
-                    onTap: () => Navigator.of(context).maybePop(),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: TextField(
-                      controller: _yazi,
-                      autofocus: true,
-                      onChanged: (_) => setState(() {}),
-                      textInputAction: TextInputAction.search,
-                      style: TextStyle(fontSize: 16.5, color: r.yazi),
-                      decoration: InputDecoration(
-                        hintText: '${depo.alan.ad} içinde ara',
-                        hintStyle: TextStyle(color: r.silik),
-                        filled: true,
-                        isDense: true,
-                        fillColor: r.kart,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 18,
-                          vertical: 13,
-                        ),
-                        suffixIcon: aranan.isEmpty
-                            ? null
-                            : Dokun(
-                                etiket: 'Temizle',
-                                onTap: () => setState(_yazi.clear),
-                                child: SizedBox(
-                                  width: 46,
-                                  child: Center(
-                                    child: Simge(
-                                      S.carpi,
-                                      boyut: 19,
-                                      renk: r.ikincil,
+        body: Ortala(
+          child: Column(
+            children: [
+              Padding(
+                padding: EdgeInsets.fromLTRB(16, m.padding.top + 10, 16, 10),
+                child: Row(
+                  children: [
+                    YuvarlakDugme(
+                      simge: S.geri,
+                      etiket: 'Geri',
+                      onTap: () => Navigator.of(context).maybePop(),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: TextField(
+                        controller: _yazi,
+                        autofocus: true,
+                        onChanged: (_) => setState(() {}),
+                        textInputAction: TextInputAction.search,
+                        style: TextStyle(fontSize: 16.5, color: r.yazi),
+                        decoration: InputDecoration(
+                          hintText: '${depo.alan.ad} içinde ara',
+                          hintStyle: TextStyle(color: r.silik),
+                          filled: true,
+                          isDense: true,
+                          fillColor: r.kart,
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 13,
+                          ),
+                          suffixIcon: aranan.isEmpty
+                              ? null
+                              : Dokun(
+                                  etiket: 'Temizle',
+                                  onTap: () => setState(_yazi.clear),
+                                  child: SizedBox(
+                                    width: 46,
+                                    child: Center(
+                                      child: Simge(
+                                        S.carpi,
+                                        boyut: 19,
+                                        renk: r.ikincil,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(24),
-                          borderSide: BorderSide.none,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(24),
+                            borderSide: BorderSide.none,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            Expanded(
-              child: aranan.isEmpty || bos
-                  ? Center(
-                      child: SingleChildScrollView(
-                        child: BosYazi(
-                          simge: S.ara,
-                          baslik: aranan.isEmpty
-                              ? 'Not, çizim ve klasörlerinde ara'
-                              : '“$aranan” bulunamadı',
+              Expanded(
+                child: aranan.isEmpty || bos
+                    ? Center(
+                        child: SingleChildScrollView(
+                          child: BosYazi(
+                            simge: S.ara,
+                            baslik: aranan.isEmpty
+                                ? 'Not, çizim ve klasörlerinde ara'
+                                : '“$aranan” bulunamadı',
+                          ),
                         ),
-                      ),
-                    )
-                  : ListView(
-                      keyboardDismissBehavior:
-                          ScrollViewKeyboardDismissBehavior.onDrag,
-                      padding: EdgeInsets.fromLTRB(
-                        16,
-                        4,
-                        16,
-                        m.padding.bottom + 24,
-                      ),
-                      children: [
-                        if (sonuc.klasorler.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: KlasorIzgarasi(
-                              klasorler: sonuc.klasorler,
-                              kart: (k) => KlasorKarti(
-                                k,
-                                onTap: () {
-                                  Navigator.pop(context);
-                                  widget.klasorAc(k.id);
-                                },
+                      )
+                    : ListView(
+                        keyboardDismissBehavior:
+                            ScrollViewKeyboardDismissBehavior.onDrag,
+                        padding: EdgeInsets.fromLTRB(
+                          16,
+                          4,
+                          16,
+                          m.padding.bottom + 24,
+                        ),
+                        children: [
+                          if (sonuc.klasorler.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: KlasorIzgarasi(
+                                klasorler: sonuc.klasorler,
+                                kart: (k) => KlasorKarti(
+                                  k,
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    widget.klasorAc(k.id);
+                                  },
+                                ),
                               ),
                             ),
-                          ),
-                        for (final s in sonuc.sayfalar)
-                          SayfaSatiri(
-                            s,
-                            altYazi: _parca(s, aranan, r, depo),
-                            onTap: () => sayfaAc(context, s.id),
-                          ),
-                      ],
-                    ),
-            ),
-          ],
+                          for (final s in sonuc.sayfalar)
+                            SayfaSatiri(
+                              s,
+                              altYazi: _parca(s, aranan, r, depo),
+                              onTap: () => sayfaAc(context, s.id),
+                            ),
+                        ],
+                      ),
+              ),
+            ],
+          ),
         ),
       ),
     );
