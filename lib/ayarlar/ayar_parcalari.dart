@@ -47,7 +47,8 @@ class AltSayfa extends StatelessWidget {
                         onTap: () => Navigator.of(context).maybePop(),
                       ),
                       const Spacer(),
-                      ?sag,
+                      if (sag != null)
+              Padding(padding: const EdgeInsets.only(left: 10), child: sag),
                     ],
                   ),
                   const SizedBox(height: 7),

@@ -11,9 +11,10 @@ const _yaziTipleri = {
   'Inter': 'OFL-inter',
   'Caveat': 'OFL-caveat',
   'KaTeX yazı tipleri': 'katex',
+  'AndroidX, CameraX ve Kotlin': 'android',
 };
 
-/// Yazı tiplerinin lisansları pakette gelmediği için elle eklenir.
+/// Yazı tiplerinin ve Android parçalarının lisansları pakette gelmediği için elle eklenir.
 void yaziTipiLisanslariniEkle() {
   LicenseRegistry.addLicense(() async* {
     for (final MapEntry(key: ad, value: dosya) in _yaziTipleri.entries) {

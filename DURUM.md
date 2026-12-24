@@ -3,8 +3,8 @@
 İşin nerede kaldığını buradan izle. Sıradaki oturum yalnız bu dosyayı okuyup devam edebilmeli.
 
 ## Şu an
-- **v0.0.1 – v0.0.4:** çıktı (Releases).
-- **v0.0.5 – v0.0.8:** yazıldı, kendi dallarında (`surum-0.0.N`). Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
+- **v0.0.1 – v0.0.5:** çıktı (Releases).
+- **v0.0.6 – v0.0.9:** yazıldı, kendi dallarında (`surum-0.0.N`). Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
 - **Sıradaki adım:** `gh api` ile son "Dene" çalışmalarına bak, düzelt, sürümleri sırayla çıkar, sonraki sürüme devam et.
 
 ## Tarif
@@ -18,7 +18,7 @@
   - En üstteki yeni klasör: renkler alan içinde sırayla gelir. Alt klasör üstünün rengini alır.
   - Elle seçilen renk kalır; seçilmeyen üstüyle birlikte değişir, taşınınca yeni üstüne uyar, en üste çıkınca rengini korur.
   - Basılı tut, Diğer: "Klasörü düzenle" ve alt klasörde "Üst klasörün rengini kullan".
-- [ ] v0.0.9: Ayarlar, Görünüm grubuna "Klasör renkleri" satırı ve sayfası. Yeni klasör: Sırayla (varsayılan), Rastgele, Hep aynı renk. Alt klasör: Üst klasörün rengi (varsayılan) ya da Kendi rengi. Yalnız sonradan açılan klasörleri etkiler.
+- [x] v0.0.9: Ayarlar, Görünüm grubuna "Klasör renkleri" satırı ve sayfası. Yeni klasör: Sırayla (varsayılan), Rastgele, Hep aynı renk. Alt klasör: Üst klasörün rengi (varsayılan) ya da Kendi rengi. Yalnız sonradan açılan klasörleri etkiler.
 - [ ] Her özellikte olumsuz ve hata durumları önceden düşünülür, yazılır, denenir (aşağıda "Hata durumları").
 - [ ] v0.0.9'dan sonra yüzlerce kurgusal senaryo: çoğu kısa ve otomatik, uzunları emülatörde adım adım. Liste `SENARYOLAR.md`. Otomatikler her sürümde eklenir ve her yayından önce hepsi çalışır.
 - Kullanıcı bazı önemli kararları verme yetkisini bana bıraktı (24 Aralık).
@@ -27,12 +27,21 @@
 | Sürüm | Durum |
 |---|---|
 | v0.0.1 | çıktı |
-| v0.0.2 – v0.0.4 | çıktı |
-| v0.0.5 – v0.0.8 | yazıldı, sırayla çıkıyor |
-| v0.0.9, v1.0.0 | başlanmadı |
+| v0.0.2 – v0.0.5 | çıktı |
+| v0.0.6 – v0.0.9 | yazıldı, sırayla çıkıyor |
+| v1.0.0 | genel test ve senaryolardan sonra |
 
 ## Lisans kararı
 - `flutter_local_notifications` paketi derlemede `desugar_jdk_libs` ister; onun lisansı GPL (sınıf yolu istisnalı). Tarif "GPL/AGPL kullanma" dediği için paket çıkarıldı, bildirimleri `Hatirlatmalar.kt` kendisi kuruyor.
+
+## Kilit ve yedek kararları
+- Şifrenin yalnız özeti saklanır; özet telefonun anahtar deposundaki, dışarı çıkmayan bir anahtarla karılır. Yedeğe girmez, geri yüklemede bu telefonun kilidi kalır.
+- Kilit için paket kullanılmadı: `KilitKanali.kt` Android'in kendi parmak izi penceresini açar (Android 9 ve üstü; daha eskide yalnız şifre).
+- Uygulamanın açtığı ekranlar (galeri, dosya, paylaşma) `startActivityForResult` ile anlaşılır; 10 dakikadan uzun kalınırsa yine sorulur.
+- Kilitli klasörün içindekiler klasör dışında hiçbir yerde görünmez (arama, Sabitlenenler, Kaldığın yer). Kendisi kilitli sayfa aramada adıyla, içeriksiz çıkar.
+- Uygulama kilidi kapalıyken kilitli bir sayfa açık bırakılıp süre dolarsa kilit ekranı gelir; "Kilitli sayfayı kapat" ile şifresiz devam edilebilir.
+- Otomatik yedekler uygulamanın içinde durur, çünkü Belgeler klasörünü başka uygulamalar okuyabilir ve yedekte kilitli sayfalar da var.
+- Geri yükleme önce kenarda açılıp denenir, sonra yer değiştirir. Yarıda kesilirse `yarimYuklemeyiToparla` açılışta ya bitirir ya eskiye döner.
 
 ## Hata durumları
 | Durum | Ne olur | Test |
@@ -113,3 +122,9 @@ Gerçek telefonda deneme yapılamıyor; emülatör kullanılıyor. Kalem basınc
 | Aynı sayfa iki yerde açılmak istenir | İkincisi açılmaz, açık olana dönülür; yan yanayken "zaten açık" denir | `tablet_test` |
 | Yan yana sayfalardan biri kapanır ya da silinir | Öteki bütün ekranı kaplar | `tablet_test` |
 | Bölmede başka sayfaya geçerken kaydedilmemiş yazı | Önce kaydedilir; kaydedilemezse geçiş durur, sorulur | `tablet_test`, `not_test` |
+| Telefonun saati geri alınır | Kilit dönüşte sorulur, 30 saniyelik bekleme uzamaz | `kilit_test` |
+| Şifre unutulur, telefonda ekran kilidi yok | Sıfırlanamaz; bu, şifre konurken söylenir | `kilit_test` |
+| Kilitli klasörden sayfa taşınır, çöpten döner, kopyalanır | Kilidi üstünde kalır | `kilit_test` |
+| Yedek dosyası yarım, bozuk, yabancı ya da daha yeni sürümden | Söylenir, notlar olduğu gibi kalır | `yedek_test`, emülatör |
+| Geri yüklerken telefon kapanır | Açılışta ya yenisi tamamdır ya eskisi yerindedir | `yedek_test` |
+| Yedek için yer yok | Söylenir; gece yedeğinde Ayarlar'da yazar | `yedek_test` |
