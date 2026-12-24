@@ -5,6 +5,7 @@ import 'package:flutter/material.dart' hide Path;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as resim;
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
+import 'package:noteclub/notlar/geri_alma.dart';
 import 'package:noteclub/notlar/not_baglantisi.dart';
 import 'package:noteclub/notlar/not_icerigi.dart';
 import 'package:noteclub/notlar/not_islemleri.dart';
@@ -137,6 +138,26 @@ void main() {
       await enter(e);
       expect(turler(e), ['table', 'paragraph']);
       expect(e.selection!.start.path, [1]);
+    });
+
+    test('bağlı klavyenin Enter tuşu da aynı sırayla gezer', () async {
+      final e = ed([tabloDugumu(satir: 2, sutun: 2), paragraphNode(text: 'a')]);
+      final k = notKisayollari.where((k) => k.command == 'enter').toList();
+      imlec(e, [0, 0, 0]);
+      final gezilen = <String>[];
+      for (var i = 0; i < 3; i++) {
+        expect(k.first.handler(e), KeyEventResult.handled);
+        final h = e.secilenHucre!;
+        gezilen.add(
+          '${h.attributes['colPosition']}${h.attributes['rowPosition']}',
+        );
+      }
+      expect(gezilen, ['10', '01', '11']);
+      expect(k.first.handler(e), KeyEventResult.handled);
+      expect(e.selection!.start.path, [1]);
+      // Tablo dışında karışmaz.
+      expect(k.first.handler(e), KeyEventResult.ignored);
+      expect(k, hasLength(1));
     });
 
     test('kaydedilip okununca aynı kalır', () {

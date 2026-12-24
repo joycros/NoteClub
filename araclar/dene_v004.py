@@ -86,6 +86,9 @@ def tablo():
     cek("04_tablo")
     for m in ("Volt", "Amper", "Ohm"):
         bul(m, tam=False)
+    # Enter sağdaki hücreye, satır bitince alttakine geçer.
+    volt, v, amper = bul("Volt"), bul("V"), bul("Amper")
+    assert v.orta[0] > volt.orta[0] and amper.orta[1] > volt.orta[1], "Enter yanlış hücreye geçti"
     for _ in range(3):
         enter()
     for _ in range(4):
