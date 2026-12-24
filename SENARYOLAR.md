@@ -18,7 +18,6 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 | Tablette dikey tutarken açılan sayfa, tablet yan çevrilince listenin yanına geçmiyor, bütün ekranı kaplıyordu | v0.0.8'de düzeldi |
 | Uzun bildirimler (örneğin "Bu dosya açılamadı, bozuk olabilir") okunmadan kayboluyordu | v0.0.6'da düzeldi |
 | Ayarlarda aç kapa satırlarının yalnız küçük düğmesi çalışıyor, satırın kendisine basınca bir şey olmuyordu | v0.0.9'da düzeldi |
-
 | "Dosyadan seç" boş bir liste açıyor, yedeği bulmak için klasör klasör gezmek gerekiyordu; şimdi doğrudan yedeklerin klasörü açılır | v0.0.9'da düzeldi |
 | Bağlı klavye kullanılınca ekranın çevresinde ince yeşil çizgi kalıyordu | v0.0.9'da düzeldi |
 | Çok büyük yazıda ve çok dar ekranda 8 yerde yazı ya da düğme sığmıyordu | v0.0.9'da düzeldi |
