@@ -29,6 +29,25 @@ class Cihaz {
     }
   }
 
+  /// Bildirimlerde ve parmak izi penceresinde görünen yazıları verir.
+  static Future<void> metinleriBildir() async {
+    try {
+      await _kanal.invokeMethod<void>('metinler', {
+        'kanal': 'Hatırlatmalar'.tr,
+        'kanalAciklama': 'Saatli görev ve etkinlikler'.tr,
+        'sesKaydi': 'Ses kaydı'.tr,
+        'suruyor': 'Ses kaydı sürüyor'.tr,
+        'durakladi': 'Ses kaydı durakladı'.tr,
+        'bitir': 'Bitir'.tr,
+        'sifreyle': 'Şifreyle aç'.tr,
+      });
+    } on PlatformException {
+      // Yazılar eski dilde kalır; başka bir şeyi etkilemez.
+    } on MissingPluginException {
+      // Denemelerde Android tarafı yoktur.
+    }
+  }
+
   /// Belgeler klasörüne yazmak yalnız eski Android'de izin ister.
   Future<bool> depolamaIzniGerek() async =>
       await _kanal.invokeMethod<bool>('depolamaIzniGerek') ?? false;

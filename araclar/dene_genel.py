@@ -208,7 +208,7 @@ def binlerce_not():
     kabuk(f"chown {sahip} {yol}; restorecon {yol}; chmod 660 {yol}")
     for i in range(3):
         oldur()
-        c1 = kabuk(f"am start -W -n {PAKET}/.MainActivity")
+        c1 = kabuk(f"am start -W -n {PAKET}/{KOD}.MainActivity")
         z = time.time()
         bul("Bugün", tam=False, sure=60)
         print("Açılış:", re.findall(r"TotalTime: (\d+)", c1), f"içerik {time.time() - z:.1f} sn sonra göründü")

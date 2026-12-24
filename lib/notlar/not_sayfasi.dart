@@ -210,11 +210,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       if (!mounted) return;
       final v = View.of(context);
       final h = v.viewInsets.bottom / v.devicePixelRatio;
-      if (h > _oncekiKlavye) _iniyor = _inerkenIstendi = false;
-      if (h < _oncekiKlavye) _iniyor = true;
       if (h == 0 && _oncekiKlavye > 0 && _panel == null) _klavyeKapandi();
-      if (h >= 120) _klavyeAcildi = true;
-      if (h == 0) _iniyor = _klavyeAcildi = false;
       // Yazıya dokununca klavye gelir, panel yerini ona bırakır.
       if (h > _oncekiKlavye && _panel != null && _panelAcildi) {
         setState(() => _panel = null);
@@ -229,18 +225,18 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   /// Bir pencereden dönülünce önce pencerenin klavyesi kapanır, sonra notun
   /// klavyesi açılır; arada imleç kaybolmasın.
   void _klavyeKapandi() {
+    _donusSaati?.cancel();
     if (!_pencereden) {
-      if (_klavyeAcildi && !_inerkenIstendi) return _klavyeyiKapat();
       // Bazı telefonlar (Samsung) klavye daha açılırken bir an "kapandı" der;
       // kapanırken yazıya yeniden dokunulunca da öyle olur. İkisinde de imleç
-      // bırakılırsa klavye gelir gelmez kapanır. Gerçekten gelmediyse bırakılır.
-      _donusSaati?.cancel();
-      _donusSaati = Timer(const Duration(milliseconds: 900), () {
+      // bırakılırsa klavye gelir gelmez kapanır. Bu yüzden kapandığı ancak bir
+      // süre öyle kalınca anlaşılır; yeni dokunulduysa daha uzun beklenir.
+      final yeni = DateTime.now().difference(_sonDokunus) < _yeniDokunus;
+      _donusSaati = Timer(Duration(milliseconds: yeni ? 900 : 200), () {
         if (!_donusBitti()) _klavyeyiKapat();
       });
       return;
     }
-    _donusSaati?.cancel();
     // Yavaş telefonda klavye geç gelir; vazgeçmeden önce bir kez daha istenir.
     _donusSaati = Timer(const Duration(milliseconds: 900), () {
       if (_donusBitti()) return;
@@ -265,20 +261,19 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   bool _pencereden = false;
   Timer? _donusSaati;
 
-  /// Klavye son istendiğinden beri gerçekten açıldı mı.
-  bool _klavyeAcildi = false;
-
-  /// Klavye aşağı iniyor mu ve inerken yazıya yeniden dokunuldu mu.
-  bool _iniyor = false;
-  bool _inerkenIstendi = false;
+  /// Yazıya son dokunulan an; klavye en geç bu kadar sürede açılmış olur.
+  DateTime _sonDokunus = DateTime(0);
+  static const _yeniDokunus = Duration(milliseconds: 1200);
 
   void _secimIzle() {
     final e = _editor;
-    if (_iniyor &&
-        e?.selection != null &&
-        e?.selectionUpdateReason == SelectionUpdateReason.uiEvent) {
-      _inerkenIstendi = true;
+    if (e?.selection == null ||
+        e?.selectionUpdateReason != SelectionUpdateReason.uiEvent) {
+      return;
     }
+    _sonDokunus = DateTime.now();
+    // Klavye kapanmış sayılmak üzereyken dokunulduysa bekleme uzar.
+    if (!_pencereden && (_donusSaati?.isActive ?? false)) _klavyeKapandi();
   }
 
   /// Klavye açılınca yazının yeri daralır; imleç şeridin altında kalmasın.
@@ -752,6 +747,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
               r,
               boyut: boyut,
               ipucu: 'Yazmaya başla'.tr,
+              altaDokunuldu: _sonaGit,
             ),
             commandShortcutEvents: notKisayollari,
             characterShortcutEvents: [
@@ -795,11 +791,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
                 ],
               ),
             ),
-            footer: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _sonaGit,
-              child: const SizedBox(height: 320),
-            ),
+            footer: const SizedBox(height: 320),
           ),
         ),
       ),
@@ -837,7 +829,6 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     inputFormatters: [FilteringTextInputFormatter.deny('\n')],
     onChanged: (_) => _kaydetSonra(),
     onSubmitted: (_) => _baslikBitti(),
-    onTap: () => _editor?.selection = null,
     style: TextStyle(
       fontFamily: baslikYazi,
       fontWeight: FontWeight.w700,

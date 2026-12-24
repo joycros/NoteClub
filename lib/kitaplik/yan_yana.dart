@@ -62,8 +62,13 @@ Future<void> pencereIsiYap(
   final d = await altPencere<Sayfa>(context, icerik: (_) => _SayfaSec(id));
   if (d == null || !yol.mounted || !context.mounted) return;
   final secim = Secim(sayfalar: {d.id});
-  if (!await kilitGec(context, secim, alt: '“{0}” kilitli'.trp([d.gorunenAd])))
+  if (!await kilitGec(
+    context,
+    secim,
+    alt: '“{0}” kilitli'.trp([d.gorunenAd]),
+  )) {
     return;
+  }
   if (!yol.mounted) return;
   acikSayfayiKapat(d.id);
   yol.pop();

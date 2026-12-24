@@ -10,7 +10,9 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PAKET = "com.zencros.noteclub"
+PAKET = "com.zencros.noteclubgo"
+# Kotlin sınıflarının paketi; uygulama kimliği değişse de aynı kaldı.
+KOD = "com.zencros.noteclub"
 CIKTI = Path(os.environ.get("CIKTI", "cikti"))
 CIKTI.mkdir(exist_ok=True)
 
@@ -60,7 +62,7 @@ def agac():
             # Emülatörün kendi uygulamaları takılırsa pencereyi kapat;
             # bizimki takılırsa bırak, deneme bunu hata saysın.
             takilan = [d for d in l if "isn't responding" in d.hepsi]
-            if takilan and "Noteclub" not in takilan[0].hepsi:
+            if takilan and "NoteClub" not in takilan[0].hepsi:
                 for d in l:
                     if d.hepsi == "Wait":
                         kabuk(f"input tap {d.orta[0]} {d.orta[1]}")
@@ -226,7 +228,7 @@ def boyut():
 
 
 def ac(bekle=3.0):
-    kabuk(f"am start -W -n {PAKET}/.MainActivity")
+    kabuk(f"am start -W -n {PAKET}/{KOD}.MainActivity")
     time.sleep(bekle)
 
 

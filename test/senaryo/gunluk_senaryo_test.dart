@@ -156,6 +156,7 @@ void main() {
       await t.pumpAndSettle();
       await bas(t, 'Sil');
       await t.silmeyiOnayla();
+      await t.gorun(find.text('Geri al'));
       await t.pump(const Duration(seconds: 9));
       await t.pumpAndSettle();
       expect(find.text('Geri al'), findsNothing);

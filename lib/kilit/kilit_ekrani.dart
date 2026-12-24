@@ -81,7 +81,7 @@ class _KilitEkraniState extends State<KilitEkrani> with WidgetsBindingObserver {
   }
 
   Future<void> _parmak() async {
-    final s = await KilitKapisi.ornek.parmak('Noteclub kilidini aç'.tr);
+    final s = await KilitKapisi.ornek.parmak('NoteClub Go kilidini aç'.tr);
     if (!mounted) return;
     if (s == 'tamam') return widget.acildi();
     if (s == 'cok') {

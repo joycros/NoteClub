@@ -7,6 +7,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
 
+import '../ortak/surum.dart';
 import '../dil/dil.dart';
 import '../notlar/not_paylas.dart';
 import '../ortak/pencere.dart';
@@ -29,7 +30,7 @@ Future<List<int>> cizimPdf(
   ResimBellegi resimler, {
   required String baslik,
 }) async {
-  final d = pw.Document(title: baslik, creator: 'Noteclub');
+  final d = pw.Document(title: baslik, creator: uygulamaAdi);
   for (final s in paylasilacaklar(b)) {
     // A4'te yaklaşık 220 nokta/inç: baskıda da net, dosya küçük kalır.
     final r = await kagitResmi(s, resimler, en: 1820);

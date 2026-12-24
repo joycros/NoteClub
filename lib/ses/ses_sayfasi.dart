@@ -141,8 +141,9 @@ class _SesSayfasiState extends State<SesSayfasi> {
   Future<void> _bitir() async {
     try {
       final k = await _kayit.bitir();
-      if (k.dosya == null && mounted)
+      if (k.dosya == null && mounted) {
         bildir(context, 'Hiç ses kaydedilmedi'.tr);
+      }
     } on Object {
       if (mounted) {
         bildir(context, 'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.'.tr);

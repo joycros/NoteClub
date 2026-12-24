@@ -96,7 +96,11 @@ void main() {
       );
       final bozuk = Uint8List.fromList(b);
       bozuk[5] = 99; // ilk öğenin türü tanınmıyor
-      expect(ogeleriOku(bozuk), hasLength(2));
+      // Tanınmayan öğe çizilmez ama kaydın içinde durur.
+      final tanimsiz = ogeleriOku(bozuk);
+      expect(tanimsiz.whereType<Cizgi>(), hasLength(2));
+      expect(tanimsiz.whereType<BilinmeyenOge>(), hasLength(1));
+      expect(ogeleriYaz(tanimsiz), bozuk);
       final r = math.Random(4);
       for (var i = 0; i < 300; i++) {
         final x = Uint8List.fromList(b);

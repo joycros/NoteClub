@@ -248,8 +248,19 @@ class AyarSatiri extends StatelessWidget {
                 ],
               ),
             ),
+            // Uzun değer (başka dilde ya da büyük yazıda) adı ezmeden kırılır.
             if (deger != null)
-              Text(deger!, style: TextStyle(fontSize: 15.5, color: r.ikincil)),
+              Container(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * .42,
+                ),
+                padding: const EdgeInsets.only(left: 10),
+                child: Text(
+                  deger!,
+                  textAlign: TextAlign.end,
+                  style: TextStyle(fontSize: 15.5, color: r.ikincil),
+                ),
+              ),
             if (sag != null) ...[const SizedBox(width: 10), sag!],
             if (ok)
               Padding(

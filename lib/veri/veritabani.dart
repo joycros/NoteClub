@@ -1,5 +1,6 @@
 import 'package:sqflite/sqflite.dart';
 
+import '../dil/dil.dart';
 import 'kimlik.dart';
 
 /// Veri düzeninin sürümü. Her değişiklikte bir artar ve [_gecisler]
@@ -70,7 +71,7 @@ Future<void> _surum2(DatabaseExecutor db) async {
   final alan = yeniKimlik();
   await db.insert('alanlar', {
     'id': alan,
-    'ad': ilkAlanAdi,
+    'ad': ilkAlanAdi.tr,
     'sira': 0,
     'olusturma': t,
     'degisme': t,
@@ -183,7 +184,7 @@ Future<void> _surum7(DatabaseExecutor db) async {
 }
 
 /// İlk açılışta hazır gelen çalışma alanının adı; kullanıcı değiştirebilir.
-const ilkAlanAdi = 'Kişisel';
+const ilkAlanAdi = 'Kişisel@alan';
 
 /// Uygulamanın kullandığı veritabanı; denemelerde başkası konur.
 DatabaseFactory get veritabaniFabrikasi => _fabrika ?? databaseFactory;

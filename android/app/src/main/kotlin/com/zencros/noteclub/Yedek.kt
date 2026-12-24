@@ -189,7 +189,7 @@ object Yedek {
     }
 
     fun ad(tur: String) =
-        "Noteclub $tur ${SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.ROOT).format(Date())}.zip"
+        "NoteClub Go $tur ${SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.ROOT).format(Date())}.zip"
 
     private const val YER = "Noteclub"
 

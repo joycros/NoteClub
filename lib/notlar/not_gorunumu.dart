@@ -12,6 +12,7 @@ import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
 import 'parcalar/kutu_parca.dart';
 import 'parcalar/resim_parcasi.dart';
+import 'parcalar/sayfa_parcasi.dart';
 import 'parcalar/ses_parcasi.dart';
 import 'parcalar/tablo_parcasi.dart';
 
@@ -85,6 +86,7 @@ Map<String, BlockComponentBuilder> notParcalari(
   Renkler r, {
   double boyut = 16,
   required String ipucu,
+  VoidCallback? altaDokunuldu,
 }) {
   final satir = boyut * 1.56;
   final duz = BlockComponentConfiguration(
@@ -104,7 +106,9 @@ Map<String, BlockComponentBuilder> notParcalari(
     if (!convertibleBlockTypes.contains(t)) convertibleBlockTypes.add(t);
   }
   return {
-    PageBlockKeys.type: PageBlockComponentBuilder(),
+    PageBlockKeys.type: altaDokunuldu == null
+        ? PageBlockComponentBuilder()
+        : SayfaParcasi(altaDokunuldu: altaDokunuldu),
     ParagraphBlockKeys.type: ParagraphBlockComponentBuilder(
       configuration: duz.copyWith(
         placeholderText: (_) => ipucu,

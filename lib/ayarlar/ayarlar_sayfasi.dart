@@ -17,6 +17,7 @@ import '../veri/depo.dart';
 import '../yedek/geri_yukle.dart';
 import '../yedek/yedek.dart';
 import 'ayar_parcalari.dart';
+import 'dil_sayfasi.dart';
 import 'klasor_renkleri.dart';
 import 'lisanslar.dart';
 
@@ -137,6 +138,13 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
                 secili: koyu ? TemaSecimi.koyu : TemaSecimi.acik,
                 onSec: (t) => context.depoOku.ayarYaz('tema', t.name),
               ),
+            ),
+            AyarSatiri(
+              simge: S.dunya,
+              ad: 'Dil'.tr,
+              deger: dilYazisi(depo),
+              ok: true,
+              onTap: () => _git(const DilSayfasi()),
             ),
             AyarSatiri(
               simge: _yaziSimgesi,

@@ -36,6 +36,11 @@ class MainActivity : FlutterActivity() {
                     temaBildir(cagri.arguments as? String)
                     sonuc.success(null)
                 }
+                "metinler" -> {
+                    Metinler.koy(this, cagri.arguments as Map<*, *>)
+                    Hatirlatmalar.kanalAc(this)
+                    sonuc.success(null)
+                }
                 "depolamaIzniGerek" -> sonuc.success(Build.VERSION.SDK_INT < 29)
                 "izinVar" -> sonuc.success(izinler.varMi(cagri.arguments as String))
                 "izinIste" -> izinler.iste(cagri.arguments as String, sonuc)

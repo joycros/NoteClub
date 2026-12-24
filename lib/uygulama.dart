@@ -4,6 +4,7 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'ortak/surum.dart';
 import 'dil/dil.dart';
 import 'ana/kabuk.dart';
 import 'gorevler/hatirlatici.dart';
@@ -29,7 +30,8 @@ class NoteclubUygulamasi extends StatefulWidget {
   State<NoteclubUygulamasi> createState() => _NoteclubUygulamasiState();
 }
 
-class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
+class _NoteclubUygulamasiState extends State<NoteclubUygulamasi>
+    with WidgetsBindingObserver {
   TemaSecimi? _bildirilen;
 
   // MaterialApp'ten önce kurulur ki kilitliyken geri tuşunu ilk o alsın.
@@ -56,8 +58,12 @@ class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
   void initState() {
     super.initState();
     _kilit = Kilit(widget.depo);
+    WidgetsBinding.instance.addObserver(this);
     widget.depo.addListener(_temaBildir);
+    widget.depo.addListener(_diliDenetle);
     _temaBildir();
+    Dil.simdi = Dil.bul(widget.depo.ayar('dil'));
+    unawaited(Cihaz.metinleriBildir());
     unawaited(_hatirlatici.basla());
   }
 
@@ -65,8 +71,23 @@ class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
   void dispose() {
     _hatirlatici.birak();
     _kilit.dispose();
+    WidgetsBinding.instance.removeObserver(this);
     widget.depo.removeListener(_temaBildir);
+    widget.depo.removeListener(_diliDenetle);
     super.dispose();
+  }
+
+  /// Telefonun dili uygulama açıkken değişti.
+  @override
+  void didChangeLocales(List<Locale>? locales) => _diliDenetle();
+
+  void _diliDenetle() {
+    final d = Dil.bul(widget.depo.ayar('dil'));
+    if (d == Dil.simdi) return;
+    setState(() => Dil.simdi = d);
+    ekranlariYenidenYaz();
+    unawaited(Cihaz.metinleriBildir());
+    unawaited(_hatirlatici.esitle());
   }
 
   void _temaBildir() {
@@ -84,17 +105,17 @@ class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
     depo: widget.depo,
     child: Builder(
       builder: (context) => MaterialApp(
-        title: 'Noteclub',
+        title: uygulamaAdi,
         scaffoldMessengerKey: mesajAnahtari,
         debugShowCheckedModeBanner: false,
         theme: _acik,
         darkTheme: _koyu,
         themeMode: TemaSecimi.bul(context.depo.ayar('tema')).mod,
         themeAnimationDuration: Duration.zero,
-        locale: const Locale('tr'),
-        supportedLocales: const [Locale('tr'), Locale('en')],
+        locale: Dil.simdi.yer,
+        supportedLocales: [for (final d in Dil.values) d.yer],
         localizationsDelegates: const [
-          AppFlowyEditorLocalizations.delegate,
+          _DuzenleyiciYazilari(),
           ...GlobalMaterialLocalizations.delegates,
         ],
         builder: (context, child) => DuzenAlani(
@@ -105,6 +126,25 @@ class _NoteclubUygulamasiState extends State<NoteclubUygulamasi> {
       ),
     ),
   );
+}
+
+/// Not düzenleyicinin kendi yazıları bizim dillerin hepsinde yoktur; ekranda
+/// da görünmezler. Olmayan dilde İngilizcesi yüklenir.
+class _DuzenleyiciYazilari
+    extends LocalizationsDelegate<AppFlowyEditorLocalizations> {
+  const _DuzenleyiciYazilari();
+
+  static const _asil = AppFlowyEditorLocalizations.delegate;
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<AppFlowyEditorLocalizations> load(Locale locale) =>
+      _asil.load(_asil.isSupported(locale) ? locale : const Locale('en'));
+
+  @override
+  bool shouldReload(_DuzenleyiciYazilari old) => false;
 }
 
 /// Yedek geri yüklenince uygulama yeni kayıtlarla baştan kurulur.
@@ -125,6 +165,9 @@ class AcilamadiEkrani extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
+    locale: Dil.simdi.yer,
+    supportedLocales: [for (final d in Dil.values) d.yer],
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
     debugShowCheckedModeBanner: false,
     theme: temaYap(Renkler.acikTema),
     darkTheme: temaYap(Renkler.koyuTema),

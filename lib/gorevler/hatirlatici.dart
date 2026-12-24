@@ -115,6 +115,7 @@ class Hatirlatici with WidgetsBindingObserver {
   DateTime _gun = DateTime.now();
   Timer? _geceyarisi;
 
+  /// Dil değişince metinleri de değişir, bu yüzden [esitle] yeniden kurar.
   Future<void> basla() async {
     WidgetsBinding.instance.addObserver(this);
     _geceyarisiniBekle();

@@ -197,7 +197,9 @@ class KayitServisi : Service() {
         val y = getSystemService(NotificationManager::class.java)!!
         val b = if (Build.VERSION.SDK_INT >= 26) {
             y.createNotificationChannel(
-                NotificationChannel(k, "Ses kaydı", NotificationManager.IMPORTANCE_LOW),
+                NotificationChannel(
+                    k, Metinler.al(this, "sesKaydi", "Ses kaydı"), NotificationManager.IMPORTANCE_LOW,
+                ),
             )
             Notification.Builder(this, k)
         } else {
@@ -213,14 +215,20 @@ class KayitServisi : Service() {
         )
         val suruyor = SesKaydi.durum == "kayit"
         b.setSmallIcon(R.drawable.bildirim)
-            .setContentTitle(if (suruyor) "Ses kaydı sürüyor" else "Ses kaydı durakladı")
+            .setContentTitle(
+                if (suruyor) {
+                    Metinler.al(this, "suruyor", "Ses kaydı sürüyor")
+                } else {
+                    Metinler.al(this, "durakladi", "Ses kaydı durakladı")
+                },
+            )
             .setContentText(ad)
             .setContentIntent(ac)
             .setOngoing(true)
             .setShowWhen(suruyor)
             .setUsesChronometer(suruyor)
             .setWhen(System.currentTimeMillis() - SesKaydi.sure)
-            .addAction(Notification.Action.Builder(null, "Bitir", bitir).build())
+            .addAction(Notification.Action.Builder(null, Metinler.al(this, "bitir", "Bitir"), bitir).build())
         if (Build.VERSION.SDK_INT >= 31) {
             b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
         }

@@ -138,7 +138,7 @@ def hatirlatma():
 def dilim():
     """Saat dilimi değişince hatırlatma yine yazılan yerel saatte kurulu kalır."""
     def anlar():
-        c = kabuk("dumpsys alarm | grep -A3 'com.zencros.noteclub.HATIRLAT'", sessiz=True)
+        c = kabuk("dumpsys alarm | grep -A3 'com.zencros.noteclubgo.HATIRLAT'", sessiz=True)
         return [x.strip() for x in c.splitlines() if "origWhen" in x or "when=" in x.lower()]
 
     print("Önce:", anlar())

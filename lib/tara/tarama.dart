@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../ortak/surum.dart';
 import '../dil/dil.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../ortak/bicim.dart';
@@ -51,7 +52,7 @@ Future<ui.Image> fotografAc(File f, {int enCok = 2900}) async {
 
 /// Taranan sayfaları tek PDF yapar.
 Future<File> taramaPdf(List<TarananSayfa> l, Directory k, String baslik) async {
-  final d = pw.Document(title: baslik, creator: 'Noteclub');
+  final d = pw.Document(title: baslik, creator: uygulamaAdi);
   for (final s in l) {
     final o = s.boy / s.en;
     // Dik sayfa A4 eninde, yatık sayfa A4 boyunda olur.

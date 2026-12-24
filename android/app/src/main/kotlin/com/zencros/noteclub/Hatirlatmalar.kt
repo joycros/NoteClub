@@ -52,7 +52,7 @@ object Hatirlatmalar {
 
     private fun niyet(c: Context, no: Int) = PendingIntent.getBroadcast(
         c, no,
-        Intent(c, HatirlatmaAlici::class.java).setAction("com.zencros.noteclub.HATIRLAT")
+        Intent(c, HatirlatmaAlici::class.java).setAction("com.zencros.noteclubgo.HATIRLAT")
             .putExtra("no", no),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
@@ -129,15 +129,19 @@ object Hatirlatmalar {
     fun kanalAc(c: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         bildirimci(c).createNotificationChannel(
-            NotificationChannel(KANAL, "Hatırlatmalar", NotificationManager.IMPORTANCE_HIGH)
-                .apply { description = "Saatli görev ve etkinlikler" },
+            NotificationChannel(
+                KANAL,
+                Metinler.al(c, "kanal", "Hatırlatmalar"),
+                NotificationManager.IMPORTANCE_HIGH,
+            )
+                .apply { description = Metinler.al(c, "kanalAciklama", "Saatli görev ve etkinlikler") },
         )
     }
 }
 
 class HatirlatmaAlici : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
-        if (i.action == "com.zencros.noteclub.HATIRLAT") {
+        if (i.action == "com.zencros.noteclubgo.HATIRLAT") {
             Hatirlatmalar.goster(c, i.getIntExtra("no", 0))
         } else {
             Hatirlatmalar.yenidenKur(c)

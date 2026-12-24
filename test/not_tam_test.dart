@@ -575,6 +575,8 @@ void main() {
       await t.pump(const Duration(seconds: 1));
       t.klavye(0);
       await t.pumpAndSettle();
+      await t.pump(const Duration(seconds: 1));
+      await t.pumpAndSettle();
       expect(t.editor.selection, isNull);
       await t.pumpWidget(const SizedBox());
       await t.bekle();

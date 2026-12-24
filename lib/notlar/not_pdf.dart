@@ -8,6 +8,7 @@ import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../ortak/surum.dart';
 import '../ortak/renkler.dart';
 import '../ortak/widget_resmi.dart';
 import '../veri/depo.dart';
@@ -89,7 +90,7 @@ class _PdfYazici {
       ),
       ...await _parcalar(belge.root.children, 0),
     ];
-    final d = pw.Document(title: baslik, creator: 'Noteclub')
+    final d = pw.Document(title: baslik, creator: uygulamaAdi)
       ..addPage(
         pw.MultiPage(
           pageFormat: PdfPageFormat.a4,

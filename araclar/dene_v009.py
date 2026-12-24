@@ -193,7 +193,7 @@ def yedek():
     # Gece yedeği, zamanı gelmiş gibi çalıştırılır.
     print(kabuk(f"cmd jobscheduler run -f {PAKET} 4401", sessiz=True))
     time.sleep(6)
-    print(kabuk(f"dumpsys jobscheduler | grep -A4 'JOB.*{PAKET}/.GeceYedegi' | head -12", sessiz=True))
+    print(kabuk(f"dumpsys jobscheduler | grep -A4 'JOB.*{PAKET}/{KOD}.GeceYedegi' | head -12", sessiz=True))
     dokun("Yedekten geri yükle", bekle=2)
     cek("14_yedekler")
     bul("KB", tam=False)

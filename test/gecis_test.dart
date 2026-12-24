@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noteclub/dil/dil.dart';
 import 'package:noteclub/ortak/renkler.dart';
 import 'package:noteclub/veri/modeller.dart';
 import 'package:noteclub/veri/veritabani.dart';
@@ -37,7 +38,7 @@ void main() {
     await db.close();
 
     final d = await depoAc(k);
-    expect(d.alanlar.single.ad, ilkAlanAdi);
+    expect(d.alanlar.single.ad, ilkAlanAdi.tr);
     expect(d.sayfalar, hasLength(249));
     expect(d.sayfalar.first.baslik, 'Not 249 ığüşöç');
     expect(d.sayfa('n3')!.degisme.millisecondsSinceEpoch, 2003);

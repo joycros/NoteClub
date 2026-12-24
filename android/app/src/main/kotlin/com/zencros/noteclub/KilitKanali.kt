@@ -160,7 +160,9 @@ class KilitKanali(private val a: Activity, m: BinaryMessenger) {
         }
         val b = BiometricPrompt.Builder(a)
             .setTitle(baslik)
-            .setNegativeButton("Şifreyle aç", a.mainExecutor) { _, _ -> bitir("vazgec") }
+            .setNegativeButton(
+                Metinler.al(a, "sifreyle", "Şifreyle aç"), a.mainExecutor,
+            ) { _, _ -> bitir("vazgec") }
         if (Build.VERSION.SDK_INT >= 30) {
             b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK)
         }

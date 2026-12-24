@@ -10,7 +10,7 @@ APK = sys.argv[1]
 def kurulum():
     kur(APK)
     koyu(True)
-    kabuk(f"am start -n {PAKET}/.MainActivity")
+    kabuk(f"am start -n {PAKET}/{KOD}.MainActivity")
     for i in range(3):
         cek(f"00_acilis_{i}")
     bul("Henüz not yok", sure=40)
@@ -119,7 +119,7 @@ def tema():
     cek("11_acik_not")
     geri()
     oldur()
-    kabuk(f"am start -n {PAKET}/.MainActivity")
+    kabuk(f"am start -n {PAKET}/{KOD}.MainActivity")
     for i in range(3):
         cek(f"12_acik_acilis_{i}")
     bul("Alisveris listesi", sure=30)

@@ -82,12 +82,13 @@ enum Dil {
 
   /// Kullanıcının seçtiği dil ([ayar] boşsa telefonunki); telefonun dili
   /// uygulamada yoksa İngilizce.
-  static Dil bul(String? ayar, [Locale? telefon]) =>
-      _kodla(ayar) ?? telefonunki(telefon);
+  static Dil bul(String? ayar) => _kodla(ayar) ?? telefonunki();
 
-  static Dil telefonunki([Locale? telefon]) =>
-      _kodla((telefon ?? PlatformDispatcher.instance.locale).languageCode) ??
-      Dil.en;
+  static Dil telefonunki() => _kodla(telefonDili().languageCode) ?? Dil.en;
+
+  /// Telefonun ayarlarındaki ilk dil; denemelerde değiştirilir.
+  static Locale Function() telefonDili = () =>
+      PlatformDispatcher.instance.locale;
 
   static Dil? _kodla(String? kod) =>
       values.where((d) => d.name == kod).firstOrNull;

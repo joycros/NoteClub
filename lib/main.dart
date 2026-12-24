@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 import 'ayarlar/lisanslar.dart';
+import 'dil/dil.dart';
 import 'ortak/hata.dart';
 import 'ses/kayit_denetimi.dart';
 import 'uygulama.dart';
@@ -29,6 +30,8 @@ Future<void> main() async {
 }
 
 Future<void> _baslat() async {
+  // İlk çalışma alanının adı da bu dilde konur.
+  Dil.simdi = Dil.telefonunki();
   try {
     final klasor = await getDatabasesPath();
     final yol = p.join(klasor, 'noteclub.db');

@@ -18,6 +18,9 @@ class SimgeVeri {
 
 abstract final class S {
   // Gezinme
+  static const dunya = SimgeVeri(
+    'M12 3.500a8.500 8.500 0 110 17 8.500 8.500 0 010-17zM3.500 12h17M12 3.500c2.500 2.500 3.500 5.300 3.500 8.500s-1 6-3.500 8.500c-2.500-2.500-3.500-5.300-3.500-8.500s1-6 3.500-8.500z',
+  );
   static const geri = SimgeVeri('M19 12H5M11 6l-6 6 6 6');
   static const ileriOk = SimgeVeri('M9.5 6l6 6-6 6');
   static const geriOk = SimgeVeri('M14.5 6l-6 6 6 6');

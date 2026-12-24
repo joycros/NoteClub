@@ -135,8 +135,9 @@ Future<void> notuPaylas(BuildContext context, Sayfa s) async {
         belgeMetni(d),
       ].join('\n\n').trim();
       if (metin.isEmpty) {
-        if (context.mounted)
+        if (context.mounted) {
           bildir(context, 'Not boş, paylaşılacak yazı yok'.tr);
+        }
         return;
       }
       await SharePlus.instance.share(
