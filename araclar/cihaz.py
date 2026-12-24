@@ -162,9 +162,18 @@ def yaz(metin):
 
 
 def _yanlis(metin):
-    """Kutuda yazılmak istenenin bozuk hali varsa onu döndürür."""
-    y = kutudaki()
-    if y and metin not in y and len(y) <= len(metin) + 2 and y[0] == metin[0]:
+    """Kutuda yazılmak istenenin bozuk hali varsa onu döndürür. Yavaş
+    emülatörde harfler geç gelir; yazı durulana kadar beklenir."""
+    onceki, son = None, time.time() + 12
+    while True:
+        y = kutudaki()
+        if y is None or metin.lower() in y.lower():
+            return None
+        if (y and y == onceki) or time.time() > son:
+            break
+        onceki = y
+        time.sleep(1)
+    if len(y) <= len(metin) + 2 and (not y or y[0].lower() == metin[0].lower()):
         return y
     return None
 
