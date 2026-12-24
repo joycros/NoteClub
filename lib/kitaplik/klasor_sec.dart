@@ -318,12 +318,15 @@ class _Bilgi extends StatelessWidget {
   final String metin;
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    padding: const EdgeInsets.fromLTRB(20, 66, 20, 20),
-    child: Text(
-      metin,
-      textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 15, color: context.renk.ikincil),
+  Widget build(BuildContext context) => Center(
+    heightFactor: 1,
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      child: Text(
+        metin,
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 15, color: context.renk.ikincil),
+      ),
     ),
   );
 }
