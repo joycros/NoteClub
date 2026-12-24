@@ -3,8 +3,8 @@
 İşin nerede kaldığını buradan izle. Sıradaki oturum yalnız bu dosyayı okuyup devam edebilmeli.
 
 ## Şu an
-- **v0.0.1 – v0.0.6:** çıktı (Releases).
-- **v0.0.7 – v0.0.9:** yazıldı, kendi dallarında (`surum-0.0.N`). Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
+- **v0.0.1 – v0.0.8:** çıktı (Releases).
+- **v0.0.9:** yazıldı, `surum-0.0.9` dalında; emülatör denemeleri bitince çıkacak. Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
 - **Genel test ve senaryolar:** `surum-0.0.9` dalında. Liste ve bulunan hatalar `SENARYOLAR.md`.
 - **Sıradaki adım:** `gh api` ile son "Dene" ve "Yayınla" çalışmalarına bak, düzelt, sürümleri sırayla çıkar; sonra sürümü 1.0.0+10 yapıp çıkar ve APK'yı kullanıcıya ver.
 
@@ -37,8 +37,8 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 | Sürüm | Durum |
 |---|---|
 | v0.0.1 | çıktı |
-| v0.0.2 – v0.0.6 | çıktı |
-| v0.0.7 – v0.0.9 | yazıldı, sırayla çıkıyor |
+| v0.0.2 – v0.0.8 | çıktı |
+| v0.0.9 | yazıldı, son denemelerde |
 | v1.0.0 | genel test ve senaryolardan sonra |
 
 ## Lisans kararı
