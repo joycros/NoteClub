@@ -85,8 +85,8 @@ def geri_don():
 
 
 def alarm():
-    # "tag=" bekleyen alarmdır; geçmiş ve istatistik satırlarında yazmaz.
-    return kabuk(f"dumpsys alarm | grep -c 'tag=.*{PAKET}.HATIRLAT'", sessiz=True).strip()
+    # Satır başındaki "tag=" bekleyen alarmdır; iptal geçmişinde önünde "type=" yazar.
+    return kabuk(f"dumpsys alarm | grep -cE '^ *tag=.*{PAKET}.HATIRLAT'", sessiz=True).strip()
 
 
 def hatirlatma():
