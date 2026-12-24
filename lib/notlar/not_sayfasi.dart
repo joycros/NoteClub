@@ -20,6 +20,7 @@ import '../kitaplik/kitaplik_islemleri.dart';
 import '../ortak/resim_goster.dart';
 import '../ortak/secilen_simgeler.dart';
 import 'not_baglantisi.dart';
+import 'geri_alma.dart';
 import 'not_gorunumu.dart';
 import 'not_icerigi.dart';
 import 'not_islemleri.dart';
@@ -81,7 +82,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     if (!mounted) return;
     final eski = _editor, eskiKaydirma = _kaydirma;
     await _dinleyici?.cancel();
-    final e = EditorState(document: belge);
+    final e = EditorState(document: belge)..yinelemeyiKoru();
     _dinleyici = e.transactionStream.listen((d) {
       if (d.$1 == TransactionTime.after) _kaydetSonra();
     });
@@ -519,6 +520,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
             focusNode: _yaziOdagi,
             editorStyle: notStili(r),
             blockComponentBuilders: notParcalari(r, ipucu: 'Yazmaya başla'),
+            commandShortcutEvents: notKisayollari,
             characterShortcutEvents: [
               notYeniSatir,
               for (final k in standardCharacterShortcutEvents)
@@ -736,7 +738,7 @@ class _GeriYineleState extends State<_GeriYinele> {
             setState(() {});
           }),
           dugme(S.yinele, 'Yinele', u.redoStack.isNonEmpty, () {
-            u.redo();
+            widget.editor.yinele();
             setState(() {});
           }),
         ],
