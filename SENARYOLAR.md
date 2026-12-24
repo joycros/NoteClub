@@ -19,6 +19,26 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 | Uzun bildirimler (örneğin "Bu dosya açılamadı, bozuk olabilir") okunmadan kayboluyordu | v0.0.6'da düzeldi |
 | Ayarlarda aç kapa satırlarının yalnız küçük düğmesi çalışıyor, satırın kendisine basınca bir şey olmuyordu | v0.0.9'da düzeldi |
 
+| "Dosyadan seç" boş bir liste açıyor, yedeği bulmak için klasör klasör gezmek gerekiyordu; şimdi doğrudan yedeklerin klasörü açılır | v0.0.9'da düzeldi |
+| Bağlı klavye kullanılınca ekranın çevresinde ince yeşil çizgi kalıyordu | v0.0.9'da düzeldi |
+| Çok büyük yazıda ve çok dar ekranda 8 yerde yazı ya da düğme sığmıyordu | v0.0.9'da düzeldi |
+| Bazı düğmelerin adı ekran okuyucuda iki kez ya da hiç okunmuyordu | v0.0.9'da düzeldi |
+
+## Emülatörde denenen uzun senaryolar
+
+Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyaları `araclar/dene_*.py`.
+
+| No | Yapılan | Beklenen |
+|---|---|---|
+| E01 | Yazıp bir saniye sonra uygulama zorla kapatılır | Yazılan durur |
+| E02 | Yazarken başka uygulamaya geçilir, telefon uygulamayı bellekten atar | Yazılan durur |
+| E03 | Kamera ve mikrofon izni verilmez | Ne yapılacağı söylenir, boş sayfa kalmaz |
+| E04 | PDF seçerken telefon uygulama ekranını kapatır | PDF yine açılır |
+| E05 | Telefonda hiç yer kalmamışken yazılır, sonra yer açılır | Yazılan ekranda durur, yer açılınca kaydolur |
+| E06 | Telefonun yazısı ve görüntüsü en büyük yapılır | Bütün sayfalar kullanılır |
+| E07 | 6000 not, 200 klasör varken açılır, kaydırılır, aranır | Takılmaz |
+| E08 | Bir ders günü: not, yapılacak, sabitleme, çizim, görev, silme, geri alma, kapatıp açma | Hepsi yerinde |
+
 <!-- liste -->
 
 **337 senaryo, 337 geçti, 0 kaldı.**
