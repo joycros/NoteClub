@@ -24,14 +24,14 @@ CFG="$ANDROID_AVD_HOME/deneme.avd/config.ini"
 { echo "hw.ramSize=4096"; echo "disk.dataPartition.size=4G"; echo "hw.keyboard=no"; } >> "$CFG"
 # swiftshader_indirect ile emülatörün kendisi çizim kutularında çöküyor;
 # swangle ve Skia ile aynı ekranlar sorunsuz.
-# Android 7 ise yalnız eski çizici ile açılıyor.
-CIZIM=swangle_indirect
-[ "$API" -lt 26 ] && CIZIM=swiftshader_indirect
+# Android 7 ise yalnız eski çizici ile ve kamerasız açılıyor.
+CIZIM=swangle_indirect; KAMERA=virtualscene; CEKIRDEK=4
+[ "$API" -lt 26 ] && { CIZIM=swiftshader_indirect; KAMERA=none; CEKIRDEK=2; }
 nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -gpu "$CIZIM" \
-  -no-snapshot -noaudio -no-boot-anim -camera-back virtualscene -cores 4 > cikti/emulator.log 2>&1 &
+  -no-snapshot -noaudio -no-boot-anim -camera-back "$KAMERA" -cores "$CEKIRDEK" > cikti/emulator.log 2>&1 &
 E=$!
 acildi=
-for _ in $(seq 90); do
+for _ in $(seq 45); do
   kill -0 "$E" 2>/dev/null || { echo "Emülatör kapandı"; break; }
   if [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then acildi=1; break; fi
   sleep 3
