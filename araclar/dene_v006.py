@@ -64,11 +64,13 @@ def izin_reddi():
     assert d, "Reddet düğmesi yok"
     nokta(*d[0].orta, bekle=1.2)
     # Bildirim birkaç saniye durur; aranırken kaybolmasın diye ilk bakışta basılır.
-    l = agac()
-    cek("06_red")
-    assert any("Bildirim izni kapalı" in x.hepsi for x in l), "Ret bildirimi yok"
-    d = [x for x in l if x.hepsi == "Ayarlar"]
-    assert d, "Ayarlar düğmesi yok"
+    son = time.time() + 8
+    while True:
+        l = agac()
+        d = [x for x in l if x.hepsi == "Ayarlar"]
+        if d and any("Bildirim izni kapalı" in x.hepsi for x in l):
+            break
+        assert time.time() < son, f"Ret bildirimi yok: {[x.hepsi for x in l if x.hepsi]}"
     nokta(*d[0].orta)
     time.sleep(1.5)
     cek("07_telefon_ayari")
