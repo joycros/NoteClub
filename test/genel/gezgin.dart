@@ -1,3 +1,4 @@
+import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,10 +8,13 @@ import 'package:noteclub/ayarlar/lisanslar.dart';
 import 'package:noteclub/cizim/cizim_belgesi.dart';
 import 'package:noteclub/cizim/cizim_kodu.dart';
 import 'package:noteclub/cizim/kagit.dart';
+import 'package:noteclub/cizim/palet.dart';
+import 'package:noteclub/dil/dil.dart';
 import 'package:noteclub/gorevler/hatirlatici.dart';
 import 'package:noteclub/kilit/kilit.dart';
 import 'package:noteclub/kitaplik/klasor_sec.dart';
 import 'package:noteclub/notlar/not_icerigi.dart';
+import 'package:noteclub/notlar/parcalar/tablo_parcasi.dart';
 import 'package:noteclub/ortak/cihaz.dart';
 import 'package:noteclub/ortak/renkler.dart';
 import 'package:noteclub/pdf/pdf_motoru.dart';
@@ -31,21 +35,48 @@ const uzunAd =
     'Elektromanyetik dalgaların yayılması ve kutuplanması üzerine çok uzun not';
 
 /// Bütün ekranlara giden yollar. "~" uzun basma demektir.
-final yollar = <String, List<Pattern>>{
+/// Çevirisi, içindeki {0} yerine [d] konarak aranır; verilmeyen her şey uyar.
+Pattern Function() k(String anahtar, [List<String> d = const []]) => () {
+  final p = anahtar.tr.split(RegExp(r'\{\d\}'));
+  final y = RegExp(r'\{(\d)\}').allMatches(anahtar.tr).toList();
+  final b = StringBuffer('^${RegExp.escape(p.first)}');
+  for (var i = 0; i < y.length; i++) {
+    final n = int.parse(y[i][1]!);
+    b.write(n < d.length ? RegExp.escape(d[n]) : '.*');
+    b.write(RegExp.escape(p[i + 1]));
+  }
+  return RegExp('$b');
+};
+
+Future<void> _sonRenkler(WidgetTester t) async {
+  await t.fling(find.byType(RenkSirasi), const Offset(200, 0), 900);
+  await t.pumpAndSettle();
+}
+
+Future<void> _imlec(WidgetTester t) => t.imlec(
+  t.editor.document.root.children.first.type == TableBlockKeys.type
+      ? [0, 0, 0]
+      : [0],
+);
+
+final yollar = <String, List<Object>>{
   'Ana sayfa': [],
   'Menü': ['Menü'],
   'Özelleştir': ['Menü', 'Ana sayfayı özelleştir'],
   'Çöp kutusu': ['Menü', 'Çöp kutusu'],
   'Çöpteki sayfa': ['Menü', 'Çöp kutusu', 'Çöpteki'],
-  'Alan menüsü': [RegExp('^Çalışma alanı')],
-  'Alan düzenle': [RegExp('^Çalışma alanı'), 'İş alanını düzenle'],
-  'Yeni alan': [RegExp('^Çalışma alanı'), 'Yeni çalışma alanı'],
-  'Silinen alanlar': [RegExp('^Çalışma alanı'), RegExp('^Silinen')],
+  'Alan menüsü': [k('Çalışma alanı: {0}')],
+  'Alan düzenle': [
+    k('Çalışma alanı: {0}'),
+    k('{0} alanını düzenle', ['İş']),
+  ],
+  'Yeni alan': [k('Çalışma alanı: {0}'), 'Yeni çalışma alanı'],
+  'Silinen alanlar': [k('Çalışma alanı: {0}'), k('Silinen çalışma alanları')],
   'Arama': ['Ara'],
   'Ekle': ['Ekle'],
   'Yer seçme': ['Ekle', 'Not'],
   'Klasörde yer seçme': ['Ekle', 'Not', RegExp('^Fizik, ')],
-  'Uzun adlı boş klasör': ['Ekle', 'Ses', RegExp('klasörü, Boş')],
+  'Uzun adlı boş klasör': ['Ekle', 'Ses', () => RegExp('klasörü, ${'Boş'.tr}')],
   'Yeni görev': ['Ekle', 'Görev'],
   'Gün seçme': ['Ekle', 'Görev', 'Tarih'],
   'Saat seçme': ['Ekle', 'Etkinlik', 'Saat, yok'],
@@ -59,22 +90,30 @@ final yollar = <String, List<Pattern>>{
   'Diğer': ['Kitaplık', '~Fizik', 'Diğer'],
   'Klasör düzenle': ['Kitaplık', '~Fizik', 'Diğer', 'Klasörü düzenle'],
   'Taşı': ['Kitaplık', '~Fizik', 'Taşı'],
-  'Taşı, alanlar': ['Kitaplık', '~Fizik', 'Taşı', 'Alanlar yerine dön'],
+  'Taşı, alanlar': [
+    'Kitaplık',
+    '~Fizik',
+    'Taşı',
+    () => k('{0} yerine dön', ['Alanlar'.tr])(),
+  ],
   'Görevler': ['Görevler'],
-  'Görev düzenle': ['Görevler', RegExp('^Rapor.*düzenle')],
+  'Görev düzenle': [
+    'Görevler',
+    k('{0}, {1}, düzenle', ['Rapor']),
+  ],
   'Takvim': ['Takvim'],
   'Ayarlar': ['Menü', 'Ayarlar'],
-  'Klasör renkleri': ['Menü', 'Ayarlar', RegExp('^Klasör renkleri')],
-  'Kilit ayarı': ['Menü', 'Ayarlar', RegExp('^Uygulama kilidi')],
+  'Klasör renkleri': ['Menü', 'Ayarlar', k('Klasör renkleri')],
+  'Kilit ayarı': ['Menü', 'Ayarlar', k('Uygulama kilidi')],
   'Şifre değiştir': [
     'Menü',
     'Ayarlar',
-    RegExp('^Uygulama kilidi'),
+    k('Uygulama kilidi'),
     'Şifreyi değiştir',
   ],
-  'Geri yükle': ['Menü', 'Ayarlar', RegExp('^Yedekten geri')],
-  'Lisanslar': ['Menü', 'Ayarlar', RegExp('^Lisanslar')],
-  'Lisans yazısı': ['Menü', 'Ayarlar', RegExp('^Lisanslar'), 'Inter'],
+  'Geri yükle': ['Menü', 'Ayarlar', k('Yedekten geri yükle')],
+  'Lisanslar': ['Menü', 'Ayarlar', k('Lisanslar')],
+  'Lisans yazısı': ['Menü', 'Ayarlar', k('Lisanslar'), 'Inter'],
   'Kilit ekranı': ['Kitaplık', 'Günlük'],
   'Not': ['Kitaplık', uzunAd],
   'Not menüsü': ['Kitaplık', uzunAd, 'Menü#son'],
@@ -91,10 +130,19 @@ final yollar = <String, List<Pattern>>{
   'Ses sayfası': ['Kitaplık', 'Ders kaydı'],
   'Ses menüsü': ['Kitaplık', 'Ders kaydı', 'Menü#son'],
   'Resim sayfası': ['Kitaplık', 'Tahta'],
+  'Silme onayı': ['Kitaplık', '~Fizik', 'Sil'],
+  'Dil': ['Menü', 'Ayarlar', k('Dil')],
+  'Not + paneli': ['Kitaplık', uzunAd, _imlec, 'Ekle#son'],
+  'Yazı biçimi': ['Kitaplık', uzunAd, _imlec, 'Yazı boyu'],
+  'Tablo menüsü': ['Kitaplık', 'Tablolu', _imlec, 'Tablo menüsü'],
+  'Sütun menüsü': ['Kitaplık', 'Tablolu', _imlec, 'Sütun menüsü'],
+  'Şerit düzeni': ['Kitaplık', 'Devre', 'Araç şeridini düzenle'],
+  'Bütün renkler': ['Kitaplık', 'Devre', 'Kalem', _sonRenkler, 'Bütün renkler'],
 };
 
-Future<Depo> doluDepo(String tema) async {
+Future<Depo> doluDepo(String tema, {String? dil}) async {
   final d = await depoAc();
+  if (dil != null) await d.ayarYaz('dil', dil);
   await d.ayarYaz('tema', tema);
   await d.ayarYaz('kilit_sifre', 'o:4321');
   await d.ayarYaz('kilit_acik', '0');
@@ -155,6 +203,11 @@ Future<Depo> doluDepo(String tema) async {
     ozet: 'Kırınım ve girişim. ' * 12,
   );
   await d.sayfaKaydet(n.id, icerik: belgeYaz(belgeOku('değişti')));
+  await d.sayfaEkle(
+    SayfaTuru.not,
+    baslik: 'Tablolu',
+    icerik: belgeYaz(Document.blank()..insert([0], [tabloDugumu(satir: 3)])),
+  );
   await d.sayfaSabitle(n.id, true);
   final g = DateTime.now();
   for (var i = -1; i < 4; i++) {
@@ -192,18 +245,25 @@ void sahteler() {
 }
 
 /// Verilen boyutta bütün ekranları gezer. Dönen liste bulunan sorunlardır.
-void gez(String ad, Size boyut, {double yazi = 1, String tema = 'koyu'}) {
+void gez(
+  String ad,
+  Size boyut, {
+  double yazi = 1,
+  String tema = 'koyu',
+  String? dil,
+}) {
   setUpAll(() async {
     yaziTipiLisanslariniEkle();
     // Metinler gerçek zamanda bir kez okunup bellekte kalsın.
     await LicenseRegistry.licenses.drain<void>();
   });
+  tearDown(() => Dil.simdi = Dil.tr);
   for (final MapEntry(key: ekran, value: yol) in yollar.entries) {
     testWidgets('$ad: $ekran', (t) async {
       sahteler();
       t.platformDispatcher.textScaleFactorTestValue = yazi;
       addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-      final d = (await t.runAsync(() => doluDepo(tema)))!;
+      final d = (await t.runAsync(() => doluDepo(tema, dil: dil)))!;
       // Taşmaların hepsi, kaynak satırlarıyla toplanır.
       final sorun = <String>{};
       final eski = FlutterError.onError;
@@ -217,14 +277,24 @@ void gez(String ad, Size boyut, {double yazi = 1, String tema = 'koyu'}) {
       final s = t.ensureSemantics();
       try {
         for (final adim in yol) {
-          await bas(t, adim);
+          if (adim is Future<void> Function(WidgetTester)) {
+            await adim(t);
+          } else {
+            await bas(t, adim is Pattern Function() ? adim() : adim as Pattern);
+          }
         }
       } finally {
         FlutterError.onError = eski;
       }
       expect(sorun, isEmpty);
       // Not editörünün kendi kutusu adsızdır; düğmelerine ayrıca bakılmıyor.
-      if (ekran != 'Not') {
+      if (!const {
+        'Not',
+        'Not + paneli',
+        'Yazı biçimi',
+        'Tablo menüsü',
+        'Sütun menüsü',
+      }.contains(ekran)) {
         await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
       }
       s.dispose();
@@ -246,9 +316,11 @@ Future<void> bas(WidgetTester t, Pattern adim) async {
     a = a.replaceAll('~', '').split('#').first;
   }
   Finder bul() {
+    final adlar = a is String ? {a.tr, a} : {a};
     for (final f in [
-      dugme(a),
-      a is String ? find.text(a) : find.textContaining(a),
+      for (final a in adlar) dugme(a),
+      for (final a in adlar)
+        a is String ? find.text(a) : find.textContaining(a),
     ]) {
       final n = f.evaluate().length;
       if (n == 0) continue;

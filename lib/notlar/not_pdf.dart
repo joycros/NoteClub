@@ -237,7 +237,9 @@ class _PdfYazici {
         case SesParcasi.tur:
           s.add(
             _kutu(
-              await _satir(Delta()..insert('{0}[Ses: {1}]'.trp(['', sesYazisi(n)]))),
+              await _satir(
+                Delta()..insert('{0}[Ses: {1}]'.trp(['', sesYazisi(n)])),
+              ),
               sol: sol,
             ),
           );

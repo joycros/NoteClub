@@ -221,6 +221,10 @@ Map<String, BlockComponentBuilder> notParcalari(
   }..forEach((_, b) => b.showActions = (_) => false);
 }
 
+/// Kalın ve italik düğmesinin harfi; Türkçede K ve İ, öbür dillerde B ve I.
+String get kalinHarf => Dil.simdi == Dil.tr ? 'K' : 'B';
+String get italikHarf => Dil.simdi == Dil.tr ? 'İ' : 'I';
+
 /// Daha yeni bir sürümün parçası: görünmez ama notta durur.
 Widget _yeniParca(BuildContext context, Node n, EditorState e) {
   final r = context.renk;

@@ -219,8 +219,9 @@ class _AracKutusuState extends State<AracKutusu> {
       secili: secili,
       kucul: .98,
       onTap: () => _yaz(f),
-      child: SizedBox(
-        height: 44,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 44),
+        padding: const EdgeInsets.symmetric(vertical: 3),
         child: Row(
           children: [
             AnimatedContainer(
@@ -241,7 +242,9 @@ class _AracKutusuState extends State<AracKutusu> {
               CizimSimge(simge, yazi: r.yazi),
               const SizedBox(width: 12),
             ],
-            Text(metin, style: TextStyle(fontSize: 15, color: r.yazi)),
+            Expanded(
+              child: Text(metin, style: TextStyle(fontSize: 15, color: r.yazi)),
+            ),
           ],
         ),
       ),

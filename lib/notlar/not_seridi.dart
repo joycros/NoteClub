@@ -279,7 +279,7 @@ class _NotSeridiState extends State<NotSeridi> {
   }
 
   Widget _kalin() => _yaziTus(
-    'K',
+    kalinHarf,
     'Kalın'.tr,
     () => e.toggleAttribute(AppFlowyRichTextKeys.bold),
     acik: e.ozellikAcik(AppFlowyRichTextKeys.bold),
@@ -298,7 +298,7 @@ class _NotSeridiState extends State<NotSeridi> {
       ),
       _kalin(),
       _yaziTus(
-        'İ',
+        italikHarf,
         'İtalik'.tr,
         () => e.toggleAttribute(AppFlowyRichTextKeys.italic),
         acik: e.ozellikAcik(AppFlowyRichTextKeys.italic),

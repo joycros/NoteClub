@@ -1154,6 +1154,7 @@ class _KagitBoyaci extends CustomPainter {
   final _CizimAlaniState s;
   final Renkler r;
   final double oran;
+  final Dil _dil = Dil.simdi;
 
   @override
   void paint(Canvas t, Size b) {
@@ -1205,7 +1206,8 @@ class _KagitBoyaci extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_KagitBoyaci e) => e.r != r || e.oran != oran;
+  bool shouldRepaint(_KagitBoyaci e) =>
+      e.r != r || e.oran != oran || e._dil != _dil;
 }
 
 /// Yarım çizgi, seçim, kement, cetvel ve lazer.

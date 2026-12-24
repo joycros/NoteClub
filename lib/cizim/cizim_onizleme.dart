@@ -87,6 +87,9 @@ class _CizimOnizlemeState extends State<CizimOnizleme> {
   bool _bos = false;
   int? _sayac;
   double _en = 0;
+
+  /// Haftalık ve günlük kâğıtta gün adları yazar; dil değişince yenilenir.
+  Dil? _dil;
   int _is = 0;
 
   @override
@@ -127,7 +130,10 @@ class _CizimOnizlemeState extends State<CizimOnizleme> {
     final oran = MediaQuery.devicePixelRatioOf(context);
     return LayoutBuilder(
       builder: (context, k) {
-        if (sayac != _sayac || (k.maxWidth - _en).abs() > 40) {
+        if (sayac != _sayac ||
+            _dil != Dil.simdi ||
+            (k.maxWidth - _en).abs() > 40) {
+          _dil = Dil.simdi;
           _sayac = sayac;
           _en = k.maxWidth;
           _hazirla(depo, _en, oran);

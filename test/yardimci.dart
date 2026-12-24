@@ -12,7 +12,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 export 'package:noteclub/veri/depo.dart';
 export 'package:sqflite_common_ffi/sqflite_ffi.dart'
-    show databaseFactoryFfiNoIsolate;
+    show OpenDatabaseOptions, databaseFactoryFfiNoIsolate;
 
 const telefon = Size(390, 844);
 

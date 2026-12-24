@@ -342,14 +342,14 @@ class YaziPaneli extends StatelessWidget {
           Row(
             children: [
               bicim(
-                'K',
+                kalinHarf,
                 'Kalın'.tr,
                 AppFlowyRichTextKeys.bold,
                 const TextStyle(),
               ),
               ara,
               bicim(
-                'İ',
+                italikHarf,
                 'İtalik'.tr,
                 AppFlowyRichTextKeys.italic,
                 const TextStyle(fontStyle: FontStyle.italic),
