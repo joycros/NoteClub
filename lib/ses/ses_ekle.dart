@@ -164,17 +164,23 @@ class _SesEkleState extends State<SesEkle> {
                 color: VurguRenk.mercan.acikTon,
                 borderRadius: BorderRadius.circular(31),
               ),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Simge(S.ses, renk: Color(0xFF161616), boyut: 23),
                   SizedBox(width: 10),
-                  Text(
-                    'Kayda başla',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF161616),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        'Kayda başla',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF161616),
+                        ),
+                      ),
                     ),
                   ),
                 ],

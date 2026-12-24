@@ -346,6 +346,7 @@ class _SesSayfasiState extends State<SesSayfasi> {
         child: c.bozuk
             ? _bilgi(r, 'Bu ses dosyası açılamadı')
             : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SesCizgisi(
                     yer: c.yer,
@@ -353,8 +354,9 @@ class _SesSayfasiState extends State<SesSayfasi> {
                     git: c.git,
                     isaretler: i.isaretler,
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: 8,
                     children: [
                       Text(
                         sureYazisi(c.yer),

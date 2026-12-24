@@ -230,8 +230,7 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
             ),
           ),
           const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          KayanSira(
             children: [
               for (final c in _renkler)
                 Dokun(

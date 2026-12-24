@@ -131,20 +131,28 @@ class _Gun extends StatelessWidget {
           child: Column(
             children: [
               const SizedBox(height: 9),
-              Text(
-                kisaGunler[gun.weekday - 1],
-                style: TextStyle(
-                  fontSize: 12.5,
-                  color: secili ? c : r.yazi.withValues(alpha: .75),
-                ),
-              ),
-              Text(
-                '${gun.day}',
-                style: TextStyle(
-                  fontSize: 20,
-                  height: 1.3,
-                  fontWeight: FontWeight.w600,
-                  color: c,
+              // Çok dar ekranda sayı ikiye bölünmesin, küçülsün.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  children: [
+                    Text(
+                      kisaGunler[gun.weekday - 1],
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: secili ? c : r.yazi.withValues(alpha: .75),
+                      ),
+                    ),
+                    Text(
+                      '${gun.day}',
+                      style: TextStyle(
+                        fontSize: 20,
+                        height: 1.3,
+                        fontWeight: FontWeight.w600,
+                        color: c,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 2),
