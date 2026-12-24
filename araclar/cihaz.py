@@ -103,6 +103,17 @@ def dokun(metin, tam=True, bekle=0.9):
     return d
 
 
+def kutu(n=0, bekle=0.9):
+    """Yazı kutusuna dokunur; içindeki silik ipucu ağaçta görünmez."""
+    son = time.time() + 15
+    while True:
+        l = [d for d in agac() if d.sinif.endswith("EditText")]
+        if len(l) > n:
+            return nokta(*l[n].orta, bekle=bekle)
+        assert time.time() < son, "Yazı kutusu yok"
+        time.sleep(0.5)
+
+
 def nokta(x, y, bekle=0.9):
     kabuk(f"input tap {int(x)} {int(y)}")
     time.sleep(bekle)

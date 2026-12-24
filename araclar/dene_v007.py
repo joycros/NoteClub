@@ -104,7 +104,7 @@ def kayit():
     l = [d.hepsi for d in agac()]
     print("Ekran kapanıp açılınca:", l)
     bul("Kaydediliyor")
-    dokun("Not yaz", tam=False)
+    kutu()
     yaz("ekran kapali kaldi")
     dokun("Notu ekle")
     geri()
