@@ -1,6 +1,7 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noteclub/notlar/geri_alma.dart';
 import 'package:noteclub/notlar/not_icerigi.dart';
 import 'package:noteclub/notlar/not_islemleri.dart';
 import 'package:noteclub/ortak/renkler.dart';
@@ -90,6 +91,48 @@ void main() {
         e.document.root.children.map((n) => n.type),
         everyElement(BulletedListBlockKeys.type),
       );
+    });
+  });
+
+  group('geri al ve yinele', () {
+    Future<EditorState> yazili(List<String> l) async {
+      final e = EditorState(document: Document.blank(withInitialText: true))
+        ..yinelemeyiKoru();
+      e.selection = Selection.collapsed(Position(path: [0]));
+      for (final x in l) {
+        await e.insertTextAtCurrentSelection(x);
+        await Future<void>.delayed(const Duration(milliseconds: 60));
+      }
+      return e;
+    }
+
+    test('geri alınan bütün adımlar tek tek yinelenir', () async {
+      final e = await yazili(['a', 'b', 'c']);
+      final haller = [belgeOzeti(e.document)];
+      for (var i = 0; i < 3; i++) {
+        e.undoManager.undo();
+        haller.add(belgeOzeti(e.document));
+      }
+      expect(haller, ['abc', 'ab', 'a', '']);
+      for (final h in haller.reversed.skip(1)) {
+        await Future<void>.delayed(const Duration(milliseconds: 60));
+        e.yinele();
+        expect(belgeOzeti(e.document), h);
+      }
+      e.undoManager.undo();
+      expect(belgeOzeti(e.document), 'ab');
+    });
+
+    test('geri alıp yeni şey yapınca eski adım yinelenmez', () async {
+      final e = await yazili([]);
+      await e.yapilacakYap();
+      e.undoManager.undo();
+      await e.insertTextAtCurrentSelection('yeni');
+      expect(e.undoManager.redoStack.isEmpty, isTrue);
+      e.yinele();
+      expect(belgeOzeti(e.document), 'yeni');
+      e.undoManager.undo();
+      expect(e.document.root.children, hasLength(1));
     });
   });
 
