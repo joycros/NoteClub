@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
@@ -26,13 +27,15 @@ class AltSayfa extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = MediaQuery.paddingOf(context);
+    // Tablette satırlar ekran boyunca uzamaz.
+    final yan = yanBosluk(MediaQuery.sizeOf(context).width);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: sistemCubugu(context.renk),
       child: Scaffold(
         body: CustomScrollView(
           slivers: [
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(16, m.top + 10, 16, 0),
+              padding: EdgeInsets.fromLTRB(16 + yan, m.top + 10, 16 + yan, 0),
               sliver: SliverList.list(
                 children: [
                   Row(
@@ -60,7 +63,12 @@ class AltSayfa extends StatelessWidget {
             SliverFillRemaining(
               hasScrollBody: false,
               child: Padding(
-                padding: EdgeInsets.fromLTRB(24, 10, 24, m.bottom + 34),
+                padding: EdgeInsets.fromLTRB(
+                  24 + yan,
+                  10,
+                  24 + yan,
+                  m.bottom + 34,
+                ),
                 child: Align(alignment: Alignment.bottomCenter, child: alt),
               ),
             ),

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import '../ayarlar/ayar_parcalari.dart';
 import '../kitaplik/kitaplik_parcalari.dart';
 import '../ortak/bicim.dart';
+import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -159,53 +160,55 @@ class _OnizlemeState extends State<_Onizleme> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: sistemCubugu(r),
       child: Scaffold(
-        body: Column(
-          children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(12, m.top + 14, 16, 8),
-              child: Row(
-                children: [
-                  YuvarlakDugme(
-                    simge: S.geri,
-                    etiket: 'Geri',
-                    onTap: () => Navigator.of(context).maybePop(),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Text(
-                      _zaman(widget.surum.zaman),
-                      style: TextStyle(fontSize: 16, color: r.ikincil),
+        body: Ortala(
+          child: Column(
+            children: [
+              Padding(
+                padding: EdgeInsets.fromLTRB(12, m.top + 14, 16, 8),
+                child: Row(
+                  children: [
+                    YuvarlakDugme(
+                      simge: S.geri,
+                      etiket: 'Geri',
+                      onTap: () => Navigator.of(context).maybePop(),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: e == null
-                  ? const SizedBox.shrink()
-                  : AppFlowyEditor(
-                      editorState: e,
-                      editable: false,
-                      disableSelectionService: true,
-                      disableKeyboardService: true,
-                      editorStyle: notStili(r),
-                      blockComponentBuilders: notParcalari(r, ipucu: ''),
-                      header: Padding(
-                        padding: const EdgeInsets.fromLTRB(22, 6, 22, 12),
-                        child: BuyukBaslik(
-                          widget.surum.baslik.isEmpty
-                              ? 'Adsız not'
-                              : widget.surum.baslik,
-                          boyut: 33,
-                        ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Text(
+                        _zaman(widget.surum.zaman),
+                        style: TextStyle(fontSize: 16, color: r.ikincil),
                       ),
                     ),
-            ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(16, 10, 16, m.bottom + 16),
-              child: AnaDugme('Bu hale dön', onTap: e == null ? null : _don),
-            ),
-          ],
+                  ],
+                ),
+              ),
+              Expanded(
+                child: e == null
+                    ? const SizedBox.shrink()
+                    : AppFlowyEditor(
+                        editorState: e,
+                        editable: false,
+                        disableSelectionService: true,
+                        disableKeyboardService: true,
+                        editorStyle: notStili(r),
+                        blockComponentBuilders: notParcalari(r, ipucu: ''),
+                        header: Padding(
+                          padding: const EdgeInsets.fromLTRB(22, 6, 22, 12),
+                          child: BuyukBaslik(
+                            widget.surum.baslik.isEmpty
+                                ? 'Adsız not'
+                                : widget.surum.baslik,
+                            boyut: 33,
+                          ),
+                        ),
+                      ),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(16, 10, 16, m.bottom + 16),
+                child: AnaDugme('Bu hale dön', onTap: e == null ? null : _don),
+              ),
+            ],
+          ),
         ),
       ),
     );

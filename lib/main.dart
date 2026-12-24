@@ -16,8 +16,9 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   yaziTipiLisanslariniEkle();
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  final ekran = PlatformDispatcher.instance.views.first;
-  if (ekran.physicalSize.shortestSide / ekran.devicePixelRatio < 600) {
+  // Pencerenin değil ekranın boyu: tablet bölünmüş ekranda da tablettir.
+  final ekran = PlatformDispatcher.instance.views.first.display;
+  if (ekran.size.shortestSide / ekran.devicePixelRatio < 600) {
     // Telefon yalnız dikey; tablet iki yönde de çalışır.
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   }

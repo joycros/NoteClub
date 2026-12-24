@@ -24,7 +24,7 @@ class Gorunum extends ChangeNotifier {
   /// Kâğıtların belge içindeki yerleri, alt alta.
   List<Rect> get yerler => _yerler;
 
-  double get sigan => math.min(alan.width, 900) / a4.width;
+  double get sigan => math.min(alan.width, 1400) / a4.width;
   double get olcek => sigan <= 0 ? 1 : sigan * yakinlik;
 
   void belgeKoy(CizimBelgesi b) {

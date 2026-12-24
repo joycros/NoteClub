@@ -3,8 +3,8 @@
 İşin nerede kaldığını buradan izle. Sıradaki oturum yalnız bu dosyayı okuyup devam edebilmeli.
 
 ## Şu an
-- **v0.0.1 – v0.0.3:** çıktı (Releases).
-- **v0.0.4 – v0.0.7:** yazıldı, kendi dallarında (`surum-0.0.N`). Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
+- **v0.0.1 – v0.0.4:** çıktı (Releases).
+- **v0.0.5 – v0.0.8:** yazıldı, kendi dallarında (`surum-0.0.N`). Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
 - **Sıradaki adım:** `gh api` ile son "Dene" çalışmalarına bak, düzelt, sürümleri sırayla çıkar, sonraki sürüme devam et.
 
 ## Tarif
@@ -27,9 +27,9 @@
 | Sürüm | Durum |
 |---|---|
 | v0.0.1 | çıktı |
-| v0.0.2, v0.0.3 | çıktı |
-| v0.0.4 – v0.0.7 | yazıldı, sırayla çıkıyor |
-| v0.0.8 – v1.0.0 | başlanmadı |
+| v0.0.2 – v0.0.4 | çıktı |
+| v0.0.5 – v0.0.8 | yazıldı, sırayla çıkıyor |
+| v0.0.9, v1.0.0 | başlanmadı |
 
 ## Lisans kararı
 - `flutter_local_notifications` paketi derlemede `desugar_jdk_libs` ister; onun lisansı GPL (sınıf yolu istisnalı). Tarif "GPL/AGPL kullanma" dediği için paket çıkarıldı, bildirimleri `Hatirlatmalar.kt` kendisi kuruyor.
@@ -109,3 +109,7 @@ Yok.
 
 ## Test edilemeyenler
 Gerçek telefonda deneme yapılamıyor; emülatör kullanılıyor. Kalem basıncı, gerçek avuç teması ve kalem düğmesi yalnız taklitle denendi.
+| Tablet döndürülür, ekran bölünür | Açık sayfa ve yazılan durur; yatayda listenin yanına, dikeyde tam ekrana geçer, dar pencerede telefon düzeni gelir | `tablet_test` |
+| Aynı sayfa iki yerde açılmak istenir | İkincisi açılmaz, açık olana dönülür; yan yanayken "zaten açık" denir | `tablet_test` |
+| Yan yana sayfalardan biri kapanır ya da silinir | Öteki bütün ekranı kaplar | `tablet_test` |
+| Bölmede başka sayfaya geçerken kaydedilmemiş yazı | Önce kaydedilir; kaydedilemezse geçiş durur, sorulur | `tablet_test`, `not_test` |

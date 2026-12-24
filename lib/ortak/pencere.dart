@@ -404,6 +404,9 @@ void bildirimGoster(
   String? eylem,
   VoidCallback? onEylem,
 }) {
+  final en = MediaQuery.sizeOf(m.context).width;
+  // Tablette ortada, kısa durur.
+  final yan = en > 520 ? (en - 480) / 2 : 16.0;
   m
     ..clearSnackBars()
     ..showSnackBar(
@@ -411,6 +414,7 @@ void bildirimGoster(
         content: Text(metin),
         duration: Duration(seconds: eylem == null ? 2 : 7),
         persist: false,
+        margin: EdgeInsets.fromLTRB(yan, 0, yan, 100),
         action: eylem == null
             ? null
             : SnackBarAction(label: eylem, onPressed: onEylem ?? () {}),
