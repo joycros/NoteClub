@@ -44,6 +44,9 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 ## Lisans kararı
 - `flutter_local_notifications` paketi derlemede `desugar_jdk_libs` ister; onun lisansı GPL (sınıf yolu istisnalı). Tarif "GPL/AGPL kullanma" dediği için paket çıkarıldı, bildirimleri `Hatirlatmalar.kt` kendisi kuruyor.
 
+## Depodaki paket kopyası
+- `paketler/sqflite_android`: veritabanı paketinin düzeltilmiş kopyası. Nedeni ve ne zaman kaldırılacağı klasördeki README'de.
+
 ## Kilit ve yedek kararları
 - Şifrenin yalnız özeti saklanır; özet telefonun anahtar deposundaki, dışarı çıkmayan bir anahtarla karılır. Yedeğe girmez, geri yüklemede bu telefonun kilidi kalır.
 - Kilit için paket kullanılmadı: `KilitKanali.kt` Android'in kendi parmak izi penceresini açar (Android 9 ve üstü; daha eskide yalnız şifre).
@@ -56,7 +59,7 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 ## Hata durumları
 | Durum | Ne olur | Test |
 |---|---|---|
-| Telefon doluyken yazmak | Yazı bellekte durur, "Kaydedilemedi" denir, 4 saniyede bir yeniden denenir, kaydedilmeden çıkılırken sorulur | `not_test` |
+| Telefon doluyken yazmak | Yazı bellekte durur, "Kaydedilemedi" denir, 4 saniyede bir yeniden denenir, kaydedilmeden çıkılırken sorulur | `not_test`, emülatör (E05) |
 | Kayıt dosyası açılamaz | Hiçbir şey silinmez, "Yeniden dene" ekranı gelir | elle |
 | Yazarken uygulama kapanır | Son yarım saniyeye kadar yazılan durur; uygulama arkaya geçerken hemen kaydedilir | emülatör |
 | Klasörü kendi içine taşımak | Listede görünmez, istense de yapılmaz | `kitaplik_test` |

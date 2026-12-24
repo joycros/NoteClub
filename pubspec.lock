@@ -770,12 +770,11 @@ packages:
     source: hosted
     version: "2.4.2+1"
   sqflite_android:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: sqflite_android
-      sha256: "881e28efdcc9950fd8e9bb42713dcf1103e62a2e7168f23c9338d82db13dec40"
-      url: "https://pub.dev"
-    source: hosted
+      path: "paketler/sqflite_android"
+      relative: true
+    source: path
     version: "2.4.2+3"
   sqflite_common:
     dependency: transitive

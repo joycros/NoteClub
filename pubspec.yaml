@@ -25,6 +25,11 @@ dependencies:
   sqflite: ^2.4.2+1
   url_launcher: ^6.3.3
 
+# Telefon dolunca kayıtların takılmasını düzelten kopya; nedeni klasördeki README'de.
+dependency_overrides:
+  sqflite_android:
+    path: paketler/sqflite_android
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
