@@ -11,6 +11,10 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 | N21, NR dizileri | Notta "Yinele" art arda basınca yalnız ilk adımı getiriyordu; her şey geri alınıp yeni bir şey yazılınca eski adım yeni yazıya karışıyor, not bozulabiliyordu | v0.0.6'da düzeldi |
 | Y05 | İçi boş gelen yedek dosyası "yüklendi" sayılıp notların yerine boş kitaplık konuyordu | v0.0.9'da düzeldi |
 | Kod incelemesi, S17 | Geçmiş doluyken en alttaki en eski hale dönmek istenince o hal yer açmak için siliniyor, not değişmediği halde "dönüldü" deniyordu | v1.0.1'de düzeldi |
+| Ekran gezisi | Fransızca, Almanca, Lehçe, Felemenkçe, Malayca ve Macarcada silgi kutusundaki bir satır sığmıyordu | v1.0.2'de düzeldi |
+| BC dizisi | Menüler açılırken buzlu cam ancak geçişin sonunda geliyordu (kullanıcı videosu) | v1.0.2'de düzeldi |
+| SA dizisi | Kaydırınca başlık saatin altına giriyordu | v1.0.2'de düzeldi |
+| `klavye_test` | Notun altındaki boşluğa dokununca klavye açılıp kapanıyordu (kullanıcı videosu) | v1.0.2'de düzeldi |
 | Kod incelemesi | 2 MB'tan uzun notun eski hali Android'in okuma sınırına takılıp açılmayabiliyordu | v1.0.1'de düzeldi |
 
 ## Telefon ve tablet emülatöründe bulunan hatalar

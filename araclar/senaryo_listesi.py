@@ -19,6 +19,13 @@ BASLIK = {
     "kilit_yedek": "Kilit ve yedek",
     "tablet": "Tablet",
     "ayar": "Ayarlar, büyük yazı, ekran okuyucu",
+    "parca": "Aç kapa, bilgi kutusu, tablo, + menüsü",
+    "arac": "Çizim araçları",
+    "onay": "Silme onayı ve başlık",
+    "cam": "Buzlu cam",
+    "dil": "Diller",
+    "ornek": "Örnek notlar",
+    "ileri": "Daha yeni sürümlerle uyum",
     "parmak": "Rastgele dokunan parmak",
     "gunluk": "Günlük hayattan uzun denemeler",
 }

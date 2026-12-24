@@ -5,16 +5,18 @@
 ## Şu an
 - **v0.0.1 – v0.0.9 ve v1.0.0:** çıktı (Releases), ön sürüm işaretli.
 - **v1.0.1:** kullanıcının altı değişikliği. Kullanıcı "tam sürüm çıkar" dedi: ön sürüm işareti olmadan çıktı.
-- **Sıradaki adım:** kullanıcı v1.0.1'i telefonunda dener. Yeni istekler `main` üstünde yapılır, yeni sürüm numarasıyla çıkar.
+- **v1.0.2:** yeni çizim araçları, aç kapa, tablo, + menüsü, 15 dil, örnek notlar, silme onayı, NoteClub adı. Dal: `surum-1.0.2`.
+- **Sıradaki adım: v1.0.3:** kalan 10 dil (Rusça, Çince, Japonca, Korece, Hintçe, Arapça, Bengalce, Urduca, Tayca, Filipince), Yazdır, "NoteClub hakkında" sayfası, çatallamaya hazırlık ve `CATALLAMA.md`. Sonra v1.0.3'ün kaynağından joycros/NCX deposuna Mericate adıyla kopya (com.mericate.noteclub, v1.0.0).
 
 ## Genel test
-- `flutter test -x ekran`: hepsi. `test/genel`: 51 ekran telefon, yatay tablet, küçük telefon (%200 yazı) ve çok dar ekranda (280 birim, %200 yazı) gezilir; taşma ve adsız düğme aranır.
+- `flutter test -x ekran`: hepsi. `test/genel`: 60'tan çok ekran telefon, yatay tablet, küçük telefon (%200 yazı) ve çok dar ekranda (280 birim, %200 yazı) gezilir; taşma ve adsız düğme aranır. `dil_gezi_test` aynı ekranları yazısı en uzun dillerde gezer; başka diller için `DILLER=es,pl`.
 - `test/senaryo`: kurgusal senaryolar. Liste: `flutter test -x ekran --file-reporter json:sonuc.json`, sonra `python3 araclar/senaryo_listesi.py sonuc.json`.
 - `araclar/dene_genel.py` (emülatör): ani kapanma, bellek boşaltma, izin reddi, dolu telefon, en büyük yazı, 6000 not, günlük kullanım.
+- `araclar/dene_yedek.py` (emülatör): v1.0.1 içi dolu bırakılır; hem üstüne kurma hem yedekten geri yükleme sonrası bütün kayıtlar ve dosyalar tek tek karşılaştırılır.
 - "Yayınla" imzalı APK'yı hem bir önceki hem ilk sürümün üstüne kurar, ayrıca uzun denemeleri imzalı APK ile çalıştırır.
 
 ## Yalnız gerçek telefonda denenebilecekler
-Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, pil tasarrufunun hatırlatmayı geciktirmesi, gece yedeğinin tam saatinde çalışması, gerçek tablet ve katlanan telefon. Android 7 emülatörü GitHub makinesinde açılmadığı için denenemedi; en eski denenen Android 8.
+Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, pil tasarrufunun hatırlatmayı geciktirmesi, gece yedeğinin tam saatinde çalışması, gerçek tablet ve katlanan telefon, menülerdeki buzlu camın akıcılığı, Samsung klavyesinin kendi davranışı. Android 7 emülatörü GitHub makinesinde açılmadığı için denenemedi; en eski denenen Android 8.
 
 ## Tarif
 - Geçerli tarif: kullanıcının 24 Aralık 01:05 tarihli "Noteclub is tarifi.md" dosyası, "Noteclub degisiklikler v2.zip" içinde (proje klasöründe `/mnt/project-files/noteclub/`). Öncekilerin yerine geçer. İlk paketin ("Noteclub Duet paketi v4.zip") resimleri ve örnek sayfaları hâlâ geçerli; çelişirse tarif kazanır. Tarif ve resimler depoya konmaz.
@@ -37,6 +39,15 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
   - Kitaplık ⋯ menüsü: sağ üstte küçük liste, tek dokunuş, seçili olanda tik.
   - Nereye eklensin ve nereye taşınsın: `KlasorSecici`, adım adım. Kitaplık'ta açık klasörde, ana sayfadan en üstte, taşırken öğenin durduğu yerde başlar. Geri tuşu bir kat çıkar. Birden çok alan varsa taşıma yolu "Alanlar"dan başlar.
   - Ayarlar'da "Not yazı boyutu".
+- [x] v1.0.2:
+  - Görünen ad her yerde **NoteClub** (`lib/ortak/surum.dart`). Kimlik `com.zencros.noteclub`, anahtar ve siyah simge aynı. Beyaz simge yalnız dosya olarak `tasarim/beyaz_simge/` içinde. Yedek dosyasının içindeki tanıtma sözü "Noteclub" kaldı ki eski yedekler açılsın.
+  - Çizim: kaligrafi kalemi, kurşun kalemde koyuluk, yana kayan renk sırası (ilk sayfa son kullanılanlar), damlalık, metne uyan fosforlu, düzenlenebilen araç şeridi. Bant aracı istenmedi.
+  - Not: Notion gibi çalışan aç kapa, tablo ve iki sütunlu + menüsü; bilgi kutusu.
+  - Silmeden önce sorulur: sayfa, klasör, toplu seçim, görev, etkinlik, resim, ses notu. Sorulmayanlar: çizimde seçileni silmek (geri alınır), notta parça silmek (geri alınır), hiç dokunulmamış yeni sayfanın çıkınca kalkması.
+  - Diller: ilk açılışta telefonun dili, yoksa İngilizce. Ayarlar > Dil; elle seçilen kalır. Kaynak dil Türkçe, çeviriler `lib/dil/metinler/`.
+  - Örnek notlar (aşağıda "Örnek notlar").
+  - Boşluğa dokununca klavye açılıp kapanıyordu; düzeldi. Buzlu cam menü açılırken geç geliyordu; ilk kareden geliyor. Kaydırınca başlık saatin altına giriyordu; düzeldi.
+  - İleri sürümlerle uyum (aşağıda).
 - Kullanıcı bazı önemli kararları verme yetkisini bana bıraktı (24 Aralık).
 
 ## Sürümler
@@ -46,6 +57,7 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 | v0.0.2 – v0.0.9 | çıktı |
 | v1.0.0 | çıktı |
 | v1.0.1 | çıktı, tam sürüm |
+| v1.0.2 | hazırlanıyor |
 
 ## Lisans kararı
 - `flutter_local_notifications` paketi derlemede `desugar_jdk_libs` ister; onun lisansı GPL (sınıf yolu istisnalı). Tarif "GPL/AGPL kullanma" dediği için paket çıkarıldı, bildirimleri `Hatirlatmalar.kt` kendisi kuruyor.
@@ -61,6 +73,19 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 - Uygulama kilidi kapalıyken kilitli bir sayfa açık bırakılıp süre dolarsa kilit ekranı gelir; "Kilitli sayfayı kapat" ile şifresiz devam edilebilir.
 - Otomatik yedekler uygulamanın içinde durur, çünkü Belgeler klasörünü başka uygulamalar okuyabilir ve yedekte kilitli sayfalar da var.
 - Geri yükleme önce kenarda açılıp denenir, sonra yer değiştirir. Yarıda kesilirse `yarimYuklemeyiToparla` açılışta ya bitirir ya eskiye döner.
+
+## Örnek notlar
+- Yalnız yeni kurulumda bir kez konur (`ayarlar.ornek`): bekliyor, eklendi, geçildi. Silinince, güncellemede ve yedekten dönünce gelmez. Ayarlar > "Örnek notları ekle" yeniden koyar; aynı adda klasör varsa "Örnekler 2" olur.
+- Metinler `assets/ornek/{tr,en,es,pt,de,fr,it}.txt`; öbür dillerde İngilizcesi. Çizimler uygulamanın kendi çizgileriyle kurulur, el yazısı `araclar/ornek/el_yazisi.py` ile hazırlanır.
+- Yarın 10:00'a bir etkinlik de konur; görev değildir ki gecikmiş görünmesin.
+- Klasörün, notların ve ilk çalışma alanının adı kurulduğu dilde kalır, dil değişince çevrilmez: kullanıcının notudur.
+- Hepsi tek işlemde yazılır; bir dosya bile okunamazsa hiçbiri konmaz, uygulama boş açılır.
+
+## İleri sürümlerle uyum
+- Bilinmeyen not parçası "Bu parça daha yeni bir sürümden" diye görünür, kayıtta aynen kalır. Bilinmeyen sayfa türü listede durur, taşınır, kopyalanır, yedeklenir ama açılmaz.
+- Resim, ses ve çizim sayfasında tanınmayan alanlar sayfa burada kaydedilse de korunur (`lib/veri/ileri_uyum.dart`; yeni alan eklenince adı oradaki listeye yazılır). Bilinmeyen kâğıt deseni düz görünür, adı kayıtta kalır.
+- Veri düzeni daha yeni olan yedek açılmaz, "önce uygulamayı güncelle" denir; hiçbir şey silinmez.
+- Araç şeridi ve kalem ayarları gibi telefona özel seçimlerde bilinmeyenler ilk haline döner.
 
 ## Hata durumları
 | Durum | Ne olur | Test |
@@ -80,6 +105,12 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 | Aynı, çok uzun, emojili ad; boş ad | İlk üçü olur, boş ad kaydedilmez | `kitaplik_test` |
 | Çift dokunuş | Tek klasör, tek kopya, tek not | `kitaplik_test` |
 | 300 klasör, 30 kat, 4000 sayfa | Liste ve arama hızlı kalır | `kitaplik_test` |
+| Bilinmeyen parça, sayfa türü ya da alan | Açılır, bozulmaz, silinmez | senaryo IU01 – IU09 |
+| Örnek dosyası okunamaz | Uygulama örneksiz açılır, yarım örnek kalmaz | senaryo OR04 – OR06 |
+| Dil bizde yok ya da kayıttaki dil tanınmıyor | İngilizce ya da telefonun dili | senaryo DL16, DL27 |
+| Yazarken dil değişir | Yazı ve imleç yerinde kalır | senaryo DL20 |
+| Silme sorusunda vazgeçmek, geri tuşu, dışarı dokunmak | Hiçbir şey silinmez, seçim durur | senaryo SO01 – SO12 |
+| Tabloda karışık işler | Hücreler hiç kaybolmaz, geri alınır | senaryo TB11 – TB22 |
 | Eski sürümden geçiş | Her veri adımı ayrı denenir; yayından önce eski APK'nın üstüne kurulur | `gecis_test`, "Yayınla" |
 
 | Tablo hücresine başka parça eklemek | Parça tablonun altına gelir | `not_tam_test` |
