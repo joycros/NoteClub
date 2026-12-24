@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:noteclub/ortak/surum.dart';
+import 'package:noteclub/kimlik.dart';
 
 void main() {
   test('ekrandaki sürüm pubspec ile aynı', () {

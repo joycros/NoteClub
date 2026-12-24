@@ -188,18 +188,20 @@ object Yedek {
         }
     }
 
-    fun ad(tur: String) =
-        "NoteClub $tur ${SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.ROOT).format(Date())}.zip"
+    fun ad(c: Context, tur: String) =
+        "${yer(c)} $tur ${SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.ROOT).format(Date())}.zip"
 
-    private const val YER = "NoteClub"
+    /** Belgeler içindeki klasör, uygulamanın telefondaki adıyla açılır. */
+    private fun yer(c: Context) = c.applicationInfo.loadLabel(c.packageManager)
+        .toString().replace(Regex("[\\\\/:*?\"<>|]"), " ").trim()
 
     /** Telefonun Belgeler klasörüne yazar; dosyanın adresini döndürür. */
     fun belgelere(c: Context): Uri {
-        val ad = ad("yedek")
+        val ad = ad(c, "yedek")
         if (Build.VERSION.SDK_INT < 29) {
             @Suppress("DEPRECATION")
             val k = File(
-                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), YER,
+                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), yer(c),
             )
             if (!k.isDirectory && !k.mkdirs()) throw YedekHatasi("izin", "Klasör açılamadı")
             val f = File(k, ad)
@@ -219,7 +221,7 @@ object Yedek {
                 put(MediaStore.MediaColumns.MIME_TYPE, "application/zip")
                 put(
                     MediaStore.MediaColumns.RELATIVE_PATH,
-                    "${Environment.DIRECTORY_DOCUMENTS}/$YER",
+                    "${Environment.DIRECTORY_DOCUMENTS}/${yer(c)}",
                 )
                 put(MediaStore.MediaColumns.IS_PENDING, 1)
             },
@@ -250,7 +252,7 @@ object Yedek {
         val g = File(k, "yarim.tmp")
         try {
             FileOutputStream(g).use { yap(c, it) }
-            val f = File(k, ad("otomatik"))
+            val f = File(k, ad(c, "otomatik"))
             if (!g.renameTo(f)) throw YedekHatasi("yer", "Yazılamadı")
             yedekler(c).drop(tut).forEach { it.delete() }
             return f

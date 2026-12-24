@@ -4,7 +4,7 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'ortak/surum.dart';
+import 'kimlik.dart';
 import 'dil/dil.dart';
 import 'ana/kabuk.dart';
 import 'gorevler/hatirlatici.dart';

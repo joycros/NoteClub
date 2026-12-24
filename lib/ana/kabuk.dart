@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../dil/dil.dart';
+import '../kimlik.dart';
 import '../gorevler/gorevler_sayfasi.dart';
 import '../kilit/kilit.dart';
 import '../kilit/kilit_ekrani.dart';
@@ -23,6 +24,9 @@ import 'alt_menu.dart';
 import 'ana_sayfa.dart';
 import 'ekle_menusu.dart';
 import 'sol_menu.dart';
+import 'sekme.dart';
+
+export 'sekme.dart';
 
 /// Dört ana sekmeyi, alt menüyü ve + penceresini taşıyan ana iskelet.
 class Kabuk extends StatefulWidget {
@@ -37,11 +41,9 @@ class Kabuk extends StatefulWidget {
   State<Kabuk> createState() => KabukState();
 }
 
-enum Sekme { ana, kitaplik, gorevler, takvim }
-
 class KabukState extends State<Kabuk> {
-  final _sayfa = PageController();
-  Sekme _sekme = Sekme.ana;
+  final _sayfa = PageController(initialPage: acilisSekmesi.index);
+  Sekme _sekme = acilisSekmesi;
   Widget? _pencere;
 
   /// Kitaplıkta açık olan klasör; yeni sayfa için hazır seçenek olur.

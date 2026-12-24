@@ -9,7 +9,7 @@ import '../notlar/parcalar/cizim_parcasi.dart';
 import '../notlar/parcalar/formul_parcasi.dart';
 import '../notlar/parcalar/tablo_islemleri.dart';
 import '../ortak/renkler.dart';
-import '../ortak/surum.dart';
+import '../kimlik.dart';
 
 /// Örnek metin dosyasının bir bölümü.
 typedef OrnekBolumu = ({

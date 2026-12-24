@@ -7,7 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-import '../ortak/surum.dart';
+import '../kimlik.dart';
 import '../dil/dil.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../ortak/bicim.dart';

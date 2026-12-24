@@ -4,7 +4,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import '../dil/dil.dart';
 import '../ortak/renkler.dart';
-import '../ortak/surum.dart';
+import '../kimlik.dart';
 import 'ayar_parcalari.dart';
 
 const _yaziTipleri = {

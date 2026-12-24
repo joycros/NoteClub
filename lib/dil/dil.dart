@@ -6,7 +6,7 @@ import 'dart:ui';
 
 import 'package:flutter/widgets.dart' show WidgetsBinding, Element;
 
-import '../ortak/surum.dart';
+import '../kimlik.dart';
 import 'metinler/ar.dart';
 import 'metinler/bn.dart';
 import 'metinler/cs.dart';

@@ -535,6 +535,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       context,
       s,
       ust: MediaQuery.paddingOf(context).top + 64,
+      yazdir: true,
     );
     if (is_ == null || !mounted) return;
     await _kaydet();
@@ -559,6 +560,8 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
         await kilidiDegistir(context, secim, !s.kilitli, acik: true);
       case SayfaIsi.paylas:
         await notuPaylas(context, _sayfa ?? s);
+      case SayfaIsi.yazdir:
+        await notuYazdir(context, _sayfa ?? s);
       case SayfaIsi.kopyala:
         await secimiKopyala(context, secim);
       case SayfaIsi.gecmis:

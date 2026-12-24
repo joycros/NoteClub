@@ -7,7 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import '../dil/dil.dart';
 import '../ayarlar/ayar_parcalari.dart';
 import '../kitaplik/sayfa_ac.dart';
-import '../ortak/surum.dart';
+import '../kimlik.dart';
 import '../ortak/bicim.dart';
 import '../ortak/cihaz.dart';
 import '../ortak/pencere.dart';

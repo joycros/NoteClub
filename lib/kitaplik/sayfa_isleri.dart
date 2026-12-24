@@ -153,7 +153,7 @@ Future<void> sayfaMenusuAc(
       await paylas();
     case SayfaIsi.kopyala:
       await secimiKopyala(context, secim);
-    case SayfaIsi.gecmis:
+    case SayfaIsi.gecmis || SayfaIsi.yazdir:
       break;
     case SayfaIsi.sil:
       final mesaj = ScaffoldMessenger.of(context);

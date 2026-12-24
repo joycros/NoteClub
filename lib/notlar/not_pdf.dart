@@ -11,7 +11,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../dil/dil.dart';
 import '../ortak/bicim.dart';
-import '../ortak/surum.dart';
+import '../kimlik.dart';
 import '../ortak/renkler.dart';
 import '../ortak/tema.dart';
 import '../ortak/widget_resmi.dart';
@@ -40,19 +40,22 @@ List<List<Node?>> tabloHucreleri(Node t) {
   return l;
 }
 
-/// Notu, içindeki resim, tablo ve formüllerle A4 PDF yapar.
+/// Notu, içindeki resim, tablo ve formüllerle PDF yapar. Paylaşırken A4,
+/// yazdırırken seçilen [kagit].
 Future<Uint8List> notPdf({
   required String baslik,
   required af.Document belge,
   required Depo depo,
+  PdfPageFormat kagit = PdfPageFormat.a4,
 }) async {
-  final yazici = await _PdfYazici.hazirla(depo);
+  final yazici = await _PdfYazici.hazirla(depo, kagit);
   return yazici.yaz(baslik, belge);
 }
 
 class _PdfYazici {
   _PdfYazici._(
     this.depo,
+    this.kagit,
     this.duz,
     this.kalin,
     this.italik,
@@ -61,11 +64,12 @@ class _PdfYazici {
     this._harfler,
   );
 
-  static Future<_PdfYazici> hazirla(Depo depo) async {
+  static Future<_PdfYazici> hazirla(Depo depo, PdfPageFormat kagit) async {
     Future<ByteData> oku(String ad) => rootBundle.load('assets/fonts/$ad.ttf');
     final duz = await oku('Inter-400');
     return _PdfYazici._(
       depo,
+      kagit,
       pw.Font.ttf(duz),
       pw.Font.ttf(await oku('Inter-700')),
       pw.Font.ttf(await oku('InterItalic-400')),
@@ -76,14 +80,22 @@ class _PdfYazici {
   }
 
   final Depo depo;
+  final PdfPageFormat kagit;
   final pw.Font duz, kalin, italik, kalinItalik, baslikF;
 
   /// Yazı tipinde bulunan harfler; olmayanlar (emoji gibi) resim olur.
   final Set<int> _harfler;
   final _harfResimleri = <String, pw.MemoryImage>{};
 
-  /// A4'te kenarlar çıkınca kalan genişlik.
-  static final _govde = PdfPageFormat.a4.width - 96;
+  /// Küçük kâğıtta kenar boşluğu da küçülür.
+  late final _kenar = math.min(48.0, kagit.width * .081);
+
+  /// Kenarlar çıkınca yazıya kalan yer.
+  late final _govde = kagit.width - _kenar * 2;
+  late final _govdeBoy = kagit.height - _kenar * 2 - 30;
+
+  /// Resim ve çizim en çok bu kadar yer tutar.
+  late final _resimBoy = _govdeBoy * .945;
 
   static const _yazi = PdfColor.fromInt(0xFF161616);
   static const _gri = PdfColor.fromInt(0xFF77777C);
@@ -105,8 +117,8 @@ class _PdfYazici {
     final d = pw.Document(title: baslik, creator: uygulamaAdi)
       ..addPage(
         pw.MultiPage(
-          pageFormat: PdfPageFormat.a4,
-          margin: const pw.EdgeInsets.fromLTRB(48, 48, 48, 52),
+          pageFormat: kagit,
+          margin: pw.EdgeInsets.fromLTRB(_kenar, _kenar, _kenar, _kenar + 4),
           maxPages: 2000,
           theme: pw.ThemeData.withFont(
             base: duz,
@@ -333,13 +345,15 @@ class _PdfYazici {
     final l = <Delta>[];
     var bas = 0, satir = 0;
     final satirlar = t.computeLineMetrics().length;
-    if (satirlar > 24) {
+    // Yarım sayfaya sığan bölünmez.
+    final cok = math.max(4, _govdeBoy * .55 ~/ (boyut * 1.56));
+    if (satirlar > cok) {
       for (var i = 0; i < s.length;) {
         final son = t.getLineBoundary(m.TextPosition(offset: i)).end;
         i = son <= i ? i + 1 : son;
         // Satır sonu karakteri kendi satırında kalır.
         if (i < s.length && s[i] == '\n') i++;
-        if (++satir >= 18 && i < s.length) {
+        if (++satir >= cok * .75 && i < s.length) {
           l.add(d.slice(bas, i));
           bas = i;
           satir = 0;
@@ -449,7 +463,7 @@ class _PdfYazici {
     final r = await cizimResmi(depo, CizimParcasi.kimlik(n), 1400);
     if (r == null) return null;
     final b = await r.resim.toByteData(format: ui.ImageByteFormat.png);
-    const enCokEn = 499.0, enCokBoy = 680.0;
+    final enCokEn = _govde, enCokBoy = _resimBoy;
     var en = enCokEn, boy = en * r.resim.height / r.resim.width;
     if (boy > enCokBoy) {
       en *= enCokBoy / boy;
@@ -477,7 +491,7 @@ class _PdfYazici {
     final kare = (await kod.getNextFrame()).image;
     final b = await kare.toByteData(format: ui.ImageByteFormat.png);
     final oran = (n.attributes[ResimParcasi.oran] as num?)?.toDouble() ?? 1;
-    const enCokEn = 499.0, enCokBoy = 680.0;
+    final enCokEn = _govde, enCokBoy = _resimBoy;
     var en = enCokEn * oran.clamp(.2, 1);
     var boy = en * kare.height / kare.width;
     if (boy > enCokBoy) {
@@ -514,7 +528,7 @@ class _PdfYazici {
       oran: 4,
       enCokEn: 2000,
     );
-    final k = r.en > 499 ? 499 / r.en : 1.0;
+    final k = r.en > _govde ? _govde / r.en : 1.0;
     return pw.Center(
       child: pw.Image(
         pw.MemoryImage(r.png),

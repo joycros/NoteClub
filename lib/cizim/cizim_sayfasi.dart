@@ -513,6 +513,8 @@ class _CizimSayfasiState extends State<CizimSayfasi>
           sayfa: d.gorunum.ortadaki,
           ozgun: _pdf ? _ozgunPdf(d.belge) : null,
         );
+      case CizimIsi.yazdir:
+        await cizimiYazdir(context, d.belge, _resimler, ad: s.gorunenAd);
       case CizimIsi.kopyala:
         // Hiç yazılmamış boş çizimin kopyası da kâğıdıyla olsun.
         await secimiKopyala(context, secim);

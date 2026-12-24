@@ -19,6 +19,7 @@ enum CizimIsi {
   tasi,
   kilit,
   paylas,
+  yazdir,
   kopyala,
   sil;
 
@@ -113,6 +114,7 @@ Future<CizimIsi?> cizimMenusu(
               cizgi(),
             ],
             satir(S.paylas, 'Paylaş'.tr, CizimIsi.paylas),
+            satir(S.yazici, 'Yazdır'.tr, CizimIsi.yazdir),
             if (!gomulu) ...[
               satir(S.kopyala, 'Kopyala'.tr, CizimIsi.kopyala),
               cizgi(),

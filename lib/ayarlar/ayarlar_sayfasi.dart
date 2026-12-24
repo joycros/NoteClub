@@ -12,7 +12,7 @@ import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
-import '../ortak/surum.dart';
+import '../kimlik.dart';
 import '../ortak/tema.dart';
 import '../veri/depo.dart';
 import '../yedek/geri_yukle.dart';
@@ -20,7 +20,7 @@ import '../yedek/yedek.dart';
 import 'ayar_parcalari.dart';
 import 'dil_sayfasi.dart';
 import 'klasor_renkleri.dart';
-import 'lisanslar.dart';
+import 'hakkinda.dart';
 
 const _yaziSimgesi = SimgeVeri(
   'M3 17.500L7.500 6 12 17.500M4.600 13.500h5.800M14 17.500l3.200-8 3.300 8M15.100 14.800h4.300',
@@ -264,12 +264,12 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
         AyarKarti(
           baslik: 'Hakkında'.tr,
           children: [
-            AyarSatiri(simge: S.bilgi, ad: 'Sürüm'.tr, deger: uygulamaSurumu),
             AyarSatiri(
-              simge: S.notKagidi,
-              ad: 'Lisanslar'.tr,
+              simge: S.bilgi,
+              ad: '{uygulama} hakkında'.tr,
+              deger: uygulamaSurumu,
               ok: true,
-              onTap: () => _git(const LisanslarSayfasi()),
+              onTap: () => _git(const HakkindaSayfasi()),
             ),
           ],
         ),

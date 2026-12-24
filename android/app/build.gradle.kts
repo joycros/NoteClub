@@ -1,8 +1,15 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Uygulamanın adı ve kimliği tek yerden gelir: android/kimlik.properties
+val kimlik = Properties().apply {
+    rootProject.file("kimlik.properties").reader(Charsets.UTF_8).use { load(it) }
 }
 
 android {
@@ -20,7 +27,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.zencros.noteclub"
+        applicationId = kimlik.getProperty("kimlik")
+        manifestPlaceholders["uygulamaAdi"] = kimlik.getProperty("ad")
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

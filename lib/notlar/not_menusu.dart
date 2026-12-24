@@ -18,6 +18,7 @@ enum SayfaIsi {
   tasi,
   kilit,
   paylas,
+  yazdir,
   kopyala,
   gecmis,
   sil;
@@ -32,6 +33,7 @@ Future<SayfaIsi?> sayfaMenusu(
   Sayfa s, {
   required double ust,
   bool gecmis = true,
+  bool yazdir = false,
 }) {
   final pencereler = pencereIsleri(context);
   return ustMenu<SayfaIsi>(
@@ -81,6 +83,7 @@ Future<SayfaIsi?> sayfaMenusu(
               satir(s.kilitli ? S.kilitAcik : S.kilit, k, SayfaIsi.kilit),
             cizgi(),
             satir(S.paylas, 'Paylaş'.tr, SayfaIsi.paylas),
+            if (yazdir) satir(S.yazici, 'Yazdır'.tr, SayfaIsi.yazdir),
             satir(S.kopyala, 'Kopyala'.tr, SayfaIsi.kopyala),
             if (gecmis) satir(S.gecmis, 'Sürüm geçmişi'.tr, SayfaIsi.gecmis),
             cizgi(),

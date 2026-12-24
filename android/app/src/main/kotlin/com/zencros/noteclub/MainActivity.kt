@@ -18,6 +18,7 @@ class MainActivity : FlutterActivity() {
     private var hatirlatma: HatirlatmaKanali? = null
     private var kilit: KilitKanali? = null
     private var yedek: YedekKanali? = null
+    private var yazdir: YazdirKanali? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,6 +63,7 @@ class MainActivity : FlutterActivity() {
         hatirlatma = HatirlatmaKanali(this, m)
         kilit = KilitKanali(this, m)
         yedek = YedekKanali(this, m)
+        yazdir = YazdirKanali(this, m) { kilit?.disari() }
         ses = SesKanali(applicationContext, m)
         pdf = PdfKanali(m)
         kamera = KameraKanali(this, m, flutterEngine.renderer)
@@ -73,6 +75,7 @@ class MainActivity : FlutterActivity() {
         kamera?.birak()
         kilit?.birak()
         yedek?.birak()
+        yazdir?.birak()
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

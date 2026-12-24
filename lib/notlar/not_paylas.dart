@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import '../dil/dil.dart';
 import '../ortak/pencere.dart';
 import '../ortak/simgeler.dart';
+import '../ortak/yazdir.dart';
 import '../veri/depo.dart';
 import '../veri/modeller.dart';
 import 'not_icerigi.dart';
@@ -145,19 +146,49 @@ Future<void> notuPaylas(BuildContext context, Sayfa s) async {
       );
       return;
     }
-    final b = await notPdf(baslik: s.gorunenAd, belge: d, depo: depo);
-    final f = File(
-      p.join((await paylasimKlasoru()).path, '${dosyaAdi(s.gorunenAd)}.pdf'),
-    );
-    await f.writeAsBytes(b, flush: true);
-    await SharePlus.instance.share(
-      ShareParams(
-        files: [XFile(f.path, mimeType: 'application/pdf')],
-        subject: s.gorunenAd,
-      ),
-    );
+    await _pdfPaylas(depo, s, d);
   } on Object catch (e, iz) {
     debugPrint('Paylaşılamadı: $e\n$iz');
     if (context.mounted) bildir(context, 'Paylaşılamadı'.tr);
   }
+}
+
+Future<void> _pdfPaylas(Depo depo, Sayfa s, Document d) async {
+  final b = await notPdf(baslik: s.gorunenAd, belge: d, depo: depo);
+  final f = File(
+    p.join((await paylasimKlasoru()).path, '${dosyaAdi(s.gorunenAd)}.pdf'),
+  );
+  await f.writeAsBytes(b, flush: true);
+  await SharePlus.instance.share(
+    ShareParams(
+      files: [XFile(f.path, mimeType: 'application/pdf')],
+      subject: s.gorunenAd,
+    ),
+  );
+}
+
+/// Notu telefonun yazdırma ekranına verir; kâğıt boyu orada seçilir.
+Future<void> notuYazdir(BuildContext context, Sayfa s) async {
+  final depo = context.depoOku;
+  final Document d;
+  try {
+    d = belgeOku(await depo.icerikOku(s.id));
+  } on Object catch (e) {
+    debugPrint('Yazdırılacak not okunamadı: $e');
+    if (context.mounted) bildir(context, 'Yazdırma ekranı açılamadı'.tr);
+    return;
+  }
+  if (!context.mounted) return;
+  final bos = d.root.children.every(
+    (n) => n.children.isEmpty && n.delta != null && n.delta!.isEmpty,
+  );
+  if (s.baslik.trim().isEmpty && bos) {
+    return bildir(context, 'Yazdırılacak bir şey yok'.tr);
+  }
+  await yazdir(
+    context,
+    ad: dosyaAdi(s.gorunenAd),
+    uret: (k) => notPdf(baslik: s.gorunenAd, belge: d, depo: depo, kagit: k),
+    paylas: () => _pdfPaylas(depo, s, d),
+  );
 }

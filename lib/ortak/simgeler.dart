@@ -166,6 +166,10 @@ abstract final class S {
   static const paylas = SimgeVeri(
     'M12 15V4M8 7.500L12 4l4 3.500M5 13v5a2 2 0 002 2h10a2 2 0 002-2v-5',
   );
+  static const yazici = SimgeVeri(
+    'M7 8.500V4.500a1 1 0 011-1h8a1 1 0 011 1v4M7 16.500H5.500a2 2 0 01-2-2v-4a2 2 0 012-2h13a2 2 0 012 2v4a2 2 0 01-2 2H17M7 13.500h10v6a1 1 0 01-1 1H8a1 1 0 01-1-1zM17 11.300h.01',
+    kalinlik: 1.7,
+  );
   static const kopyala = SimgeVeri(
     'M10 8h8a2 2 0 012 2v8a2 2 0 01-2 2h-8a2 2 0 01-2-2v-8a2 2 0 012-2zM5 16a1 1 0 01-1-1V6a2 2 0 012-2h9a1 1 0 011 1',
   );
