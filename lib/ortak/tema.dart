@@ -6,7 +6,6 @@ import 'renkler.dart';
 
 const baslikYazi = 'Baloo2';
 const arayuzYazi = 'Inter';
-const elYazisi = 'Caveat';
 
 /// Kullanıcının tema seçimi.
 enum TemaSecimi {

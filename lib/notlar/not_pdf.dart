@@ -8,6 +8,7 @@ import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../dil/dil.dart';
 import '../ortak/surum.dart';
 import '../ortak/renkler.dart';
 import '../ortak/widget_resmi.dart';
@@ -236,7 +237,7 @@ class _PdfYazici {
         case SesParcasi.tur:
           s.add(
             _kutu(
-              await _satir(Delta()..insert('[Ses: ${sesYazisi(n)}]')),
+              await _satir(Delta()..insert('{0}[Ses: {1}]'.trp(['', sesYazisi(n)]))),
               sol: sol,
             ),
           );

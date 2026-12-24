@@ -235,7 +235,7 @@ class _SayfaSecState extends State<_SayfaSec> {
     final l = [
       for (final s
           in aranan.isEmpty ? depo.sayfalar : depo.ara(aranan).sayfalar)
-        if (s.id != widget.haric) s,
+        if (s.id != widget.haric && !s.yabanci) s,
     ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 20, 14, 10),

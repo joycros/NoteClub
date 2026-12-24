@@ -10,7 +10,6 @@ import 'ayar_parcalari.dart';
 const _yaziTipleri = {
   'Baloo 2': 'OFL-baloo2',
   'Inter': 'OFL-inter',
-  'Caveat': 'OFL-caveat',
   'KaTeX yazı tipleri': 'katex',
   'AndroidX, CameraX ve Kotlin': 'android',
 };
@@ -27,7 +26,7 @@ void yaziTipiLisanslariniEkle() {
 }
 
 /// Üstte duran ana parçalar; kalan paketler alfabetik sırayla altlarındadır.
-const _once = ['appflowy_editor', 'flutter', 'Baloo 2', 'Inter', 'Caveat'];
+const _once = ['appflowy_editor', 'flutter', 'Baloo 2', 'Inter'];
 
 const _adlar = {'appflowy_editor': 'AppFlowy Editor', 'flutter': 'Flutter'};
 

@@ -52,6 +52,14 @@ Future<void> sayfaAc(
   final depo = context.depoOku;
   final s = depo.sayfa(id);
   if (s == null) return;
+  if (s.yabanci) {
+    bildir(
+      context,
+      'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.'
+          .tr,
+    );
+    return;
+  }
   if (_acikSayfayaDon(context, id)) return;
   if (!yeni) {
     final secim = Secim(sayfalar: {id});

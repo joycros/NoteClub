@@ -214,7 +214,28 @@ Map<String, BlockComponentBuilder> notParcalari(
       lineColor: r.silik.withValues(alpha: .5),
       height: 18,
     ),
+    errorBlockComponentBuilderKey: KutuParcaBuilder(
+      configuration: kutu,
+      yap: _yeniParca,
+    ),
   }..forEach((_, b) => b.showActions = (_) => false);
+}
+
+/// Daha yeni bir sürümün parçası: görünmez ama notta durur.
+Widget _yeniParca(BuildContext context, Node n, EditorState e) {
+  final r = context.renk;
+  return Container(
+    width: double.infinity,
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+    decoration: BoxDecoration(
+      color: r.panelKutu,
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Text(
+      'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.'.tr,
+      style: TextStyle(fontSize: 14, color: r.ikincil, height: 1.4),
+    ),
+  );
 }
 
 int _duzey(Node n) => (n.attributes[HeadingBlockKeys.level] as int?) ?? 1;

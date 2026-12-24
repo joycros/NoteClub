@@ -52,6 +52,8 @@ extension DepoCizimler on Depo {
     String? ozet,
   }) async {
     final z = Depo._simdi();
+    final eski = await _uzunOku('cizimler', 'yapi', cizimId);
+    yapi = bilinmeyeniKoru(eski, yapi);
     await _db.transaction((t) async {
       final n = await t.update(
         'cizimler',

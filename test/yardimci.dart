@@ -35,7 +35,6 @@ Future<void> yaziTipleriniYukle() async {
     'InterItalic-400',
     'InterItalic-700',
   ]);
-  await yukle('Caveat', ['Caveat-500']);
 }
 
 /// Her denemeye kendi boş klasörü.

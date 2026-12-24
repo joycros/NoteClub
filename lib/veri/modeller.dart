@@ -21,6 +21,8 @@ enum SayfaTuru {
 
   static SayfaTuru bul(String? kod) =>
       values.firstWhere((t) => t.kod == kod, orElse: () => SayfaTuru.not);
+
+  static bool tanir(String? kod) => values.any((t) => t.kod == kod);
 }
 
 DateTime zaman(Object? ms) => DateTime.fromMillisecondsSinceEpoch(ms! as int);
@@ -113,6 +115,7 @@ class Sayfa {
     required this.alanId,
     required this.klasorId,
     required this.tur,
+    this.yabanci = false,
     required this.baslik,
     required this.ozet,
     required this.simge,
@@ -131,6 +134,7 @@ class Sayfa {
     alanId: m['alan_id']! as String,
     klasorId: m['klasor_id'] as String?,
     tur: SayfaTuru.bul(m['tur'] as String?),
+    yabanci: !SayfaTuru.tanir(m['tur'] as String?),
     baslik: m['baslik']! as String,
     ozet: m['ozet']! as String,
     simge: m['simge'] as String?,
@@ -175,6 +179,10 @@ class Sayfa {
   final String alanId;
   final String? klasorId;
   final SayfaTuru tur;
+
+  /// Daha yeni bir sürümün sayfa türü. Listede durur, taşınır, kopyalanır,
+  /// yedeğe girer; ama burada açılmaz ki içeriği bozulmasın.
+  final bool yabanci;
   final String baslik;
 
   /// İçeriğin düz yazı hali; listede ve aramada kullanılır.

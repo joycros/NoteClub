@@ -96,6 +96,15 @@ extension DepoSayfalar on Depo {
     String? ozet,
     Map<String, Object?>? ek,
   }) async {
+    final s = _sayfalar[id];
+    // Notun parçaları kendi içinde korunur; ötekilerin kaydı burada.
+    if (icerik != null && s != null && s.tur != SayfaTuru.not) {
+      icerik = bilinmeyeniKoru(
+        await _uzunOku('sayfalar', 'icerik', id),
+        icerik,
+      );
+    }
+    if (ek != null && s != null) ek = ekiKoru(s.ek, ek);
     await _db.transaction((t) async {
       if (baslik != null || icerik != null) await _surumAl(t, id);
       await t.update(

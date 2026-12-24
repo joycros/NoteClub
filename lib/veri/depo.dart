@@ -10,6 +10,7 @@ import '../ortak/bicim.dart';
 import '../ortak/renkler.dart';
 import '../dil/dil.dart';
 import 'dosyalar.dart';
+import 'ileri_uyum.dart';
 import 'kimlik.dart';
 import 'modeller.dart';
 import 'veritabani.dart';

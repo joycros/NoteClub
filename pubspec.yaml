@@ -67,7 +67,3 @@ flutter:
         - asset: assets/fonts/InterItalic-700.ttf
           weight: 700
           style: italic
-    - family: Caveat
-      fonts:
-        - asset: assets/fonts/Caveat-500.ttf
-          weight: 500
