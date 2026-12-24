@@ -203,7 +203,10 @@ def geri_yukle():
     dosya_sec(ad)
     bul("Bu yedeğe dönülsün mü?", sure=30)
     cek("16_onay")
-    dokun("Geri yükle", bekle=3)
+    dokun("Geri yükle", bekle=6)
+    # Kayıtlar yenilendiği için uygulama kilitli açılır.
+    if var("Şifreni gir", tam=False):
+        sifre("135790")
     bul("Bugün", tam=False, sure=30)
     cek("17_geri_yuklendi")
     dokun("Kitaplık")

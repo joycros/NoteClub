@@ -115,7 +115,8 @@ def kayit():
     kutu()
     yaz("ekran kapali kaldi")
     dokun("Notu ekle")
-    geri()
+    if klavye_acik():
+        geri()
     dokun("Bu anı işaretle")
     dokun("Kaydı bitir")
     bul("Dinle", sure=20)
