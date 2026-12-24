@@ -157,7 +157,23 @@ def eski_yedek():
 
 
 def ustune():
-    kur(YENI, ustune=True)
+    try:
+        kur(YENI, ustune=True)
+    except RuntimeError as h:
+        # Deneme APK'sının imzası yayımlanandan başkadır; Android üstüne
+        # kurmaz. Eski verinin tamamı yeni kurulumun altına taşınır. Gerçek
+        # üstüne kurma imzalı APK ile yayın sırasında denenir.
+        if "INCOMPATIBLE" not in str(h):
+            raise
+        print("İmza farklı: veri taşınarak deneniyor")
+        oldur()
+        yol = f"/data/data/{PAKET}"
+        kabuk(f"rm -rf /data/local/tmp/eski; cp -a {yol} /data/local/tmp/eski")
+        kur(YENI, bos=False)
+        kabuk(f"pm grant {PAKET} android.permission.POST_NOTIFICATIONS", sessiz=True)
+        sahip = kabuk(f"stat -c %u:%g {yol}").strip()
+        kabuk(f"rm -rf {yol}/*; cp -a /data/local/tmp/eski/. {yol}/; chown -R {sahip} {yol}; "
+              f"restorecon -R {yol}", sessiz=True)
     ac()
     # Dil ayarı eski kayıtta yoktur; emülatörün dili İngilizcedir.
     bul("Today", sure=60)
