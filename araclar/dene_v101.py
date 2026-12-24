@@ -88,7 +88,7 @@ def ustten_basla():
 def gecmis():
     """Çıkışta saklanan hal, on dakika beklemeden geçmişte görünür."""
     dokun("Ohm", tam=False, bekle=2)
-    x = bul("ilk hal", tam=False)
+    x = bul("lk hal", tam=False)
     nokta(x.orta[0], x.orta[1], bekle=1.5)
     yaz(" ikinci")
     time.sleep(1)
@@ -110,7 +110,7 @@ def gecmis():
     cek("04_gecmis")
     nokta(*satirlar[1].orta, bekle=2)
     bul("Bu hale dön")
-    bul("ilk hal", tam=False)
+    bul("lk hal", tam=False)
     yok("ikinci", tam=False)
     cek("05_eski_hal")
     dokun("Geri", bekle=1.5)
