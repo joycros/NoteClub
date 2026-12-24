@@ -3,9 +3,19 @@
 İşin nerede kaldığını buradan izle. Sıradaki oturum yalnız bu dosyayı okuyup devam edebilmeli.
 
 ## Şu an
-- **v0.0.1 – v0.0.5:** çıktı (Releases).
-- **v0.0.6 – v0.0.9:** yazıldı, kendi dallarında (`surum-0.0.N`). Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
-- **Sıradaki adım:** `gh api` ile son "Dene" çalışmalarına bak, düzelt, sürümleri sırayla çıkar, sonraki sürüme devam et.
+- **v0.0.1 – v0.0.6:** çıktı (Releases).
+- **v0.0.7 – v0.0.9:** yazıldı, kendi dallarında (`surum-0.0.N`). Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
+- **Genel test ve senaryolar:** `surum-0.0.9` dalında. Liste ve bulunan hatalar `SENARYOLAR.md`.
+- **Sıradaki adım:** `gh api` ile son "Dene" ve "Yayınla" çalışmalarına bak, düzelt, sürümleri sırayla çıkar; sonra sürümü 1.0.0+10 yapıp çıkar ve APK'yı kullanıcıya ver.
+
+## Genel test
+- `flutter test -x ekran`: hepsi. `test/genel`: 51 ekran telefon, yatay tablet, küçük telefon (%200 yazı) ve çok dar ekranda (280 birim, %200 yazı) gezilir; taşma ve adsız düğme aranır.
+- `test/senaryo`: kurgusal senaryolar. Liste: `flutter test -x ekran --file-reporter json:sonuc.json`, sonra `python3 araclar/senaryo_listesi.py sonuc.json`.
+- `araclar/dene_genel.py` (emülatör): ani kapanma, bellek boşaltma, izin reddi, dolu telefon, en büyük yazı, 6000 not, günlük kullanım.
+- "Yayınla" imzalı APK'yı hem bir önceki hem ilk sürümün üstüne kurar, ayrıca uzun denemeleri imzalı APK ile çalıştırır.
+
+## Yalnız gerçek telefonda denenebilecekler
+Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, pil tasarrufunun hatırlatmayı geciktirmesi, gece yedeğinin tam saatinde çalışması, gerçek tablet ve katlanan telefon.
 
 ## Tarif
 - Geçerli tarif: kullanıcının 24 Aralık 01:05 tarihli "Noteclub is tarifi.md" dosyası, "Noteclub degisiklikler v2.zip" içinde (proje klasöründe `/mnt/project-files/noteclub/`). Öncekilerin yerine geçer. İlk paketin ("Noteclub Duet paketi v4.zip") resimleri ve örnek sayfaları hâlâ geçerli; çelişirse tarif kazanır. Tarif ve resimler depoya konmaz.
@@ -19,16 +29,16 @@
   - Elle seçilen renk kalır; seçilmeyen üstüyle birlikte değişir, taşınınca yeni üstüne uyar, en üste çıkınca rengini korur.
   - Basılı tut, Diğer: "Klasörü düzenle" ve alt klasörde "Üst klasörün rengini kullan".
 - [x] v0.0.9: Ayarlar, Görünüm grubuna "Klasör renkleri" satırı ve sayfası. Yeni klasör: Sırayla (varsayılan), Rastgele, Hep aynı renk. Alt klasör: Üst klasörün rengi (varsayılan) ya da Kendi rengi. Yalnız sonradan açılan klasörleri etkiler.
-- [ ] Her özellikte olumsuz ve hata durumları önceden düşünülür, yazılır, denenir (aşağıda "Hata durumları").
-- [ ] v0.0.9'dan sonra yüzlerce kurgusal senaryo: çoğu kısa ve otomatik, uzunları emülatörde adım adım. Liste `SENARYOLAR.md`. Otomatikler her sürümde eklenir ve her yayından önce hepsi çalışır.
+- [x] Her özellikte olumsuz ve hata durumları önceden düşünülür, yazılır, denenir (aşağıda "Hata durumları").
+- [x] v0.0.9'dan sonra yüzlerce kurgusal senaryo: çoğu kısa ve otomatik, uzunları emülatörde adım adım. Liste `SENARYOLAR.md`. Otomatikler her sürümde eklenir ve her yayından önce hepsi çalışır.
 - Kullanıcı bazı önemli kararları verme yetkisini bana bıraktı (24 Aralık).
 
 ## Sürümler
 | Sürüm | Durum |
 |---|---|
 | v0.0.1 | çıktı |
-| v0.0.2 – v0.0.5 | çıktı |
-| v0.0.6 – v0.0.9 | yazıldı, sırayla çıkıyor |
+| v0.0.2 – v0.0.6 | çıktı |
+| v0.0.7 – v0.0.9 | yazıldı, sırayla çıkıyor |
 | v1.0.0 | genel test ve senaryolardan sonra |
 
 ## Lisans kararı
