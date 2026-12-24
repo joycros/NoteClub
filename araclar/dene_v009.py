@@ -237,8 +237,11 @@ def bozuk_yedek():
     ayarlar()
     dokun("Yedekten geri yükle", bekle=2)
     dokun("Dosyadan seç", tam=False, bekle=2)
-    dosya_sec("yarim.zip")
-    bul("bozuk", tam=False)
+    # Bildirim birkaç saniye durur; dokunur dokunmaz bakılır.
+    l, son = dosya_sec("yarim.zip", bekle=0), time.time() + 12
+    while not any("bozuk" in d.hepsi for d in l):
+        assert time.time() < son, f"Bozuk yedek söylenmedi: {[d.hepsi for d in l if d.hepsi]}"
+        l = agac()
     cek("18_bozuk")
     geri()
     geri()
