@@ -157,7 +157,9 @@ void main() {
       await bas(t, 'Sil');
       await t.silmeyiOnayla();
       await t.gorun(find.text('Geri al'));
-      await t.pump(const Duration(seconds: 9));
+      for (var i = 0; i < 100; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
       await t.pumpAndSettle();
       expect(find.text('Geri al'), findsNothing);
       await bas(t, 'Ana sayfa');

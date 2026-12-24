@@ -202,29 +202,31 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
       child: Scaffold(
         body: Stack(
           children: [
-            ListView(
-              padding: EdgeInsets.only(bottom: alt + 110),
-              children: [
-                SayfaUstu(
-                  id: widget.id,
-                  geri: () => Navigator.pop(context),
-                  menu: () => sayfaMenusuAc(
-                    context,
-                    widget.id,
-                    paylas: () => _paylas(_i?.resimler ?? const []),
+            UstPerde(
+              child: ListView(
+                padding: EdgeInsets.only(bottom: alt + 110),
+                children: [
+                  SayfaUstu(
+                    id: widget.id,
+                    geri: () => Navigator.pop(context),
+                    menu: () => sayfaMenusuAc(
+                      context,
+                      widget.id,
+                      paylas: () => _paylas(_i?.resimler ?? const []),
+                    ),
                   ),
-                ),
-                if (i != null && i.resimler.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 90),
-                    child: _Bos(),
-                  ),
-                if (i != null && i.resimler.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: _izgara(r, i.resimler),
-                  ),
-              ],
+                  if (i != null && i.resimler.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.only(top: 90),
+                      child: _Bos(),
+                    ),
+                  if (i != null && i.resimler.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: _izgara(r, i.resimler),
+                    ),
+                ],
+              ),
             ),
             Positioned(
               left: 0,

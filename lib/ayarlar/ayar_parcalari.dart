@@ -33,53 +33,55 @@ class AltSayfa extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: sistemCubugu(context.renk),
       child: Scaffold(
-        body: CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(16 + yan, m.top + 10, 16 + yan, 0),
-              sliver: SliverList.list(
-                children: [
-                  Row(
-                    children: [
-                      YuvarlakDugme(
-                        simge: S.geri,
-                        etiket: 'Geri'.tr,
-                        boyut: 46,
-                        onTap: () => Navigator.of(context).maybePop(),
-                      ),
-                      const SizedBox(width: 10),
-                      // Büyük yazıda da ekrana sığsın.
-                      Expanded(
-                        child: Align(
-                          alignment: Alignment.centerRight,
-                          child: sag,
+        body: UstPerde(
+          child: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(16 + yan, m.top + 10, 16 + yan, 0),
+                sliver: SliverList.list(
+                  children: [
+                    Row(
+                      children: [
+                        YuvarlakDugme(
+                          simge: S.geri,
+                          etiket: 'Geri'.tr,
+                          boyut: 46,
+                          onTap: () => Navigator.of(context).maybePop(),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 7),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: BuyukBaslik(baslik, boyut: 33),
-                  ),
-                  const SizedBox(height: 14),
-                  ...children,
-                ],
-              ),
-            ),
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  24 + yan,
-                  10,
-                  24 + yan,
-                  m.bottom + 34,
+                        const SizedBox(width: 10),
+                        // Büyük yazıda da ekrana sığsın.
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: sag,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 7),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: BuyukBaslik(baslik, boyut: 33),
+                    ),
+                    const SizedBox(height: 14),
+                    ...children,
+                  ],
                 ),
-                child: Align(alignment: Alignment.bottomCenter, child: alt),
               ),
-            ),
-          ],
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    24 + yan,
+                    10,
+                    24 + yan,
+                    m.bottom + 34,
+                  ),
+                  child: Align(alignment: Alignment.bottomCenter, child: alt),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

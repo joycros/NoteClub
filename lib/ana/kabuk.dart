@@ -223,15 +223,17 @@ class KabukState extends State<Kabuk> {
           // Bölme bütün ekranı kaplıyorsa altındaki liste okunmaz.
           child: ExcludeSemantics(
             excluding: !yatay && kitaplikta && dolu,
-            child: PageView(
-              controller: _sayfa,
-              physics: const NeverScrollableScrollPhysics(),
-              children: const [
-                _Canli(AnaSayfa()),
-                _Canli(KitaplikSayfasi()),
-                _Canli(GorevlerSayfasi()),
-                _Canli(TakvimSayfasi()),
-              ],
+            child: UstPerde(
+              child: PageView(
+                controller: _sayfa,
+                physics: const NeverScrollableScrollPhysics(),
+                children: const [
+                  _Canli(AnaSayfa()),
+                  _Canli(KitaplikSayfasi()),
+                  _Canli(GorevlerSayfasi()),
+                  _Canli(TakvimSayfasi()),
+                ],
+              ),
             ),
           ),
         ),

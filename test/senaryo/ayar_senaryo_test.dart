@@ -220,7 +220,7 @@ void main() {
       await t.tap(f);
       await t.tap(f, warnIfMissed: false);
       await t.bekle();
-      expect(find.textContaining('Belgeler › Noteclub'), findsOneWidget);
+      expect(find.textContaining('Belgeler › NoteClub'), findsOneWidget);
     },
   );
 

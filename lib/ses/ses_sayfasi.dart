@@ -246,24 +246,26 @@ class _SesSayfasiState extends State<SesSayfasi> {
         body: Column(
           children: [
             Expanded(
-              child: ListView(
-                controller: _liste,
-                padding: const EdgeInsets.only(bottom: 20),
-                children: [
-                  SayfaUstu(
-                    id: widget.id,
-                    geri: () => Navigator.pop(context),
-                    menu: () => sayfaMenusuAc(
-                      context,
-                      widget.id,
-                      paylas: _paylas,
-                      silmeden: () async {
-                        if (_kaydediyor) await _bitir();
-                      },
+              child: UstPerde(
+                child: ListView(
+                  controller: _liste,
+                  padding: const EdgeInsets.only(bottom: 20),
+                  children: [
+                    SayfaUstu(
+                      id: widget.id,
+                      geri: () => Navigator.pop(context),
+                      menu: () => sayfaMenusuAc(
+                        context,
+                        widget.id,
+                        paylas: _paylas,
+                        silmeden: () async {
+                          if (_kaydediyor) await _bitir();
+                        },
+                      ),
                     ),
-                  ),
-                  if (i != null) ..._icerik(r, i),
-                ],
+                    if (i != null) ..._icerik(r, i),
+                  ],
+                ),
               ),
             ),
             if (i != null)

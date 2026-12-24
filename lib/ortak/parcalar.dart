@@ -360,3 +360,41 @@ class KayanSira extends StatelessWidget {
     ),
   );
 }
+
+/// Kayan bir sayfanın üstünde, saatin ve pil göstergesinin altını dolduran
+/// perde: sayfa kaydırılınca yazılar saatin üstüne binmez.
+class UstPerde extends StatelessWidget {
+  const UstPerde({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final zemin = context.renk.zemin;
+    final ust = MediaQuery.paddingOf(context).top;
+    const gecis = 9.0;
+    return Stack(
+      fit: StackFit.passthrough,
+      children: [
+        child,
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          height: ust == 0 ? 0 : ust + gecis,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [zemin, zemin, zemin.withValues(alpha: 0)],
+                  stops: [0, ust / (ust + gecis), 1],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

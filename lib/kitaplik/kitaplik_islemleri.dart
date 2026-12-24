@@ -70,8 +70,9 @@ Future<bool> secimiTasi(
   final depo = context.depoOku;
   final mesaj = ScaffoldMessenger.of(context);
   final yazi = secimYazisi(depo, s);
-  if (!acik && !await kilitGec(context, s, alt: '{0} kilitli'.trp([yazi])))
+  if (!acik && !await kilitGec(context, s, alt: '{0} kilitli'.trp([yazi]))) {
     return false;
+  }
   if (!context.mounted) return false;
   final yer = await altPencere<KlasorYeri>(
     context,
