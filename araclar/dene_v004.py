@@ -106,6 +106,8 @@ def formul():
     cek("06_formul_penceresi")
     d = [x for x in agac() if x.hepsi == "Ekle"][-1]
     nokta(*d.orta, bekle=1.5)
+    yok("Ekle: √", sure=20)
+    time.sleep(1.5)
     cek("07_formul")
     assert not var("Tümünü seç"), "Pencereden dönünce baloncuk kendiliğinden açıldı"
     assert var("Bağlantı") or klavye_acik(), "Klavye geri gelmedi"
@@ -116,8 +118,11 @@ def resim():
     time.sleep(4)
     cek("08_resim_secici")
     en, boy = boyut()
-    fotolar = [d for d in agac() if "Photo taken" in d.hepsi or "Photo" == d.hepsi[:5]]
-    hedef = next((d for d in fotolar if d.kutu[3] - d.kutu[1] > 100), None)
+    hedef, son = None, time.time() + 25
+    while not hedef and time.time() < son:
+        fotolar = [d for d in agac() if "Photo taken" in d.hepsi or "Photo" == d.hepsi[:5]]
+        hedef = next((d for d in fotolar if d.kutu[3] - d.kutu[1] > 100), None)
+        time.sleep(0.5)
     assert hedef, "Resim seçicide resim yok"
     nokta(*hedef.orta, bekle=1.5)
     for ad in ("Add (1)", "Add", "Done", "Done (1)"):

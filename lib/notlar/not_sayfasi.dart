@@ -209,11 +209,25 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   void _klavyeKapandi() {
     if (!_pencereden) return _klavyeyiKapat();
     _donusSaati?.cancel();
+    // Yavaş telefonda klavye geç gelir; vazgeçmeden önce bir kez daha istenir.
     _donusSaati = Timer(const Duration(milliseconds: 900), () {
-      _pencereden = false;
-      if (!mounted || _panel != null) return;
-      if (View.of(context).viewInsets.bottom == 0) _klavyeyiKapat();
+      if (_donusBitti()) return;
+      unawaited(SystemChannels.textInput.invokeMethod<void>('TextInput.show'));
+      _donusSaati = Timer(const Duration(milliseconds: 2100), () {
+        if (_donusBitti()) return;
+        _pencereden = false;
+        _klavyeyiKapat();
+      });
     });
+  }
+
+  /// Klavye geldiyse ya da artık gerekmiyorsa beklemek biter.
+  bool _donusBitti() {
+    if (mounted && _panel == null && View.of(context).viewInsets.bottom == 0) {
+      return false;
+    }
+    _pencereden = false;
+    return true;
   }
 
   bool _pencereden = false;

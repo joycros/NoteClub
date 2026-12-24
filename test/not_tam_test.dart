@@ -542,8 +542,13 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
       await t.pump(const Duration(milliseconds: 100));
       expect(t.editor.selection, isNotNull);
+      // Yavaş telefonda klavye geç gelir.
+      await t.pump(const Duration(milliseconds: 1000));
+      await t.pump(const Duration(milliseconds: 800));
+      expect(t.editor.selection, isNotNull);
       t.klavye(280);
       await t.pumpAndSettle(const Duration(milliseconds: 300));
+      await t.pump(const Duration(seconds: 3));
       expect(t.editor.selection, isNotNull);
       // Klavye gerçekten kapatılırsa şerit de kapanır.
       await t.pump(const Duration(seconds: 1));
