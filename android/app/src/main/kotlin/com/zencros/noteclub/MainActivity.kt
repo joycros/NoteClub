@@ -1,14 +1,18 @@
 package com.zencros.noteclub
 
 import android.app.UiModeManager
+import android.content.Intent
 import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var hatirlatma: HatirlatmaKanali? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        hatirlatma = HatirlatmaKanali(this, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "noteclub/cihaz")
             .setMethodCallHandler { cagri, sonuc ->
                 when (cagri.method) {
@@ -19,6 +23,18 @@ class MainActivity : FlutterActivity() {
                     else -> sonuc.notImplemented()
                 }
             }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        hatirlatma?.yeniNiyet(intent)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int, permissions: Array<out String>, grantResults: IntArray,
+    ) {
+        if (hatirlatma?.izinSonucu(requestCode) == true) return
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
     /** Açılış ekranı, telefonun değil uygulamanın temasıyla açılsın. */

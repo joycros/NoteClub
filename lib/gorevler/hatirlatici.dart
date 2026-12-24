@@ -1,8 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:timezone/timezone.dart' as tz;
 
 import '../ortak/bicim.dart';
 import '../ortak/pencere.dart';
@@ -50,70 +49,47 @@ abstract class Bildirimler {
 }
 
 class TelefonBildirimleri implements Bildirimler {
-  final _p = FlutterLocalNotificationsPlugin();
-  AndroidFlutterLocalNotificationsPlugin? get _a => _p
-      .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-      >();
+  static const _k = MethodChannel('noteclub/bildirim');
 
   @override
   Future<void> kur(ValueChanged<String?> dokunuldu) async {
-    await _p.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('bildirim'),
-      ),
-      onDidReceiveNotificationResponse: (r) => dokunuldu(r.payload),
-    );
+    _k.setMethodCallHandler((c) async {
+      if (c.method == 'dokunuldu') dokunuldu(c.arguments as String?);
+    });
     // Uygulama kapalıyken bildirime dokunulduysa.
-    final a = await _p.getNotificationAppLaunchDetails();
-    if (a?.didNotificationLaunchApp ?? false) {
-      dokunuldu(a!.notificationResponse?.payload);
-    }
+    final hedef = await _k.invokeMethod<String>('kur');
+    if (hedef != null) dokunuldu(hedef);
   }
 
   @override
-  Future<bool> izinVar() async => await _a?.areNotificationsEnabled() ?? false;
-
+  Future<bool> izinVar() async =>
+      await _k.invokeMethod<bool>('izinVar') ?? false;
   @override
   Future<bool> izinIste() async =>
-      await _a?.requestNotificationsPermission() ?? false;
-
+      await _k.invokeMethod<bool>('izinIste') ?? false;
   @override
-  Future<void> ayarlariAc() async => _a?.openAppNotificationSettings();
+  Future<void> ayarlariAc() => _k.invokeMethod('ayarlar');
 
   @override
   Future<Set<int>> bekleyenler() async => {
-    for (final b in await _p.pendingNotificationRequests()) b.id,
+    ...?await _k.invokeListMethod<int>('bekleyenler'),
   };
 
   @override
-  Future<void> iptal(int no) => _p.cancel(id: no);
+  Future<void> iptal(int no) => _k.invokeMethod('iptal', no);
 
+  /// Saat yerel verilir; telefonun saat dilimi değişse de aynı saatte gelir.
   @override
-  Future<void> planla(Hatirlatma h) async {
-    final tam = await _a?.canScheduleExactNotifications() ?? false;
-    await _p.zonedSchedule(
-      id: h.no,
-      title: h.baslik,
-      body: h.metin,
-      payload: h.etkinlik ? 'takvim' : 'gorevler',
-      // Mutlak an verilir; telefonun saat dilimi ayrıca izlenir.
-      scheduledDate: tz.TZDateTime.from(h.an, tz.UTC),
-      androidScheduleMode: tam
-          ? AndroidScheduleMode.exactAllowWhileIdle
-          : AndroidScheduleMode.inexactAllowWhileIdle,
-      notificationDetails: const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'hatirlatma',
-          'Hatırlatmalar',
-          channelDescription: 'Saatli görev ve etkinlikler',
-          importance: Importance.high,
-          priority: Priority.high,
-          category: AndroidNotificationCategory.reminder,
-        ),
-      ),
-    );
-  }
+  Future<void> planla(Hatirlatma h) => _k.invokeMethod('planla', {
+    'no': h.no,
+    'an': yerelAn(h.an),
+    'baslik': h.baslik,
+    'metin': h.metin,
+    'hedef': h.etkinlik ? 'takvim' : 'gorevler',
+  });
+
+  static String yerelAn(DateTime t) =>
+      t.toIso8601String().substring(0, 16).replaceFirst('T', ' ');
 }
 
 /// Görevlerle telefondaki hatırlatmaları eşit tutar. Her değişiklikten sonra

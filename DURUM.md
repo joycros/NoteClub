@@ -30,6 +30,9 @@
 | v0.0.2 – v0.0.6 | yazıldı, sırayla çıkıyor |
 | v0.0.7 – v1.0.0 | başlanmadı |
 
+## Lisans kararı
+- `flutter_local_notifications` paketi derlemede `desugar_jdk_libs` ister; onun lisansı GPL (sınıf yolu istisnalı). Tarif "GPL/AGPL kullanma" dediği için paket çıkarıldı, bildirimleri `Hatirlatmalar.kt` kendisi kuruyor.
+
 ## Hata durumları
 | Durum | Ne olur | Test |
 |---|---|---|
@@ -57,7 +60,8 @@
 | Bildirim izni reddedilir | Görev kaydedilir, hatırlatma gelmeyeceği söylenir, "Ayarlar" düğmesi çıkar | `gorev_test`, emülatör |
 | Bildirim sistemi hiç çalışmaz | Görevler yine çalışır | `gorev_test` |
 | Görev biter, silinir, saati değişir | Eski hatırlatma kalkar | `gorev_test` |
-| Telefon yeniden başlar | Hatırlatmalar yeniden kurulur | emülatör |
+| Telefon yeniden başlar, uygulama güncellenir | Hatırlatmalar yeniden kurulur; telefon kapalıyken saati geçenler açılınca hemen gösterilir | emülatör |
+| Saat ya da saat dilimi değişir | Hatırlatma yazılan yerel saatte gelir | emülatör |
 | Saat dilimi değişir | Uygulama açılınca yeni yerel saate göre yeniden kurulur | elle |
 | 200'den çok saatli iş | En yakın 200'ü kurulur, kalanlar uygulama açıldıkça | `gorev_test` |
 | Günü geçen görev | "Bugün" grubunda kırmızı tarihle kalır | `gorev_test` |

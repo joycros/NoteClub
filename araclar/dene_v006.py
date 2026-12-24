@@ -83,7 +83,7 @@ def geri_don():
 
 
 def alarm():
-    return kabuk(f"dumpsys alarm | grep -c 'tag=.*{PAKET}.*ScheduledNotificationReceiver'", sessiz=True).strip()
+    return kabuk(f"dumpsys alarm | grep -c '{PAKET}.HATIRLAT'", sessiz=True).strip()
 
 
 def hatirlatma():
@@ -114,9 +114,32 @@ def hatirlatma():
     kabuk("cmd statusbar expand-notifications")
     time.sleep(1.5)
     cek("08_bildirim")
-    dokun("Ilac", tam=False, bekle=2.5)
+    # Panel açılırken sistem ilk dokunuşu yutabiliyor.
+    for _ in range(4):
+        d = bul("Görev, ", tam=False)
+        kabuk(f"input swipe {d.orta[0]} {d.orta[1]} {d.orta[0]} {d.orta[1]} 90")
+        time.sleep(3)
+        if not var("Clear all"):
+            break
+        print("Bildirim ilk dokunuşta açılmadı")
     bul("Biten", sure=20)
     cek("09_bildirimden")
+
+
+def dilim():
+    """Saat dilimi değişince hatırlatma yine yazılan yerel saatte kurulu kalır."""
+    def anlar():
+        c = kabuk("dumpsys alarm | grep -A3 'com.zencros.noteclub.HATIRLAT'", sessiz=True)
+        return [x.strip() for x in c.splitlines() if "origWhen" in x or "when=" in x.lower()]
+
+    print("Önce:", anlar())
+    eski = kabuk("getprop persist.sys.timezone").strip()
+    kabuk("cmd time_zone_detector set_auto_detection_enabled false", sessiz=True)
+    kabuk("service call alarm 3 s16 Asia/Tokyo", sessiz=True)
+    time.sleep(4)
+    print("Dilim:", eski, kabuk("getprop persist.sys.timezone"), "Sonra:", anlar())
+    kabuk(f"service call alarm 3 s16 {eski or 'GMT'}", sessiz=True)
+    time.sleep(2)
 
 
 def yeniden_baslatma():
@@ -142,6 +165,7 @@ if __name__ == "__main__":
             ("Görevler", gorevler),
             ("Bildirim izni reddi", izin_reddi),
             ("Hatırlatma bildirimi", hatirlatma),
+            ("Saat dilimi", dilim),
             ("Telefon yeniden açılınca", yeniden_baslatma),
         ]
     )

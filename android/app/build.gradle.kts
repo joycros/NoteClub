@@ -11,7 +11,6 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
-        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -47,11 +46,6 @@ android {
             signingConfig = if (anahtarYolu != null) signingConfigs.getByName("yayin") else null
         }
     }
-}
-
-dependencies {
-    // Zamanlı bildirimler eski Android'lerde bunu ister.
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 flutter {
