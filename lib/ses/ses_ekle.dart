@@ -255,7 +255,7 @@ class _SesEkleState extends State<SesEkle> {
       child: Row(
         children: [
           Dokun(
-            etiket: '${s.ad}, ${caliyor ? 'durdur' : 'dinle'}',
+            etiket: '${s.ad}, ${caliyor ? 'durdur'.tr : 'dinle'.tr}',
             onTap: () => _dinle(s),
             child: Container(
               width: 46,

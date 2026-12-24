@@ -189,9 +189,9 @@ object Yedek {
     }
 
     fun ad(tur: String) =
-        "NoteClub Go $tur ${SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.ROOT).format(Date())}.zip"
+        "NoteClub $tur ${SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.ROOT).format(Date())}.zip"
 
-    private const val YER = "Noteclub"
+    private const val YER = "NoteClub"
 
     /** Telefonun Belgeler klasörüne yazar; dosyanın adresini döndürür. */
     fun belgelere(c: Context): Uri {

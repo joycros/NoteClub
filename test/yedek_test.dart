@@ -217,7 +217,7 @@ void main() {
       expect(find.textContaining('Son yedek: Dün'), findsOneWidget);
       await t.tap(dugme(RegExp('^Şimdi yedekle')));
       await t.bekle();
-      expect(find.textContaining('Belgeler › Noteclub'), findsOneWidget);
+      expect(find.textContaining('Belgeler › NoteClub'), findsOneWidget);
       expect(find.text('Paylaş'), findsOneWidget);
     });
 
@@ -234,7 +234,7 @@ void main() {
       expect(find.textContaining('şifresi yoktur'), findsOneWidget);
       await t.tap(find.text('Yedekle'));
       await t.bekle();
-      expect(find.textContaining('Belgeler › Noteclub'), findsOneWidget);
+      expect(find.textContaining('Belgeler › NoteClub'), findsOneWidget);
     });
 
     testWidgets('yer yoksa söyler', (t) async {

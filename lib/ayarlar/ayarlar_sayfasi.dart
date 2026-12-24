@@ -85,7 +85,7 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
       if (!mounted) return;
       bildir(
         context,
-        'Belgeler › Noteclub klasörüne yedeklendi'.tr,
+        'Belgeler › {uygulama} klasörüne yedeklendi'.tr,
         eylem: adres.startsWith('content:') ? 'Paylaş'.tr : null,
         onEylem: () => YedekKapisi.ornek.paylas(adres),
       );

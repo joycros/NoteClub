@@ -25,7 +25,7 @@ Future<bool> secimiSil(BuildContext context, Secim s) async {
   final mesaj = ScaffoldMessenger.of(context);
   final ad = secimYazisi(depo, s);
   if (!await copeOnayi(context, s) || !context.mounted) return false;
-  if (!await kilitGec(context, s, alt: '$ad kilitli')) return false;
+  if (!await kilitGec(context, s, alt: '{0} kilitli'.trp([ad]))) return false;
   await depo.sil(s);
   bildirimGoster(
     mesaj,
@@ -70,7 +70,8 @@ Future<bool> secimiTasi(
   final depo = context.depoOku;
   final mesaj = ScaffoldMessenger.of(context);
   final yazi = secimYazisi(depo, s);
-  if (!acik && !await kilitGec(context, s, alt: '$yazi kilitli')) return false;
+  if (!acik && !await kilitGec(context, s, alt: '{0} kilitli'.trp([yazi])))
+    return false;
   if (!context.mounted) return false;
   final yer = await altPencere<KlasorYeri>(
     context,

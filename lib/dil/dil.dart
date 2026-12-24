@@ -6,6 +6,7 @@ import 'dart:ui';
 
 import 'package:flutter/widgets.dart' show WidgetsBinding, Element;
 
+import '../ortak/surum.dart';
 import 'metinler/cs.dart';
 import 'metinler/de.dart';
 import 'metinler/en.dart';
@@ -93,11 +94,14 @@ enum Dil {
   static Dil? _kodla(String? kod) =>
       values.where((d) => d.name == kod).firstOrNull;
 
-  String _bul(String anahtar) =>
-      metinler[anahtar] ??
-      (this == Dil.tr ? null : Dil.en.metinler[anahtar]) ??
-      // "Açık@tema" gibi anahtarda @ sonrası yalnız anlamı ayırır.
-      anahtar.split('@').first;
+  String _bul(String anahtar) {
+    final s =
+        metinler[anahtar] ??
+        (this == Dil.tr ? null : Dil.en.metinler[anahtar]) ??
+        // "Açık@tema" gibi anahtarda @ sonrası yalnız anlamı ayırır.
+        anahtar.split('@').first;
+    return s.contains('{u') ? s.replaceAll('{uygulama}', uygulamaAdi) : s;
+  }
 }
 
 /// Dil değişince açık bütün ekranlar yerinde yeniden yazılır; kullanıcı

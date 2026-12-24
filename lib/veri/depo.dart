@@ -8,6 +8,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../ortak/bicim.dart';
 import '../ortak/renkler.dart';
+import '../dil/dil.dart';
 import 'dosyalar.dart';
 import 'kimlik.dart';
 import 'modeller.dart';

@@ -93,8 +93,10 @@ String sayfaAltYazisi(Sayfa s) {
       s.ek['sure'] is int
           ? sureYazisi(Duration(milliseconds: s.ek['sure']! as int))
           : null,
-    SayfaTuru.pdf => s.ek['sayfa'] is int ? '${s.ek['sayfa']} sayfa' : null,
-    SayfaTuru.resim => s.ek['adet'] is int ? '${s.ek['adet']} resim' : null,
+    SayfaTuru.pdf =>
+      s.ek['sayfa'] is int ? '{0} sayfa'.trp([s.ek['sayfa']]) : null,
+    SayfaTuru.resim =>
+      s.ek['adet'] is int ? '{0} resim'.trp([s.ek['adet']]) : null,
     _ => null,
   };
   return [gunYazisi(s.degisme), ?ek].join(', ');
@@ -248,7 +250,9 @@ class KlasorKarti extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${context.depo.klasorSayfaSayisi(klasor.id)} sayfa',
+                    '{0} sayfa'.trp([
+                      context.depo.klasorSayfaSayisi(klasor.id),
+                    ]),
                     style: TextStyle(
                       fontSize: 13,
                       height: 1.4,

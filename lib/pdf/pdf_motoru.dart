@@ -16,7 +16,7 @@ class PdfHatasi implements Exception {
       : 'Bu dosya açılamadı, bozuk olabilir'.tr;
 
   @override
-  String toString() => 'PdfHatasi(sifreli: {0})'.trp([sifreli]);
+  String toString() => 'PdfHatasi(sifreli: $sifreli)';
 }
 
 /// PDF sayfalarını resme çeviren taraf. Denemelerde sahtesi konur.

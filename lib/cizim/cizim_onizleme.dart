@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../veri/depo.dart';
 import 'cizim_belgesi.dart';
 import 'cizim_boyaci.dart';
@@ -161,7 +162,7 @@ class _CizimOnizlemeState extends State<CizimOnizleme> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  '${r.sayfa} sayfa',
+                  '{0} sayfa'.trp([r.sayfa]),
                   style: const TextStyle(fontSize: 12, color: Colors.white),
                 ),
               ),

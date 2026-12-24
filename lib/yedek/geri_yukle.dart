@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import '../dil/dil.dart';
 import '../ayarlar/ayar_parcalari.dart';
 import '../kitaplik/sayfa_ac.dart';
+import '../ortak/surum.dart';
 import '../ortak/bicim.dart';
 import '../ortak/cihaz.dart';
 import '../ortak/pencere.dart';
@@ -88,7 +89,7 @@ class _GeriYukleSayfasiState extends State<GeriYukleSayfasi> {
         'application/zip',
         'application/x-zip-compressed',
         'application/octet-stream',
-      ], klasor: 'Documents/Noteclub');
+      ], klasor: 'Documents/$uygulamaAdi');
     } on Object catch (e) {
       if (mounted) bildir(context, yedekHatasi(e));
       return;
@@ -179,7 +180,7 @@ class _GeriYukleSayfasiState extends State<GeriYukleSayfasi> {
               AyarSatiri(
                 simge: S.kitaplik,
                 ad: 'Dosyadan seç'.tr,
-                aciklama: 'Belgeler › Noteclub klasöründeki yedek'.tr,
+                aciklama: 'Belgeler › {uygulama} klasöründeki yedek'.tr,
                 ok: true,
                 onTap: _dosyadan,
               ),

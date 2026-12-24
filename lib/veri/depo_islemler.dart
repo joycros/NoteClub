@@ -204,14 +204,19 @@ extension DepoIslemler on Depo {
         final k = _klasorler[id];
         if (k == null) continue;
         yeniKlasorler.add(
-          await _klasorKopyala(t, k, k.ustId, '${k.ad} (kopya)'),
+          await _klasorKopyala(t, k, k.ustId, '{0} (kopya)'.trp([k.ad])),
         );
       }
       for (final id in s.sayfalar) {
         final p = _sayfalar[id];
         if (p == null) continue;
         yeniSayfalar.add(
-          await _sayfaKopyala(t, p, p.klasorId, '${p.gorunenAd} (kopya)'),
+          await _sayfaKopyala(
+            t,
+            p,
+            p.klasorId,
+            '{0} (kopya)'.trp([p.gorunenAd]),
+          ),
         );
       }
     });

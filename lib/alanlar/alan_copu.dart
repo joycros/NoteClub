@@ -98,7 +98,7 @@ class _AlanCopu extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  '${depo.alanSayfaSayisi(a.id)} sayfa, '
+                                  '${'{0} sayfa'.trp([depo.alanSayfaSayisi(a.id)])}, '
                                   '${gunYazisi(a.silinme!)}',
                                   style: TextStyle(
                                     fontSize: 13.500,

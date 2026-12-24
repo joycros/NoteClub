@@ -3,6 +3,6 @@
 const uygulamaSurumu = '1.0.2';
 
 /// Ekranda ve paylaşılan dosyalarda görünen ad; çevrilmez.
-const uygulamaAdi = 'NoteClub Go';
+const uygulamaAdi = 'NoteClub';
 
 const gelistirici = 'Zencros';

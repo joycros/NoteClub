@@ -123,7 +123,7 @@ class _AlanMenusu extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            '${depo.alanSayfaSayisi(a.id)} sayfa',
+                            '{0} sayfa'.trp([depo.alanSayfaSayisi(a.id)]),
                             style: TextStyle(fontSize: 14, color: r.ikincil),
                           ),
                         ],

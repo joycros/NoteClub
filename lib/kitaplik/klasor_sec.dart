@@ -231,7 +231,7 @@ class KlasorSecici extends StatelessWidget {
       ? 'Boş'.tr
       : [
           if (klasor > 0) '{0} klasör'.trp([klasor]),
-          if (sayfa > 0) '$sayfa sayfa',
+          if (sayfa > 0) '{0} sayfa'.trp([sayfa]),
         ].join(', ');
 }
 

@@ -34,7 +34,7 @@ const _adlar = {'appflowy_editor': 'AppFlowy Editor', 'flutter': 'Flutter'};
 /// Bazı paketler iki lisans seçeneği sunar; Noteclub'ın seçtiği burada yazar.
 const _secimler = {
   'appflowy_editor':
-      'NoteClub Go bu paketi Mozilla Public License 2.0 seçeneğiyle, '
+      '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, '
       'değiştirmeden kullanır.\n'
       'Kaynak kodu: github.com/AppFlowy-IO/appflowy-editor',
 };
@@ -102,7 +102,7 @@ class _LisanslarSayfasiState extends State<LisanslarSayfasi> {
       builder: (context, d) => AltSayfa(
         baslik: 'Lisanslar'.tr,
         alt: Text(
-          'NoteClub Go {0}\n{1}. Tüm hakları saklıdır.'.trp([
+          '{uygulama} {0}\n{1}. Tüm hakları saklıdır.'.trp([
             uygulamaSurumu,
             gelistirici,
           ]),
@@ -113,7 +113,7 @@ class _LisanslarSayfasiState extends State<LisanslarSayfasi> {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 20),
             child: Text(
-              'NoteClub Go bu açık kaynak parçalarla yapıldı. İnternet olmadan '
+              '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan '
                       'da okunur.'
                   .tr,
               style: TextStyle(fontSize: 14, height: 1.4, color: r.ikincil),

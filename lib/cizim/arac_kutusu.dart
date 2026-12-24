@@ -702,7 +702,7 @@ class NumaraliKaydirac extends StatelessWidget {
         minWidth: 276,
         child: Row(
           children: [
-            dugme(S.ayrac, '$ad azalt', -5),
+            dugme(S.ayrac, '{0} azalt'.trp([ad]), -5),
             Expanded(
               child: LayoutBuilder(
                 builder: (_, k) {

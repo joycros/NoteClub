@@ -78,9 +78,9 @@ String yedekHatasi(Object e) => switch (e) {
   PlatformException(code: 'bozuk') =>
     'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi'.tr,
   PlatformException(code: 'yabanci') =>
-    'Bu dosya bir NoteClub Go yedeği değil'.tr,
+    'Bu dosya bir {uygulama} yedeği değil'.tr,
   YeniYedek() =>
-    'Bu yedek daha yeni bir NoteClub Go ile yapılmış. Önce uygulamayı '
+    'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı '
             'güncelle'
         .tr,
   FileSystemException() =>
