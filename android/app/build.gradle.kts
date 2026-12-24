@@ -11,7 +11,6 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
-        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -57,9 +56,6 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:$camerax")
     // CameraX'in ListenableFuture türü; çalışırken zaten paketin içinde.
     compileOnly("com.google.guava:guava:33.4.8-android")
-
-    // Zamanlı bildirimler eski Android'lerde bunu ister.
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 flutter {

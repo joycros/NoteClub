@@ -13,6 +13,7 @@ class MainActivity : FlutterActivity() {
     private var ses: SesKanali? = null
     private var pdf: PdfKanali? = null
     private var kamera: KameraKanali? = null
+    private var hatirlatma: HatirlatmaKanali? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -39,6 +40,7 @@ class MainActivity : FlutterActivity() {
                 else -> sonuc.notImplemented()
             }
         }
+        hatirlatma = HatirlatmaKanali(this, m)
         ses = SesKanali(applicationContext, m)
         pdf = PdfKanali(m)
         kamera = KameraKanali(this, m, flutterEngine.renderer)
@@ -64,7 +66,13 @@ class MainActivity : FlutterActivity() {
         grantResults: IntArray,
     ) {
         if (izinler.geldi(requestCode)) return
+        if (hatirlatma?.izinSonucu(requestCode) == true) return
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        hatirlatma?.yeniNiyet(intent)
     }
 
     /** Açılış ekranı, telefonun değil uygulamanın temasıyla açılsın. */

@@ -3,8 +3,8 @@
 İşin nerede kaldığını buradan izle. Sıradaki oturum yalnız bu dosyayı okuyup devam edebilmeli.
 
 ## Şu an
-- **v0.0.1:** çıktı (Releases).
-- **v0.0.2 – v0.0.6:** yazıldı, kendi dallarında (`surum-0.0.N`). Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
+- **v0.0.1 – v0.0.3:** çıktı (Releases).
+- **v0.0.4 – v0.0.7:** yazıldı, kendi dallarında (`surum-0.0.N`). Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
 - **Sıradaki adım:** `gh api` ile son "Dene" çalışmalarına bak, düzelt, sürümleri sırayla çıkar, sonraki sürüme devam et.
 
 ## Tarif
@@ -27,8 +27,12 @@
 | Sürüm | Durum |
 |---|---|
 | v0.0.1 | çıktı |
-| v0.0.2 – v0.0.6 | yazıldı, sırayla çıkıyor |
-| v0.0.7 – v1.0.0 | başlanmadı |
+| v0.0.2, v0.0.3 | çıktı |
+| v0.0.4 – v0.0.7 | yazıldı, sırayla çıkıyor |
+| v0.0.8 – v1.0.0 | başlanmadı |
+
+## Lisans kararı
+- `flutter_local_notifications` paketi derlemede `desugar_jdk_libs` ister; onun lisansı GPL (sınıf yolu istisnalı). Tarif "GPL/AGPL kullanma" dediği için paket çıkarıldı, bildirimleri `Hatirlatmalar.kt` kendisi kuruyor.
 
 ## Hata durumları
 | Durum | Ne olur | Test |
@@ -55,9 +59,20 @@
 | Özel renk kâğıtla aynı tonda kalır | Tonu ters çevrilir, görünür kalır | `cizim_test` |
 | Hiç dokunulmamış çizim | Listede kalmaz | `cizim_test` |
 | Bildirim izni reddedilir | Görev kaydedilir, hatırlatma gelmeyeceği söylenir, "Ayarlar" düğmesi çıkar | `gorev_test`, emülatör |
+| Kayıt sürerken ekran kapanır, başka uygulamaya geçilir | Kayıt sürer, bildirimden bitirilebilir | emülatör |
+| Kayıt sürerken uygulama ya da telefon kapanır | Ham kayıt durur; sonraki açılışta sayfasına yazılır, sayfası yoksa "Kurtarılan kayıt" olur | `ses_test`, emülatör |
+| Kayıt biterken yer kalmaz | Ham dosya silinmez, yer açılınca kurtarılır | `ses_test` |
+| Mikrofon izni yok, mikrofon meşgul | Söylenir, boş sayfa kalmaz | `ses_test` |
+| Kaydederken sayfa silinir ya da kopyalanır | Silinince kayıt biter ve geri alınabilir; kopya kaydı sahiplenmez | `ses_test` |
+| Bozuk ya da kaybolmuş ses, resim, PDF | Sayfa açılır, durum söylenir | `ses_test`, `pdf_resim_test` |
+| Parolalı ya da bozuk PDF | Söylenir, sayfa ve dosya kalmaz | `pdf_resim_test`, emülatör |
+| Taramada izin yok, kamera yok, çekim olmaz | Nedeni yazar, galeriden devam edilebilir | `pdf_resim_test` |
+| Taramadan sayfalar varken çıkmak | Önce sorulur | `pdf_resim_test` |
+| Belge bulunamaz | Bütün fotoğraf seçili gelir, köşeler elle sürüklenir | `tarama_test` |
 | Bildirim sistemi hiç çalışmaz | Görevler yine çalışır | `gorev_test` |
 | Görev biter, silinir, saati değişir | Eski hatırlatma kalkar | `gorev_test` |
-| Telefon yeniden başlar | Hatırlatmalar yeniden kurulur | emülatör |
+| Telefon yeniden başlar, uygulama güncellenir | Hatırlatmalar yeniden kurulur; telefon kapalıyken saati geçenler açılınca hemen gösterilir | emülatör |
+| Saat ya da saat dilimi değişir | Hatırlatma yazılan yerel saatte gelir | emülatör |
 | Saat dilimi değişir | Uygulama açılınca yeni yerel saate göre yeniden kurulur | elle |
 | 200'den çok saatli iş | En yakın 200'ü kurulur, kalanlar uygulama açıldıkça | `gorev_test` |
 | Günü geçen görev | "Bugün" grubunda kırmızı tarihle kalır | `gorev_test` |

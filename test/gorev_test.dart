@@ -52,6 +52,13 @@ class SahteBildirimler implements Bildirimler {
 }
 
 void main() {
+  test('hatırlatma saati telefona yerel yazılır', () {
+    expect(
+      TelefonBildirimleri.yerelAn(DateTime(2026, 1, 5, 7, 3)),
+      '2026-01-05 07:03',
+    );
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
   final simdi = DateTime.now(), bugun = gunBasi(simdi);
   DateTime gun(int n) => DateTime(bugun.year, bugun.month, bugun.day + n);
