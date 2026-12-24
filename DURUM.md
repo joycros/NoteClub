@@ -4,7 +4,7 @@
 
 ## Şu an
 - **v0.0.1 – v0.0.8:** çıktı (Releases).
-- **v0.0.9:** yazıldı, `surum-0.0.9` dalında; emülatör denemeleri bitince çıkacak. Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
+- **v0.0.9:** yazıldı, `surum-0.0.9` dalında; "Yayınla" ile çıkıyor; çıkınca `surum-1.0.0` dalı. Her dal bir öncekini içerir; bir dalda düzeltilen hata sonrakilere `git merge` ile taşınır. Emülatör denemesi geçen dal sırayla `main`e alınır ve "Yayınla" ile çıkarılır.
 - **Genel test ve senaryolar:** `surum-0.0.9` dalında. Liste ve bulunan hatalar `SENARYOLAR.md`.
 - **Sıradaki adım:** `gh api` ile son "Dene" ve "Yayınla" çalışmalarına bak, düzelt, sürümleri sırayla çıkar; sonra sürümü 1.0.0+10 yapıp çıkar ve APK'yı kullanıcıya ver.
 
@@ -15,7 +15,7 @@
 - "Yayınla" imzalı APK'yı hem bir önceki hem ilk sürümün üstüne kurar, ayrıca uzun denemeleri imzalı APK ile çalıştırır.
 
 ## Yalnız gerçek telefonda denenebilecekler
-Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, pil tasarrufunun hatırlatmayı geciktirmesi, gece yedeğinin tam saatinde çalışması, gerçek tablet ve katlanan telefon.
+Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, pil tasarrufunun hatırlatmayı geciktirmesi, gece yedeğinin tam saatinde çalışması, gerçek tablet ve katlanan telefon. Android 7 emülatörü GitHub makinesinde açılmadığı için denenemedi; en eski denenen Android 8.
 
 ## Tarif
 - Geçerli tarif: kullanıcının 24 Aralık 01:05 tarihli "Noteclub is tarifi.md" dosyası, "Noteclub degisiklikler v2.zip" içinde (proje klasöründe `/mnt/project-files/noteclub/`). Öncekilerin yerine geçer. İlk paketin ("Noteclub Duet paketi v4.zip") resimleri ve örnek sayfaları hâlâ geçerli; çelişirse tarif kazanır. Tarif ve resimler depoya konmaz.
