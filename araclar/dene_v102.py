@@ -36,11 +36,9 @@ def ornek_gez():
         dokun("Back", bekle=1.5)
     kaydir(en / 2, boy * .7, en / 2, boy * .3)
     cek("04_liste_alti")
-    son = [d for d in agac() if "Drawing" in d.hepsi]
-    if son:
-        nokta(*son[-1].orta, bekle=3)
-        cek("05_ornek_cizim")
-        dokun("Back", bekle=1.5)
+    dokun("Sample drawing", tam=False, bekle=3)
+    cek("05_ornek_cizim")
+    dokun("Back", bekle=1.5)
 
 
 def dil():
