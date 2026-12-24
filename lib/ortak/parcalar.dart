@@ -224,12 +224,18 @@ class AnaDugme extends StatelessWidget {
                 (ikincil ? r.panelSecili.withValues(alpha: .6) : r.vurgu),
             borderRadius: BorderRadius.circular(27),
           ),
-          child: Text(
-            metin,
-            style: TextStyle(
-              fontSize: 16.5,
-              fontWeight: FontWeight.w600,
-              color: yaziRengi ?? (ikincil ? r.yazi : r.vurguUstu),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          // Uzun yazı (başka dil, büyük harf) iki satıra taşmaz, küçülür.
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              metin,
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: 16.5,
+                fontWeight: FontWeight.w600,
+                color: yaziRengi ?? (ikincil ? r.yazi : r.vurguUstu),
+              ),
             ),
           ),
         ),

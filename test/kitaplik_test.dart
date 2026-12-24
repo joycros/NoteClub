@@ -344,6 +344,7 @@ void main() {
       await t.pumpAndSettle();
       expect(dugme('Seçimi kapat, 2 seçili'), findsOneWidget);
       await t.tap(dugme('Sil'));
+      await t.silmeyiOnayla();
       await t.bekle();
       expect(find.text('Liste'), findsNothing);
       expect(d.cop.length, 2);

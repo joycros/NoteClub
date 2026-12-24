@@ -354,14 +354,17 @@ Future<int?> paletSec(BuildContext context, int secili) => altPencere<int>(
             style: TextStyle(fontSize: 13.5, color: context.renk.ikincil),
           ),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               for (final c in l)
-                _RenkNoktasi(
-                  c,
-                  c == secili,
-                  () => Navigator.pop(context, c),
-                  boyut: 30,
+                Expanded(
+                  child: Center(
+                    child: _RenkNoktasi(
+                      c,
+                      c == secili,
+                      () => Navigator.pop(context, c),
+                      boyut: 28,
+                    ),
+                  ),
                 ),
             ],
           ),

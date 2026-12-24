@@ -208,6 +208,7 @@ void main() {
     await t.longPress(dugme('0:12, Newton'));
     await t.pumpAndSettle();
     await t.tap(find.text('Sil'));
+    await t.silmeyiOnayla();
     await t.bekle();
     expect(dugme('0:12, Newton'), findsNothing);
     await t.tap(find.text('Geri al'));
@@ -229,6 +230,7 @@ void main() {
     await t.tap(dugme('Menü'));
     await t.ilerle();
     await t.tap(find.text('Sil'));
+    await t.silmeyiOnayla();
     await t.ilerle(16);
     await t.bekle();
     expect(s.durum, 'yok');
@@ -322,6 +324,8 @@ void main() {
     await t.tap(dugme('Ekle'));
     await t.pumpAndSettle();
     t.klavye(0);
+    await t.pumpAndSettle();
+    await t.ensureVisible(dugme('Ses').last);
     await t.pumpAndSettle();
     await t.tap(dugme('Ses').last);
     await t.bekle();

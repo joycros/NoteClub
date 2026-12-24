@@ -159,6 +159,8 @@ class EklePaneli extends StatelessWidget {
         ),
       ),
     );
+    // Çok büyük yazıda kelimeler bölünmesin diye tek sütun olur.
+    final tek = MediaQuery.textScalerOf(context).scale(10) > 13.5;
     Iterable<Widget> bolum(
       String ad,
       List<(Widget, String, VoidCallback)> l,
@@ -170,6 +172,10 @@ class EklePaneli extends StatelessWidget {
           child: Text(ad, style: TextStyle(fontSize: 13.5, color: r.ikincil)),
         ),
       );
+      if (tek) {
+        yield* l.map(parca);
+        return;
+      }
       for (var i = 0; i < l.length; i += 2) {
         yield Row(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -86,6 +86,7 @@ void main() {
       await t.tapAt(const Offset(200, 60));
       await t.pumpAndSettle();
       await t.tap(dugme('Sil'));
+      await t.silmeyiOnayla();
       await t.bekle();
       await t.cek('v003_silindi_$tema');
       await t.runAsync(() => d.gorunumYaz(Gorunum.kutular));

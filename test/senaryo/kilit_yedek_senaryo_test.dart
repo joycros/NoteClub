@@ -224,6 +224,7 @@ void main() {
         await t.tap(find.text('Günlük'));
         await t.pumpAndSettle();
         await t.tap(dugme('Sil'));
+        await t.silmeyiOnayla();
         await t.pumpAndSettle();
         expect(kilit(), findsOneWidget);
         await t.binding.handlePopRoute();

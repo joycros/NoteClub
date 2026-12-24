@@ -118,6 +118,13 @@ extension Kolaylik on WidgetTester {
     await bekle();
   }
 
+  /// "Silinsin mi?" sorusuna Sil der.
+  Future<void> silmeyiOnayla() async {
+    await ilerle(3);
+    expect(find.textContaining('silinsin mi?'), findsOneWidget);
+    await tap(dugme('Sil').last);
+  }
+
   void klavye(double yukseklik) {
     view.viewInsets = FakeViewPadding(
       bottom: yukseklik * view.devicePixelRatio,

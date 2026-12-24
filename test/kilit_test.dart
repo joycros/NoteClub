@@ -498,6 +498,7 @@ void main() {
           await t.pumpAndSettle();
         }
         await t.tap(find.text(is_).last);
+        if (is_ == 'Sil') await t.silmeyiOnayla();
         await t.pumpAndSettle();
         expect(t.kilitEkrani, findsOneWidget, reason: is_);
         await t.geriTusu();
@@ -510,6 +511,7 @@ void main() {
       await t.longPress(find.text('Günlük'));
       await t.pumpAndSettle();
       await t.tap(find.text('Sil').last);
+      await t.silmeyiOnayla();
       await t.pumpAndSettle();
       await t.sifre('1234');
       expect(d.sayfalar.any((s) => s.baslik == 'Günlük'), isFalse);

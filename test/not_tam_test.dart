@@ -346,7 +346,7 @@ void main() {
       await t.tap(dugme('Ekle'));
       t.klavye(0);
       await t.pumpAndSettle();
-      expect(find.text('Medya'), findsNWidgets(2));
+      expect(find.text('Medya'), findsOneWidget);
       expect(t.editor.selection, isNotNull);
       // Yazıya dokununca klavye gelir, panel gider.
       t.klavye(280);
@@ -383,7 +383,7 @@ void main() {
       expect(t.takeException(), isNull);
       await t.imlec([1]);
       expect(dugme('Satır ekle'), findsNothing);
-      await ekle('Aç kapa');
+      await ekle('Aç kapa listesi');
       expect(turler(t.editor)[1], AcKapa.tur);
       await t.pump(const Duration(milliseconds: 600));
       await t.bekle();

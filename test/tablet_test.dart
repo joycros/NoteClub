@@ -178,6 +178,7 @@ void main() {
     await t.tap(dugme('Menü').first);
     await t.pumpAndSettle();
     await t.tap(find.text('Sil'));
+    await t.silmeyiOnayla();
     await t.bekle();
     expect(find.byType(NotSayfasi), findsNothing);
     expect(d.sayfalar.any((s) => s.baslik == 'Birinci'), isFalse);
@@ -310,6 +311,7 @@ void main() {
       await t.tap(dugme('Menü').last);
       await t.pumpAndSettle();
       await t.tap(find.text('Sil'));
+      await t.silmeyiOnayla();
       await t.bekle();
       expect(find.byType(NotSayfasi), findsOneWidget);
       expect(t.yer(find.byType(NotSayfasi)).width, 1280);

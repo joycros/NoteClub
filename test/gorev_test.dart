@@ -254,6 +254,7 @@ void main() {
       await t.tap(dugme(RegExp('Fizik ödevi, Yarın, düzenle')));
       await t.pumpAndSettle();
       await t.tap(dugme('Sil'));
+      await t.silmeyiOnayla();
       await t.bekle();
       expect(d.butunGorevler, isEmpty);
       await t.tap(find.text('Geri al'));

@@ -196,9 +196,8 @@ class _YanYeri extends SingleChildLayoutDelegate {
     final alt = kaynak.bottom + 10, ust = kaynak.top - 10 - kutu.height;
     final y = alt <= altSinir
         ? alt
-        : ust >= kenar.top
-        ? ust
-        : altSinir.clamp(kenar.top, double.infinity);
+        // Menü açıkken uzarsa (renkler) yer değiştirmesin, yukarı dayansın.
+        : ust.clamp(kenar.top, double.infinity);
     return Offset(x, y);
   }
 
@@ -354,7 +353,7 @@ class PencereBasligi extends StatelessWidget {
               if (alt != null)
                 Text(
                   alt!,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 14, color: r.ikincil),
                 ),

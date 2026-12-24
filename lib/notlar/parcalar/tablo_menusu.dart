@@ -22,21 +22,19 @@ Future<void> bolumMenusu(
   final sutun = yon == TableDirection.col;
   final a = aralik;
   final cok = sutun ? a.x1 > a.x0 : a.y1 > a.y0;
-  final ilk = sutun ? a.x0 == 0 : a.y0 == 0;
   final baslikAdi = sutun ? Tablo.baslikSutunu : Tablo.baslikSatiri;
   return _menu(
     context,
     kaynak,
     sutun ? 'Sütun' : 'Satır',
     (kapat) => [
-      // Yalnız ilk satır ya da sütun başlık olabilir.
-      if (ilk && !cok)
-        TabloAnahtari(
-          simge: sutun ? S.tablo : S.baslikSatiri,
-          ad: sutun ? 'Başlık sütunu' : 'Başlık satırı',
-          acik: tablo.attributes[baslikAdi] == true,
-          onDegis: (v) => editor.tabloOzelligi(tablo, baslikAdi, v),
-        ),
+      // Hangi sütundan açılırsa açılsın, başlık olan hep ilk sütundur.
+      TabloAnahtari(
+        simge: sutun ? S.tablo : S.baslikSatiri,
+        ad: sutun ? 'Başlık sütunu' : 'Başlık satırı',
+        acik: tablo.attributes[baslikAdi] == true,
+        onDegis: (v) => editor.tabloOzelligi(tablo, baslikAdi, v),
+      ),
       _RenkSatiri(
         secili: _ortakRenk(tablo, a),
         onSec: (r) {

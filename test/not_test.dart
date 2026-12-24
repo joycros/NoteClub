@@ -163,6 +163,7 @@ void main() {
     await t.tap(dugme('Menü'));
     await t.pumpAndSettle();
     await t.tap(dugme('Sil'));
+    await t.silmeyiOnayla();
     await t.bekle();
     expect(depo.sayfalar, isEmpty);
     await t.tap(find.text('Geri al'));

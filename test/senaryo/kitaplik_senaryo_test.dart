@@ -726,6 +726,7 @@ void main() {
         await t.tap(find.text('Liste'));
         await t.pumpAndSettle();
         await t.tap(dugme('Sil'));
+        await t.silmeyiOnayla();
         await t.bekle();
         expect(find.byType(SayfaSatiri), findsNothing);
         expect(find.textContaining('2 öğe'), findsOneWidget);

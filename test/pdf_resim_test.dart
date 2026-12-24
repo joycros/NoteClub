@@ -250,6 +250,7 @@ void main() {
       await t.longPress(dugme('Resim 1'));
       await t.pumpAndSettle();
       await t.tap(find.text('Sil'));
+      await t.silmeyiOnayla();
       await t.bekle();
       expect(d.sayfalar.single.ek['adet'], 1);
       await t.tap(find.text('Geri al'));
