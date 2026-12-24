@@ -58,6 +58,11 @@ def izin_reddi():
     cek("04_saat")
     dokun("Tamam")
     ekle()
+    if int(kabuk("getprop ro.build.version.sdk")) < 33:
+        # Android 13'ten önce bildirim izni sorulmaz, hep açıktır.
+        time.sleep(2)
+        assert not var("Bildirim izni kapalı", tam=False)
+        return
     bul("Allow", tam=False, sure=10)
     cek("05_izin")
     d = [x for x in agac() if x.hepsi.lower().startswith("don") and "allow" in x.hepsi.lower()]

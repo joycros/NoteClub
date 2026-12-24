@@ -43,9 +43,11 @@ adb shell settings put global hide_error_dialogs 1
 adb shell input keyevent 82
 timeout 120 adb shell am wait-for-broadcast-idle >/dev/null 2>&1 || true
 for _ in $(seq 24); do
-  Y=$(adb shell cat /proc/loadavg | cut -d. -f1)
+  # Bazı Android sürümleri bu dosyayı okutmaz; o zaman yalnız beklenir.
+  Y=$(adb shell cat /proc/loadavg 2>/dev/null | cut -d. -f1 || true)
+  case "$Y" in ''|*[!0-9]*) sleep 40; break;; esac
   [ "${Y:-9}" -lt 4 ] && break
   sleep 5
 done
-adb shell cat /proc/loadavg
+adb shell cat /proc/loadavg || true
 adb shell wm size

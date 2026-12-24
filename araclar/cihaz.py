@@ -223,7 +223,8 @@ def hata_var_mi():
         for s in g.splitlines()
         if ("FATAL EXCEPTION" in s)
         or (f"ANR in {PAKET}" in s)
-        or ("E/flutter" in s)
+        # Çizim motoru eski Android'de "hata: başarılı" diye bir satır yazar; hata değildir.
+        or ("E/flutter" in s and "EGL Error: Success" not in s)
         or ("Fatal signal" in s and "noteclub" in s)
     ]
     (CIKTI / "logcat.txt").write_text(g[-400000:])
