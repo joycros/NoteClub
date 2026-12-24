@@ -266,7 +266,7 @@ def gunluk():
     ana()
     dokun("Optik dersi", tam=False, bekle=2)
     dokun("Menü")
-    dokun("Sil", bekle=.6)
+    sil()
     dokun("Geri al", bekle=1.5)
     bul("Optik dersi", tam=False)
     oldur()

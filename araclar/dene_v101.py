@@ -156,7 +156,7 @@ def ayarlar():
             break
         e, b = boyut()
         kaydir(e / 2, b * 0.75, e / 2, b * 0.3)
-    bul("1.0.1", tam=False)
+    bul(surum(), tam=False)
     dokun("Lisanslar", tam=False, bekle=2)
     # Ad, uzun listenin en altında yazar.
     e, b = boyut()

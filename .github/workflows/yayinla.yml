@@ -84,7 +84,7 @@ jobs:
       - name: İmzayı denetle
         run: |
           set -euo pipefail
-          APK="Noteclub-$SURUM.apk"
+          APK="NoteClub-$SURUM.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$APK"
           ARAC=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$ARAC/apksigner" verify --print-certs "$APK" | tee imza.txt
@@ -97,7 +97,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: Noteclub-v*.apk
+          path: NoteClub-v*.apk
           retention-days: 3
 
       - name: Artık bırakma
@@ -140,9 +140,9 @@ jobs:
       - name: Dene
         run: |
           if [ -f eski.apk ]; then
-            python3 araclar/dene_guncelleme.py "Noteclub-$SURUM.apk" eski.apk
+            python3 araclar/dene_guncelleme.py "NoteClub-$SURUM.apk" eski.apk
           else
-            python3 araclar/dene_guncelleme.py "Noteclub-$SURUM.apk"
+            python3 araclar/dene_guncelleme.py "NoteClub-$SURUM.apk"
           fi
       - name: Ekranları kayda yaz
         if: always()
@@ -158,7 +158,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        senaryo: [dene_v007.py, dene_v009.py, dene_v101.py, dene_genel.py]
+        senaryo: [dene_v007.py, dene_v009.py, dene_v101.py, dene_v102.py, dene_yedek.py, dene_genel.py]
     env:
       SURUM: ${{ inputs.surum || github.ref_name }}
     steps:
@@ -172,7 +172,7 @@ jobs:
           PROFIL: pixel_6
         run: bash araclar/emulator_ac.sh
       - name: Dene
-        run: python3 "araclar/${{ matrix.senaryo }}" "Noteclub-$SURUM.apk"
+        run: python3 "araclar/${{ matrix.senaryo }}" "NoteClub-$SURUM.apk"
       - name: Ekranları kayda yaz
         if: always()
         run: |
@@ -201,5 +201,5 @@ jobs:
           # v0.x ön sürümdür; v1.0.1'den sonrası tam sürüm olarak çıkar.
           TUR=(--latest)
           [[ "$SURUM" = v0.* ]] && TUR=(--prerelease)
-          gh release create "$SURUM" "Noteclub-$SURUM.apk" \
-            --target "$GITHUB_SHA" "${TUR[@]}" --title "Noteclub $SURUM" --notes-file "$NOT"
+          gh release create "$SURUM" "NoteClub-$SURUM.apk" \
+            --target "$GITHUB_SHA" "${TUR[@]}" --title "NoteClub $SURUM" --notes-file "$NOT"

@@ -5,6 +5,7 @@ Ekrandaki yazılar erişilebilirlik ağacından okunur, dokunuşlar adb ile yap�
 
 import os
 import re
+import sqlite3
 import subprocess
 import time
 import xml.etree.ElementTree as ET
@@ -209,6 +210,19 @@ def ekle(tur, bekle=0.9):
     return dokun(tur, bekle=bekle)
 
 
+def sil():
+    """Sil düğmesi ve ardından gelen soru."""
+    dokun("Sil")
+    bul("silinsin mi?", tam=False)
+    dokun("Sil")
+
+
+def surum():
+    """pubspec.yaml içindeki sürüm: 1.0.2"""
+    m = re.search(r"^version: *([\d.]+)", (Path(__file__).parent.parent / "pubspec.yaml").read_text(), re.M)
+    return m[1]
+
+
 def kutudaki():
     """Odaktaki yazı kutusunun içi."""
     return next((d.yazi for d in agac() if d.odakta and d.sinif.endswith("EditText")), None)
@@ -237,11 +251,78 @@ def oldur():
     time.sleep(0.8)
 
 
-def kur(apk, ustune=False):
+def kur(apk, ustune=False, bos=True):
+    """Uygulamayı kurar. [bos]: örnek notlar kaldırılır, dil Türkçe yapılır;
+    denemeler boş ve Türkçe uygulamayla başlar (emülatörün dili İngilizcedir)."""
     if not ustune:
         adb("uninstall", PAKET, sessiz=True)
     c = adb("install", *(["-r"] if ustune else []), str(apk), sure=300)
     assert "Success" in c, c
+    if bos and not ustune:
+        bosalt()
+
+
+def veri_yolu():
+    return kabuk(f"find /data/data/{PAKET} -name noteclub.db", sessiz=True).split()[:1]
+
+
+def veriyle(f, yalniz_oku=False):
+    """Uygulama kapalıyken veri dosyasını bilgisayara alır, [f] ile okur ya
+    da değiştirir, yerine koyar. Emülatörde yönetici yetkisi ister."""
+    oldur()
+    yol = veri_yolu()[0]
+    for ek in ("", "-wal", "-shm"):
+        Path(f"/tmp/v.db{ek}").unlink(missing_ok=True)
+        adb("pull", yol + ek, f"/tmp/v.db{ek}", sessiz=True)
+    c = sqlite3.connect("/tmp/v.db")
+    r = f(c)
+    if yalniz_oku:
+        c.close()
+        return r
+    c.commit()
+    c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    c.close()
+    sahip = kabuk(f"stat -c %u:%g {yol}").strip()
+    kabuk(f"rm -f {yol}-wal {yol}-shm")
+    adb("push", "/tmp/v.db", yol)
+    kabuk(f"chown {sahip} {yol}; restorecon {yol}; chmod 660 {yol}")
+    return r
+
+
+def yonetici():
+    adb("root", sessiz=True)
+    time.sleep(2)
+    adb("wait-for-device")
+
+
+def turkce(c):
+    c.execute("INSERT OR REPLACE INTO ayarlar (anahtar, deger, degisme) VALUES ('dil', 'tr', 0)")
+
+
+def bosalt():
+    yonetici()
+    kabuk(f"am start -W -n {PAKET}/{KOD}.MainActivity")
+    son = time.time() + 60
+    while time.time() < son:
+        time.sleep(2)
+        # Örneklerin konması bitince ilk ekran çizilir.
+        if veri_yolu() and any(var(x, tam=False) for x in ("Bugün", "Today", "Yeni not")):
+            break
+    time.sleep(1.5)
+
+    def f(c):
+        for t in ("gorevler", "sayfalar", "klasorler"):
+            try:
+                c.execute(f"DELETE FROM {t}")
+            except sqlite3.OperationalError:
+                pass  # Çok eski sürümde bu çizelge yoktur.
+        try:
+            c.execute("UPDATE alanlar SET ad = 'Kişisel'")
+            turkce(c)
+        except sqlite3.OperationalError as e:
+            print("Eski veri düzeni:", e)
+
+    veriyle(f)
 
 
 def koyu(acik):

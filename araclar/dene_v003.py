@@ -3,6 +3,7 @@
 import sys
 
 from cihaz import *
+from cihaz import sil as sil_
 
 APK = sys.argv[1]
 
@@ -66,12 +67,12 @@ def tasi():
 
 def sil():
     basili("Liste", tam=False)
-    dokun("Sil")
+    sil_()
     cek("08_silindi")
     dokun("Geri al")
     bul("Liste", tam=False)
     basili("Liste", tam=False)
-    dokun("Sil")
+    sil_()
     time.sleep(6)
     dokun("Ana sayfa")
     dokun("Menü")
