@@ -151,6 +151,7 @@ def eski_yedek():
     print(kabuk(f"ls -l /sdcard/Documents /sdcard/Documents/Noteclub {KLASOR}", sessiz=True))
     once["zip"] = [x for x in kabuk(f"ls {KLASOR}").split("\n") if ".zip" in x][0].strip()
     geri()
+    veriyle(lambda c: c.execute("DELETE FROM ayarlar WHERE anahtar = 'dil'"))
     once["veri"], once["dosya"] = veriyle(dokum, yalniz_oku=True), dosyalar()
     print({t: len(l) for t, l in once["veri"].items()}, len(once["dosya"]), "dosya")
     assert len(once["dosya"]) >= 3 and once["veri"]["cizimler"] and once["veri"]["surumler"]
