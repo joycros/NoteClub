@@ -1,10 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noteclub/ortak/parcalar.dart';
-import 'package:noteclub/veri/modeller.dart';
 
 import '../genel/gezgin.dart';
 import '../yardimci.dart';

@@ -13,7 +13,6 @@ import 'package:noteclub/notlar/parcalar/ac_kapa_parcasi.dart';
 import 'package:noteclub/notlar/parcalar/formul_parcasi.dart';
 import 'package:noteclub/notlar/parcalar/tablo_parcasi.dart';
 import 'package:noteclub/ortak/renkler.dart';
-import 'package:noteclub/veri/modeller.dart';
 
 import '../yardimci.dart';
 import 'senaryo.dart';

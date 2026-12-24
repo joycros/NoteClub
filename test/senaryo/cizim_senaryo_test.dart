@@ -12,7 +12,6 @@ import 'package:noteclub/cizim/cizim_kodu.dart';
 import 'package:noteclub/cizim/kagit.dart';
 import 'package:noteclub/cizim/murekkep.dart';
 import 'package:noteclub/cizim/ogeler.dart';
-import 'package:noteclub/veri/modeller.dart';
 
 import '../cizim_test.dart' show cizgi, denetim, duz;
 import '../yardimci.dart';

@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noteclub/kilit/kilit.dart';
@@ -170,7 +169,7 @@ void main() {
       'eski dosya silindi',
     ];
     for (var n = 0; n <= adimlar.length; n++) {
-      test('${n == 0 ? 'hiç başlamadan' : adimlar[n - 1]}', () async {
+      test(n == 0 ? 'hiç başlamadan' : adimlar[n - 1], () async {
         final k = await kur(adimlar.sublist(0, n));
         final d = await depoAc(k);
         final yeni = n >= 4;

@@ -16,7 +16,6 @@ import 'package:noteclub/ses/kayit_denetimi.dart';
 import 'package:noteclub/ses/ses_icerigi.dart';
 import 'package:noteclub/ses/ses_motoru.dart';
 import 'package:noteclub/tara/kamera.dart';
-import 'package:noteclub/veri/modeller.dart';
 
 import '../pdf_resim_test.dart' show SahteGaleri, png;
 import '../sahte.dart';

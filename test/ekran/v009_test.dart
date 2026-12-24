@@ -1,7 +1,6 @@
 @Tags(['ekran'])
 library;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noteclub/kilit/kilit.dart';
 import 'package:noteclub/veri/modeller.dart';
