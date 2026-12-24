@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kilit/kilit_ekrani.dart';
 import '../notlar/not_menusu.dart';
 import '../ortak/duzen.dart';
@@ -10,6 +11,7 @@ import '../ortak/secilen_simgeler.dart';
 import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
 import '../veri/depo.dart';
+import '../veri/modeller.dart';
 import 'ad_penceresi.dart';
 import 'kitaplik_islemleri.dart';
 import 'sil_onayi.dart';
@@ -44,8 +46,8 @@ class SayfaUstu extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              YuvarlakDugme(simge: S.geri, etiket: 'Geri', onTap: geri),
-              YuvarlakDugme(simge: S.ucNokta, etiket: 'Menü', onTap: menu),
+              YuvarlakDugme(simge: S.geri, etiket: 'Geri'.tr, onTap: geri),
+              YuvarlakDugme(simge: S.ucNokta, etiket: 'Menü'.tr, onTap: menu),
             ],
           ),
           const SizedBox(height: 11),
@@ -68,7 +70,7 @@ class SayfaUstu extends StatelessWidget {
                     ),
                   ),
                 Dokun(
-                  etiket: 'Ad: ${s?.gorunenAd ?? ''}',
+                  etiket: 'Ad: {0}'.trp([s?.gorunenAd ?? '']),
                   kucul: .98,
                   onTap: () => _adDegistir(context),
                   child: Padding(
@@ -108,9 +110,9 @@ class SayfaUstu extends StatelessWidget {
     final depo = context.depoOku;
     final y = await adSor(
       context,
-      baslik: 'Sayfanın adı',
+      baslik: 'Sayfanın adı'.tr,
       ilk: depo.sayfa(id)?.baslik ?? '',
-      ipucu: 'Ad',
+      ipucu: 'Ad'.tr,
     );
     if (y != null) await depo.sayfaKaydet(id, baslik: y.trim());
   }
@@ -141,7 +143,7 @@ Future<void> sayfaMenusuAc(
     case SayfaIsi.sabitle:
       await depo.sayfaSabitle(id, !s.sabit);
       if (context.mounted) {
-        bildir(context, s.sabit ? 'Sabitleme kaldırıldı' : 'Sabitlendi');
+        bildir(context, s.sabit ? 'Sabitleme kaldırıldı'.tr : 'Sabitlendi'.tr);
       }
     case SayfaIsi.tasi:
       await secimiTasi(context, secim, acik: true);
@@ -162,8 +164,10 @@ Future<void> sayfaMenusuAc(
       if (yol.mounted) yol.pop();
       bildirimGoster(
         mesaj,
-        '${s.tur.ad} sayfası çöpe atıldı',
-        eylem: 'Geri al',
+        s.tur == SayfaTuru.ses
+            ? 'Ses sayfası çöpe atıldı'.tr
+            : 'Resim sayfası çöpe atıldı'.tr,
+        eylem: 'Geri al'.tr,
         onEylem: () => depo.sayfaGeriGetir(id),
       );
   }

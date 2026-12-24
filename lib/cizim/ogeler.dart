@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
+import '../dil/dil.dart';
 import 'cizgi_yolu.dart';
 
 /// Düzlemde taşıma, döndürme ve büyütme.
@@ -70,8 +71,9 @@ enum CizgiTuru {
   // Kayıtta sıra numarası yazılır: yeni tür hep sona eklenir.
   kaligrafi('Kaligrafi kalemi', .2);
 
-  const CizgiTuru(this.ad, this.carpan);
-  final String ad;
+  const CizgiTuru(this._ad, this.carpan);
+  final String _ad;
+  String get ad => _ad.tr;
 
   /// Panel numarasını (1–100) kâğıttaki kalınlığa çeviren çarpan.
   final double carpan;
@@ -81,13 +83,14 @@ enum CizgiTuru {
 }
 
 enum HatTuru {
-  duz('Düz'),
+  duz('Düz@çizgi'),
   incelen('İncelen'),
   kesikli('Kesikli'),
   noktali('Noktalı');
 
-  const HatTuru(this.ad);
-  final String ad;
+  const HatTuru(this._ad);
+  final String _ad;
+  String get ad => _ad.tr;
 }
 
 class Cizgi extends Oge {

@@ -4,6 +4,7 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'dil/dil.dart';
 import 'ana/kabuk.dart';
 import 'gorevler/hatirlatici.dart';
 import 'kilit/kilit.dart';
@@ -133,17 +134,17 @@ class AcilamadiEkrani extends StatelessWidget {
           padding: const EdgeInsets.all(28),
           child: Column(
             children: [
-              const BosYazi(
+              BosYazi(
                 simge: S.bilgi,
-                baslik: 'Notların açılamadı',
+                baslik: 'Notların açılamadı'.tr,
                 alt:
-                    'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden '
-                    'dene.',
+                    'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.'
+                        .tr,
               ),
               const SizedBox(height: 24),
               SizedBox(
                 width: 220,
-                child: AnaDugme('Yeniden dene', onTap: yeniden),
+                child: AnaDugme('Yeniden dene'.tr, onTap: yeniden),
               ),
             ],
           ),

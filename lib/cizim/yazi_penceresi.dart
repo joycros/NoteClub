@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -35,7 +36,9 @@ class _YaziPenceresiState extends State<_YaziPenceresi> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          PencereBasligi(widget.ilk.isEmpty ? 'Yazı ekle' : 'Yazıyı düzenle'),
+          PencereBasligi(
+            widget.ilk.isEmpty ? 'Yazı ekle'.tr : 'Yazıyı düzenle'.tr,
+          ),
           const SizedBox(height: 14),
           Flexible(
             child: TextField(
@@ -46,7 +49,7 @@ class _YaziPenceresiState extends State<_YaziPenceresi> {
               textCapitalization: TextCapitalization.sentences,
               style: TextStyle(fontSize: 17, color: r.yazi),
               decoration: InputDecoration(
-                hintText: 'Yazı',
+                hintText: 'Yazı'.tr,
                 hintStyle: TextStyle(color: r.silik),
                 filled: true,
                 fillColor: r.koyu
@@ -62,7 +65,7 @@ class _YaziPenceresiState extends State<_YaziPenceresi> {
           ),
           const SizedBox(height: 14),
           AnaDugme(
-            'Tamam',
+            'Tamam'.tr,
             onTap: () => Navigator.pop(context, _d.text.trim()),
           ),
         ],

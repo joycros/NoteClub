@@ -5,6 +5,7 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:appflowy_editor/src/history/undo_manager.dart';
 import 'package:flutter/widgets.dart';
 
+import '../dil/dil.dart';
 import 'parcalar/tablo_parcasi.dart';
 
 /// Editörün kendi "yinele"si iki yerde yanılır: bir adım yineleyince
@@ -42,7 +43,7 @@ final notKisayollari = [
     if (k == redoCommand)
       CommandShortcutEvent(
         key: k.key,
-        getDescription: () => 'Yinele',
+        getDescription: () => 'Yinele'.tr,
         command: 'ctrl+y,ctrl+shift+z',
         handler: (e) {
           e.yinele();
@@ -52,7 +53,7 @@ final notKisayollari = [
     else if (k == enterInTableCell)
       CommandShortcutEvent(
         key: k.key,
-        getDescription: () => 'Sıradaki hücre',
+        getDescription: () => 'Sıradaki hücre'.tr,
         command: 'enter',
         handler: (e) {
           if (e.secilenHucre == null) return KeyEventResult.ignored;

@@ -4,17 +4,19 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 
+import '../dil/dil.dart';
+
 /// PDF açılamadı. [sifreli] ise parola istiyordur.
 class PdfHatasi implements Exception {
   const PdfHatasi({this.sifreli = false});
   final bool sifreli;
 
   String get yazi => sifreli
-      ? 'Bu PDF parolalı, açılamadı'
-      : 'Bu dosya açılamadı, bozuk olabilir';
+      ? 'Bu PDF parolalı, açılamadı'.tr
+      : 'Bu dosya açılamadı, bozuk olabilir'.tr;
 
   @override
-  String toString() => 'PdfHatasi(sifreli: $sifreli)';
+  String toString() => 'PdfHatasi(sifreli: {0})'.trp([sifreli]);
 }
 
 /// PDF sayfalarını resme çeviren taraf. Denemelerde sahtesi konur.

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../dil/dil.dart';
 import '../ortak/renkler.dart';
 import '../ortak/surum.dart';
 import 'ayar_parcalari.dart';
@@ -19,7 +20,7 @@ void yaziTipiLisanslariniEkle() {
   LicenseRegistry.addLicense(() async* {
     for (final MapEntry(key: ad, value: dosya) in _yaziTipleri.entries) {
       yield LicenseEntryWithLineBreaks([
-        ad,
+        ad.tr,
       ], await rootBundle.loadString('assets/lisanslar/$dosya.txt'));
     }
   });
@@ -57,7 +58,7 @@ String lisansTuru(String ad, String metin) {
   if (m.contains('freely') && m.contains('altered source versions')) {
     return 'zlib';
   }
-  return 'Açık kaynak';
+  return 'Açık kaynak'.tr;
 }
 
 typedef _Paket = ({String ad, String tur, List<String> metinler});
@@ -99,9 +100,12 @@ class _LisanslarSayfasiState extends State<LisanslarSayfasi> {
     return FutureBuilder(
       future: _liste,
       builder: (context, d) => AltSayfa(
-        baslik: 'Lisanslar',
+        baslik: 'Lisanslar'.tr,
         alt: Text(
-          'Noteclub $uygulamaSurumu\n$gelistirici. Tüm hakları saklıdır.',
+          'Noteclub {0}\n{1}. Tüm hakları saklıdır.'.trp([
+            uygulamaSurumu,
+            gelistirici,
+          ]),
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 13.5, height: 1.6, color: r.ikincil),
         ),
@@ -109,8 +113,9 @@ class _LisanslarSayfasiState extends State<LisanslarSayfasi> {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 20),
             child: Text(
-              'Noteclub bu açık kaynak parçalarla yapıldı. İnternet olmadan da '
-              'okunur.',
+              'Noteclub bu açık kaynak parçalarla yapıldı. İnternet olmadan '
+                      'da okunur.'
+                  .tr,
               style: TextStyle(fontSize: 14, height: 1.4, color: r.ikincil),
             ),
           ),
@@ -146,7 +151,7 @@ class _LisansMetni extends StatelessWidget {
       child: AltSayfa(
         baslik: _adlar[paket.ad] ?? paket.ad,
         children: [
-          for (final m in [?_secimler[paket.ad], ...paket.metinler])
+          for (final m in [?_secimler[paket.ad]?.tr, ...paket.metinler])
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 0, 4, 28),
               child: Text(

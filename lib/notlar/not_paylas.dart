@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../dil/dil.dart';
 import '../ortak/pencere.dart';
 import '../ortak/simgeler.dart';
 import '../veri/depo.dart';
@@ -47,11 +48,11 @@ String belgeMetni(Document d) {
         case DividerBlockKeys.type:
           b.add('$bosluk———');
         case ResimParcasi.tur:
-          b.add('$bosluk[Resim]');
+          b.add('{0}[Resim]'.trp([bosluk]));
         case SesParcasi.tur:
-          b.add('$bosluk[Ses: ${sesYazisi(n)}]');
+          b.add('{0}[Ses: {1}]'.trp([bosluk, sesYazisi(n)]));
         case CizimParcasi.tur:
-          b.add('$bosluk[Çizim]');
+          b.add('{0}[Çizim]'.trp([bosluk]));
         case FormulParcasi.tur:
           b.add('$bosluk${formulYazisi(n)}');
         case TableBlockKeys.type:
@@ -87,7 +88,7 @@ String dosyaAdi(String ad) {
       .replaceAll(RegExp(r'\s+'), ' ')
       .trim();
   final kisa = String.fromCharCodes(s.runes.take(60)).trim();
-  return kisa.isEmpty || kisa.startsWith('.') ? 'Not' : kisa;
+  return kisa.isEmpty || kisa.startsWith('.') ? 'Not'.tr : kisa;
 }
 
 /// Paylaşma ekranı için geçici klasör; her seferinde öncekiler silinir.
@@ -106,18 +107,18 @@ Future<void> notuPaylas(BuildContext context, Sayfa s) async {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(20, 0, 20, 6),
-            child: PencereBasligi('Paylaş'),
+            child: PencereBasligi('Paylaş'.tr),
           ),
           MenuSatiri(
             simge: S.pdf,
-            ad: 'PDF olarak',
+            ad: 'PDF olarak'.tr,
             onTap: () => Navigator.pop(context, 'pdf'),
           ),
           MenuSatiri(
             simge: S.notKagidi,
-            ad: 'Yazı olarak',
+            ad: 'Yazı olarak'.tr,
             onTap: () => Navigator.pop(context, 'yazi'),
           ),
         ],
@@ -134,7 +135,8 @@ Future<void> notuPaylas(BuildContext context, Sayfa s) async {
         belgeMetni(d),
       ].join('\n\n').trim();
       if (metin.isEmpty) {
-        if (context.mounted) bildir(context, 'Not boş, paylaşılacak yazı yok');
+        if (context.mounted)
+          bildir(context, 'Not boş, paylaşılacak yazı yok'.tr);
         return;
       }
       await SharePlus.instance.share(
@@ -155,6 +157,6 @@ Future<void> notuPaylas(BuildContext context, Sayfa s) async {
     );
   } on Object catch (e, iz) {
     debugPrint('Paylaşılamadı: $e\n$iz');
-    if (context.mounted) bildir(context, 'Paylaşılamadı');
+    if (context.mounted) bildir(context, 'Paylaşılamadı'.tr);
   }
 }

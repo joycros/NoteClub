@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kilit/kilit_ekrani.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
@@ -40,31 +41,31 @@ class SecimCubugu extends StatelessWidget {
               MenuSatiri(
                 simge: S.kalem,
                 ad: s.klasorler.isEmpty
-                    ? 'Yeniden adlandır'
-                    : 'Klasörü düzenle',
+                    ? 'Yeniden adlandır'.tr
+                    : 'Klasörü düzenle'.tr,
                 onTap: () => Navigator.pop(context, 'ad'),
               ),
             if (klasor != null && klasor.ustId != null && klasor.renkElle)
               MenuSatiri(
                 simge: S.klasorEkle,
-                ad: 'Üst klasörün rengini kullan',
+                ad: 'Üst klasörün rengini kullan'.tr,
                 onTap: () => Navigator.pop(context, 'renk'),
               ),
             if (s.klasorler.isEmpty && s.sayfalar.isNotEmpty)
               MenuSatiri(
                 simge: S.igne,
-                ad: hepsiSabit ? 'Sabitlemeyi kaldır' : 'Sabitle',
+                ad: hepsiSabit ? 'Sabitlemeyi kaldır'.tr : 'Sabitle'.tr,
                 onTap: () => Navigator.pop(context, 'sabit'),
               ),
             if (s.adet > 0)
               MenuSatiri(
                 simge: hepsiKilitli ? S.kilitAcik : S.kilit,
-                ad: hepsiKilitli ? 'Kilidi kaldır' : 'Kilitle',
+                ad: hepsiKilitli ? 'Kilidi kaldır'.tr : 'Kilitle'.tr,
                 onTap: () => Navigator.pop(context, 'kilit'),
               ),
             MenuSatiri(
               simge: S.secTik,
-              ad: 'Tümünü seç',
+              ad: 'Tümünü seç'.tr,
               onTap: () => Navigator.pop(context, 'hepsi'),
             ),
           ],
@@ -94,9 +95,9 @@ class SecimCubugu extends StatelessWidget {
         secim.bitir();
         final ad = await adSor(
           context,
-          baslik: 'Yeniden adlandır',
+          baslik: 'Yeniden adlandır'.tr,
           ilk: p.baslik,
-          ipucu: 'Sayfa adı',
+          ipucu: 'Sayfa adı'.tr,
         );
         if (ad != null) await depo.sayfaKaydet(p.id, baslik: ad);
     }
@@ -153,20 +154,20 @@ class SecimCubugu extends StatelessWidget {
                 children: [
                   dugme(
                     S.carpi,
-                    '$n seçili',
+                    '{0} seçili'.trp([n]),
                     secim.bitir,
-                    etiket: 'Seçimi kapat, $n seçili',
+                    etiket: 'Seçimi kapat, {0} seçili'.trp([n]),
                   ),
                   dugme(
                     S.tasi,
-                    'Taşı',
+                    'Taşı'.tr,
                     eylem(() async {
                       if (await secimiTasi(context, secim.secim)) secim.bitir();
                     }),
                   ),
                   dugme(
                     S.kopyala,
-                    'Kopyala',
+                    'Kopyala'.tr,
                     eylem(() async {
                       // Seçim hemen kapanır ki çift dokunuş iki kopya
                       // çıkarmasın.
@@ -177,14 +178,14 @@ class SecimCubugu extends StatelessWidget {
                   ),
                   dugme(
                     S.cop,
-                    'Sil',
+                    'Sil'.tr,
                     eylem(() async {
                       // Vazgeçilirse seçim olduğu gibi durur.
                       if (await secimiSil(context, secim.secim)) secim.bitir();
                     }),
                     renk: r.sil,
                   ),
-                  dugme(S.ucNokta, 'Diğer', () => _diger(context)),
+                  dugme(S.ucNokta, 'Diğer'.tr, () => _diger(context)),
                 ],
               ),
             ),

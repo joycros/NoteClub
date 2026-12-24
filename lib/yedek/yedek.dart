@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
+import '../dil/dil.dart';
 import '../veri/depo.dart';
 import '../veri/veritabani.dart';
 
@@ -72,16 +73,18 @@ class YedekKapisi {
 /// Yedekle ilgili hatanın kullanıcıya söylenen hali.
 String yedekHatasi(Object e) => switch (e) {
   PlatformException(code: 'yer') =>
-    'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene',
-  PlatformException(code: 'izin') => 'Dosya izni verilmedi',
+    'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene'.tr,
+  PlatformException(code: 'izin') => 'Dosya izni verilmedi'.tr,
   PlatformException(code: 'bozuk') =>
-    'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi',
-  PlatformException(code: 'yabanci') => 'Bu dosya bir Noteclub yedeği değil',
+    'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi'.tr,
+  PlatformException(code: 'yabanci') => 'Bu dosya bir Noteclub yedeği değil'.tr,
   YeniYedek() =>
-    'Bu yedek daha yeni bir Noteclub ile yapılmış. Önce uygulamayı güncelle',
+    'Bu yedek daha yeni bir Noteclub ile yapılmış. Önce uygulamayı '
+            'güncelle'
+        .tr,
   FileSystemException() =>
-    'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene',
-  _ => 'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin',
+    'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene'.tr,
+  _ => 'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin'.tr,
 };
 
 /// Yedek, bu uygulamanın bilmediği bir veri düzeninde.

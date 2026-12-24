@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:share_plus/share_plus.dart';
 
+import '../dil/dil.dart';
 import '../kitaplik/sayfa_isleri.dart';
 import '../notlar/not_paylas.dart';
 import '../ortak/bicim.dart';
@@ -140,10 +141,11 @@ class _SesSayfasiState extends State<SesSayfasi> {
   Future<void> _bitir() async {
     try {
       final k = await _kayit.bitir();
-      if (k.dosya == null && mounted) bildir(context, 'Hiç ses kaydedilmedi');
+      if (k.dosya == null && mounted)
+        bildir(context, 'Hiç ses kaydedilmedi'.tr);
     } on Object {
       if (mounted) {
-        bildir(context, 'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.');
+        bildir(context, 'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.'.tr);
       }
     }
   }
@@ -158,12 +160,12 @@ class _SesSayfasiState extends State<SesSayfasi> {
           children: [
             MenuSatiri(
               simge: S.kalem,
-              ad: 'Düzenle',
+              ad: 'Düzenle'.tr,
               onTap: () => Navigator.pop(context, 'duzenle'),
             ),
             MenuSatiri(
               simge: S.cop,
-              ad: 'Sil',
+              ad: 'Sil'.tr,
               sil: true,
               onTap: () => Navigator.pop(context, 'sil'),
             ),
@@ -175,19 +177,20 @@ class _SesSayfasiState extends State<SesSayfasi> {
     if (is_ == 'sil') {
       final evet = await onayla(
         context,
-        baslik: 'Not silinsin mi?',
+        baslik: 'Not silinsin mi?'.tr,
         metin:
-            'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen '
-            'sonra “Geri al” ile dönebilir.',
-        evet: 'Sil',
+            'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız '
+                    'hemen sonra “Geri al” ile dönebilir.'
+                .tr,
+        evet: 'Sil'.tr,
       );
       if (!evet || !mounted) return;
       await _degistir((i) => i.notSil(n.id));
       if (!mounted) return;
       bildir(
         context,
-        'Not silindi',
-        eylem: 'Geri al',
+        'Not silindi'.tr,
+        eylem: 'Geri al'.tr,
         onEylem: () => _degistir((i) => i.notEkle(n)),
       );
     }
@@ -206,8 +209,8 @@ class _SesSayfasiState extends State<SesSayfasi> {
     if (!mounted) return;
     bildir(
       context,
-      'İşaret kaldırıldı',
-      eylem: 'Geri al',
+      'İşaret kaldırıldı'.tr,
+      eylem: 'Geri al'.tr,
       onEylem: () => _degistir((i) => i.isaretle(an)),
     );
   }
@@ -215,7 +218,7 @@ class _SesSayfasiState extends State<SesSayfasi> {
   Future<void> _paylas() async {
     final s = _depo.sayfa(widget.id), d = _i?.dosya;
     if (s == null) return;
-    if (d == null) return bildir(context, 'Paylaşılacak ses yok');
+    if (d == null) return bildir(context, 'Paylaşılacak ses yok'.tr);
     try {
       final hedef = p.join(
         (await paylasimKlasoru()).path,
@@ -227,7 +230,7 @@ class _SesSayfasiState extends State<SesSayfasi> {
       );
     } on Object catch (e) {
       debugPrint('Paylaşılamadı: $e');
-      if (mounted) bildir(context, 'Paylaşılamadı');
+      if (mounted) bildir(context, 'Paylaşılamadı'.tr);
     }
   }
 
@@ -293,13 +296,15 @@ class _SesSayfasiState extends State<SesSayfasi> {
             if (_kaydediyor)
               _kayitSatiri(r)
             else if (_kayit.sayfaId == widget.id)
-              _bilgi(r, 'Kayıt yazılıyor')
+              _bilgi(r, 'Kayıt yazılıyor'.tr)
             else if (_calar case final c?)
               _calarSatiri(r, c, i)
             else
               _bilgi(
                 r,
-                i.ham != null ? 'Kayıt hazırlanıyor' : 'Bu sayfada ses yok',
+                i.ham != null
+                    ? 'Kayıt hazırlanıyor'.tr
+                    : 'Bu sayfada ses yok'.tr,
               ),
             if (_kaydediyor || _calar != null) ...[
               const SizedBox(height: 12),
@@ -315,7 +320,7 @@ class _SesSayfasiState extends State<SesSayfasi> {
       child: Semantics(
         header: true,
         child: Text(
-          'Notlar',
+          'Notlar'.tr,
           style: TextStyle(
             fontFamily: baslikYazi,
             fontWeight: FontWeight.w700,
@@ -330,9 +335,10 @@ class _SesSayfasiState extends State<SesSayfasi> {
         padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
         child: Text(
           _kaydediyor
-              ? 'Kaydederken yazdığın not o ana bağlanır.'
+              ? 'Kaydederken yazdığın not o ana bağlanır.'.tr
               : 'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya '
-                    'gider.',
+                        'gider.'
+                    .tr,
           style: TextStyle(fontSize: 15, height: 1.45, color: r.ikincil),
         ),
       ),
@@ -353,7 +359,7 @@ class _SesSayfasiState extends State<SesSayfasi> {
       const SizedBox(width: 14),
       Expanded(
         child: c.bozuk
-            ? _bilgi(r, 'Bu ses dosyası açılamadı')
+            ? _bilgi(r, 'Bu ses dosyası açılamadı'.tr)
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -386,7 +392,7 @@ class _SesSayfasiState extends State<SesSayfasi> {
   Widget _kayitSatiri(Renkler r) => Row(
     children: [
       Dokun(
-        etiket: 'Kaydı bitir',
+        etiket: 'Kaydı bitir'.tr,
         onTap: _bitir,
         child: Container(
           width: 56,
@@ -424,7 +430,7 @@ class _SesSayfasiState extends State<SesSayfasi> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    _kayit.duraklatildi ? 'Durakladı' : 'Kaydediliyor',
+                    _kayit.duraklatildi ? 'Durakladı'.tr : 'Kaydediliyor'.tr,
                     style: TextStyle(fontSize: 13.5, color: r.ikincil),
                   ),
                 ),
@@ -436,7 +442,7 @@ class _SesSayfasiState extends State<SesSayfasi> {
       const SizedBox(width: 10),
       YuvarlakDugme(
         simge: _kayit.duraklatildi ? S.ses : durSimgesi,
-        etiket: _kayit.duraklatildi ? 'Kayda devam et' : 'Kaydı duraklat',
+        etiket: _kayit.duraklatildi ? 'Kayda devam et'.tr : 'Kaydı duraklat'.tr,
         onTap: _kayit.duraklatildi ? _kayit.surdur : _kayit.duraklat,
       ),
     ],
@@ -453,14 +459,14 @@ class _SesSayfasiState extends State<SesSayfasi> {
           onBasili: () => _isaretSil(an),
         ),
       IsaretCipi(
-        'İşaretle',
-        etiket: 'Bu anı işaretle',
+        'İşaretle'.tr,
+        etiket: 'Bu anı işaretle'.tr,
         sade: true,
         onTap: () => _degistir((x) => x.isaretle(_simdi)),
       ),
       if (_calar case final c? when !_kaydediyor)
         Dokun(
-          etiket: 'Hız ${_hiz(c.hiz)}',
+          etiket: 'Hız {0}'.trp([_hiz(c.hiz)]),
           onTap: c.hizDegis,
           child: Container(
             height: 44,
@@ -486,7 +492,7 @@ class _SesSayfasiState extends State<SesSayfasi> {
   );
 
   static String _hiz(double h) =>
-      (h == h.roundToDouble() ? '${h.toInt()}' : '$h').replaceAll('.', ',');
+      ondalik(h == h.roundToDouble() ? '${h.toInt()}' : '$h');
 
   Widget _notSatiri(Renkler r, SesNotu n) => Dokun(
     etiket: '${sureYazisi(n.an)}, ${n.metin}',
@@ -549,8 +555,8 @@ class _SesSayfasiState extends State<SesSayfasi> {
               style: TextStyle(fontSize: 16.5, color: r.yazi),
               decoration: InputDecoration(
                 hintText: _notAni == null
-                    ? 'Not yaz'
-                    : '${sureYazisi(_notAni!)} için not',
+                    ? 'Not yaz'.tr
+                    : '{0} için not'.trp([sureYazisi(_notAni!)]),
                 hintStyle: TextStyle(color: r.silik),
                 counterText: '',
                 border: InputBorder.none,
@@ -561,7 +567,7 @@ class _SesSayfasiState extends State<SesSayfasi> {
           ),
           const SizedBox(width: 8),
           Dokun(
-            etiket: 'Notu ekle',
+            etiket: 'Notu ekle'.tr,
             onTap: dolu ? _notGonder : null,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 150),
@@ -607,7 +613,7 @@ class _NotDuzenleState extends State<_NotDuzenle> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const PencereBasligi('Notu düzenle'),
+          PencereBasligi('Notu düzenle'.tr),
           const SizedBox(height: 14),
           TextField(
             controller: _y,
@@ -633,7 +639,7 @@ class _NotDuzenleState extends State<_NotDuzenle> {
           ),
           const SizedBox(height: 16),
           AnaDugme(
-            'Kaydet',
+            'Kaydet'.tr,
             onTap: bos ? null : () => Navigator.pop(context, _y.text.trim()),
           ),
         ],

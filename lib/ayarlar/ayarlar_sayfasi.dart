@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kilit/kilit.dart';
 import '../kilit/kilit_ayarlari.dart';
 import '../ortak/bicim.dart';
@@ -63,11 +64,12 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
     if (depo.kilitliVar) {
       final evet = await onayla(
         context,
-        baslik: 'Kilitli sayfaların da yedeğe girecek',
+        baslik: 'Kilitli sayfaların da yedeğe girecek'.tr,
         metin:
-            'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli '
-            'sayfalarını da okuyabilir, güvendiğin bir yerde sakla.',
-        evet: 'Yedekle',
+            'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri '
+                    'kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.'
+                .tr,
+        evet: 'Yedekle'.tr,
         sil: false,
       );
       if (!evet || !mounted) return;
@@ -76,14 +78,14 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
     try {
       final adres = await beklet(
         context,
-        'Yedekleniyor…',
+        'Yedekleniyor…'.tr,
         YedekKapisi.ornek.belgelere,
       );
       if (!mounted) return;
       bildir(
         context,
-        'Belgeler › Noteclub klasörüne yedeklendi',
-        eylem: adres.startsWith('content:') ? 'Paylaş' : null,
+        'Belgeler › Noteclub klasörüne yedeklendi'.tr,
+        eylem: adres.startsWith('content:') ? 'Paylaş'.tr : null,
         onEylem: () => YedekKapisi.ornek.paylas(adres),
       );
       await _yedegeBak();
@@ -96,7 +98,11 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
   Future<bool> _depolamaIzni() async {
     if (!await Cihaz.ornek.depolamaIzniGerek()) return true;
     if (!mounted) return false;
-    return izinAl(context, Izin.depolama, 'yedek telefona yazılamaz');
+    return izinAl(
+      context,
+      Izin.depolama,
+      'Dosya izni olmadan yedek telefona yazılamaz'.tr,
+    );
   }
 
   void _git(Widget sayfa) => Navigator.of(
@@ -104,23 +110,25 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
   ).push(MaterialPageRoute<void>(builder: (_) => sayfa));
 
   String get _sonYedek {
-    if (_yedek?.hata == 'yer') return 'Gece yedeği için yer kalmadı';
+    if (_yedek?.hata == 'yer') return 'Gece yedeği için yer kalmadı'.tr;
     final s = _yedek?.son;
-    return s == null ? 'Henüz yedek yok' : 'Son yedek: ${gunSaatYazisi(s)}';
+    return s == null
+        ? 'Henüz yedek yok'.tr
+        : 'Son yedek: {0}'.trp([gunSaatYazisi(s)]);
   }
 
   @override
   Widget build(BuildContext context) {
     final koyu = context.renk.koyu, depo = context.depo;
     return AltSayfa(
-      baslik: 'Ayarlar',
+      baslik: 'Ayarlar'.tr,
       children: [
         AyarKarti(
-          baslik: 'Görünüm',
+          baslik: 'Görünüm'.tr,
           children: [
             AyarSatiri(
               simge: S.ay,
-              ad: 'Tema',
+              ad: 'Tema'.tr,
               sag: SecimHapi(
                 genis: false,
                 secenekler: {
@@ -132,13 +140,13 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
             ),
             AyarSatiri(
               simge: _yaziSimgesi,
-              ad: 'Not yazı boyutu',
+              ad: 'Not yazı boyutu'.tr,
               sag: SecimHapi(
                 genis: false,
-                secenekler: const {
-                  'kucuk': 'Küçük yazı',
-                  'orta': 'Orta yazı',
-                  'buyuk': 'Büyük yazı',
+                secenekler: {
+                  'kucuk': 'Küçük yazı'.tr,
+                  'orta': 'Orta yazı'.tr,
+                  'buyuk': 'Büyük yazı'.tr,
                 },
                 secili: depo.ayar('yazi_boyutu') ?? 'orta',
                 onSec: (b) => context.depoOku.ayarYaz('yazi_boyutu', b),
@@ -163,7 +171,7 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
             ),
             AyarSatiri(
               simge: S.kitaplik,
-              ad: 'Klasör renkleri',
+              ad: 'Klasör renkleri'.tr,
               deger: klasorRengiYazisi(depo),
               ok: true,
               onTap: () => _git(const KlasorRenkleriSayfasi()),
@@ -171,57 +179,53 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
           ],
         ),
         AyarKarti(
-          baslik: 'Güvenlik',
+          baslik: 'Güvenlik'.tr,
           children: [
             AyarSatiri(
               simge: S.kilit,
-              ad: 'Uygulama kilidi',
+              ad: 'Uygulama kilidi'.tr,
               deger: Kilit.ornek!.acik
-                  ? Kilit.sureler[Kilit.ornek!.sure]
-                  : 'Kapalı',
+                  ? Kilit.sureAdi(Kilit.ornek!.sure)
+                  : 'Kapalı'.tr,
               ok: true,
               onTap: () => _git(const KilitAyarlari()),
             ),
           ],
         ),
         AyarKarti(
-          baslik: 'Yedekleme',
+          baslik: 'Yedekleme'.tr,
           children: [
             AyarSatiri(
               simge: _dongu,
-              ad: 'Otomatik yedek',
-              aciklama: 'Her gece telefona kaydeder',
+              ad: 'Otomatik yedek'.tr,
+              aciklama: 'Her gece telefona kaydeder'.tr,
               sag: Anahtar(
                 acik: depo.ayar('yedek_otomatik') != '0',
-                etiket: 'Otomatik yedek',
+                etiket: 'Otomatik yedek'.tr,
                 onDegis: _otomatik,
               ),
             ),
             AyarSatiri(
               simge: _indir,
-              ad: 'Şimdi yedekle',
+              ad: 'Şimdi yedekle'.tr,
               aciklama: _sonYedek,
               onTap: _simdiYedekle,
             ),
             AyarSatiri(
               simge: _cikar,
-              ad: 'Yedekten geri yükle',
+              ad: 'Yedekten geri yükle'.tr,
               ok: true,
               onTap: () => _git(const GeriYukleSayfasi()),
             ),
           ],
         ),
         AyarKarti(
-          baslik: 'Hakkında',
+          baslik: 'Hakkında'.tr,
           children: [
-            const AyarSatiri(
-              simge: S.bilgi,
-              ad: 'Sürüm',
-              deger: uygulamaSurumu,
-            ),
+            AyarSatiri(simge: S.bilgi, ad: 'Sürüm'.tr, deger: uygulamaSurumu),
             AyarSatiri(
               simge: S.notKagidi,
-              ad: 'Lisanslar',
+              ad: 'Lisanslar'.tr,
               ok: true,
               onTap: () => _git(const LisanslarSayfasi()),
             ),

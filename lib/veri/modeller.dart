@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../dil/dil.dart';
 import '../ortak/renkler.dart';
 
 /// Kitaplıkta duran sayfa türleri.
@@ -10,10 +11,12 @@ enum SayfaTuru {
   resim('resim', 'Resim', 'Adsız resimler', VurguRenk.yesil),
   pdf('pdf', 'PDF', 'Adsız PDF', VurguRenk.pembe);
 
-  const SayfaTuru(this.kod, this.ad, this.adsiz, this.renk);
+  const SayfaTuru(this.kod, this._ad, this._adsiz, this.renk);
   final String kod;
-  final String ad;
-  final String adsiz;
+  final String _ad;
+  String get ad => _ad.tr;
+  final String _adsiz;
+  String get adsiz => _adsiz.tr;
   final VurguRenk renk;
 
   static SayfaTuru bul(String? kod) =>

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ayarlar/ayar_parcalari.dart';
 import '../kitaplik/kitaplik_parcalari.dart';
 import '../ortak/parcalar.dart';
@@ -42,50 +43,50 @@ class _KilitAyarlariState extends State<KilitAyarlari> {
   Future<void> _kullan(bool ac) async {
     if (ac) {
       if (!_k.sifreVar && !await sifreOlustur(context)) return;
-    } else if (!await sifreSor(context, alt: 'Kilidi kapatmak için')) {
+    } else if (!await sifreSor(context, alt: 'Kilidi kapatmak için'.tr)) {
       return;
     }
     await _k.ayarla('acik', ac ? '1' : '0');
   }
 
   Future<void> _degistir() async {
-    if (!await sifreSor(context, alt: 'Önce şimdiki şifren')) return;
+    if (!await sifreSor(context, alt: 'Önce şimdiki şifren'.tr)) return;
     if (!mounted || !await sifreOlustur(context)) return;
-    if (mounted) bildir(context, 'Şifre değişti');
+    if (mounted) bildir(context, 'Şifre değişti'.tr);
   }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _k,
     builder: (context, _) => AltSayfa(
-      baslik: 'Uygulama kilidi',
+      baslik: 'Uygulama kilidi'.tr,
       children: [
         AyarKarti(
           children: [
             AyarSatiri(
               simge: S.kilit,
-              ad: 'Kilidi kullan',
-              aciklama: _k.acik ? null : 'Parmak izi veya şifre',
+              ad: 'Kilidi kullan'.tr,
+              aciklama: _k.acik ? null : 'Parmak izi veya şifre'.tr,
               sag: Anahtar(
                 acik: _k.acik,
-                etiket: 'Kilidi kullan',
+                etiket: 'Kilidi kullan'.tr,
                 onDegis: _kullan,
               ),
             ),
             if (_k.sifreVar && _parmakVar)
               AyarSatiri(
                 simge: parmakSimgesi,
-                ad: 'Parmak izi ile aç',
+                ad: 'Parmak izi ile aç'.tr,
                 sag: Anahtar(
                   acik: _k.parmakIzi,
-                  etiket: 'Parmak izi ile aç',
+                  etiket: 'Parmak izi ile aç'.tr,
                   onDegis: (v) => _k.ayarla('parmak', v ? '1' : '0'),
                 ),
               ),
             if (_k.sifreVar)
               AyarSatiri(
                 simge: _anahtarSimgesi,
-                ad: 'Şifreyi değiştir',
+                ad: 'Şifreyi değiştir'.tr,
                 ok: true,
                 onTap: _degistir,
               ),
@@ -93,32 +94,32 @@ class _KilitAyarlariState extends State<KilitAyarlari> {
         ),
         if (_k.sifreVar)
           AyarKarti(
-            baslik: 'Arka plana alınca kilitle',
+            baslik: 'Arka plana alınca kilitle'.tr,
             cizgiBasi: 16,
             children: [
-              for (final MapEntry(:key, :value) in Kilit.sureler.entries)
+              for (final sn in Kilit.sureler)
                 Semantics(
                   inMutuallyExclusiveGroup: true,
-                  checked: key == _k.sure,
+                  checked: sn == _k.sure,
                   child: AyarSatiri(
-                    ad: key == 0 ? value : '$value sonra',
-                    sag: SecimYuvarlagi(key == _k.sure, boyut: 24),
-                    onTap: () => _k.ayarla('sure', '$key'),
+                    ad: Kilit.sureAdi(sn, sonra: true)!,
+                    sag: SecimYuvarlagi(sn == _k.sure, boyut: 24),
+                    onTap: () => _k.ayarla('sure', '$sn'),
                   ),
                 ),
             ],
           ),
         if (_k.acik)
           AyarKarti(
-            baslik: 'Gizlilik',
+            baslik: 'Gizlilik'.tr,
             children: [
               AyarSatiri(
                 simge: _gozSimgesi,
-                ad: 'Önizlemeyi gizle',
-                aciklama: 'Son uygulamalarda notların görünmez',
+                ad: 'Önizlemeyi gizle'.tr,
+                aciklama: 'Son uygulamalarda notların görünmez'.tr,
                 sag: Anahtar(
                   acik: _k.onizlemeGizli,
-                  etiket: 'Önizlemeyi gizle',
+                  etiket: 'Önizlemeyi gizle'.tr,
                   onDegis: (v) => _k.ayarla('onizleme', v ? '1' : '0'),
                 ),
               ),

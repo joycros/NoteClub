@@ -1,6 +1,7 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 
+import '../../dil/dil.dart';
 import '../../ortak/parcalar.dart';
 import '../../ortak/pencere.dart';
 import '../../ortak/renkler.dart';
@@ -166,7 +167,7 @@ class _BilgiKutusuState extends State<BilgiKutusuParcasi>
             children: [
               Builder(
                 builder: (c) => Dokun(
-                  etiket: 'Kutunun rengi',
+                  etiket: 'Kutunun rengi'.tr,
                   onTap: () => _renkSec(c),
                   child: SizedBox(
                     width: 34,

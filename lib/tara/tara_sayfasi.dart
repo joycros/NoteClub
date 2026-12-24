@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
 
+import '../dil/dil.dart';
 import '../ortak/cihaz.dart';
 import '../ortak/hata.dart';
 import '../ortak/parcalar.dart';
@@ -152,10 +153,10 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
       if (!mounted) return;
       _hizli = true;
       await _basla(sor: false);
-      if (mounted) bildir(context, 'Fotoğraf çekilemedi, yeniden dene');
+      if (mounted) bildir(context, 'Fotoğraf çekilemedi, yeniden dene'.tr);
     } on Object catch (e) {
       debugPrint('Fotoğraf çekilemedi: $e');
-      if (mounted) bildir(context, 'Fotoğraf çekilemedi, yeniden dene');
+      if (mounted) bildir(context, 'Fotoğraf çekilemedi, yeniden dene'.tr);
     } finally {
       if (mounted) setState(() => _mesgul = false);
     }
@@ -175,7 +176,10 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
     } on Object catch (e) {
       debugPrint('Resim alınamadı: $e');
       if (mounted) {
-        bildir(context, kayitHatasi(e) ? kayitHatasiYazisi : 'Resim alınamadı');
+        bildir(
+          context,
+          kayitHatasi(e) ? kayitHatasiYazisi : 'Resim alınamadı'.tr,
+        );
       }
     } finally {
       if (mounted) setState(() => _mesgul = false);
@@ -187,8 +191,8 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
     setState(() {});
     bildir(
       context,
-      'Son sayfa çıkarıldı',
-      eylem: 'Geri al',
+      'Son sayfa çıkarıldı'.tr,
+      eylem: 'Geri al'.tr,
       onEylem: () => mounted ? setState(() => _sayfalar.add(s)) : null,
     );
   }
@@ -197,9 +201,9 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
     if (_sayfalar.isNotEmpty) {
       final evet = await onayla(
         context,
-        baslik: 'Tarama silinsin mi?',
-        metin: 'Çektiğin ${_sayfalar.length} sayfa kaydedilmeyecek.',
-        evet: 'Sil',
+        baslik: 'Tarama silinsin mi?'.tr,
+        metin: 'Çektiğin {0} sayfa kaydedilmeyecek.'.trp([_sayfalar.length]),
+        evet: 'Sil'.tr,
       );
       if (!evet || !mounted) return;
     }
@@ -246,7 +250,7 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                       top: 72,
                       child: YuvarlakDugme(
                         simge: _isikSimgesi,
-                        etiket: _isik ? 'Işığı kapat' : 'Işığı aç',
+                        etiket: _isik ? 'Işığı kapat'.tr : 'Işığı aç'.tr,
                         renk: _isik ? _sari : null,
                         onTap: () {
                           setState(() => _isik = !_isik);
@@ -262,7 +266,7 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                       children: [
                         YuvarlakDugme(
                           simge: S.carpi,
-                          etiket: 'Kapat',
+                          etiket: 'Kapat'.tr,
                           onTap: _cik,
                         ),
                         Expanded(
@@ -272,8 +276,8 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                                     liveRegion: true,
                                     child: _Hap(
                                       emin
-                                          ? 'Belge bulundu'
-                                          : 'Belgeyi ekrana sığdır',
+                                          ? 'Belge bulundu'.tr
+                                          : 'Belgeyi ekrana sığdır'.tr,
                                     ),
                                   )
                                 : null,
@@ -281,7 +285,7 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                         ),
                         YuvarlakDugme(
                           simge: S.resim,
-                          etiket: 'Galeriden al',
+                          etiket: 'Galeriden al'.tr,
                           onTap: _mesgul ? null : _galeriden,
                         ),
                       ],
@@ -299,7 +303,7 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Dokun(
-                      etiket: 'Son sayfayı çıkar',
+                      etiket: 'Son sayfayı çıkar'.tr,
                       onTap: _sayfalar.isEmpty || _mesgul ? null : _geriAl,
                       child: Container(
                         width: 78,
@@ -320,7 +324,7 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                   ),
                 ),
                 Dokun(
-                  etiket: 'Çek',
+                  etiket: 'Çek'.tr,
                   onTap: _hal == _Hal.acik && !_mesgul ? _cek : null,
                   child: Container(
                     width: 80,
@@ -345,8 +349,8 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                     alignment: Alignment.centerRight,
                     child: Dokun(
                       etiket: _sayfalar.isEmpty
-                          ? 'Bitti'
-                          : 'Bitti, ${_sayfalar.length} sayfa',
+                          ? 'Bitti'.tr
+                          : 'Bitti, {0} sayfa'.trp([_sayfalar.length]),
                       onTap: _sayfalar.isEmpty || _mesgul ? null : _bitti,
                       child: AnimatedOpacity(
                         duration: const Duration(milliseconds: 150),
@@ -365,8 +369,8 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                               maxScaleFactor: 1.2,
                               child: Text(
                                 _sayfalar.isEmpty
-                                    ? 'Bitti'
-                                    : 'Bitti  ${_sayfalar.length}',
+                                    ? 'Bitti'.tr
+                                    : 'Bitti  {0}'.trp([_sayfalar.length]),
                                 style: const TextStyle(
                                   fontSize: 16.5,
                                   fontWeight: FontWeight.w600,
@@ -397,8 +401,8 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
           const SizedBox(height: 16),
           Text(
             _hal == _Hal.izinYok
-                ? 'Taramak için kamera izni gerekiyor'
-                : 'Kamera açılamadı',
+                ? 'Taramak için kamera izni gerekiyor'.tr
+                : 'Kamera açılamadı'.tr,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 18,
@@ -410,25 +414,27 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
           Text(
             _hal == _Hal.izinYok
                 ? 'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de '
-                      'galerindeki bir fotoğrafı belgeye çevirebilirsin.'
+                          'galerindeki bir fotoğrafı belgeye çevirebilirsin.'
+                      .tr
                 : 'Başka bir uygulama kullanıyor olabilir. Galerindeki bir '
-                      'fotoğrafı da belgeye çevirebilirsin.',
+                          'fotoğrafı da belgeye çevirebilirsin.'
+                      .tr,
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 15, height: 1.45, color: r.ikincil),
           ),
           const SizedBox(height: 22),
           if (_hal == _Hal.izinYok)
-            AnaDugme('Ayarları aç', onTap: Cihaz.ornek.ayarlariAc)
+            AnaDugme('Ayarları aç'.tr, onTap: Cihaz.ornek.ayarlariAc)
           else
             AnaDugme(
-              'Yeniden dene',
+              'Yeniden dene'.tr,
               onTap: () {
                 setState(() => _hal = _Hal.aciliyor);
                 unawaited(_basla());
               },
             ),
           const SizedBox(height: 10),
-          AnaDugme('Galeriden al', ikincil: true, onTap: _galeriden),
+          AnaDugme('Galeriden al'.tr, ikincil: true, onTap: _galeriden),
         ],
       ),
     ),

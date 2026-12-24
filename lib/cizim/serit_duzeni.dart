@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -20,8 +21,9 @@ enum SeritAraci {
   cetvel('Cetvel', CizimSimgesi.cetvel, null),
   kilit('Sayfa kilidi', CizimSimgesi.kilit, null);
 
-  const SeritAraci(this.ad, this.simge, this.arac);
-  final String ad;
+  const SeritAraci(this._ad, this.simge, this.arac);
+  final String _ad;
+  String get ad => _ad.tr;
   final CizimSimgesi simge;
   final Arac? arac;
 
@@ -90,11 +92,11 @@ class _SeritPenceresiState extends State<_SeritPenceresi> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(horizontal: 20),
             child: PencereBasligi(
-              'Araç şeridi',
-              alt: 'Sürükleyip sırala, istemediğini gizle',
+              'Araç şeridi'.tr,
+              alt: 'Sürükleyip sırala, istemediğini gizle'.tr,
             ),
           ),
           const SizedBox(height: 8),
@@ -123,7 +125,7 @@ class _SeritPenceresiState extends State<_SeritPenceresi> {
                       ReorderableDragStartListener(
                         index: i,
                         child: Semantics(
-                          label: '${x.ad}, sürükleyip taşı',
+                          label: '{0}, sürükleyip taşı'.trp([x.ad]),
                           child: SizedBox(
                             width: 48,
                             height: 48,
@@ -169,7 +171,7 @@ class _SeritPenceresiState extends State<_SeritPenceresi> {
               children: [
                 Expanded(
                   child: AnaDugme(
-                    'İlk haline dön',
+                    'İlk haline dön'.tr,
                     ikincil: true,
                     onTap: a.seritSirasi.isEmpty && a.seritGizli.isEmpty
                         ? null
@@ -181,7 +183,10 @@ class _SeritPenceresiState extends State<_SeritPenceresi> {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: AnaDugme('Tamam', onTap: () => Navigator.pop(context)),
+                  child: AnaDugme(
+                    'Tamam'.tr,
+                    onTap: () => Navigator.pop(context),
+                  ),
                 ),
               ],
             ),

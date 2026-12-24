@@ -1,5 +1,6 @@
 import 'package:flutter/painting.dart';
 
+import '../dil/dil.dart';
 import '../ortak/renkler.dart';
 
 enum KagitRengi {
@@ -7,8 +8,9 @@ enum KagitRengi {
   beyaz('Beyaz', Color(0xFFFBFBFA), Color(0xFFDFE4E8), Color(0xFF9AA0A6)),
   krem('Krem', Color(0xFFF5ECD9), Color(0xFFE3D8BE), Color(0xFFA99C7E));
 
-  const KagitRengi(this.ad, this.zemin, this.ince, this.kalin);
-  final String ad;
+  const KagitRengi(this._ad, this.zemin, this.ince, this.kalin);
+  final String _ad;
+  String get ad => _ad.tr;
   final Color zemin;
 
   /// Kâğıdın ince ve belirgin çizgileri.
@@ -23,15 +25,15 @@ enum KagitRengi {
 /// değiştirir; böylece koyu ve açık kâğıtta hep okunur.
 abstract final class Murekkep {
   static const ana = 7;
-  static const adlar = [
-    'Mercan',
-    'Sarı',
-    'Limon',
-    'Yeşil',
-    'Turkuaz',
-    'Mavi',
-    'Lila',
-    'Siyah beyaz',
+  static List<String> get adlar => [
+    'Mercan'.tr,
+    'Sarı'.tr,
+    'Limon'.tr,
+    'Yeşil'.tr,
+    'Turkuaz'.tr,
+    'Mavi'.tr,
+    'Lila'.tr,
+    'Siyah beyaz'.tr,
   ];
   static const _sira = [
     VurguRenk.mercan,

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 
+import '../dil/dil.dart';
 import '../ayarlar/ayar_parcalari.dart';
 import '../ortak/hata.dart';
 import '../ortak/parcalar.dart';
@@ -94,7 +95,7 @@ class _KoseDuzeltState extends State<KoseDuzelt> {
       setState(() => _yaziyor = false);
       bildir(
         context,
-        kayitHatasi(e) ? kayitHatasiYazisi : 'Sayfa hazırlanamadı',
+        kayitHatasi(e) ? kayitHatasiYazisi : 'Sayfa hazırlanamadı'.tr,
       );
     }
   }
@@ -118,13 +119,13 @@ class _KoseDuzeltState extends State<KoseDuzelt> {
             padding: EdgeInsets.fromLTRB(20, m.top + 18, 20, 10),
             child: PencereBasligi(
               _bozuk
-                  ? 'Fotoğraf açılamadı'
+                  ? 'Fotoğraf açılamadı'.tr
                   : _r == null || _bulundu
-                  ? 'Köşeleri düzelt'
-                  : 'Belge bulunamadı',
+                  ? 'Köşeleri düzelt'.tr
+                  : 'Belge bulunamadı'.tr,
               alt: _bozuk
-                  ? 'Başka bir fotoğrafla dene'
-                  : 'Sarı noktaları belgenin köşelerine sürükle',
+                  ? 'Başka bir fotoğrafla dene'.tr
+                  : 'Sarı noktaları belgenin köşelerine sürükle'.tr,
             ),
           ),
           Expanded(
@@ -153,7 +154,7 @@ class _KoseDuzeltState extends State<KoseDuzelt> {
               children: [
                 Expanded(
                   child: AnaDugme(
-                    'Vazgeç',
+                    'Vazgeç'.tr,
                     ikincil: true,
                     onTap: _yaziyor ? null : () => Navigator.pop(context),
                   ),
@@ -161,7 +162,7 @@ class _KoseDuzeltState extends State<KoseDuzelt> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: AnaDugme(
-                    _yaziyor ? 'Hazırlanıyor' : 'Kullan',
+                    _yaziyor ? 'Hazırlanıyor'.tr : 'Kullan'.tr,
                     onTap: _r == null || _yaziyor ? null : _kullan,
                   ),
                 ),
@@ -214,7 +215,7 @@ class _KoseDuzeltState extends State<KoseDuzelt> {
                 onPanCancel: () => setState(() => _tutulan = null),
                 child: Semantics(
                   image: true,
-                  label: 'Çekilen fotoğraf',
+                  label: 'Çekilen fotoğraf'.tr,
                   child: RawImage(image: r, fit: BoxFit.fill),
                 ),
               ),

@@ -1,6 +1,7 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 
+import '../../dil/dil.dart';
 import '../../ayarlar/ayar_parcalari.dart';
 import '../../ortak/pencere.dart';
 import '../../ortak/renkler.dart';
@@ -46,7 +47,7 @@ Widget resimYap(BuildContext context, Node n, EditorState e) {
         child: Semantics(
           button: true,
           image: true,
-          label: 'Resim',
+          label: 'Resim'.tr,
           onTap: () => _resimMenusu(context, n, e),
           child: GestureDetector(
             onTap: () => _resimMenusu(context, n, e),
@@ -70,7 +71,7 @@ Widget resimYap(BuildContext context, Node n, EditorState e) {
                             Simge(S.resim, renk: r.silik, boyut: 30),
                             const SizedBox(height: 6),
                             Text(
-                              'Resim bulunamadı',
+                              'Resim bulunamadı'.tr,
                               style: TextStyle(fontSize: 13, color: r.ikincil),
                             ),
                           ],
@@ -109,7 +110,7 @@ Future<void> _resimMenusu(BuildContext context, Node n, EditorState e) async {
             child: ListenableBuilder(
               listenable: n,
               builder: (context, _) => SecimHapi<double>(
-                secenekler: {.4: 'Küçük', .7: 'Orta', 1: 'Tam en'},
+                secenekler: {.4: 'Küçük'.tr, .7: 'Orta'.tr, 1: 'Tam en'.tr},
                 secili: _d(n, ResimParcasi.oran, 1),
                 onSec: (o) => e.apply(
                   e.transaction..updateNode(n, {ResimParcasi.oran: o}),
@@ -119,12 +120,12 @@ Future<void> _resimMenusu(BuildContext context, Node n, EditorState e) async {
           ),
           MenuSatiri(
             simge: S.ara,
-            ad: 'Büyük göster',
+            ad: 'Büyük göster'.tr,
             onTap: () => Navigator.pop(context, 'goster'),
           ),
           MenuSatiri(
             simge: S.cop,
-            ad: 'Resmi kaldır',
+            ad: 'Resmi kaldır'.tr,
             sil: true,
             onTap: () => Navigator.pop(context, 'sil'),
           ),

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -97,10 +98,10 @@ Future<void> kitaplikMenusuAc(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            satir(S.klasorEkle, 'Klasör ekle', klasorEkle),
-            satir(S.secTik, 'Seç', sec),
+            satir(S.klasorEkle, 'Klasör ekle'.tr, klasorEkle),
+            satir(S.secTik, 'Seç'.tr, sec),
             cizgi,
-            baslik('Sırala'),
+            baslik('Sırala'.tr),
             for (final s in Siralama.values)
               satir(
                 _siraSimgeleri[s]!,
@@ -109,7 +110,7 @@ Future<void> kitaplikMenusuAc(
                 secili: s == depo.siralama,
               ),
             cizgi,
-            baslik('Görünüm'),
+            baslik('Görünüm@liste'.tr),
             for (final g in Gorunum.values)
               satir(
                 _gorunumSimgeleri[g]!,

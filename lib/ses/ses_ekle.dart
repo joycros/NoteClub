@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../ortak/bicim.dart';
 import '../ortak/cihaz.dart';
@@ -90,7 +91,11 @@ class _SesEkleState extends State<SesEkle> {
   }
 
   Future<void> _izin() async {
-    if (await izinAl(context, Izin.sesler, 'telefondaki sesler listelenemez')) {
+    if (await izinAl(
+      context,
+      Izin.sesler,
+      'Ses dosyaları izni olmadan telefondaki sesler listelenemez'.tr,
+    )) {
       await _bak();
     }
   }
@@ -110,7 +115,7 @@ class _SesEkleState extends State<SesEkle> {
       if (mounted) {
         bildir(
           context,
-          kayitHatasi(e) ? kayitHatasiYazisi : 'Bu ses dosyası açılamadı',
+          kayitHatasi(e) ? kayitHatasiYazisi : 'Bu ses dosyası açılamadı'.tr,
         );
       }
     } finally {
@@ -140,7 +145,7 @@ class _SesEkleState extends State<SesEkle> {
             children: [
               if (widget.geri != null) ...[
                 Dokun(
-                  etiket: 'Geri',
+                  etiket: 'Geri'.tr,
                   onTap: widget.geri,
                   child: const SizedBox(
                     width: 40,
@@ -151,12 +156,12 @@ class _SesEkleState extends State<SesEkle> {
                 const SizedBox(width: 6),
               ] else
                 const SizedBox(width: 5),
-              Expanded(child: PencereBasligi('Ses ekle', alt: widget.yer)),
+              Expanded(child: PencereBasligi('Ses ekle'.tr, alt: widget.yer)),
             ],
           ),
           const SizedBox(height: 12),
           Dokun(
-            etiket: 'Kayda başla',
+            etiket: 'Kayda başla'.tr,
             onTap: _mesgul ? null : widget.kaydet,
             child: Container(
               height: 62,
@@ -165,7 +170,7 @@ class _SesEkleState extends State<SesEkle> {
                 borderRadius: BorderRadius.circular(31),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: const Row(
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Simge(S.ses, renk: Color(0xFF161616), boyut: 23),
@@ -174,7 +179,7 @@ class _SesEkleState extends State<SesEkle> {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        'Kayda başla',
+                        'Kayda başla'.tr,
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
@@ -189,12 +194,16 @@ class _SesEkleState extends State<SesEkle> {
           ),
           if (!_izinli) ...[
             const SizedBox(height: 14),
-            AnaDugme('Telefondaki sesleri göster', ikincil: true, onTap: _izin),
+            AnaDugme(
+              'Telefondaki sesleri göster'.tr,
+              ikincil: true,
+              onTap: _izin,
+            ),
           ] else if (l != null && l.isNotEmpty) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(6, 16, 6, 8),
               child: Text(
-                'Telefondaki sesler',
+                'Telefondaki sesler'.tr,
                 style: TextStyle(fontSize: 14.5, color: r.ikincil),
               ),
             ),
@@ -214,13 +223,13 @@ class _SesEkleState extends State<SesEkle> {
             Padding(
               padding: const EdgeInsets.fromLTRB(6, 16, 6, 4),
               child: Text(
-                'Telefonda ses dosyası bulunamadı',
+                'Telefonda ses dosyası bulunamadı'.tr,
                 style: TextStyle(fontSize: 14.5, color: r.ikincil),
               ),
             ),
           const SizedBox(height: 8),
           AnaDugme(
-            'Başka dosya seç',
+            'Başka dosya seç'.tr,
             ikincil: true,
             onTap: _mesgul
                 ? null
@@ -267,7 +276,7 @@ class _SesEkleState extends State<SesEkle> {
           ),
           Expanded(
             child: Dokun(
-              etiket: '${s.ad}, ${sureYazisi(s.sure)}, ekle',
+              etiket: '{0}, {1}, ekle'.trp([s.ad, sureYazisi(s.sure)]),
               kucul: .98,
               onTap: _mesgul ? null : () => _ekle(() => Cihaz.ornek.sesAl(s)),
               child: SizedBox(
@@ -307,10 +316,14 @@ class _SesEkleState extends State<SesEkle> {
 /// Kayıt başlatılabilir mi: başka kayıt sürüyorsa ya da izin yoksa söyler.
 Future<bool> kayitHazir(BuildContext context) async {
   if (KayitDenetimi.ornek.suruyor) {
-    bildir(context, 'Bir ses kaydı zaten sürüyor');
+    bildir(context, 'Bir ses kaydı zaten sürüyor'.tr);
     return false;
   }
-  return izinAl(context, Izin.mikrofon, 'ses kaydedilemez');
+  return izinAl(
+    context,
+    Izin.mikrofon,
+    'Mikrofon izni olmadan ses kaydedilemez'.tr,
+  );
 }
 
 /// Yeni ses sayfası açar ve hemen kayda başlar.
@@ -338,7 +351,8 @@ Future<void> kayitSayfasiAc(BuildContext context, {String? klasorId}) async {
       bildir(
         context,
         'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor '
-        'olabilir.',
+                'olabilir.'
+            .tr,
       );
     }
     return;

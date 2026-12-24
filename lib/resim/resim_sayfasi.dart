@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../dil/dil.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../kitaplik/sayfa_isleri.dart';
 import '../ortak/bicim.dart';
@@ -65,12 +66,12 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
           children: [
             MenuSatiri(
               simge: S.resim,
-              ad: 'Galeriden seç',
+              ad: 'Galeriden seç'.tr,
               onTap: () => Navigator.pop(context, 'galeri'),
             ),
             MenuSatiri(
               simge: kameraSimgesi,
-              ad: 'Fotoğraf çek',
+              ad: 'Fotoğraf çek'.tr,
               onTap: () => Navigator.pop(context, 'kamera'),
             ),
           ],
@@ -102,11 +103,12 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
   Future<void> _sil(GaleriResmi x) async {
     final evet = await onayla(
       context,
-      baslik: 'Resim silinsin mi?',
+      baslik: 'Resim silinsin mi?'.tr,
       metin:
-          'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile '
-          'dönebilir.',
-      evet: 'Sil',
+          'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” '
+                  'ile dönebilir.'
+              .tr,
+      evet: 'Sil'.tr,
     );
     if (!evet || !mounted) return;
     final sira = _i!.resimler.indexWhere((r) => r.id == x.id);
@@ -114,8 +116,8 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
     if (!mounted) return;
     bildir(
       context,
-      'Resim silindi',
-      eylem: 'Geri al',
+      'Resim silindi'.tr,
+      eylem: 'Geri al'.tr,
       onEylem: () => _yaz(_i!.ekle([x], sira: sira)),
     );
   }
@@ -131,23 +133,25 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
           children: [
             MenuSatiri(
               simge: S.kalem,
-              ad: x.aciklama.isEmpty ? 'Açıklama yaz' : 'Açıklamayı değiştir',
+              ad: x.aciklama.isEmpty
+                  ? 'Açıklama yaz'.tr
+                  : 'Açıklamayı değiştir'.tr,
               onTap: () => Navigator.pop(context, 'aciklama'),
             ),
             if (!ilk)
               MenuSatiri(
                 simge: S.yukariOk,
-                ad: 'Başa al',
+                ad: 'Başa al'.tr,
                 onTap: () => Navigator.pop(context, 'basa'),
               ),
             MenuSatiri(
               simge: S.paylas,
-              ad: 'Paylaş',
+              ad: 'Paylaş'.tr,
               onTap: () => Navigator.pop(context, 'paylas'),
             ),
             MenuSatiri(
               simge: S.cop,
-              ad: 'Sil',
+              ad: 'Sil'.tr,
               sil: true,
               onTap: () => Navigator.pop(context, 'sil'),
             ),
@@ -174,12 +178,12 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
         if (_depo.dosyalar.dosya(x.dosya) case final f when f.existsSync())
           XFile(f.path),
     ];
-    if (dosyalar.isEmpty) return bildir(context, 'Paylaşılacak resim yok');
+    if (dosyalar.isEmpty) return bildir(context, 'Paylaşılacak resim yok'.tr);
     try {
       await SharePlus.instance.share(ShareParams(files: dosyalar));
     } on Object catch (e) {
       debugPrint('Paylaşılamadı: $e');
-      if (mounted) bildir(context, 'Paylaşılamadı');
+      if (mounted) bildir(context, 'Paylaşılamadı'.tr);
     }
   }
 
@@ -265,7 +269,9 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
   Widget _kare(Renkler r, GaleriResmi x, int i, double en, double boy) {
     final px = MediaQuery.devicePixelRatioOf(context);
     return Dokun(
-      etiket: x.aciklama.isEmpty ? 'Resim ${i + 1}' : 'Resim, ${x.aciklama}',
+      etiket: x.aciklama.isEmpty
+          ? 'Resim {0}'.trp([i + 1])
+          : 'Resim, {0}'.trp([x.aciklama]),
       onTap: () => _goster(i),
       onLongPress: () => _resimMenusu(x),
       child: ClipRRect(
@@ -289,7 +295,7 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
                     gaplessPlayback: true,
                     errorBuilder: (_, _, _) => Center(
                       child: Text(
-                        'Resim bulunamadı',
+                        'Resim bulunamadı'.tr,
                         style: TextStyle(fontSize: 13, color: r.ikincil),
                       ),
                     ),
@@ -319,7 +325,7 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
   }
 
   Widget _ekleDugmesi(Renkler r) => Dokun(
-    etiket: 'Resim ekle',
+    etiket: 'Resim ekle'.tr,
     onTap: _i == null || _ekliyor ? null : _ekle,
     child: Container(
       height: 58,
@@ -344,7 +350,7 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
             Simge(S.arti, renk: r.vurguUstu, boyut: 23, kalinlik: 2.2),
           const SizedBox(width: 10),
           Text(
-            'Resim ekle',
+            'Resim ekle'.tr,
             style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w600,
@@ -371,7 +377,7 @@ class _Bos extends StatelessWidget {
         Simge(S.resim, boyut: 40, renk: r.silik),
         const SizedBox(height: 12),
         Text(
-          'Henüz resim yok',
+          'Henüz resim yok'.tr,
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w600,
@@ -384,16 +390,16 @@ class _Bos extends StatelessWidget {
 }
 
 String _bozukYazisi(int n) =>
-    n == 1 ? 'Bir resim açılamadı' : '$n resim açılamadı';
+    n == 1 ? 'Bir resim açılamadı'.tr : '{0} resim açılamadı'.trp([n]);
 
 /// Resim alırken çıkan hatanın kullanıcıya söylenecek hali.
 String resimHatasi(Object e) {
   debugPrint('Resim alınamadı: $e');
   if (kayitHatasi(e)) return kayitHatasiYazisi;
   if (e is PlatformException && e.code == 'camera_access_denied') {
-    return 'Kamera izni olmadan fotoğraf çekilemez';
+    return 'Kamera izni olmadan fotoğraf çekilemez'.tr;
   }
-  return 'Resim alınamadı';
+  return 'Resim alınamadı'.tr;
 }
 
 /// + menüsünden: resim seçtirir, seçilenlerle yeni sayfa açar.
@@ -410,7 +416,7 @@ Future<void> resimSayfasiAc(BuildContext context, {String? klasorId}) async {
     final t = DateTime.now();
     final y = await depo.resimSayfasiEkle(
       ResimIcerigi(s.resimler),
-      baslik: 'Resimler, ${t.day} ${aylar[t.month - 1]}',
+      baslik: 'Resimler, {0}'.trp([gunAyYazisi(t)]),
       klasorId: klasorId,
     );
     if (!context.mounted) return;
@@ -448,17 +454,17 @@ class _AciklamaPenceresiState extends State<AciklamaPenceresi> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const PencereBasligi('Açıklama'),
+        PencereBasligi('Açıklama'.tr),
         const SizedBox(height: 14),
         YaziKutusu(
           denetleyici: _y,
-          ipucu: 'Bu resimde ne var?',
+          ipucu: 'Bu resimde ne var?'.tr,
           odak: true,
           enFazla: 300,
           bitince: (_) => _bitir(),
         ),
         const SizedBox(height: 16),
-        AnaDugme('Kaydet', onTap: _bitir),
+        AnaDugme('Kaydet'.tr, onTap: _bitir),
       ],
     ),
   );

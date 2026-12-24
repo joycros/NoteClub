@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../gorevler/gorev_penceresi.dart';
 import '../kitaplik/klasor_sec.dart';
 import '../kitaplik/sayfa_ac.dart';
@@ -25,15 +26,15 @@ class EkleMenusu extends StatefulWidget {
 
 /// Klasör sorulduktan sonra ne ekleneceği.
 enum _Ne {
-  not('not', SayfaTuru.not),
-  cizim('çizim', SayfaTuru.cizim),
-  tarama('tarama'),
-  ses('ses'),
-  resim('resim'),
-  pdf('PDF');
+  not('Yeni not', SayfaTuru.not),
+  cizim('Yeni çizim', SayfaTuru.cizim),
+  tarama('Yeni tarama'),
+  ses('Yeni ses'),
+  resim('Yeni resim'),
+  pdf('Yeni PDF');
 
-  const _Ne(this.ad, [this.tur]);
-  final String ad;
+  const _Ne(this.yeni, [this.tur]);
+  final String yeni;
   final SayfaTuru? tur;
 }
 
@@ -149,9 +150,9 @@ class _EkleMenusuState extends State<EkleMenusu> {
   }
 
   Widget _yerSec(BuildContext context) => KlasorSecici(
-    baslik: 'Nereye eklensin?',
-    alt: 'Yeni ${_ne!.ad}',
-    eylem: 'Buraya ekle',
+    baslik: 'Nereye eklensin?'.tr,
+    alt: _ne!.yeni.tr,
+    eylem: 'Buraya ekle'.tr,
     yer: _yer,
     onYer: (y) => setState(() => _yer = y),
     onSec: _ekle,
@@ -168,16 +169,16 @@ class _EkleMenusuState extends State<EkleMenusu> {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: PencereBasligi('Ekle', alt: context.depo.alan.ad),
+            child: PencereBasligi('Ekle'.tr, alt: context.depo.alan.ad),
           ),
           const SizedBox(height: 16),
           Row(
             children: [
-              _buyuk(r, S.notKagidi, 'Not', VurguRenk.sari, () {
+              _buyuk(r, S.notKagidi, 'Not'.tr, VurguRenk.sari, () {
                 _sec(_Ne.not);
               }),
               const SizedBox(width: 8),
-              _buyuk(r, S.cizim, 'Çizim', VurguRenk.mavi, () {
+              _buyuk(r, S.cizim, 'Çizim'.tr, VurguRenk.mavi, () {
                 _sec(_Ne.cizim);
               }),
             ],
@@ -185,11 +186,11 @@ class _EkleMenusuState extends State<EkleMenusu> {
           const SizedBox(height: 8),
           Row(
             children: [
-              _buyuk(r, S.gorevler, 'Görev', VurguRenk.yesil, () {
+              _buyuk(r, S.gorevler, 'Görev'.tr, VurguRenk.yesil, () {
                 _is(etkinlik: false);
               }),
               const SizedBox(width: 8),
-              _buyuk(r, S.takvim, 'Etkinlik', VurguRenk.mercan, () {
+              _buyuk(r, S.takvim, 'Etkinlik'.tr, VurguRenk.mercan, () {
                 _is(etkinlik: true);
               }),
             ],
@@ -197,15 +198,15 @@ class _EkleMenusuState extends State<EkleMenusu> {
           const SizedBox(height: 14),
           Row(
             children: [
-              _kucuk(r, S.tara, 'Tara', VurguRenk.turkuaz, () {
+              _kucuk(r, S.tara, 'Tara'.tr, VurguRenk.turkuaz, () {
                 _sec(_Ne.tarama);
               }),
               const SizedBox(width: 8),
-              _kucuk(r, S.ses, 'Ses', VurguRenk.mercan, () {
+              _kucuk(r, S.ses, 'Ses'.tr, VurguRenk.mercan, () {
                 _sec(_Ne.ses);
               }),
               const SizedBox(width: 8),
-              _kucuk(r, S.resim, 'Resim', VurguRenk.yesil, () {
+              _kucuk(r, S.resim, 'Resim'.tr, VurguRenk.yesil, () {
                 _sec(_Ne.resim);
               }),
               const SizedBox(width: 8),

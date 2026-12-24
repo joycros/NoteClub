@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../dil/dil.dart';
 import 'renkler.dart';
 
 const baslikYazi = 'Baloo2';
@@ -10,11 +11,12 @@ const elYazisi = 'Caveat';
 /// Kullanıcının tema seçimi.
 enum TemaSecimi {
   sistem('Telefonla aynı'),
-  koyu('Koyu'),
-  acik('Açık');
+  koyu('Koyu@tema'),
+  acik('Açık@tema');
 
-  const TemaSecimi(this.ad);
-  final String ad;
+  const TemaSecimi(this._ad);
+  final String _ad;
+  String get ad => _ad.tr;
 
   ThemeMode get mod => switch (this) {
     TemaSecimi.sistem => ThemeMode.system,

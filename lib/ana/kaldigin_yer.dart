@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../ortak/bicim.dart';
 import '../ortak/duzen.dart';
@@ -19,9 +20,9 @@ class KaldiginYer extends StatelessWidget {
     final l = context.depo.kaldiginYer;
     return Column(
       children: [
-        const BolumBasligi('Kaldığın yer'),
+        BolumBasligi('Kaldığın yer'.tr),
         if (l.isEmpty)
-          const BolumBos('Açtığın son sayfalar burada görünür')
+          BolumBos('Açtığın son sayfalar burada görünür'.tr)
         else
           LayoutBuilder(
             builder: (context, k) {

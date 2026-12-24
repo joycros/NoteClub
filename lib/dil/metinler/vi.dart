@@ -1,0 +1,1 @@
+const viMetinler = <String, String>{};

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
@@ -117,7 +118,7 @@ class _AracKutusuState extends State<AracKutusu> {
             ),
             ?sag,
             Dokun(
-              etiket: 'Kapat',
+              etiket: 'Kapat'.tr,
               onTap: widget.kapat,
               child: SizedBox(
                 width: 42,
@@ -300,12 +301,12 @@ class _AracKutusuState extends State<AracKutusu> {
       _bas(
         '',
         sol: [
-          _ustDugme('Hazır kalemlerim', _hazirSimge, () {
+          _ustDugme('Hazır kalemlerim'.tr, _hazirSimge, () {
             setState(() => _hazirlar = true);
           }),
         ],
         sag: _ustDugme(
-          hatli ? 'Hazır kalemlerden çıkar' : 'Hazır kalem olarak kaydet',
+          hatli ? 'Hazır kalemlerden çıkar'.tr : 'Hazır kalem olarak kaydet'.tr,
           _yildiz,
           () {
             _yaz(() {
@@ -313,7 +314,9 @@ class _AracKutusuState extends State<AracKutusu> {
               if (a.hazirKalemler.length > 20) a.hazirKalemler.removeLast();
             });
             widget.bildir(
-              hatli ? 'Hazır kalemlerden çıkarıldı' : 'Hazır kalemlere eklendi',
+              hatli
+                  ? 'Hazır kalemlerden çıkarıldı'.tr
+                  : 'Hazır kalemlere eklendi'.tr,
             );
           },
           dolu: hatli,
@@ -343,13 +346,13 @@ class _AracKutusuState extends State<AracKutusu> {
       ),
       _ic([
         _kaydirac(
-          'Kalınlık',
+          'Kalınlık'.tr,
           k.kalinlik,
           (v) => _kalemYaz(a.etkinKalem.degistir(kalinlik: v)),
         ),
         if (k.koyuluklu)
           _kaydirac(
-            'Koyuluk',
+            'Koyuluk'.tr,
             k.opaklik,
             (v) => _kalemYaz(a.etkinKalem.degistir(opaklik: v)),
             opaklik: renk,
@@ -361,13 +364,13 @@ class _AracKutusuState extends State<AracKutusu> {
             (i) => _kalemYaz(k.degistir(hat: HatTuru.values[i])),
           ),
         _anahtar(
-          'Çizgileri düzleştir',
+          'Çizgileri düzleştir'.tr,
           k.duzlestir,
           (v) => _kalemYaz(k.degistir(duzlestir: v)),
         ),
         if (fosfor)
           _anahtar(
-            'Metin kalınlığını ayarla',
+            'Metin kalınlığını ayarla'.tr,
             k.metneUy,
             (v) => _kalemYaz(k.degistir(metneUy: v)),
           ),
@@ -407,12 +410,12 @@ class _AracKutusuState extends State<AracKutusu> {
     ];
     return [
       _bas(
-        'Hazır kalemlerim',
+        'Hazır kalemlerim'.tr,
         sol: [
           Transform.translate(
             offset: const Offset(-10, 0),
             child: _ustDugme(
-              'Geri',
+              'Geri'.tr,
               S.geri,
               () => setState(() => _hazirlar = false),
             ),
@@ -423,7 +426,7 @@ class _AracKutusuState extends State<AracKutusu> {
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 14, 24, 18),
           child: Text(
-            'Sık kullandığın kalemi yıldızla buraya ekle.',
+            'Sık kullandığın kalemi yıldızla buraya ekle.'.tr,
             style: TextStyle(fontSize: 14.5, height: 1.4, color: r.ikincil),
           ),
         )
@@ -438,7 +441,10 @@ class _AracKutusuState extends State<AracKutusu> {
                     children: [
                       Expanded(
                         child: Dokun(
-                          etiket: '${k.tur.ad}, kalınlık ${k.kalinlik}',
+                          etiket: '{0}, kalınlık {1}'.trp([
+                            k.tur.ad,
+                            k.kalinlik,
+                          ]),
                           kucul: .98,
                           onTap: () => _yaz(() {
                             _kalemYaz(k);
@@ -476,7 +482,10 @@ class _AracKutusuState extends State<AracKutusu> {
                       Padding(
                         padding: const EdgeInsets.only(right: 16),
                         child: Dokun(
-                          etiket: '${k.tur.ad} ${k.kalinlik}, listeden çıkar',
+                          etiket: '{0} {1}, listeden çıkar'.trp([
+                            k.tur.ad,
+                            k.kalinlik,
+                          ]),
                           onTap: () => _yaz(() => a.hazirKalemler.remove(k)),
                           child: SizedBox(
                             width: 44,
@@ -499,35 +508,35 @@ class _AracKutusuState extends State<AracKutusu> {
   List<Widget> _silgi() {
     final r = context.renk;
     return [
-      _bas('Silgi'),
+      _bas('Silgi'.tr),
       _ic([
         _secenek(
-          'Çizgiyi tamamen sil',
+          'Çizgiyi tamamen sil'.tr,
           !a.alanSilgisi,
           () => a.alanSilgisi = false,
         ),
         _secenek(
-          'Değdiğin yeri sil',
+          'Değdiğin yeri sil'.tr,
           a.alanSilgisi,
           () => a.alanSilgisi = true,
         ),
         if (a.alanSilgisi)
-          _kaydirac('Silgi boyu', a.silgiBoyu, (v) => a.silgiBoyu = v),
+          _kaydirac('Silgi boyu'.tr, a.silgiBoyu, (v) => a.silgiBoyu = v),
         _anahtar(
-          'Sadece fosforluyu sil',
+          'Sadece fosforluyu sil'.tr,
           a.yalnizFosforlu,
           (v) => a.yalnizFosforlu = v,
         ),
         const SizedBox(height: 8),
         Container(height: 1, color: r.panelSecili),
         Dokun(
-          etiket: 'Hepsini sil',
+          etiket: 'Hepsini sil'.tr,
           onTap: widget.hepsiniSil,
           child: SizedBox(
             height: 46,
             child: Center(
               child: Text(
-                'Hepsini sil',
+                'Hepsini sil'.tr,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
@@ -542,21 +551,25 @@ class _AracKutusuState extends State<AracKutusu> {
   }
 
   List<Widget> _sec() => [
-    _bas('Seçim'),
+    _bas('Seçim'.tr),
     _ic([
       _secenek(
-        'Serbest',
+        'Serbest'.tr,
         !a.dikdortgenSecim,
         () => a.dikdortgenSecim = false,
         simge: CizimSimgesi.kement,
       ),
       _secenek(
-        'Dikdörtgen',
+        'Dikdörtgen'.tr,
         a.dikdortgenSecim,
         () => a.dikdortgenSecim = true,
         simge: CizimSimgesi.dikdortgen,
       ),
-      _anahtar('Bir kısmı değeni de seç', a.kismenSec, (v) => a.kismenSec = v),
+      _anahtar(
+        'Bir kısmı değeni de seç'.tr,
+        a.kismenSec,
+        (v) => a.kismenSec = v,
+      ),
     ]),
   ];
 
@@ -565,19 +578,19 @@ class _AracKutusuState extends State<AracKutusu> {
     Widget sekil(BoxDecoration d, double en) =>
         Container(width: en, height: 7, decoration: d);
     return [
-      _bas('Lazer işaretçi'),
+      _bas('Lazer işaretçi'.tr),
       _ic([
         _haplar(
           [
             (
-              'Çizgi',
+              'Çizgi'.tr,
               sekil(
                 BoxDecoration(color: c, borderRadius: BorderRadius.circular(4)),
                 34,
               ),
             ),
             (
-              'İçi beyaz çizgi',
+              'İçi beyaz çizgi'.tr,
               sekil(
                 BoxDecoration(
                   border: Border.all(color: c, width: 1.8),
@@ -587,7 +600,7 @@ class _AracKutusuState extends State<AracKutusu> {
               ),
             ),
             (
-              'Nokta',
+              'Nokta'.tr,
               Container(
                 width: 11,
                 height: 11,
@@ -602,17 +615,17 @@ class _AracKutusuState extends State<AracKutusu> {
           (i) => a.lazer = i,
         ),
         const SizedBox(height: 6),
-        _secenek('Tek renk', !a.gokkusagi, () => a.gokkusagi = false),
-        _secenek('Gökkuşağı', a.gokkusagi, () => a.gokkusagi = true),
+        _secenek('Tek renk'.tr, !a.gokkusagi, () => a.gokkusagi = false),
+        _secenek('Gökkuşağı'.tr, a.gokkusagi, () => a.gokkusagi = true),
         if (!a.gokkusagi) _renkler(a.lazerRengi, (c) => a.lazerRengi = c),
       ]),
     ];
   }
 
   List<Widget> _stil() => [
-    _bas('Stili değiştir'),
+    _bas('Stili değiştir'.tr),
     _ic([
-      _kaydirac('Kalınlık', a.stilKalinligi, (v) => a.stilKalinligi = v),
+      _kaydirac('Kalınlık'.tr, a.stilKalinligi, (v) => a.stilKalinligi = v),
       _renkler(a.stilRengi, (c) => a.stilRengi = c),
     ]),
   ];
@@ -626,7 +639,7 @@ class _AracKutusuState extends State<AracKutusu> {
       'M5 19L19 5',
     ];
     return [
-      _bas('Şekil'),
+      _bas('Şekil'.tr),
       _ic([
         _haplar(
           [
@@ -643,7 +656,7 @@ class _AracKutusuState extends State<AracKutusu> {
           a.sekil.index,
           (i) => a.sekil = SekilTuru.values[i],
         ),
-        _kaydirac('Kalınlık', a.sekilKalinligi, (v) => a.sekilKalinligi = v),
+        _kaydirac('Kalınlık'.tr, a.sekilKalinligi, (v) => a.sekilKalinligi = v),
         _renkler(a.sekilRengi, (c) => a.sekilRengi = c),
       ]),
     ];
@@ -725,7 +738,7 @@ class NumaraliKaydirac extends StatelessWidget {
                 },
               ),
             ),
-            dugme(S.arti, '$ad artır', 5),
+            dugme(S.arti, '{0} artır'.trp([ad]), 5),
           ],
         ),
       ),

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ana/kabuk.dart';
 import '../cizim/cizim_sayfasi.dart';
 import '../kilit/kilit.dart';
@@ -54,7 +55,11 @@ Future<void> sayfaAc(
   if (_acikSayfayaDon(context, id)) return;
   if (!yeni) {
     final secim = Secim(sayfalar: {id});
-    if (!await kilitGec(context, secim, alt: '“${s.gorunenAd}” kilitli')) {
+    if (!await kilitGec(
+      context,
+      secim,
+      alt: '“{0}” kilitli'.trp([s.gorunenAd]),
+    )) {
       return;
     }
   }
@@ -82,7 +87,7 @@ bool _acikSayfayaDon(BuildContext context, String id) {
     Navigator.of(kabuk.context).popUntil((r) => r.isFirst);
     kabuk.sekmeSec(Sekme.kitaplik);
   } else if (n != Navigator.of(context)) {
-    bildir(context, 'Bu sayfa yanda zaten açık');
+    bildir(context, 'Bu sayfa yanda zaten açık'.tr);
     return true;
   }
   if (!r.isCurrent) n.popUntil((x) => x == r);

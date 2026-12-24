@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/bicim.dart';
 import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
@@ -281,7 +282,7 @@ class KilitIsareti extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Kilitli',
+    label: 'Kilitli'.tr,
     child: Simge(S.kilit, boyut: boyut, renk: context.renk.ikincil),
   );
 }

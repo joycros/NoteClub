@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 
@@ -59,7 +60,7 @@ class _AdPenceresiState extends State<_AdPenceresi> {
           bitince: (_) => _bitir(),
         ),
         const SizedBox(height: 16),
-        AnaDugme('Kaydet', onTap: _ad.text.trim().isEmpty ? null : _bitir),
+        AnaDugme('Kaydet'.tr, onTap: _ad.text.trim().isEmpty ? null : _bitir),
       ],
     ),
   );

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../cizim/cizim_belgesi.dart';
 import '../cizim/kagit.dart';
 import '../cizim/murekkep.dart';
@@ -67,7 +68,7 @@ Future<void> pdfEkle(BuildContext context, {String? klasorId}) async {
     l = await Cihaz.ornek.dosyaSec(const ['application/pdf'], coklu: true);
   } on Object catch (e) {
     debugPrint('Dosya alınamadı: $e');
-    if (context.mounted) bildir(context, 'Dosya alınamadı');
+    if (context.mounted) bildir(context, 'Dosya alınamadı'.tr);
     return;
   }
   if (l.isEmpty) return;
@@ -89,6 +90,6 @@ Future<void> pdfEkle(BuildContext context, {String? klasorId}) async {
   if (hata != null) bildir(context, hata);
   if (eklenen.length == 1) return sayfaAc(context, eklenen.single.id);
   if (eklenen.isNotEmpty && hata == null) {
-    bildir(context, '${eklenen.length} PDF eklendi');
+    bildir(context, '{0} PDF eklendi'.trp([eklenen.length]));
   }
 }

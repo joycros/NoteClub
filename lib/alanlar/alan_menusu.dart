@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -44,7 +45,7 @@ class _AlanMenusu extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(11, 0, 11, 8),
               child: Text(
-                'Çalışma alanları',
+                'Çalışma alanları'.tr,
                 style: TextStyle(fontSize: 14, color: r.ikincil),
               ),
             ),
@@ -52,13 +53,13 @@ class _AlanMenusu extends StatelessWidget {
             _altSatir(
               context,
               const _KesikKare(),
-              'Yeni çalışma alanı',
+              'Yeni çalışma alanı'.tr,
               () => _kapatVe(context, () => alanPenceresi(kok)),
             ),
             _altSatir(
               context,
               Simge(S.cop, renk: r.ikincil),
-              'Silinen çalışma alanları',
+              'Silinen çalışma alanları'.tr,
               () => _kapatVe(context, () => alanCopunuAc(kok)),
               bilgi: cop == 0 ? null : '$cop',
               ikincil: true,
@@ -88,7 +89,7 @@ class _AlanMenusu extends StatelessWidget {
             child: Dokun(
               kucul: .985,
               secili: secili,
-              etiket: '${a.ad}, ${depo.alanSayfaSayisi(a.id)} sayfa',
+              etiket: '{0}, {1} sayfa'.trp([a.ad, depo.alanSayfaSayisi(a.id)]),
               onTap: () {
                 context.depoOku.alanSec(a.id);
                 Navigator.pop(context);
@@ -135,7 +136,7 @@ class _AlanMenusu extends StatelessWidget {
             ),
           ),
           Dokun(
-            etiket: '${a.ad} alanını düzenle',
+            etiket: '{0} alanını düzenle'.trp([a.ad]),
             onTap: () => _kapatVe(context, () => alanPenceresi(kok, alan: a)),
             child: SizedBox(
               width: 44,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -50,14 +51,14 @@ class _Ozellestir extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 6),
             child: PencereBasligi(
-              'Ana sayfayı özelleştir',
+              'Ana sayfayı özelleştir'.tr,
               sag: Dokun(
-                etiket: 'Sıfırla',
+                etiket: 'Sıfırla'.tr,
                 onTap: depo.anaBolumleriSifirla,
                 child: Padding(
                   padding: const EdgeInsets.all(8),
                   child: Text(
-                    'Sıfırla',
+                    'Sıfırla'.tr,
                     style: TextStyle(fontSize: 14.5, color: r.ikincil),
                   ),
                 ),
@@ -79,12 +80,12 @@ class _Ozellestir extends StatelessWidget {
                 children: [
                   ok(
                     S.yukari,
-                    '${b.bolum.ad} yukarı',
+                    '{0} yukarı'.trp([b.bolum.ad]),
                     i == 0 ? null : () => tasi(i, -1),
                   ),
                   ok(
                     S.asagi,
-                    '${b.bolum.ad} aşağı',
+                    '{0} aşağı'.trp([b.bolum.ad]),
                     i == l.length - 1 ? null : () => tasi(i, 1),
                   ),
                   const SizedBox(width: 8),
@@ -109,7 +110,7 @@ class _Ozellestir extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 7),
-          AnaDugme('Tamam', onTap: () => Navigator.pop(context)),
+          AnaDugme('Tamam'.tr, onTap: () => Navigator.pop(context)),
         ],
       ),
     );

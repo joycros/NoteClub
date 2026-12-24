@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kilit/kilit_ekrani.dart';
 import '../kitaplik/yan_yana.dart';
 import '../ortak/pencere.dart';
@@ -67,23 +68,23 @@ Future<SayfaIsi?> sayfaMenusu(
             if (pencereler.isNotEmpty) cizgi(),
             satir(
               S.gulen,
-              s.simge == null ? 'Simge ekle' : 'Simgeyi değiştir',
+              s.simge == null ? 'Simge ekle'.tr : 'Simgeyi değiştir'.tr,
               SayfaIsi.simge,
             ),
             satir(
               S.igne,
-              s.sabit ? 'Sabitlemeyi kaldır' : 'Sabitle',
+              s.sabit ? 'Sabitlemeyi kaldır'.tr : 'Sabitle'.tr,
               SayfaIsi.sabitle,
             ),
-            satir(S.tasi, 'Taşı', SayfaIsi.tasi),
+            satir(S.tasi, 'Taşı'.tr, SayfaIsi.tasi),
             if (kilitYazisi(context, s) case final k?)
               satir(s.kilitli ? S.kilitAcik : S.kilit, k, SayfaIsi.kilit),
             cizgi(),
-            satir(S.paylas, 'Paylaş', SayfaIsi.paylas),
-            satir(S.kopyala, 'Kopyala', SayfaIsi.kopyala),
-            if (gecmis) satir(S.gecmis, 'Sürüm geçmişi', SayfaIsi.gecmis),
+            satir(S.paylas, 'Paylaş'.tr, SayfaIsi.paylas),
+            satir(S.kopyala, 'Kopyala'.tr, SayfaIsi.kopyala),
+            if (gecmis) satir(S.gecmis, 'Sürüm geçmişi'.tr, SayfaIsi.gecmis),
             cizgi(),
-            satir(S.cop, 'Sil', SayfaIsi.sil, sil: true),
+            satir(S.cop, 'Sil'.tr, SayfaIsi.sil, sil: true),
           ],
         ),
       );
@@ -105,7 +106,7 @@ Future<void> sayfaSimgesiSec(BuildContext context, String id) =>
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              PencereBasligi('Simge', alt: s?.gorunenAd),
+              PencereBasligi('Simge'.tr, alt: s?.gorunenAd),
               const SizedBox(height: 14),
               Flexible(
                 child: ConstrainedBox(

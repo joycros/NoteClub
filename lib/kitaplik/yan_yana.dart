@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kilit/kilit_ekrani.dart';
 import '../ortak/bolme.dart';
 import '../ortak/duzen.dart';
@@ -25,9 +26,10 @@ enum PencereIsi {
   tamEkran(tamEkranSimgesi, 'Tam ekran'),
   yanYana(yanYanaSimgesi, 'Yan yana aç');
 
-  const PencereIsi(this.simge, this.ad);
+  const PencereIsi(this.simge, this._ad);
   final SimgeVeri simge;
-  final String ad;
+  final String _ad;
+  String get ad => _ad.tr;
 }
 
 /// Bu sayfanın menüsünde görünecek pencere işleri; telefonda boştur.
@@ -60,7 +62,8 @@ Future<void> pencereIsiYap(
   final d = await altPencere<Sayfa>(context, icerik: (_) => _SayfaSec(id));
   if (d == null || !yol.mounted || !context.mounted) return;
   final secim = Secim(sayfalar: {d.id});
-  if (!await kilitGec(context, secim, alt: '“${d.gorunenAd}” kilitli')) return;
+  if (!await kilitGec(context, secim, alt: '“{0}” kilitli'.trp([d.gorunenAd])))
+    return;
   if (!yol.mounted) return;
   acikSayfayiKapat(d.id);
   yol.pop();
@@ -167,7 +170,7 @@ class _YanYanaState extends State<YanYana> {
     void tasi(double d) =>
         setState(() => _oran = (_oran + d / boy).clamp(.3, .7));
     return Semantics(
-      label: 'Sayfaların genişliğini ayarla',
+      label: 'Sayfaların genişliğini ayarla'.tr,
       onIncrease: () => tasi(boy * .1),
       onDecrease: () => tasi(-boy * .1),
       child: GestureDetector(
@@ -235,14 +238,14 @@ class _SayfaSecState extends State<_SayfaSec> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(horizontal: 6),
-            child: PencereBasligi('Yanında ne açılsın?'),
+            child: PencereBasligi('Yanında ne açılsın?'.tr),
           ),
           const SizedBox(height: 12),
           YaziKutusu(
             denetleyici: _yazi,
-            ipucu: 'Sayfa ara',
+            ipucu: 'Sayfa ara'.tr,
             degisince: (_) => setState(() {}),
           ),
           const SizedBox(height: 8),
@@ -250,7 +253,7 @@ class _SayfaSecState extends State<_SayfaSec> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 24),
               child: Text(
-                aranan.isEmpty ? 'Başka sayfan yok' : 'Sayfa bulunamadı',
+                aranan.isEmpty ? 'Başka sayfan yok'.tr : 'Sayfa bulunamadı'.tr,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 15, color: context.renk.ikincil),
               ),

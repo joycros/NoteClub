@@ -1,0 +1,1 @@
+const plMetinler = <String, String>{};

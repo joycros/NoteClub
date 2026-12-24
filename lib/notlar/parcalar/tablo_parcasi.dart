@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../../dil/dil.dart';
 import '../../ortak/parcalar.dart';
 import '../../ortak/renkler.dart';
 import '../../ortak/simgeler.dart';
@@ -345,7 +346,7 @@ class _TabloParcasiState extends State<TabloParcasi>
             orta - 24,
             a.top - (a.top < 1 ? 20 : 20 + a.top),
             _Tutamac(
-              etiket: 'Sütun menüsü',
+              etiket: 'Sütun menüsü'.tr,
               yatay: true,
               onTap: (c) => _bolum(c, TableDirection.col),
             ),
@@ -354,7 +355,7 @@ class _TabloParcasiState extends State<TabloParcasi>
           sagda ? en - 20 : -20,
           a.center.dy - 24,
           _Tutamac(
-            etiket: 'Satır menüsü',
+            etiket: 'Satır menüsü'.tr,
             yatay: false,
             onTap: (c) => _bolum(c, TableDirection.row),
           ),
@@ -606,7 +607,7 @@ class _SecmeNoktasi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Hücre seçme noktası',
+    label: 'Hücre seçme noktası'.tr,
     child: RawGestureDetector(
       // Parmak değer değmez sürükleme bizimdir, sayfa kaymaz.
       gestures: {
@@ -675,10 +676,10 @@ class _TabloHapi extends StatelessWidget {
         children: [
           dugme(
             S.enineOk,
-            sigiyor ? 'Sütunları genişlet' : 'Sayfaya sığdır',
+            sigiyor ? 'Sütunları genişlet'.tr : 'Sayfaya sığdır'.tr,
             (_) => genislet(),
           ),
-          dugme(S.ucNokta, 'Tablo menüsü', menu),
+          dugme(S.ucNokta, 'Tablo menüsü'.tr, menu),
         ],
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/secilen_simgeler.dart';
@@ -89,22 +90,22 @@ class EklePaneli extends StatelessWidget {
     Widget simge(SimgeVeri s) => Simge(s, renk: r.yazi);
 
     final temel = <(Widget, String, VoidCallback)>[
-      (harf('T'), 'Düz yazı', cevir(e.duzYaziYap)),
+      (harf('T'), 'Düz yazı'.tr, cevir(e.duzYaziYap)),
       for (final d in const [1, 2, 3])
-        (harf('B', '$d'), 'Başlık $d', cevir(() => e.baslikEkle(d))),
+        (harf('B', '$d'), 'Başlık {0}'.trp([d]), cevir(() => e.baslikEkle(d))),
       (
         simge(S.liste),
-        'Maddeli liste',
+        'Maddeli liste'.tr,
         cevir(() => e.turEkle(BulletedListBlockKeys.type)),
       ),
       (
         simge(S.numarali),
-        'Numaralı liste',
+        'Numaralı liste'.tr,
         cevir(() => e.turEkle(NumberedListBlockKeys.type)),
       ),
       (
         simge(S.yapilacak),
-        'Yapılacak',
+        'Yapılacak'.tr,
         cevir(
           () => e.turEkle(
             TodoListBlockKeys.type,
@@ -114,25 +115,29 @@ class EklePaneli extends StatelessWidget {
       ),
       (
         simge(S.acKapa),
-        'Aç kapa listesi',
+        'Aç kapa listesi'.tr,
         cevir(() => e.turEkle(AcKapa.tur, ek: {AcKapa.kapali: false})),
       ),
-      (simge(S.tablo), 'Tablo', cevir(() => e.parcaEkle(tabloDugumu()))),
-      (simge(S.alinti), 'Alıntı', cevir(() => e.turEkle(QuoteBlockKeys.type))),
+      (simge(S.tablo), 'Tablo'.tr, cevir(() => e.parcaEkle(tabloDugumu()))),
+      (
+        simge(S.alinti),
+        'Alıntı'.tr,
+        cevir(() => e.turEkle(QuoteBlockKeys.type)),
+      ),
       (
         simge(S.bilgiKutusu),
-        'Bilgi kutusu',
+        'Bilgi kutusu'.tr,
         cevir(() => e.turEkle(BilgiKutusu.tur)),
       ),
-      (simge(S.ayrac), 'Ayraç', cevir(() => e.parcaEkle(dividerNode()))),
-      (simge(S.formul), 'Formül', y.formul),
-      (simge(S.baglanti), 'Bağlantı', y.baglanti),
+      (simge(S.ayrac), 'Ayraç'.tr, cevir(() => e.parcaEkle(dividerNode()))),
+      (simge(S.formul), 'Formül'.tr, y.formul),
+      (simge(S.baglanti), 'Bağlantı'.tr, y.baglanti),
     ];
     final medya = <(Widget, String, VoidCallback)>[
-      (simge(S.resim), 'Resim', y.resim),
-      (simge(S.cizim), 'Çizim', y.cizim),
-      (simge(S.ses), 'Ses', y.ses),
-      (simge(S.tara), 'Belge tara', y.tara),
+      (simge(S.resim), 'Resim'.tr, y.resim),
+      (simge(S.cizim), 'Çizim'.tr, y.cizim),
+      (simge(S.ses), 'Ses'.tr, y.ses),
+      (simge(S.tara), 'Belge tara'.tr, y.tara),
     ];
 
     Widget parca((Widget, String, VoidCallback) p) => Dokun(
@@ -199,7 +204,7 @@ class EklePaneli extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [...bolum('Temel', temel), ...bolum('Medya', medya)],
+        children: [...bolum('Temel'.tr, temel), ...bolum('Medya'.tr, medya)],
       ),
     );
   }
@@ -300,7 +305,7 @@ class YaziPaneli extends StatelessWidget {
             for (final v in [null, ...VurguRenk.values])
               RenkDairesi(
                 renk: v?.acikTon ?? r.panelKutu,
-                etiket: v == null ? 'Renksiz' : 'Renk: ${v.okunus}',
+                etiket: v == null ? 'Renksiz'.tr : 'Renk: {0}'.trp([v.okunus]),
                 secili: v == secili,
                 boyut: (k.maxWidth / 9 - 9.5).clamp(16, 25),
                 onTap: () => editor.renkVer(anahtar, v),
@@ -321,48 +326,53 @@ class YaziPaneli extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          baslik('Yazı boyu'),
+          baslik('Yazı boyu'.tr),
           Row(
             children: [
-              boy('Büyük', 1, 21),
+              boy('Büyük'.tr, 1, 21),
               ara,
-              boy('Orta', 2, 18),
+              boy('Orta'.tr, 2, 18),
               ara,
-              boy('Küçük', 3, 16),
+              boy('Küçük'.tr, 3, 16),
               ara,
-              boy('Düz yazı', 0, 15),
+              boy('Düz yazı'.tr, 0, 15),
             ],
           ),
-          baslik('Biçim'),
+          baslik('Biçim'.tr),
           Row(
             children: [
-              bicim('K', 'Kalın', AppFlowyRichTextKeys.bold, const TextStyle()),
+              bicim(
+                'K',
+                'Kalın'.tr,
+                AppFlowyRichTextKeys.bold,
+                const TextStyle(),
+              ),
               ara,
               bicim(
                 'İ',
-                'İtalik',
+                'İtalik'.tr,
                 AppFlowyRichTextKeys.italic,
                 const TextStyle(fontStyle: FontStyle.italic),
               ),
               ara,
               bicim(
                 'A',
-                'Altı çizili',
+                'Altı çizili'.tr,
                 AppFlowyRichTextKeys.underline,
                 const TextStyle(decoration: TextDecoration.underline),
               ),
               ara,
               bicim(
                 'A',
-                'Üstü çizili',
+                'Üstü çizili'.tr,
                 AppFlowyRichTextKeys.strikethrough,
                 const TextStyle(decoration: TextDecoration.lineThrough),
               ),
             ],
           ),
-          baslik('Yazı rengi'),
+          baslik('Yazı rengi'.tr),
           renkler(AppFlowyRichTextKeys.textColor),
-          baslik('Vurgu'),
+          baslik('Vurgu'.tr),
           renkler(AppFlowyRichTextKeys.backgroundColor),
         ],
       ),

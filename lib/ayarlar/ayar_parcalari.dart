@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../dil/dil.dart';
 import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
@@ -42,7 +43,7 @@ class AltSayfa extends StatelessWidget {
                     children: [
                       YuvarlakDugme(
                         simge: S.geri,
-                        etiket: 'Geri',
+                        etiket: 'Geri'.tr,
                         boyut: 46,
                         onTap: () => Navigator.of(context).maybePop(),
                       ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
+
 /// Tarifteki sekiz uygulama rengi. Kayıtlarda [ad] saklanır, renk değeri değil.
 enum VurguRenk {
   sari('sari', Color(0xFFFFC247), Color(0xFFDE9A12), Color(0xFFC98F1C)),
@@ -17,14 +19,14 @@ enum VurguRenk {
 
   /// Ekran okuyucuya söylenen ad.
   String get okunus => switch (this) {
-    sari => 'Sarı',
-    mavi => 'Mavi',
-    lila => 'Lila',
-    yesil => 'Yeşil',
-    mercan => 'Mercan',
-    pembe => 'Pembe',
-    turkuaz => 'Turkuaz',
-    limon => 'Limon',
+    sari => 'Sarı'.tr,
+    mavi => 'Mavi'.tr,
+    lila => 'Lila'.tr,
+    yesil => 'Yeşil'.tr,
+    mercan => 'Mercan'.tr,
+    pembe => 'Pembe'.tr,
+    turkuaz => 'Turkuaz'.tr,
+    limon => 'Limon'.tr,
   };
 
   /// Koyu temada çizgi ve yazı, iki temada da dolgu rengi.

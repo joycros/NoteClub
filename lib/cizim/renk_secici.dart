@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -48,7 +49,7 @@ class _RenkSeciciState extends State<_RenkSecici> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           PencereBasligi(
-            'Renk',
+            'Renk'.tr,
             sag: Container(
               width: 34,
               height: 34,
@@ -63,7 +64,7 @@ class _RenkSeciciState extends State<_RenkSecici> {
           SizedBox(
             height: 190,
             child: _Alan(
-              etiket: 'Doygunluk ve parlaklık',
+              etiket: 'Doygunluk ve parlaklık'.tr,
               boyaci: _TonBoyaci(_c),
               degisti: (o) => setState(
                 () => _c = _c.withSaturation(o.dx).withValue(1 - o.dy),
@@ -74,7 +75,7 @@ class _RenkSeciciState extends State<_RenkSecici> {
           SizedBox(
             height: 34,
             child: _Alan(
-              etiket: 'Renk tonu',
+              etiket: 'Renk tonu'.tr,
               boyaci: _SeritBoyaci(_c.hue),
               degisti: (o) =>
                   setState(() => _c = _c.withHue((o.dx * 360).clamp(0, 359.9))),
@@ -83,7 +84,7 @@ class _RenkSeciciState extends State<_RenkSecici> {
           if (widget.sonlar.isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(
-              'Son renkler',
+              'Son renkler'.tr,
               style: TextStyle(fontSize: 13.5, color: r.ikincil),
             ),
             const SizedBox(height: 4),
@@ -91,7 +92,7 @@ class _RenkSeciciState extends State<_RenkSecici> {
               children: [
                 for (final (i, s) in widget.sonlar.indexed)
                   Dokun(
-                    etiket: 'Son renk ${i + 1}',
+                    etiket: 'Son renk {0}'.trp([i + 1]),
                     onTap: () => Navigator.pop(context, s),
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(0, 8, 12, 8),
@@ -111,7 +112,7 @@ class _RenkSeciciState extends State<_RenkSecici> {
           ],
           const SizedBox(height: 16),
           AnaDugme(
-            'Tamam',
+            'Tamam'.tr,
             onTap: () => Navigator.pop(context, _c.toColor().toARGB32()),
           ),
         ],

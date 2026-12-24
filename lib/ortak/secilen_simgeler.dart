@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import 'parcalar.dart';
 import 'renkler.dart';
 import 'simgeler.dart';
@@ -175,7 +176,9 @@ class SimgeSecici extends StatelessWidget {
               for (final v in [null, ...VurguRenk.values])
                 RenkDairesi(
                   renk: v?.acikTon ?? r.yazi,
-                  etiket: v == null ? 'Renksiz' : 'Renk: ${v.okunus}',
+                  etiket: v == null
+                      ? 'Renksiz'.tr
+                      : 'Renk: {0}'.trp([v.okunus]),
                   secili: v == renk,
                   boyut: 26,
                   onTap: () => onRenk(v),
@@ -193,10 +196,10 @@ class SimgeSecici extends StatelessWidget {
             shrinkWrap: true,
             children: [
               if (ilk != null)
-                kare('Simge yok', simge == null, ilk!, () => onSimge(null)),
+                kare('Simge yok'.tr, simge == null, ilk!, () => onSimge(null)),
               for (final MapEntry(:key, :value) in secilenSimgeler.entries)
                 kare(
-                  'Simge: ${simgeAdlari[key]}',
+                  'Simge: {0}'.trp([simgeAdlari[key]?.tr]),
                   simge == key,
                   Simge(value, renk: c),
                   () => onSimge(key),
@@ -262,7 +265,7 @@ const simgeAdlari = {
   'sigma': 'Toplam',
   'dalga': 'Dalga',
   'kitap': 'Kitap',
-  'kalem': 'Kalem',
+  'kalem': 'Kalem@simge',
   'sapka': 'Mezuniyet',
   'ampul': 'Ampul',
   'beher': 'Deney',
@@ -294,7 +297,7 @@ const simgeAdlari = {
   'yaprak': 'Yaprak',
   'pati': 'Pati',
   'oyun': 'Oyun',
-  'saat': 'Saat',
+  'saat': 'Saat@simge',
   'kilit': 'Kilit',
   'kutu': 'Kutu',
   'saglik': 'Sağlık',

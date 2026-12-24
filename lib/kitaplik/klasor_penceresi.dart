@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -89,7 +90,7 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           PencereBasligi(
-            widget.klasor == null ? 'Yeni klasör' : 'Klasörü düzenle',
+            widget.klasor == null ? 'Yeni klasör'.tr : 'Klasörü düzenle'.tr,
             alt: depo.yolYazisi(widget.alanId ?? depo.alan.id, widget.ustId),
           ),
           const SizedBox(height: 14),
@@ -100,7 +101,7 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
               Expanded(
                 child: YaziKutusu(
                   denetleyici: _ad,
-                  ipucu: 'Klasör adı',
+                  ipucu: 'Klasör adı'.tr,
                   odak: widget.klasor == null,
                   enFazla: 60,
                   degisince: (_) => setState(() {}),
@@ -113,7 +114,7 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
           RenkSirasi(secili: _renk, onSec: (v) => setState(() => _secilen = v)),
           const SizedBox(height: 16),
           AnaDugme(
-            widget.klasor == null ? 'Ekle' : 'Kaydet',
+            widget.klasor == null ? 'Ekle'.tr : 'Kaydet'.tr,
             onTap: _ad.text.trim().isEmpty ? null : _ekle,
           ),
         ],
@@ -141,7 +142,7 @@ class RenkSirasi extends StatelessWidget {
       for (final v in renkler)
         RenkDairesi(
           renk: v.acikTon,
-          etiket: 'Renk: ${v.okunus}',
+          etiket: 'Renk: {0}'.trp([v.okunus]),
           secili: v == secili,
           onTap: () => onSec(v),
         ),

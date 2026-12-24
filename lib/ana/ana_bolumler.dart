@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../dil/dil.dart';
 import '../veri/depo.dart';
 
 /// Ana sayfanın bölümleri.
@@ -9,8 +10,9 @@ enum AnaBolum {
   kitaplik('Kitaplık'),
   sabitlenenler('Sabitlenenler');
 
-  const AnaBolum(this.ad);
-  final String ad;
+  const AnaBolum(this._ad);
+  final String _ad;
+  String get ad => _ad.tr;
 }
 
 typedef BolumAyari = ({AnaBolum bolum, bool acik});

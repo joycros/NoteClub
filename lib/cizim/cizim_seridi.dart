@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
@@ -82,7 +83,7 @@ class CizimSeridi extends StatelessWidget {
       return switch (x) {
         SeritAraci.cetvel => dugme(x.ad, simge, cetvel, cetvelDegis),
         SeritAraci.kilit => dugme(
-          kilitli ? 'Sayfanın kilidini aç' : 'Sayfayı kilitle',
+          kilitli ? 'Sayfanın kilidini aç'.tr : 'Sayfayı kilitle'.tr,
           simge,
           kilitli,
           kilitDegis,
@@ -92,13 +93,13 @@ class CizimSeridi extends StatelessWidget {
     }
 
     final l = [
-      dugme('Ekle', Simge(S.arti, boyut: 24, renk: r.yazi), false, ekle),
+      dugme('Ekle'.tr, Simge(S.arti, boyut: 24, renk: r.yazi), false, ekle),
       for (final x in seritteki(a)) araci(x),
     ];
     final son = [
       Container(width: 1, height: 24, color: r.panelSecili),
       dugme(
-        'Araç şeridini düzenle',
+        'Araç şeridini düzenle'.tr,
         Simge(S.seritDuzeni, boyut: 22, renk: r.yazi),
         false,
         duzenle,

@@ -1,6 +1,7 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 
+import '../../dil/dil.dart';
 import '../../ortak/parcalar.dart';
 import '../../ortak/pencere.dart';
 import '../../ortak/renkler.dart';
@@ -26,12 +27,12 @@ Future<void> bolumMenusu(
   return _menu(
     context,
     kaynak,
-    sutun ? 'Sütun' : 'Satır',
+    sutun ? 'Sütun'.tr : 'Satır'.tr,
     (kapat) => [
       // Hangi sütundan açılırsa açılsın, başlık olan hep ilk sütundur.
       TabloAnahtari(
         simge: sutun ? S.tablo : S.baslikSatiri,
-        ad: sutun ? 'Başlık sütunu' : 'Başlık satırı',
+        ad: sutun ? 'Başlık sütunu'.tr : 'Başlık satırı'.tr,
         acik: tablo.attributes[baslikAdi] == true,
         onDegis: (v) => editor.tabloOzelligi(tablo, baslikAdi, v),
       ),
@@ -44,7 +45,7 @@ Future<void> bolumMenusu(
       ),
       TabloSatiri(
         sutun ? S.geri : S.yukariOk,
-        sutun ? 'Soluna ekle' : 'Üstüne ekle',
+        sutun ? 'Soluna ekle'.tr : 'Üstüne ekle'.tr,
         () {
           kapat();
           editor.tabloyaAc(
@@ -58,7 +59,7 @@ Future<void> bolumMenusu(
       ),
       TabloSatiri(
         sutun ? S.sagaOk : S.asagiOk,
-        sutun ? 'Sağına ekle' : 'Altına ekle',
+        sutun ? 'Sağına ekle'.tr : 'Altına ekle'.tr,
         () {
           kapat();
           editor.tabloyaAc(
@@ -70,19 +71,19 @@ Future<void> bolumMenusu(
           );
         },
       ),
-      TabloSatiri(S.kopyala, 'Çoğalt', () {
+      TabloSatiri(S.kopyala, 'Çoğalt'.tr, () {
         kapat();
         editor.tabloBolumCogalt(tablo, yon, a);
       }),
-      TabloSatiri(S.silgiKutu, 'İçini temizle', () {
+      TabloSatiri(S.silgiKutu, 'İçini temizle'.tr, () {
         kapat();
         editor.tabloTemizle(tablo, a);
       }),
       TabloSatiri(
         S.cop,
         sutun
-            ? (cok ? 'Sütunları sil' : 'Sütunu sil')
-            : (cok ? 'Satırları sil' : 'Satırı sil'),
+            ? (cok ? 'Sütunları sil'.tr : 'Sütunu sil'.tr)
+            : (cok ? 'Satırları sil'.tr : 'Satırı sil'.tr),
         () {
           kapat();
           editor.tabloBolumSil(tablo, yon, a);
@@ -102,39 +103,39 @@ Future<void> tabloMenusu(
 }) => _menu(
   context,
   kaynak,
-  'Tablo',
+  'Tablo'.tr,
   (kapat) => [
     TabloAnahtari(
       simge: S.baslikSatiri,
-      ad: 'Başlık satırı',
+      ad: 'Başlık satırı'.tr,
       acik: tablo.attributes[Tablo.baslikSatiri] == true,
       onDegis: (v) => editor.tabloOzelligi(tablo, Tablo.baslikSatiri, v),
     ),
     TabloAnahtari(
       simge: S.tablo,
-      ad: 'Başlık sütunu',
+      ad: 'Başlık sütunu'.tr,
       acik: tablo.attributes[Tablo.baslikSutunu] == true,
       onDegis: (v) => editor.tabloOzelligi(tablo, Tablo.baslikSutunu, v),
     ),
-    TabloSatiri(S.altaYaz, 'Altına yazı ekle', () {
+    TabloSatiri(S.altaYaz, 'Altına yazı ekle'.tr, () {
       kapat();
       editor.tabloAltinaYaz(tablo);
     }),
-    TabloSatiri(S.kopyala, 'Çoğalt', () {
+    TabloSatiri(S.kopyala, 'Çoğalt'.tr, () {
       kapat();
       editor.tabloCogalt(tablo);
     }),
     if (editor.tabloTasinir(tablo, yukari: true))
-      TabloSatiri(S.yukariOk, 'Yukarı taşı', () {
+      TabloSatiri(S.yukariOk, 'Yukarı taşı'.tr, () {
         kapat();
         editor.tabloTasi(tablo, yukari: true);
       }),
     if (editor.tabloTasinir(tablo, yukari: false))
-      TabloSatiri(S.asagiOk, 'Aşağı taşı', () {
+      TabloSatiri(S.asagiOk, 'Aşağı taşı'.tr, () {
         kapat();
         editor.tabloTasi(tablo, yukari: false);
       }),
-    TabloSatiri(S.cop, 'Tabloyu sil', () {
+    TabloSatiri(S.cop, 'Tabloyu sil'.tr, () {
       kapat();
       editor.tabloSilTum(tablo);
     }, sil: true),
@@ -269,7 +270,7 @@ class _RenkSatiriState extends State<_RenkSatiri> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Dokun(
-          etiket: 'Renk',
+          etiket: 'Renk'.tr,
           secili: _acik,
           kucul: .98,
           onTap: () => setState(() => _acik = !_acik),
@@ -283,7 +284,7 @@ class _RenkSatiriState extends State<_RenkSatiri> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: Text(
-                      'Renk',
+                      'Renk'.tr,
                       style: TextStyle(
                         fontSize: 16,
                         color: r.yazi,
@@ -333,7 +334,7 @@ class ZeminRenkleri extends StatelessWidget {
       for (final v in [null, ...VurguRenk.values])
         RenkDairesi(
           renk: v?.acikTon ?? context.renk.panelSecili,
-          etiket: v == null ? 'Renksiz' : 'Renk: ${v.okunus}',
+          etiket: v == null ? 'Renksiz'.tr : 'Renk: {0}'.trp([v.okunus]),
           secili: v == secili,
           boyut: 27,
           onTap: () => onSec(v),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 
+import '../../dil/dil.dart';
 import '../../ortak/bicim.dart';
 import '../../ortak/pencere.dart';
 import '../../ortak/parcalar.dart';
@@ -34,7 +35,7 @@ Node sesDugumu(AlinanSes s) => Node(
 /// Paylaşılan yazıda sesin yerinde görünen: adı ve süresi.
 String sesYazisi(Node n) {
   final ms = n.attributes[SesParcasi.sure] as int? ?? 0;
-  return '${n.attributes[SesParcasi.ad] ?? 'Ses'}, '
+  return '${n.attributes[SesParcasi.ad] ?? 'Ses'.tr}, '
       '${sureYazisi(Duration(milliseconds: ms))}';
 }
 
@@ -76,7 +77,7 @@ class _SesKutusuState extends State<_SesKutusu> {
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: MenuSatiri(
           simge: S.cop,
-          ad: 'Sesi kaldır',
+          ad: 'Sesi kaldır'.tr,
           sil: true,
           onTap: () => Navigator.pop(context, true),
         ),
@@ -106,9 +107,9 @@ class _SesKutusuState extends State<_SesKutusu> {
                 children: [
                   Text(
                     _c.bozuk
-                        ? 'Bu ses açılamadı'
+                        ? 'Bu ses açılamadı'.tr
                         : widget.node.attributes[SesParcasi.ad] as String? ??
-                              'Ses',
+                              'Ses'.tr,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -137,7 +138,7 @@ class _SesKutusuState extends State<_SesKutusu> {
               ),
             ),
             Dokun(
-              etiket: 'Ses menüsü',
+              etiket: 'Ses menüsü'.tr,
               onTap: _menu,
               child: SizedBox(
                 width: 44,
@@ -212,7 +213,7 @@ class _NotaSesState extends State<_NotaSes> {
       if (mounted) setState(() => _kayit = true);
     } on Object catch (e) {
       debugPrint('Kayıt başlamadı: $e');
-      if (mounted) bildir(context, 'Kayıt başlatılamadı');
+      if (mounted) bildir(context, 'Kayıt başlatılamadı'.tr);
     }
   }
 
@@ -221,9 +222,9 @@ class _NotaSesState extends State<_NotaSes> {
     try {
       final r = await _k.bitir();
       if (r.dosya != null || !mounted) return;
-      bildir(context, 'Hiç ses kaydedilmedi');
+      bildir(context, 'Hiç ses kaydedilmedi'.tr);
     } on Object {
-      if (mounted) bildir(context, 'Kayıt yazılamadı');
+      if (mounted) bildir(context, 'Kayıt yazılamadı'.tr);
     }
     if (mounted) Navigator.pop(context);
   }
@@ -245,7 +246,7 @@ class _NotaSesState extends State<_NotaSes> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           PencereBasligi(
-            _k.duraklatildi ? 'Kayıt durakladı' : 'Kaydediliyor',
+            _k.duraklatildi ? 'Kayıt durakladı'.tr : 'Kaydediliyor'.tr,
             alt: widget.yer,
           ),
           const SizedBox(height: 18),
@@ -266,7 +267,7 @@ class _NotaSesState extends State<_NotaSes> {
             children: [
               Expanded(
                 child: AnaDugme(
-                  _k.duraklatildi ? 'Devam et' : 'Duraklat',
+                  _k.duraklatildi ? 'Devam et'.tr : 'Duraklat'.tr,
                   ikincil: true,
                   onTap: _k.duraklatildi ? _k.surdur : _k.duraklat,
                 ),
@@ -274,7 +275,7 @@ class _NotaSesState extends State<_NotaSes> {
               const SizedBox(width: 10),
               Expanded(
                 child: AnaDugme(
-                  'Bitir ve ekle',
+                  'Bitir ve ekle'.tr,
                   onTap: _k.suruyor ? _bitir : null,
                 ),
               ),

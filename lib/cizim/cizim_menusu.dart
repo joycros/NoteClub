@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kilit/kilit_ekrani.dart';
 import '../kitaplik/yan_yana.dart';
 import '../ortak/pencere.dart';
@@ -86,36 +87,36 @@ Future<CizimIsi?> cizimMenusu(
                 CizimIsi.values.firstWhere((x) => x.pencere == p),
               ),
             if (pencereler.isNotEmpty) cizgi(),
-            if (kagit) satir(_kagitSimgesi, 'Kâğıt', CizimIsi.kagit),
-            satir(_sayfalarSimgesi, 'Sayfalar', CizimIsi.sayfalar),
+            if (kagit) satir(_kagitSimgesi, 'Kâğıt'.tr, CizimIsi.kagit),
+            satir(_sayfalarSimgesi, 'Sayfalar'.tr, CizimIsi.sayfalar),
             satir(
               _parmakSimgesi,
-              'Parmakla çiz',
+              'Parmakla çiz'.tr,
               CizimIsi.parmak,
-              bilgi: parmakla ? 'Açık' : 'Kapalı',
+              bilgi: parmakla ? 'Açık'.tr : 'Kapalı'.tr,
             ),
             cizgi(),
             if (!gomulu) ...[
               satir(
                 S.gulen,
-                s.simge == null ? 'Simge ekle' : 'Simgeyi değiştir',
+                s.simge == null ? 'Simge ekle'.tr : 'Simgeyi değiştir'.tr,
                 CizimIsi.simge,
               ),
               satir(
                 S.igne,
-                s.sabit ? 'Sabitlemeyi kaldır' : 'Sabitle',
+                s.sabit ? 'Sabitlemeyi kaldır'.tr : 'Sabitle'.tr,
                 CizimIsi.sabitle,
               ),
-              satir(S.tasi, 'Taşı', CizimIsi.tasi),
+              satir(S.tasi, 'Taşı'.tr, CizimIsi.tasi),
               if (kilitYazisi(context, s) case final k?)
                 satir(s.kilitli ? S.kilitAcik : S.kilit, k, CizimIsi.kilit),
               cizgi(),
             ],
-            satir(S.paylas, 'Paylaş', CizimIsi.paylas),
+            satir(S.paylas, 'Paylaş'.tr, CizimIsi.paylas),
             if (!gomulu) ...[
-              satir(S.kopyala, 'Kopyala', CizimIsi.kopyala),
+              satir(S.kopyala, 'Kopyala'.tr, CizimIsi.kopyala),
               cizgi(),
-              satir(S.cop, 'Sil', CizimIsi.sil, sil: true),
+              satir(S.cop, 'Sil'.tr, CizimIsi.sil, sil: true),
             ],
           ],
         ),

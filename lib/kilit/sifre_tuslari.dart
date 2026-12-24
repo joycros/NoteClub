@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
@@ -187,7 +188,7 @@ class _SifreTuslariState extends State<SifreTuslari>
       h = await widget.onTamam(_girilen);
     } on Object catch (e) {
       debugPrint('Şifreye bakılamadı: $e');
-      h = 'Şifreye bakılamadı, yeniden dene';
+      h = 'Şifreye bakılamadı, yeniden dene'.tr;
     }
     _bakiliyor = false;
     if (!mounted) return;
@@ -206,8 +207,9 @@ class _SifreTuslariState extends State<SifreTuslari>
   Widget build(BuildContext context) {
     final r = context.renk, kalan = _kalan;
     final yazi = kalan > Duration.zero
-        ? 'Çok yanlış denendi. ${(kalan.inMilliseconds / 1000).ceil()} saniye '
-              'bekle'
+        ? 'Çok yanlış denendi. {0} saniye bekle'.trp([
+            (kalan.inMilliseconds / 1000).ceil(),
+          ])
         : _hata ?? widget.alt;
 
     Widget tus(String rakam) => Dokun(
@@ -279,7 +281,10 @@ class _SifreTuslariState extends State<SifreTuslari>
             ),
             const SizedBox(height: 14),
             Semantics(
-              label: '${_girilen.length} hane girildi, ${widget.hane} hanelik',
+              label: '{0} hane girildi, {1} hanelik'.trp([
+                _girilen.length,
+                widget.hane,
+              ]),
               liveRegion: true,
               child: AnimatedBuilder(
                 animation: _titre,
@@ -345,9 +350,13 @@ class _SifreTuslariState extends State<SifreTuslari>
                   sira([tus('4'), tus('5'), tus('6')]),
                   sira([tus('7'), tus('8'), tus('9')]),
                   sira([
-                    simge(parmakSimgesi, 'Parmak izi ile aç', widget.onParmak),
+                    simge(
+                      parmakSimgesi,
+                      'Parmak izi ile aç'.tr,
+                      widget.onParmak,
+                    ),
                     tus('0'),
-                    simge(silSimgesi, 'Son haneyi sil', _sil),
+                    simge(silSimgesi, 'Son haneyi sil'.tr, _sil),
                   ]),
                 ],
               ),

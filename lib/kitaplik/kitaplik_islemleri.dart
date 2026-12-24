@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kilit/kilit_ekrani.dart';
 import '../ortak/pencere.dart';
 import '../veri/depo.dart';
@@ -12,10 +13,10 @@ const _onayBoyutu = 50 * 1024 * 1024;
 String secimYazisi(Depo d, Secim s) {
   if (s.adet == 1) {
     return s.sayfalar.isEmpty
-        ? '“${d.klasorBul(s.klasorler.first)?.ad}” klasörü'
+        ? '“{0}” klasörü'.trp([d.klasorBul(s.klasorler.first)?.ad])
         : '“${d.sayfa(s.sayfalar.first)?.gorunenAd}”';
   }
-  return '${s.adet} öğe';
+  return '{0} öğe'.trp([s.adet]);
 }
 
 /// Sorar, çöpe atar ve "Geri al" gösterir; vazgeçilirse yanlış döner.
@@ -28,8 +29,8 @@ Future<bool> secimiSil(BuildContext context, Secim s) async {
   await depo.sil(s);
   bildirimGoster(
     mesaj,
-    '$ad çöpe atıldı',
-    eylem: 'Geri al',
+    '{0} çöpe atıldı'.trp([ad]),
+    eylem: 'Geri al'.tr,
     onEylem: () => depo.geriGetir(s),
   );
   return true;
@@ -44,17 +45,18 @@ Future<bool> secimiKopyala(BuildContext context, Secim s) async {
     if (!context.mounted) return false;
     final evet = await onayla(
       context,
-      baslik: 'Kopyalansın mı?',
-      metin:
-          'Kopya telefonda yaklaşık ${(b / 1048576).round()} MB yer kaplayacak.',
-      evet: 'Kopyala',
+      baslik: 'Kopyalansın mı?'.tr,
+      metin: 'Kopya telefonda yaklaşık {0} MB yer kaplayacak.'.trp([
+        (b / 1048576).round(),
+      ]),
+      evet: 'Kopyala'.tr,
       sil: false,
     );
     if (!evet) return false;
   }
   final ad = secimYazisi(depo, s);
   await depo.kopyala(s);
-  bildirimGoster(mesaj, '$ad kopyalandı');
+  bildirimGoster(mesaj, '{0} kopyalandı'.trp([ad]));
   return true;
 }
 
@@ -79,7 +81,10 @@ Future<bool> secimiTasi(
   final alan = yer.alan ?? depo.alan.id;
   final ad = secimYazisi(depo, s);
   await depo.tasi(s, klasorId: yer.klasor, alanId: alan);
-  bildirimGoster(mesaj, '$ad taşındı: ${depo.yolYazisi(alan, yer.klasor)}');
+  bildirimGoster(
+    mesaj,
+    '{0} taşındı: {1}'.trp([ad, depo.yolYazisi(alan, yer.klasor)]),
+  );
   return true;
 }
 
@@ -138,9 +143,9 @@ class _TasiPenceresiState extends State<_TasiPenceresi> {
         curve: Curves.easeOutCubic,
         alignment: Alignment.bottomCenter,
         child: KlasorSecici(
-          baslik: 'Nereye taşınsın?',
+          baslik: 'Nereye taşınsın?'.tr,
           alt: secimYazisi(depo, widget.secim),
-          eylem: 'Buraya taşı',
+          eylem: 'Buraya taşı'.tr,
           yer: _yer,
           alanlar: alanlar,
           tasinan: widget.secim.klasorler,

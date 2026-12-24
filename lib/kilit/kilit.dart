@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../dil/dil.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../veri/depo.dart';
 import '../veri/modeller.dart';
@@ -77,12 +78,16 @@ class Kilit extends ChangeNotifier with WidgetsBindingObserver {
   final Depo depo;
   final DateTime Function() _saat;
 
-  static const sureler = {
-    0: 'Hemen',
-    30: '30 saniye',
-    60: '1 dakika',
-    180: '3 dakika',
-    300: '5 dakika',
+  static const sureler = [0, 30, 60, 180, 300];
+
+  /// "Hemen", "30 saniye", "3 dakika".
+  static String? sureAdi(int sn, {bool sonra = false}) => switch (sn) {
+    0 => 'Hemen'.tr,
+    30 => sonra ? '30 saniye sonra'.tr : '30 saniye'.tr,
+    60 => sonra ? '1 dakika sonra'.tr : '1 dakika'.tr,
+    180 => sonra ? '3 dakika sonra'.tr : '3 dakika'.tr,
+    300 => sonra ? '5 dakika sonra'.tr : '5 dakika'.tr,
+    _ => null,
   };
   static const bekleme = Duration(seconds: 30);
 

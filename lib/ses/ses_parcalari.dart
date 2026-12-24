@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/bicim.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
@@ -49,7 +50,7 @@ class _SesCizgisiState extends State<SesCizgisi> {
     void kay(int sn) => widget.git(widget.yer + Duration(seconds: sn));
     return Semantics(
       slider: true,
-      label: 'Sesin yeri',
+      label: 'Sesin yeri'.tr,
       value: sureYazisi(an(oran)),
       increasedValue: sureYazisi(an(oran) + const Duration(seconds: 10)),
       decreasedValue: sureYazisi(
@@ -189,7 +190,7 @@ class CalDugmesi extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = context.renk;
     return Dokun(
-      etiket: caliyor ? 'Durdur' : 'Dinle',
+      etiket: caliyor ? 'Durdur'.tr : 'Dinle'.tr,
       onTap: onTap,
       child: Container(
         width: boyut,
@@ -234,7 +235,7 @@ class IsaretCipi extends StatelessWidget {
         ? const Color(0xFFFFD27A)
         : const Color(0xFF8A5A00);
     return Dokun(
-      etiket: etiket ?? 'İşaret $metin',
+      etiket: etiket ?? 'İşaret {0}'.trp([metin]),
       onTap: onTap,
       onLongPress: onBasili,
       child: Container(

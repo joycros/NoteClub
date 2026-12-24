@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
@@ -39,9 +40,9 @@ class AltMenu extends StatelessWidget {
     final sekmeler = [
       for (final (s, simge, ad) in _sekmeler)
         if (dikey)
-          SizedBox(height: 69, child: _sekmeDugmesi(r, s, simge, ad))
+          SizedBox(height: 69, child: _sekmeDugmesi(r, s, simge, ad.tr))
         else
-          Expanded(child: _sekmeDugmesi(r, s, simge, ad)),
+          Expanded(child: _sekmeDugmesi(r, s, simge, ad.tr)),
     ];
     if (dikey) {
       return SizedBox(
@@ -91,7 +92,7 @@ class AltMenu extends StatelessWidget {
   }
 
   Widget _arti(Renkler r) => Dokun(
-    etiket: acik ? 'Kapat' : 'Ekle',
+    etiket: acik ? 'Kapat'.tr : 'Ekle'.tr,
     onTap: onArti,
     child: Container(
       width: 66,

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -80,11 +81,11 @@ class _KilitEkraniState extends State<KilitEkrani> with WidgetsBindingObserver {
   }
 
   Future<void> _parmak() async {
-    final s = await KilitKapisi.ornek.parmak('Noteclub kilidini aç');
+    final s = await KilitKapisi.ornek.parmak('Noteclub kilidini aç'.tr);
     if (!mounted) return;
     if (s == 'tamam') return widget.acildi();
     if (s == 'cok') {
-      setState(() => _uyari = 'Parmak izi çok denendi, şifreni gir');
+      setState(() => _uyari = 'Parmak izi çok denendi, şifreni gir'.tr);
     }
   }
 
@@ -94,7 +95,7 @@ class _KilitEkraniState extends State<KilitEkrani> with WidgetsBindingObserver {
         widget.acildi();
         return null;
       case Deneme.yanlis:
-        return 'Şifre yanlış';
+        return 'Şifre yanlış'.tr;
       case Deneme.bekle:
         return '';
     }
@@ -105,13 +106,12 @@ class _KilitEkraniState extends State<KilitEkrani> with WidgetsBindingObserver {
       if (mounted) {
         setState(
           () => _uyari =
-              'Telefonunda ekran kilidi yok, bu yüzden şifre '
-              'sıfırlanamıyor',
+              'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor'.tr,
         );
       }
       return;
     }
-    if (await KilitKapisi.ornek.telefonKilidi('Yeni şifre koymak için') &&
+    if (await KilitKapisi.ornek.telefonKilidi('Yeni şifre koymak için'.tr) &&
         mounted) {
       setState(() => _yeni = true);
     }
@@ -128,14 +128,14 @@ class _KilitEkraniState extends State<KilitEkrani> with WidgetsBindingObserver {
             },
           )
         : SifreTuslari(
-            baslik: 'Şifreni gir',
+            baslik: 'Şifreni gir'.tr,
             alt: _uyari ?? widget.alt,
             hane: _kilit.hane,
             bekleme: () => _kilit.kalanBekleme,
             onTamam: _dene,
             onParmak: _parmakVar ? _parmak : null,
             altDugmeler: {
-              'Şifremi unuttum': _unuttum,
+              'Şifremi unuttum'.tr: _unuttum,
               ?widget.cikYazisi: widget.cik ?? () {},
             },
           ),
@@ -167,7 +167,7 @@ class _Zemin extends StatelessWidget {
                 top: 10,
                 child: YuvarlakDugme(
                   simge: S.geri,
-                  etiket: 'Geri',
+                  etiket: 'Geri'.tr,
                   onTap: kapat!,
                 ),
               ),
@@ -193,8 +193,8 @@ class _YeniSifreState extends State<YeniSifre> {
 
   @override
   Widget build(BuildContext context) => SifreTuslari(
-    baslik: _ilk == null ? 'Yeni şifre' : 'Şifreyi yeniden gir',
-    alt: _ilk == null ? '$_hane haneli bir şifre seç' : null,
+    baslik: _ilk == null ? 'Yeni şifre'.tr : 'Şifreyi yeniden gir'.tr,
+    alt: _ilk == null ? '{0} haneli bir şifre seç'.trp([_hane]) : null,
     hane: _hane,
     onTamam: (s) async {
       if (_ilk == null) {
@@ -205,14 +205,14 @@ class _YeniSifreState extends State<YeniSifre> {
         setState(() => _ilk = null);
         // Başlık değişince yazı silinmesin diye bir kare sonra döner.
         await Future<void>.delayed(const Duration(milliseconds: 60));
-        return 'İki şifre aynı değildi, baştan gir';
+        return 'İki şifre aynı değildi, baştan gir'.tr;
       }
       await widget.bitti(s);
       return null;
     },
     altDugmeler: {
       if (_ilk == null)
-        _hane == 4 ? '6 haneli yap' : '4 haneli yap': () =>
+        _hane == 4 ? '6 haneli yap'.tr : '4 haneli yap'.tr: () =>
             setState(() => _hane = _hane == 4 ? 6 : 4),
     },
   );
@@ -244,7 +244,7 @@ class KilitPerdesi extends StatelessWidget {
             acildi: kilit.ac,
             cik: kilit.sayfadanCikilabilir ? kilit.kilitliYerleriKapat : null,
             cikYazisi: kilit.sayfadanCikilabilir
-                ? 'Kilitli sayfayı kapat'
+                ? 'Kilitli sayfayı kapat'.tr
                 : null,
           ),
       ],
@@ -276,11 +276,12 @@ Future<bool> sifreOlustur(BuildContext context) async {
     if (!context.mounted) return false;
     final devam = await onayla(
       context,
-      baslik: 'Telefonunda ekran kilidi yok',
+      baslik: 'Telefonunda ekran kilidi yok'.tr,
       metin:
           'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce '
-          'telefonun ayarlarından ekran kilidi koyman daha güvenli.',
-      evet: 'Yine de devam et',
+                  'telefonun ayarlarından ekran kilidi koyman daha güvenli.'
+              .tr,
+      evet: 'Yine de devam et'.tr,
       sil: false,
     );
     if (!devam) return false;
@@ -312,8 +313,8 @@ Future<bool> kilitGec(BuildContext context, Secim s, {String? alt}) async {
 /// Sayfa menüsündeki kilit satırı. Kilidi klasöründen gelen sayfada yoktur;
 /// o klasörden kaldırılır.
 String? kilitYazisi(BuildContext context, Sayfa s) {
-  if (s.kilitli) return 'Kilidi kaldır';
-  return context.depoOku.klasorKilitli(s.klasorId) ? null : 'Kilitle';
+  if (s.kilitli) return 'Kilidi kaldır'.tr;
+  return context.depoOku.klasorKilitli(s.klasorId) ? null : 'Kilitle'.tr;
 }
 
 /// Kilitler ya da kilidi kaldırır; gerekirse önce şifre koydurur. [acik]
@@ -332,5 +333,5 @@ Future<void> kilidiDegistir(
     return;
   }
   await depo.kilitle(s, kilitle);
-  bildirimGoster(mesaj, kilitle ? 'Kilitlendi' : 'Kilidi kaldırıldı');
+  bildirimGoster(mesaj, kilitle ? 'Kilitlendi'.tr : 'Kilidi kaldırıldı'.tr);
 }

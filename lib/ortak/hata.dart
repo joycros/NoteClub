@@ -4,12 +4,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../dil/dil.dart';
 import 'pencere.dart';
 
 /// Uygulamanın her yerinden bildirim gösterebilmek için.
 final mesajAnahtari = GlobalKey<ScaffoldMessengerState>();
 
-const kayitHatasiYazisi = 'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.';
+String get kayitHatasiYazisi =>
+    'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.'.tr;
 
 /// Kayda yazılamadığını gösteren hatalar.
 bool kayitHatasi(Object e) =>

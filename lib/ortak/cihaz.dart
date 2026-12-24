@@ -3,17 +3,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../dil/dil.dart';
 import 'pencere.dart';
 
-enum Izin {
-  mikrofon('Mikrofon'),
-  sesler('Ses dosyaları'),
-  kamera('Kamera'),
-  depolama('Dosya');
-
-  const Izin(this.ad);
-  final String ad;
-}
+enum Izin { mikrofon, sesler, kamera, depolama }
 
 enum IzinDurumu { var_, yok, kapali }
 
@@ -96,8 +89,8 @@ Future<bool> izinAl(BuildContext context, Izin i, String neden) async {
   if (context.mounted) {
     bildir(
       context,
-      '${i.ad} izni olmadan $neden',
-      eylem: d == IzinDurumu.kapali ? 'Ayarlar' : null,
+      neden,
+      eylem: d == IzinDurumu.kapali ? 'Ayarlar'.tr : null,
       onEylem: d == IzinDurumu.kapali ? Cihaz.ornek.ayarlariAc : null,
     );
   }

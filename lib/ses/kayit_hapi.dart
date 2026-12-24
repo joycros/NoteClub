@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../ortak/bicim.dart';
 import '../ortak/parcalar.dart';
@@ -19,8 +20,8 @@ class KayitHapi extends StatelessWidget {
       if (!k.suruyor || k.sayfaId == null) return const SizedBox.shrink();
       return Dokun(
         etiket:
-            '${k.duraklatildi ? 'Ses kaydı durakladı' : 'Ses kaydı sürüyor'}, '
-            '${sureYazisi(k.sure)}, sayfasını aç',
+            '${k.duraklatildi ? 'Ses kaydı durakladı'.tr : 'Ses kaydı sürüyor'.tr}, '
+            '${sureYazisi(k.sure)}, ${'sayfasını aç'.tr}',
         onTap: () => sayfaAc(context, k.sayfaId!),
         child: Cam(
           kose: 22,
@@ -41,7 +42,7 @@ class KayitHapi extends StatelessWidget {
                 ),
                 const SizedBox(width: 9),
                 Text(
-                  '${k.duraklatildi ? 'Durakladı' : 'Kaydediliyor'}  '
+                  '${k.duraklatildi ? 'Durakladı'.tr : 'Kaydediliyor'.tr}  '
                   '${sureYazisi(k.sure)}',
                   style: TextStyle(
                     fontSize: 15,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../gorevler/gorev_parcalari.dart';
 import '../ortak/bicim.dart';
 import '../ortak/parcalar.dart';
@@ -76,7 +77,7 @@ class AyIzgarasi extends StatelessWidget {
     final s = gunFarki(g, secili) == 0, bu = g.month == ay.month;
     final n = noktalar[g] ?? const [];
     return Dokun(
-      etiket: n.isEmpty ? uzunGun(g) : '${uzunGun(g)}, iş var',
+      etiket: n.isEmpty ? uzunGun(g) : '{0}, iş var'.trp([uzunGun(g)]),
       secili: s,
       onTap: () => onSec(g),
       child: SizedBox(
@@ -130,9 +131,9 @@ class AyOklari extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      for (final (ad, simge, n) in const [
-        ('Önceki ay', S.geriOk, -1),
-        ('Sonraki ay', S.ileriOk, 1),
+      for (final (ad, simge, n) in [
+        ('Önceki ay'.tr, S.geriOk, -1),
+        ('Sonraki ay'.tr, S.ileriOk, 1),
       ])
         Dokun(
           etiket: ad,

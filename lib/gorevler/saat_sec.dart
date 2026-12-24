@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
+import '../dil/dil.dart';
 import '../ortak/bicim.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
@@ -84,7 +85,7 @@ class _SaatSecState extends State<_SaatSec> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const PencereBasligi('Saat'),
+          PencereBasligi('Saat'.tr),
           const SizedBox(height: 6),
           MediaQuery.withClampedTextScaling(
             maxScaleFactor: 1.2,
@@ -103,7 +104,7 @@ class _SaatSecState extends State<_SaatSec> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      _teker('Saat', _s, 24, (i) => _dk = i * 60 + _dk % 60),
+                      _teker('Saat'.tr, _s, 24, (i) => _dk = i * 60 + _dk % 60),
                       Text(
                         ':',
                         style: TextStyle(
@@ -112,7 +113,12 @@ class _SaatSecState extends State<_SaatSec> {
                           color: r.yazi,
                         ),
                       ),
-                      _teker('Dakika', _d, 60, (i) => _dk = _dk ~/ 60 * 60 + i),
+                      _teker(
+                        'Dakika'.tr,
+                        _d,
+                        60,
+                        (i) => _dk = _dk ~/ 60 * 60 + i,
+                      ),
                     ],
                   ),
                 ],
@@ -124,7 +130,7 @@ class _SaatSecState extends State<_SaatSec> {
             children: [
               Expanded(
                 child: AnaDugme(
-                  'Saatsiz',
+                  'Saatsiz'.tr,
                   ikincil: true,
                   onTap: () => Navigator.pop(context, (dakika: null)),
                 ),
@@ -132,7 +138,7 @@ class _SaatSecState extends State<_SaatSec> {
               const SizedBox(width: 10),
               Expanded(
                 child: AnaDugme(
-                  'Tamam',
+                  'Tamam'.tr,
                   onTap: () => Navigator.pop(context, (dakika: _dk)),
                 ),
               ),

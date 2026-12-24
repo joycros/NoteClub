@@ -3,6 +3,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../dil/dil.dart';
 import '../kitaplik/kitaplik_parcalari.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../ortak/pencere.dart';
@@ -47,7 +48,7 @@ Future<void> baglantiyiAc(BuildContext context, String adres) async {
     if (s == null || depo.coptemi(s)) {
       bildir(
         context,
-        s == null ? 'Bu sayfa artık yok' : 'Bu sayfa çöp kutusunda',
+        s == null ? 'Bu sayfa artık yok'.tr : 'Bu sayfa çöp kutusunda'.tr,
       );
       return;
     }
@@ -65,7 +66,7 @@ Future<void> baglantiyiAc(BuildContext context, String adres) async {
       acildi = false;
     }
   }
-  if (!acildi && context.mounted) bildir(context, 'Bağlantı açılamadı');
+  if (!acildi && context.mounted) bildir(context, 'Bağlantı açılamadı'.tr);
 }
 
 /// Ekranın bu noktasındaki bağlantı; yazının boşluğuna dokunulduysa boş.
@@ -132,7 +133,7 @@ class _BaglantiDokunusu extends TapGestureRecognizer {
   }
 
   @override
-  String get debugDescription => 'bağlantı';
+  String get debugDescription => 'bağlantı'.tr;
 }
 
 typedef BaglantiSecimi = ({String? adres, String yazi});
@@ -227,14 +228,14 @@ class _BaglantiPenceresiState extends State<_BaglantiPenceresi> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(horizontal: 6),
-            child: PencereBasligi('Bağlantı'),
+            child: PencereBasligi('Bağlantı'.tr),
           ),
           const SizedBox(height: 12),
           YaziKutusu(
             denetleyici: _yazi,
-            ipucu: 'Web adresi yaz ya da sayfa ara',
+            ipucu: 'Web adresi yaz ya da sayfa ara'.tr,
             odak: true,
             duzYazi: true,
             degisince: (_) => setState(() {}),
@@ -244,21 +245,21 @@ class _BaglantiPenceresiState extends State<_BaglantiPenceresi> {
           if (widget.eski != null)
             MenuSatiri(
               simge: S.carpi,
-              ad: 'Bağlantıyı kaldır',
+              ad: 'Bağlantıyı kaldır'.tr,
               sil: true,
               onTap: () => Navigator.pop(context, (adres: null, yazi: '')),
             ),
           if (adres != null)
             MenuSatiri(
               simge: S.baglanti,
-              ad: 'Bu adrese bağla: $aranan',
+              ad: 'Bu adrese bağla: {0}'.trp([aranan]),
               onTap: () => _adres(adres),
             ),
           if (l.isEmpty && adres == null)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 24),
               child: Text(
-                aranan.isEmpty ? 'Başka sayfan yok' : 'Sayfa bulunamadı',
+                aranan.isEmpty ? 'Başka sayfan yok'.tr : 'Sayfa bulunamadı'.tr,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 15, color: r.ikincil),
               ),

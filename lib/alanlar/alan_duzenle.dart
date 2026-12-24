@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kilit/kilit_ekrani.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
@@ -58,29 +59,33 @@ class _AlanPenceresiState extends State<_AlanPenceresi> {
     Navigator.pop(context);
     if (!kok.mounted) return;
     if (depo.alanlar.length < 2) {
-      bildir(kok, 'Son çalışma alanı silinemez');
+      bildir(kok, 'Son çalışma alanı silinemez'.tr);
       return;
     }
     final n = depo.alanSayfaSayisi(a.id);
     final evet = await onayla(
       kok,
-      baslik: '“${a.ad}” silinsin mi?',
+      baslik: '“{0}” silinsin mi?'.trp([a.ad]),
       metin:
-          '${n == 0 ? 'İçinde sayfa yok.' : 'İçinde $n sayfa var.'} '
-          'Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne '
-          'gider, oradan geri getirebilirsin.',
-      evet: 'Sil',
+          '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” '
+                  'bölümüne gider, oradan geri getirebilirsin.'
+              .trp([
+                n == 0
+                    ? 'İçinde sayfa yok.'.tr
+                    : 'İçinde {0} sayfa var.'.trp([n]),
+              ]),
+      evet: 'Sil'.tr,
     );
     if (!evet || !kok.mounted) return;
     if (depo.alandaKilitli(a.id) &&
-        !await sifreSor(kok, alt: 'İçinde kilitli sayfa var')) {
+        !await sifreSor(kok, alt: 'İçinde kilitli sayfa var'.tr)) {
       return;
     }
     if (!await depo.alanSil(a.id) || !kok.mounted) return;
     bildir(
       kok,
-      '“${a.ad}” silindi',
-      eylem: 'Geri al',
+      '“{0}” silindi'.trp([a.ad]),
+      eylem: 'Geri al'.tr,
       onEylem: () async {
         await depo.alanGeriGetir(a.id);
         await depo.alanSec(a.id);
@@ -111,7 +116,7 @@ class _AlanPenceresiState extends State<_AlanPenceresi> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           PencereBasligi(
-            yeni ? 'Yeni çalışma alanı' : 'Çalışma alanını düzenle',
+            yeni ? 'Yeni çalışma alanı'.tr : 'Çalışma alanını düzenle'.tr,
           ),
           const SizedBox(height: 14),
           Row(
@@ -127,7 +132,7 @@ class _AlanPenceresiState extends State<_AlanPenceresi> {
               Expanded(
                 child: YaziKutusu(
                   denetleyici: _ad,
-                  ipucu: 'Adı',
+                  ipucu: 'Adı'.tr,
                   odak: yeni,
                   enFazla: 40,
                   degisince: (_) => setState(() {}),
@@ -163,12 +168,12 @@ class _AlanPenceresiState extends State<_AlanPenceresi> {
           ),
           const SizedBox(height: 16),
           AnaDugme(
-            yeni ? 'Ekle' : 'Kaydet',
+            yeni ? 'Ekle'.tr : 'Kaydet'.tr,
             onTap: _ad.text.trim().isEmpty ? null : _kaydet,
           ),
           if (!yeni)
             Dokun(
-              etiket: 'Çalışma alanını sil',
+              etiket: 'Çalışma alanını sil'.tr,
               onTap: _sil,
               child: Padding(
                 padding: const EdgeInsets.only(top: 14, bottom: 4),
@@ -179,7 +184,7 @@ class _AlanPenceresiState extends State<_AlanPenceresi> {
                     const SizedBox(width: 8),
                     Flexible(
                       child: Text(
-                        'Çalışma alanını sil',
+                        'Çalışma alanını sil'.tr,
                         style: TextStyle(
                           fontSize: 15.500,
                           fontWeight: FontWeight.w500,

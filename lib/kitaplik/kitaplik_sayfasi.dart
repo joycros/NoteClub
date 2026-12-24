@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ana/kabuk.dart';
 import '../kilit/kilit.dart';
 import '../ortak/duzen.dart';
@@ -62,13 +63,21 @@ class _Icerik extends StatefulWidget {
 class _IcerikState extends State<_Icerik> {
   SayfaTuru? _suzgec;
 
-  static const _suzgecler = {
-    null: 'Tümü',
-    SayfaTuru.not: 'Notlar',
-    SayfaTuru.cizim: 'Çizimler',
-    SayfaTuru.ses: 'Sesler',
-    SayfaTuru.resim: 'Resimler',
-    SayfaTuru.pdf: 'PDF’ler',
+  static String _yokYazisi(SayfaTuru t) => switch (t) {
+    SayfaTuru.not => 'Notlar burada yok'.tr,
+    SayfaTuru.cizim => 'Çizimler burada yok'.tr,
+    SayfaTuru.ses => 'Sesler burada yok'.tr,
+    SayfaTuru.resim => 'Resimler burada yok'.tr,
+    SayfaTuru.pdf => 'PDF’ler burada yok'.tr,
+  };
+
+  static Map<SayfaTuru?, String> get _suzgecler => {
+    null: 'Tümü'.tr,
+    SayfaTuru.not: 'Notlar'.tr,
+    SayfaTuru.cizim: 'Çizimler'.tr,
+    SayfaTuru.ses: 'Sesler'.tr,
+    SayfaTuru.resim: 'Resimler'.tr,
+    SayfaTuru.pdf: 'PDF’ler'.tr,
   };
 
   @override
@@ -203,11 +212,11 @@ class _IcerikState extends State<_Icerik> {
               child: BosYazi(
                 simge: _suzgec == null ? S.kitaplik : turSimgesi(_suzgec!),
                 baslik: _suzgec != null
-                    ? '${_suzgecler[_suzgec]} burada yok'
+                    ? _yokYazisi(_suzgec!)
                     : klasor == null
-                    ? 'Kitaplığın boş'
-                    : 'Bu klasör boş',
-                alt: 'Eklemek için + düğmesine dokun',
+                    ? 'Kitaplığın boş'.tr
+                    : 'Bu klasör boş'.tr,
+                alt: 'Eklemek için + düğmesine dokun'.tr,
               ),
             ),
           ),
@@ -232,7 +241,7 @@ class _UstSira extends StatelessWidget {
     final kabuk = Kabuk.of(context);
     final yol = depo.klasorYolu(klasorId);
     Widget parca(String ad, String? id, bool son) => Dokun(
-      etiket: son ? ad : '$ad klasörüne git',
+      etiket: son ? ad : '{0} klasörüne git'.trp([ad]),
       onTap: son ? null : () => kabuk.acikKlasor.value = id,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 13),
@@ -274,7 +283,7 @@ class _UstSira extends StatelessWidget {
           const SizedBox(width: 10),
           YuvarlakDugme(
             simge: S.ara,
-            etiket: 'Ara',
+            etiket: 'Ara'.tr,
             boyut: 48,
             onTap: () => Navigator.of(context).push(AramaSayfasi.yol()),
           ),
@@ -282,7 +291,7 @@ class _UstSira extends StatelessWidget {
           Builder(
             builder: (context) => YuvarlakDugme(
               simge: S.ucNokta,
-              etiket: 'Kitaplık menüsü',
+              etiket: 'Kitaplık menüsü'.tr,
               boyut: 48,
               onTap: () {
                 final k = context.findRenderObject()! as RenderBox;
@@ -304,9 +313,9 @@ class _Baslik extends StatelessWidget {
   Widget build(BuildContext context) {
     final k = klasor;
     if (k == null) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.symmetric(horizontal: 21),
-        child: BuyukBaslik('Kitaplık'),
+        child: BuyukBaslik('Kitaplık'.tr),
       );
     }
     // Yatay tablette yukarıdaki yol yeter.
@@ -321,7 +330,7 @@ class _Baslik extends StatelessWidget {
       child: Row(
         children: [
           Dokun(
-            etiket: 'Üst klasöre dön',
+            etiket: 'Üst klasöre dön'.tr,
             onTap: () => Kabuk.of(context).acikKlasor.value = k.ustId,
             child: const SizedBox(
               width: 34,

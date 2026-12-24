@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import '../dil/dil.dart';
+import '../ortak/bicim.dart';
 import 'murekkep.dart';
 
 enum KagitDeseni {
@@ -17,8 +19,9 @@ enum KagitDeseni {
   zihin('Zihin'),
   nota('Nota');
 
-  const KagitDeseni(this.ad);
-  final String ad;
+  const KagitDeseni(this._ad);
+  final String _ad;
+  String get ad => _ad.tr;
 
   static const arkaPlanlar = [duz, noktali, kareli, cizgili];
   static const sablonlar = [
@@ -38,8 +41,9 @@ enum Aralik {
   orta('Orta', 1),
   genis('Geniş', 1.4);
 
-  const Aralik(this.ad, this.kat);
-  final String ad;
+  const Aralik(this._ad, this.kat);
+  final String _ad;
+  String get ad => _ad.tr;
   final double kat;
 }
 
@@ -88,16 +92,6 @@ class Kagit {
   @override
   int get hashCode => Object.hash(desen, renk, aralik);
 }
-
-const _gunler = [
-  'Pazartesi',
-  'Salı',
-  'Çarşamba',
-  'Perşembe',
-  'Cuma',
-  'Cumartesi',
-  'Pazar',
-];
 
 final _yazilar = <(String, int, double, bool), Paragraph>{};
 
@@ -208,10 +202,10 @@ void kagitCiz(
         ..drawLine(const Offset(0, ust), Offset(b.width, ust), kalin)
         ..drawLine(Offset(0, alt), Offset(b.width, alt), kalin)
         ..drawLine(const Offset(125, ust), Offset(125, alt), kalin);
-      yaz('Konu', const Offset(15, 46), 14);
-      yaz('Sorular', const Offset(15, 84), 14);
-      yaz('Notlar', const Offset(141, 84), 14);
-      yaz('Özet', Offset(15, alt + 12), 14);
+      yaz('Konu'.tr, const Offset(15, 46), 14);
+      yaz('Sorular'.tr, const Offset(15, 84), 14);
+      yaz('Notlar'.tr, const Offset(141, 84), 14);
+      yaz('Özet'.tr, Offset(15, alt + 12), 14);
     case KagitDeseni.koordinat:
       final s = 20 * a;
       final o = Offset(
@@ -272,7 +266,7 @@ void kagitCiz(
         if (i > 0) {
           c.drawLine(Offset(w * i, 0), Offset(w * i, b.height), ince);
         }
-        yaz(_gunler[i], Offset(w * (i + .5), 16), 10, orta: true);
+        yaz(gunler[i], Offset(w * (i + .5), 16), 10, orta: true);
       }
       c.drawLine(const Offset(0, ust), Offset(b.width, ust), kalin);
       final satir = (6 / a).round();
@@ -284,7 +278,7 @@ void kagitCiz(
       const ust = 44.0;
       const ilk = 7, son = 23;
       final h = (b.height - ust) / (son - ilk + 1);
-      yaz('Tarih', const Offset(15, 14), 14);
+      yaz('Tarih'.tr, const Offset(15, 14), 14);
       c
         ..drawLine(const Offset(0, ust), Offset(b.width, ust), kalin)
         ..drawLine(const Offset(62, ust), Offset(62, b.height), kalin);

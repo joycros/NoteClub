@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kilit/kilit_ekrani.dart';
 import '../ortak/bicim.dart';
 import '../ortak/parcalar.dart';
@@ -22,15 +23,15 @@ class _AlanCopu extends StatelessWidget {
     final n = depo.alanSayfaSayisi(a.id);
     final evet = await onayla(
       context,
-      baslik: '“${a.ad}” kalıcı olarak silinsin mi?',
+      baslik: '“{0}” kalıcı olarak silinsin mi?'.trp([a.ad]),
       metin:
-          '${n == 0 ? 'İçinde sayfa yok.' : 'İçindeki $n sayfa da silinir.'} '
-          'Bu işlem geri alınamaz.',
-      evet: 'Kalıcı sil',
+          '${n == 0 ? 'İçinde sayfa yok.'.tr : 'İçindeki {0} sayfa da silinir.'.trp([n])} '
+          '${'Bu işlem geri alınamaz.'.tr}',
+      evet: 'Kalıcı sil'.tr,
     );
     if (!evet || !context.mounted) return;
     if (depo.alandaKilitli(a.id) &&
-        !await sifreSor(context, alt: 'İçinde kilitli sayfa var')) {
+        !await sifreSor(context, alt: 'İçinde kilitli sayfa var'.tr)) {
       return;
     }
     await depo.alanYokEt(a.id);
@@ -47,7 +48,7 @@ class _AlanCopu extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const PencereBasligi('Silinen çalışma alanları'),
+          PencereBasligi('Silinen çalışma alanları'.tr),
           const SizedBox(height: 10),
           if (l.isEmpty)
             Padding(
@@ -57,7 +58,7 @@ class _AlanCopu extends StatelessWidget {
                   Simge(S.cop, boyut: 34, renk: r.silik),
                   const SizedBox(height: 10),
                   Text(
-                    'Burası boş',
+                    'Burası boş'.tr,
                     style: TextStyle(fontSize: 15, color: r.ikincil),
                   ),
                 ],
@@ -109,7 +110,7 @@ class _AlanCopu extends StatelessWidget {
                           ),
                           YuvarlakDugme(
                             simge: S.geriAl,
-                            etiket: '${a.ad} alanını geri getir',
+                            etiket: '{0} alanını geri getir'.trp([a.ad]),
                             boyut: 42,
                             simgeBoyut: 20,
                             onTap: () => context.depoOku.alanGeriGetir(a.id),
@@ -117,7 +118,7 @@ class _AlanCopu extends StatelessWidget {
                           const SizedBox(width: 8),
                           YuvarlakDugme(
                             simge: S.cop,
-                            etiket: '${a.ad} alanını kalıcı sil',
+                            etiket: '{0} alanını kalıcı sil'.trp([a.ad]),
                             boyut: 42,
                             simgeBoyut: 20,
                             renk: r.sil,
@@ -130,7 +131,11 @@ class _AlanCopu extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 10),
-          AnaDugme('Tamam', ikincil: true, onTap: () => Navigator.pop(context)),
+          AnaDugme(
+            'Tamam'.tr,
+            ikincil: true,
+            onTap: () => Navigator.pop(context),
+          ),
         ],
       ),
     );

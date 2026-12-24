@@ -2,6 +2,7 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 
+import '../../dil/dil.dart';
 import '../../ortak/parcalar.dart';
 import '../../ortak/pencere.dart';
 import '../../ortak/renkler.dart';
@@ -34,7 +35,7 @@ Widget formulYap(BuildContext context, Node n, EditorState e) {
 
   return Semantics(
     button: true,
-    label: 'Formül: $yazi',
+    label: 'Formül: {0}'.trp([yazi]),
     excludeSemantics: true,
     onTap: ac,
     child: GestureDetector(
@@ -171,14 +172,14 @@ class _FormulPenceresiState extends State<_FormulPenceresi> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const PencereBasligi('Formül'),
+          PencereBasligi('Formül'.tr),
           const SizedBox(height: 12),
           Container(
             constraints: const BoxConstraints(minHeight: 72),
             alignment: Alignment.center,
             child: y.isEmpty
                 ? Text(
-                    'Örnek: V = I \\cdot R',
+                    'Örnek: V = I \\cdot R'.tr,
                     style: TextStyle(fontSize: 15, color: r.silik),
                   )
                 : FormulGoster(y, renk: r.yazi, boyut: 23),
@@ -186,7 +187,7 @@ class _FormulPenceresiState extends State<_FormulPenceresi> {
           const SizedBox(height: 8),
           YaziKutusu(
             denetleyici: _yazi,
-            ipucu: 'Formülü yaz',
+            ipucu: 'Formülü yaz'.tr,
             odak: true,
             odakDugumu: _odak,
             duzYazi: true,
@@ -203,7 +204,7 @@ class _FormulPenceresiState extends State<_FormulPenceresi> {
                   Padding(
                     padding: const EdgeInsets.only(right: 6),
                     child: Dokun(
-                      etiket: 'Ekle: $ad',
+                      etiket: 'Ekle: {0}'.trp([ad]),
                       onTap: () => _ekle(ek),
                       child: Container(
                         constraints: const BoxConstraints(minWidth: 46),
@@ -227,7 +228,7 @@ class _FormulPenceresiState extends State<_FormulPenceresi> {
           ),
           const SizedBox(height: 14),
           AnaDugme(
-            widget.ilk.isEmpty ? 'Ekle' : 'Kaydet',
+            widget.ilk.isEmpty ? 'Ekle'.tr : 'Kaydet'.tr,
             onTap: y.isEmpty && widget.ilk.isEmpty
                 ? null
                 : () => Navigator.pop(context, y),

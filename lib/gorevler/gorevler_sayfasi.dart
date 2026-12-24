@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ana/kabuk.dart';
 import '../kitaplik/kitaplik_parcalari.dart';
 import '../ortak/bicim.dart';
@@ -29,9 +30,9 @@ class _GorevlerSayfasiState extends State<GorevlerSayfasi> {
   Future<void> _temizle(int n) async {
     final evet = await onayla(
       context,
-      baslik: 'Bitenler silinsin mi?',
-      metin: '$n biten görev kalıcı olarak silinir.',
-      evet: 'Sil',
+      baslik: 'Bitenler silinsin mi?'.tr,
+      metin: '{0} biten görev kalıcı olarak silinir.'.trp([n]),
+      evet: 'Sil'.tr,
     );
     if (evet && mounted) await context.depoOku.bitenleriSil();
   }
@@ -48,15 +49,15 @@ class _GorevlerSayfasiState extends State<GorevlerSayfasi> {
       if (bos)
         Padding(
           padding: EdgeInsets.only(top: MediaQuery.sizeOf(context).height * .2),
-          child: const BosYazi(
+          child: BosYazi(
             simge: S.gorevler,
-            baslik: 'Henüz görev yok',
-            alt: 'Eklemek için + düğmesine dokun',
+            baslik: 'Henüz görev yok'.tr,
+            alt: 'Eklemek için + düğmesine dokun'.tr,
           ),
         )
       else
         _Halka(kalan: g.bugun.length, tamam: g.tamam),
-      if (g.bugun.isNotEmpty) const _Grup('Bugün'),
+      if (g.bugun.isNotEmpty) _Grup('Bugün'.tr),
       for (final x in g.bugun)
         () {
           final gecti = gunFarki(x.gun, simdi) > 0;
@@ -65,20 +66,20 @@ class _GorevlerSayfasiState extends State<GorevlerSayfasi> {
         }(),
     ];
     final sonra = <Widget>[
-      if (g.yaklasan.isNotEmpty) const _Grup('Yaklaşan'),
+      if (g.yaklasan.isNotEmpty) _Grup('Yaklaşan'.tr),
       for (final x in g.yaklasan)
         GorevKarti(x, key: ValueKey(x.id), alt: gorevAltYazisi(x)),
       if (g.biten.isNotEmpty)
         _Grup(
-          'Biten',
+          'Biten'.tr,
           sag: Dokun(
-            etiket: 'Bitenleri temizle',
+            etiket: 'Bitenleri temizle'.tr,
             onTap: () => _temizle(g.biten.length),
             child: SizedBox(
               height: 40,
               child: Center(
                 child: Text(
-                  'Temizle',
+                  'Temizle'.tr,
                   style: TextStyle(fontSize: 14.5, color: r.ikincil),
                 ),
               ),
@@ -89,13 +90,13 @@ class _GorevlerSayfasiState extends State<GorevlerSayfasi> {
         GorevKarti(x, key: ValueKey(x.id), alt: gorevAltYazisi(x)),
       if (biten.length < g.biten.length)
         Dokun(
-          etiket: 'Hepsini göster',
+          etiket: 'Hepsini göster'.tr,
           onTap: () => setState(() => _hepsi = true),
           child: SizedBox(
             height: 48,
             child: Center(
               child: Text(
-                'Hepsini göster (${g.biten.length})',
+                'Hepsini göster ({0})'.trp([g.biten.length]),
                 style: TextStyle(fontSize: 15, color: r.ikincil),
               ),
             ),
@@ -209,10 +210,10 @@ class _Halka extends StatelessWidget {
               children: [
                 Text(
                   toplam == 0
-                      ? 'Bugün görevin yok'
+                      ? 'Bugün görevin yok'.tr
                       : kalan == 0
-                      ? 'Bugünkü görevler bitti'
-                      : 'Bugün $kalan görevin var',
+                      ? 'Bugünkü görevler bitti'.tr
+                      : 'Bugün {0} görevin var'.trp([kalan]),
                   style: TextStyle(
                     fontSize: 17.5,
                     fontWeight: FontWeight.w600,
@@ -222,8 +223,8 @@ class _Halka extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   toplam == 0
-                      ? 'Yaklaşanlar aşağıda'
-                      : '$tamam / $toplam tamamlandı',
+                      ? 'Yaklaşanlar aşağıda'.tr
+                      : '{0} / {1} tamamlandı'.trp([tamam, toplam]),
                   style: TextStyle(fontSize: 14, color: r.ikincil),
                 ),
               ],

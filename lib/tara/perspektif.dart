@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as resim;
 
+import '../dil/dil.dart';
 import 'kenar_bul.dart';
 
 enum TaramaHali {
@@ -11,8 +12,9 @@ enum TaramaHali {
   ozgun('Özgün'),
   siyahBeyaz('Siyah beyaz');
 
-  const TaramaHali(this.ad);
-  final String ad;
+  const TaramaHali(this._ad);
+  final String _ad;
+  String get ad => _ad.tr;
 }
 
 /// Dört köşeyi düz dikdörtgene taşıyan 3x3 dönüşüm; satır satır 9 sayı.

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../alanlar/alan_menusu.dart';
 import '../alanlar/alan_rozeti.dart';
 import '../kitaplik/arama_sayfasi.dart';
@@ -33,12 +34,12 @@ class AnaSayfa extends StatelessWidget {
       AnaBolum.kitaplik => const _KitaplikBolumu(),
       AnaBolum.sabitlenenler => const _Sabitlenenler(),
     };
-    const bosMu = Padding(
-      padding: EdgeInsets.only(top: 120),
+    final bosMu = Padding(
+      padding: const EdgeInsets.only(top: 120),
       child: BosYazi(
         simge: S.surguler,
-        baslik: 'Bütün bölümler kapalı',
-        alt: 'Sol üstteki menüden açabilirsin',
+        baslik: 'Bütün bölümler kapalı'.tr,
+        alt: 'Sol üstteki menüden açabilirsin'.tr,
       ),
     );
     final dolgu = EdgeInsets.fromLTRB(
@@ -101,7 +102,7 @@ class _AlanHapi extends StatelessWidget {
     final r = context.renk, a = context.depo.alan;
     final ust = MediaQuery.paddingOf(context).top + 70;
     return Dokun(
-      etiket: 'Çalışma alanı: ${a.ad}',
+      etiket: 'Çalışma alanı: {0}'.trp([a.ad]),
       onTap: () => alanMenusuAc(context, ust: ust),
       child: Container(
         height: 50,
@@ -150,7 +151,7 @@ class _UstSiraYatay extends StatelessWidget {
           ),
           const SizedBox(width: 20),
           Dokun(
-            etiket: 'Ara',
+            etiket: 'Ara'.tr,
             kucul: .985,
             onTap: () => Navigator.of(context).push(AramaSayfasi.yol()),
             child: Container(
@@ -165,7 +166,10 @@ class _UstSiraYatay extends StatelessWidget {
                 children: [
                   Simge(S.ara, boyut: 21, renk: r.ikincil),
                   const SizedBox(width: 12),
-                  Text('Ara', style: TextStyle(fontSize: 16, color: r.ikincil)),
+                  Text(
+                    'Ara'.tr,
+                    style: TextStyle(fontSize: 16, color: r.ikincil),
+                  ),
                 ],
               ),
             ),
@@ -188,7 +192,7 @@ class _UstSira extends StatelessWidget {
         children: [
           YuvarlakDugme(
             simge: S.kutucuk,
-            etiket: 'Menü',
+            etiket: 'Menü'.tr,
             boyut: 50,
             simgeBoyut: 27,
             onTap: () => solMenuAc(context, ust: menuUstu),
@@ -203,7 +207,7 @@ class _UstSira extends StatelessWidget {
           ),
           YuvarlakDugme(
             simge: S.ara,
-            etiket: 'Ara',
+            etiket: 'Ara'.tr,
             boyut: 50,
             simgeBoyut: 25,
             onTap: () => Navigator.of(context).push(AramaSayfasi.yol()),
@@ -298,12 +302,12 @@ class _KitaplikBolumu extends StatelessWidget {
     return Column(
       children: [
         BolumBasligi(
-          'Kitaplık',
-          sag: 'Hepsi',
+          'Kitaplık'.tr,
+          sag: 'Hepsi'.tr,
           onSag: () => kabuk.klasorAc(null),
         ),
         if (l.isEmpty)
-          const BolumBos('Klasörlerin burada görünür')
+          BolumBos('Klasörlerin burada görünür'.tr)
         else
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -327,9 +331,9 @@ class _Sabitlenenler extends StatelessWidget {
     final l = context.depo.sabitlenenler;
     return Column(
       children: [
-        const BolumBasligi('Sabitlenenler'),
+        BolumBasligi('Sabitlenenler'.tr),
         if (l.isEmpty)
-          const BolumBos('Sabitlediğin sayfalar burada durur')
+          BolumBos('Sabitlediğin sayfalar burada durur'.tr)
         else
           for (final s in l)
             Padding(

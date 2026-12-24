@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ana/kabuk.dart';
 import '../kitaplik/sil_onayi.dart';
 import '../ortak/bicim.dart';
@@ -52,8 +53,6 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
     VurguRenk.pembe,
   ];
 
-  String get _tur => widget.etkinlik ? 'etkinlik' : 'görev';
-
   @override
   void dispose() {
     _ad.dispose();
@@ -104,8 +103,8 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
     if (!k.mounted) return;
     bildir(
       k.context,
-      widget.etkinlik ? 'Etkinlik silindi' : 'Görev silindi',
-      eylem: 'Geri al',
+      widget.etkinlik ? 'Etkinlik silindi'.tr : 'Görev silindi'.tr,
+      eylem: 'Geri al'.tr,
       onEylem: () => depo.gorevKoy(g),
     );
   }
@@ -146,14 +145,14 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: PencereBasligi(
               yeni
-                  ? 'Yeni $_tur'
+                  ? (widget.etkinlik ? 'Yeni etkinlik'.tr : 'Yeni görev'.tr)
                   : widget.etkinlik
-                  ? 'Etkinliği düzenle'
-                  : 'Görevi düzenle',
+                  ? 'Etkinliği düzenle'.tr
+                  : 'Görevi düzenle'.tr,
               sag: yeni
                   ? null
                   : Dokun(
-                      etiket: 'Sil',
+                      etiket: 'Sil'.tr,
                       onTap: _sil,
                       child: SizedBox(
                         width: 44,
@@ -168,7 +167,7 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
             denetleyici: _ad,
             odakDugumu: _odak,
             odak: yeni,
-            ipucu: widget.etkinlik ? 'Ne var?' : 'Ne yapacaksın?',
+            ipucu: widget.etkinlik ? 'Ne var?'.tr : 'Ne yapacaksın?'.tr,
             enFazla: 200,
             degisince: (_) => setState(() {}),
             bitince: (_) => _kaydet(),
@@ -178,17 +177,16 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                cip('Bugün', 0),
+                cip('Bugün'.tr, 0),
                 const SizedBox(width: 8),
-                cip('Yarın', 1),
+                cip('Yarın'.tr, 1),
                 const SizedBox(width: 8),
-                cip('Haftaya', 7),
+                cip('Haftaya'.tr, 7),
                 const SizedBox(width: 8),
                 Cip(
                   const {0, 1, 7}.contains(fark)
-                      ? 'Tarih'
-                      : '${_gun.day} ${aylar[_gun.month - 1]}'
-                            '${_gun.year == bugun.year ? '' : ' ${_gun.year}'}',
+                      ? 'Tarih'.tr
+                      : gunAyYazisi(_gun, yil: _gun.year != bugun.year),
                   secili: !const {0, 1, 7}.contains(fark),
                   zemin: kutu,
                   onTap: _gunSor,
@@ -198,7 +196,9 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
           ),
           const SizedBox(height: 10),
           Dokun(
-            etiket: _saat == null ? 'Saat, yok' : 'Saat, ${saatYazisi(_saat!)}',
+            etiket: _saat == null
+                ? 'Saat, yok'.tr
+                : 'Saat, {0}'.trp([saatYazisi(_saat!)]),
             kucul: .98,
             onTap: _saatSor,
             child: Container(
@@ -212,7 +212,7 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
                 children: [
                   Expanded(
                     child: Text(
-                      'Saat',
+                      'Saat'.tr,
                       style: TextStyle(fontSize: 14.5, color: r.yazi),
                     ),
                   ),
@@ -237,7 +237,7 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
             children: [
               for (final c in _renkler)
                 Dokun(
-                  etiket: 'Renk: ${c.okunus}',
+                  etiket: 'Renk: {0}'.trp([c.okunus]),
                   secili: _renk == c,
                   onTap: () => setState(() => _renk = c),
                   child: Container(
@@ -265,7 +265,7 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
           ),
           const SizedBox(height: 16),
           AnaDugme(
-            yeni ? 'Ekle' : 'Kaydet',
+            yeni ? 'Ekle'.tr : 'Kaydet'.tr,
             onTap: _ad.text.trim().isEmpty ? null : _kaydet,
           ),
         ],

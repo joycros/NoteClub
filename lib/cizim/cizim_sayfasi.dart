@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../dil/dil.dart';
 import '../kitaplik/ad_penceresi.dart';
 import '../kilit/kilit_ekrani.dart';
 import '../kitaplik/kitaplik_islemleri.dart';
@@ -118,7 +119,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     if (b.sayfalar.any((s) => s.ogeler.any((o) => o is BilinmeyenOge))) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
-          _bilgi('Bir kısmı daha yeni sürümden; görünmüyor ama duruyor');
+          _bilgi('Bir kısmı daha yeni sürümden; görünmüyor ama duruyor'.tr);
         }
       });
     }
@@ -204,11 +205,12 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     if (_yazilamadi) {
       final evet = await onayla(
         context,
-        baslik: 'Kaydedilmeden çıkılsın mı?',
+        baslik: 'Kaydedilmeden çıkılsın mı?'.tr,
         metin:
             'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin '
-            'kaybolur.',
-        evet: 'Yine de çık',
+                    'kaybolur.'
+                .tr,
+        evet: 'Yine de çık'.tr,
       );
       if (!evet || !mounted) return;
     }
@@ -288,7 +290,9 @@ class _CizimSayfasiState extends State<CizimSayfasi>
       _cetvel.acik ? _cetvel.acik = false : _cetvel.ac(d.gorunum.alan);
     });
     d.canli.ver();
-    _bilgi(_cetvel.acik ? 'Cetvelin kenarına yakın çiz' : 'Cetvel kapandı');
+    _bilgi(
+      _cetvel.acik ? 'Cetvelin kenarına yakın çiz'.tr : 'Cetvel kapandı'.tr,
+    );
   }
 
   void _kilideDokun() {
@@ -298,7 +302,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
       _kilitli = !_kilitli;
     });
     _degisti();
-    _bilgi(_kilitli ? 'Sayfa kilitlendi' : 'Kilit açıldı');
+    _bilgi(_kilitli ? 'Sayfa kilitlendi'.tr : 'Kilit açıldı'.tr);
   }
 
   /// Gizlenen araç elde kalmaz: kaleme dönülür, cetvel kalkar, kilit açılır.
@@ -329,7 +333,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
   void _renkAl(ValueChanged<int> al) {
     final d = _d!;
     setState(() => _panel = null);
-    _bilgi('Renk almak için kâğıda dokun');
+    _bilgi('Renk almak için kâğıda dokun'.tr);
     _renkAlma.value = (c) {
       _renkAlma.value = null;
       al(c);
@@ -402,7 +406,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
       if (mounted) {
         bildir(
           context,
-          kayitHatasi(hata) ? kayitHatasiYazisi : 'Resim eklenemedi',
+          kayitHatasi(hata) ? kayitHatasiYazisi : 'Resim eklenemedi'.tr,
         );
       }
     }
@@ -483,15 +487,18 @@ class _CizimSayfasiState extends State<CizimSayfasi>
         _aracYaz();
         _bilgi(
           d.araclar.parmakCizer
-              ? 'Parmak da çiziyor'
-              : 'Parmak yalnız kaydırıyor',
+              ? 'Parmak da çiziyor'.tr
+              : 'Parmak yalnız kaydırıyor'.tr,
         );
       case CizimIsi.simge:
         await sayfaSimgesiSec(context, widget.id);
       case CizimIsi.sabitle:
         await _depo.sayfaSabitle(widget.id, !s.sabit);
         if (mounted) {
-          bildir(context, s.sabit ? 'Sabitleme kaldırıldı' : 'Sabitlendi');
+          bildir(
+            context,
+            s.sabit ? 'Sabitleme kaldırıldı'.tr : 'Sabitlendi'.tr,
+          );
         }
       case CizimIsi.tasi:
         await secimiTasi(context, secim, acik: true);
@@ -530,8 +537,8 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     Navigator.of(context).pop();
     bildirimGoster(
       mesaj,
-      '${_pdf ? 'PDF' : 'Çizim'} çöpe atıldı',
-      eylem: 'Geri al',
+      _pdf ? 'PDF çöpe atıldı'.tr : 'Çizim çöpe atıldı'.tr,
+      eylem: 'Geri al'.tr,
       onEylem: () => depo.sayfaGeriGetir(id),
     );
   }
@@ -541,9 +548,9 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     _panelKapat();
     final y = await adSor(
       context,
-      baslik: _pdf ? "PDF'in adı" : 'Çizimin adı',
+      baslik: _pdf ? 'PDF\'in adı'.tr : 'Çizimin adı'.tr,
       ilk: _sayfa?.baslik ?? '',
-      ipucu: 'Ad',
+      ipucu: 'Ad'.tr,
     );
     if (y == null || !mounted) return;
     await _depo.sayfaKaydet(widget.id, baslik: y.trim());
@@ -786,8 +793,8 @@ class _CizimSayfasiState extends State<CizimSayfasi>
                 _panelKapat();
                 _bilgi(
                   bos
-                      ? 'Sayfa zaten boş'
-                      : 'Hepsi silindi, geri al ile dönebilirsin',
+                      ? 'Sayfa zaten boş'.tr
+                      : 'Hepsi silindi, geri al ile dönebilirsin'.tr,
                 );
               },
               bildir: _bilgi,
@@ -835,7 +842,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
         children: [
           YuvarlakDugme(
             simge: S.geri,
-            etiket: 'Geri',
+            etiket: 'Geri'.tr,
             onTap: () {
               _panelKapat();
               _cik();
@@ -845,8 +852,8 @@ class _CizimSayfasiState extends State<CizimSayfasi>
           Expanded(
             child: Dokun(
               etiket: widget.gomulu
-                  ? 'Notun içindeki çizim'
-                  : 'Ad: ${s?.gorunenAd ?? ''}',
+                  ? 'Notun içindeki çizim'.tr
+                  : 'Ad: {0}'.trp([s?.gorunenAd ?? '']),
               kucul: .98,
               onTap: widget.gomulu ? null : _adDegistir,
               child: MediaQuery.withClampedTextScaling(
@@ -861,7 +868,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        widget.gomulu ? 'Çizim' : s?.gorunenAd ?? '',
+                        widget.gomulu ? 'Çizim'.tr : s?.gorunenAd ?? '',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -875,7 +882,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
                       Text(
                         widget.gomulu
                             ? s?.gorunenAd ?? ''
-                            : '${_pdf ? 'PDF · ' : ''}'
+                            : '${_pdf ? 'PDF · '.tr : ''}'
                                   '${_depo.yolYazisi(s?.alanId ?? '', s?.klasorId)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -899,13 +906,13 @@ class _CizimSayfasiState extends State<CizimSayfasi>
               children: [
                 dugme(
                   S.geriAl,
-                  'Geri al',
+                  'Geri al'.tr,
                   (d?.geriVar ?? false) && !_kilitli,
                   () => d!.geriAl(),
                 ),
                 dugme(
                   S.yinele,
-                  'Yinele',
+                  'Yinele'.tr,
                   (d?.ileriVar ?? false) && !_kilitli,
                   () => d!.yinele(),
                 ),
@@ -915,7 +922,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
           const SizedBox(width: 8),
           YuvarlakDugme(
             simge: S.ucNokta,
-            etiket: 'Menü',
+            etiket: 'Menü'.tr,
             onTap: d == null ? null : _menu,
           ),
         ],
@@ -971,15 +978,15 @@ class CizimEkleKutusu extends StatelessWidget {
           type: MaterialType.transparency,
           child: Row(
             children: [
-              dugme(S.resim, 'Resim', resim),
+              dugme(S.resim, 'Resim'.tr, resim),
               const SizedBox(width: 10),
               dugme(
                 const SimgeVeri('M5 7V5h14v2M12 5v14M9 19h6'),
-                'Yazı',
+                'Yazı'.tr,
                 yazi,
               ),
               const SizedBox(width: 10),
-              dugme(S.notKagidi, 'Sayfa', sayfa),
+              dugme(S.notKagidi, 'Sayfa'.tr, sayfa),
             ],
           ),
         ),

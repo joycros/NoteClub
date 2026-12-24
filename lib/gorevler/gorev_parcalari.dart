@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ana/kabuk.dart';
 import '../ortak/bicim.dart';
 import '../ortak/parcalar.dart';
@@ -18,7 +19,9 @@ class GorevKutusu extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = context.renk, c = r.ton(g.renk);
     return Dokun(
-      etiket: g.bitti ? '${g.ad}, bitti. Geri aç' : '${g.ad}, bitir',
+      etiket: g.bitti
+          ? '{0}, bitti. Geri aç'.trp([g.ad])
+          : '{0}, bitir'.trp([g.ad]),
       secili: g.bitti,
       onTap: () => context.depoOku.gorevTamamla(g.id, !g.bitti),
       child: SizedBox(
@@ -100,7 +103,7 @@ class GorevKarti extends StatelessWidget {
           GorevKutusu(g),
           Expanded(
             child: Dokun(
-              etiket: '${g.ad}, $alt, düzenle',
+              etiket: '{0}, {1}, düzenle'.trp([g.ad, alt]),
               kucul: .98,
               onTap: () => gorevAc(context, g),
               child: ConstrainedBox(

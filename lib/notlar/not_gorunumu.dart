@@ -1,6 +1,7 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
 import '../ortak/tema.dart';
@@ -173,7 +174,7 @@ Map<String, BlockComponentBuilder> notParcalari(
           top: n.path.equals([0]) ? 2 : (_duzey(n) == 1 ? 16 : 12),
           bottom: 2,
         ),
-        placeholderText: (n) => 'Başlık',
+        placeholderText: (n) => 'Başlık'.tr,
       ),
       textStyleBuilder: (duzey) => TextStyle(
         fontFamily: baslikYazi,
@@ -185,14 +186,14 @@ Map<String, BlockComponentBuilder> notParcalari(
     ),
     AcKapa.tur: AcKapaBuilder(
       configuration: duz.copyWith(
-        placeholderText: (_) => 'Başlık',
+        placeholderText: (_) => 'Başlık'.tr,
         indentPadding: (_, _) => const EdgeInsets.only(left: 30),
       ),
     ),
     BilgiKutusu.tur: BilgiKutusuBuilder(
       configuration: duz.copyWith(
         padding: (_) => const EdgeInsets.symmetric(vertical: 6),
-        placeholderText: (_) => 'Bilgi yaz',
+        placeholderText: (_) => 'Bilgi yaz'.tr,
       ),
     ),
     ResimParcasi.tur: KutuParcaBuilder(configuration: kutu, yap: resimYap),
@@ -241,7 +242,7 @@ class _TikKutusu extends StatelessWidget {
     final r = context.renk;
     return Semantics(
       checked: tamam,
-      label: 'Yapılacak',
+      label: 'Yapılacak'.tr,
       onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,

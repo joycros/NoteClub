@@ -1,6 +1,7 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 
+import '../../dil/dil.dart';
 import '../../cizim/cizim_onizleme.dart';
 import '../../cizim/cizim_sayfasi.dart';
 import '../../ortak/pencere.dart';
@@ -34,7 +35,7 @@ Widget cizimYap(BuildContext context, Node n, EditorState e) {
 
   return Semantics(
     button: true,
-    label: 'Çizim',
+    label: 'Çizim'.tr,
     onTap: ac,
     child: GestureDetector(
       onTap: ac,
@@ -60,7 +61,7 @@ Widget cizimYap(BuildContext context, Node n, EditorState e) {
                 Simge(S.cizim, renk: r.silik, boyut: 30),
                 const SizedBox(height: 6),
                 Text(
-                  'Boş çizim',
+                  'Boş çizim'.tr,
                   style: TextStyle(fontSize: 13, color: r.ikincil),
                 ),
               ],
@@ -98,12 +99,12 @@ Future<void> _menu(
         children: [
           MenuSatiri(
             simge: S.kalem,
-            ad: 'Çizmeye devam et',
+            ad: 'Çizmeye devam et'.tr,
             onTap: () => Navigator.pop(context, 'ac'),
           ),
           MenuSatiri(
             simge: S.cop,
-            ad: 'Çizimi kaldır',
+            ad: 'Çizimi kaldır'.tr,
             sil: true,
             onTap: () => Navigator.pop(context, 'sil'),
           ),

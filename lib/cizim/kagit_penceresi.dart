@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -56,7 +57,7 @@ class _KagitPenceresiState extends State<_KagitPenceresi> {
                   child: Semantics(
                     header: true,
                     child: Text(
-                      'Kâğıt',
+                      'Kâğıt'.tr,
                       style: TextStyle(
                         fontFamily: baslikYazi,
                         fontWeight: FontWeight.w700,
@@ -69,7 +70,7 @@ class _KagitPenceresiState extends State<_KagitPenceresi> {
                 SizedBox(
                   width: 198,
                   child: _Bolmeli(
-                    adlar: const ['Arka plan', 'Şablon'],
+                    adlar: ['Arka plan'.tr, 'Şablon'.tr],
                     secili: _sablon ? 1 : 0,
                     onSec: (i) => setState(() => _sablon = i == 1),
                   ),
@@ -91,7 +92,7 @@ class _KagitPenceresiState extends State<_KagitPenceresi> {
                   : _sira(KagitDeseni.arkaPlanlar, 1),
             ),
             const SizedBox(height: 14),
-            _etiket('Renk'),
+            _etiket('Renk'.tr),
             Row(
               children: [
                 for (final (i, c) in KagitRengi.values.indexed) ...[
@@ -103,7 +104,7 @@ class _KagitPenceresiState extends State<_KagitPenceresi> {
             if (_k.desen != KagitDeseni.duz &&
                 _k.desen != KagitDeseni.gunluk) ...[
               const SizedBox(height: 14),
-              _etiket('Aralık'),
+              _etiket('Aralık'.tr),
               _Bolmeli(
                 adlar: [for (final a in Aralik.values) a.ad],
                 secili: _k.aralik.index,
@@ -111,7 +112,7 @@ class _KagitPenceresiState extends State<_KagitPenceresi> {
               ),
             ],
             const SizedBox(height: 16),
-            AnaDugme('Tamam', onTap: () => Navigator.pop(context)),
+            AnaDugme('Tamam'.tr, onTap: () => Navigator.pop(context)),
           ],
         ),
       ),
@@ -177,7 +178,7 @@ class _KagitPenceresiState extends State<_KagitPenceresi> {
   Widget _renk(KagitRengi c) {
     final r = context.renk, secili = _k.renk == c;
     return Dokun(
-      etiket: 'Kâğıt rengi: ${c.ad}',
+      etiket: 'Kâğıt rengi: {0}'.trp([c.ad]),
       secili: secili,
       onTap: () => _yaz(_k.degistir(renk: c)),
       child: Container(

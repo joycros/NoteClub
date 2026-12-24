@@ -7,6 +7,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
 
+import '../dil/dil.dart';
 import '../notlar/not_paylas.dart';
 import '../ortak/pencere.dart';
 import '../ortak/simgeler.dart';
@@ -63,26 +64,26 @@ Future<void> cizimiPaylas(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(20, 0, 20, 6),
-            child: PencereBasligi('Paylaş'),
+            child: PencereBasligi('Paylaş'.tr),
           ),
           MenuSatiri(
             simge: S.pdf,
-            ad: ozgun == null ? 'PDF olarak' : 'Çizimlerle birlikte PDF',
+            ad: ozgun == null ? 'PDF olarak'.tr : 'Çizimlerle birlikte PDF'.tr,
             onTap: () => Navigator.pop(context, 'pdf'),
           ),
           if (ozgun != null)
             MenuSatiri(
               simge: S.pdf,
-              ad: 'Özgün PDF',
+              ad: 'Özgün PDF'.tr,
               onTap: () => Navigator.pop(context, 'ozgun'),
             ),
           MenuSatiri(
             simge: S.resim,
             ad: b.sayfalar.length > 1
-                ? 'Bu sayfa resim olarak'
-                : 'Resim olarak',
+                ? 'Bu sayfa resim olarak'.tr
+                : 'Resim olarak'.tr,
             onTap: () => Navigator.pop(context, 'resim'),
           ),
         ],
@@ -113,6 +114,6 @@ Future<void> cizimiPaylas(
     await SharePlus.instance.share(ShareParams(files: [f], subject: ad));
   } on Object catch (e, iz) {
     debugPrint('Paylaşılamadı: $e\n$iz');
-    if (context.mounted) bildir(context, 'Paylaşılamadı');
+    if (context.mounted) bildir(context, 'Paylaşılamadı'.tr);
   }
 }

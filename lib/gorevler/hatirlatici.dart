@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../dil/dil.dart';
 import '../ortak/bicim.dart';
 import '../ortak/pencere.dart';
 import '../veri/depo.dart';
@@ -176,7 +177,7 @@ class Hatirlatici with WidgetsBindingObserver {
             an: g.an!,
             baslik: g.ad,
             metin:
-                '${g.etkinlik ? 'Etkinlik' : 'Görev'}, ${saatYazisi(g.saat!)}',
+                '${g.etkinlik ? 'Etkinlik'.tr : 'Görev'.tr}, ${saatYazisi(g.saat!)}',
             etkinlik: g.etkinlik,
           ),
     ]..sort((a, b) => a.an.compareTo(b.an));
@@ -232,8 +233,8 @@ Future<void> bildirimIzniSor(BuildContext context) async {
     if (!context.mounted) return;
     bildir(
       context,
-      'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.',
-      eylem: 'Ayarlar',
+      'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.'.tr,
+      eylem: 'Ayarlar'.tr,
       onEylem: b.ayarlariAc,
     );
   } on Object catch (e) {

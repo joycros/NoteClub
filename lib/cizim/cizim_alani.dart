@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
@@ -210,7 +211,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
       if (widget.kilitli) {
         _kaydirmaBasla(e);
         if (a.parmakCizer) {
-          widget.bildir('Sayfa kilitli, çizim yapılmıyor');
+          widget.bildir('Sayfa kilitli, çizim yapılmıyor'.tr);
         }
       } else if (a.parmakCizer || fare || _secimdeTutuldu(e.localPosition)) {
         _basla(e);
@@ -383,7 +384,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     if (widget.kilitli) {
       _parmaklar[e.pointer] = p;
       _kaydirmaBasla(e);
-      return widget.bildir('Sayfa kilitli, çizim yapılmıyor');
+      return widget.bildir('Sayfa kilitli, çizim yapılmıyor'.tr);
     }
     _cizen = e.pointer;
     _cizenTur = e.kind;
@@ -683,7 +684,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
         });
       case _:
         if (!_panelKapandi) {
-          widget.bildir('Değiştirmek istediğin çizgiye dokun');
+          widget.bildir('Değiştirmek istediğin çizgiye dokun'.tr);
         }
     }
   }
@@ -900,7 +901,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
             fit: StackFit.expand,
             children: [
               Semantics(
-                label: 'Çizim kâğıdı',
+                label: 'Çizim kâğıdı'.tr,
                 child: Listener(
                   behavior: HitTestBehavior.opaque,
                   onPointerDown: _indi,
@@ -980,9 +981,10 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
                 widthFactor: 1,
                 child: Text(
                   '${g.ortadaki + 1} / ${d.belge.sayfalar.length}',
-                  semanticsLabel:
-                      '${d.belge.sayfalar.length} sayfadan '
-                      '${g.ortadaki + 1}.',
+                  semanticsLabel: '{0} sayfadan {1}.'.trp([
+                    d.belge.sayfalar.length,
+                    g.ortadaki + 1,
+                  ]),
                   style: const TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w600,
@@ -1000,7 +1002,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
           right: 0,
           child: Center(
             child: Dokun(
-              etiket: 'Sayfa ekle',
+              etiket: 'Sayfa ekle'.tr,
               onTap: widget.kilitli ? null : widget.sayfaEkle,
               child: Container(
                 height: 44,
@@ -1016,7 +1018,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
                     Simge(S.arti, boyut: 19, renk: r.yazi),
                     const SizedBox(width: 8),
                     Text(
-                      'Sayfa ekle',
+                      'Sayfa ekle'.tr,
                       style: TextStyle(fontSize: 15, color: r.yazi),
                     ),
                   ],
@@ -1035,7 +1037,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
             ),
             child: _BaloncukKutusu([
               (
-                'Yapıştır',
+                'Yapıştır'.tr,
                 () {
                   final y = _yapistirYeri;
                   setState(() => _yapistirYeri = null);
@@ -1051,16 +1053,16 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
   Widget _baloncuk(Rect kutu) => CustomSingleChildLayout(
     delegate: _BaloncukYeri(kutu, _donmeAltta(kutu)),
     child: _BaloncukKutusu([
-      ('Kes', d.kes),
+      ('Kes'.tr, d.kes),
       (
-        'Kopyala',
+        'Kopyala'.tr,
         () {
           d.kopyala();
-          widget.bildir('Kopyalandı');
+          widget.bildir('Kopyalandı'.tr);
         },
       ),
-      ('Yapıştır', d.yapistir),
-      ('Sil', d.seciliyiSil),
+      ('Yapıştır'.tr, d.yapistir),
+      ('Sil'.tr, d.seciliyiSil),
     ]),
   );
 }

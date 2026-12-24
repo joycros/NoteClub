@@ -1,0 +1,1 @@
+const idMetinler = <String, String>{};

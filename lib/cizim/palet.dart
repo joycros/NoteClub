@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -63,9 +64,9 @@ String renkAdi(int r) {
   if (!Murekkep.ozel(r)) return Murekkep.adlar[r.clamp(0, 7)];
   for (final (ad, l) in paletler) {
     final i = l.indexOf(r);
-    if (i >= 0) return '$ad ${i + 1}';
+    if (i >= 0) return '${ad.tr} ${i + 1}';
   }
-  return 'özel';
+  return 'özel'.tr;
 }
 
 /// Yana kaydırılan renk sırası: önce son kullanılanlar, sonra paletler.
@@ -159,12 +160,12 @@ class _RenkSirasiState extends State<RenkSirasi> {
               ),
           if (widget.damlalik case final f?)
             dugme(
-              'Kâğıttan renk al',
+              'Kâğıttan renk al'.tr,
               Simge(S.damlalik, boyut: 22, renk: r.yazi),
               f,
             ),
           dugme(
-            'Bütün renkler',
+            'Bütün renkler'.tr,
             CustomPaint(size: const Size(20, 14), painter: _Izgara()),
             _palet,
           ),
@@ -175,7 +176,7 @@ class _RenkSirasiState extends State<RenkSirasi> {
           children: [
             for (final c in l) renk(c),
             dugme(
-              'Başka renk',
+              'Başka renk'.tr,
               Container(
                 width: 25,
                 height: 25,
@@ -202,7 +203,7 @@ class _RenkSirasiState extends State<RenkSirasi> {
             ),
           ),
           Semantics(
-            label: 'Renk sayfası',
+            label: 'Renk sayfası'.tr,
             value: '${_sayfa + 1} / ${sayfalar.length}',
             onIncrease: _sayfa < sayfalar.length - 1
                 ? () => _git(_sayfa + 1)
@@ -272,7 +273,7 @@ class _RenkNoktasi extends StatelessWidget {
     final r = context.renk;
     final c = Murekkep.ornek(renk, koyu: r.koyu);
     return Dokun(
-      etiket: 'Renk: ${renkAdi(renk)}',
+      etiket: 'Renk: {0}'.trp([renkAdi(renk)]),
       secili: secili,
       onTap: onTap,
       child: SizedBox(
@@ -346,11 +347,11 @@ Future<int?> paletSec(BuildContext context, int secili) => altPencere<int>(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const PencereBasligi('Renkler'),
+        PencereBasligi('Renkler'.tr),
         for (final (ad, l) in paletler) ...[
           const SizedBox(height: 12),
           Text(
-            ad,
+            ad.tr,
             style: TextStyle(fontSize: 13.5, color: context.renk.ikincil),
           ),
           Row(
@@ -371,7 +372,7 @@ Future<int?> paletSec(BuildContext context, int secili) => altPencere<int>(
         ],
         const SizedBox(height: 16),
         AnaDugme(
-          'Başka renk',
+          'Başka renk'.tr,
           ikincil: true,
           onTap: () => Navigator.pop(context, paletBaska),
         ),

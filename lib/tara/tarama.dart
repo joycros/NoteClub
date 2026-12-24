@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../dil/dil.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../ortak/bicim.dart';
 import '../ortak/hata.dart';
@@ -74,7 +75,7 @@ Future<void> taramaSayfasiAc(BuildContext context, {String? klasorId}) async {
   final l = await yol.push(TaraSayfasi.yol());
   if (l == null || l.isEmpty) return;
   final t = DateTime.now();
-  final ad = 'Tarama, ${t.day} ${aylar[t.month - 1]}';
+  final ad = 'Tarama, {0}'.trp([gunAyYazisi(t)]);
   try {
     final f = await taramaPdf(l, l.first.dosya.parent, ad);
     final s = await pdfSayfasiYap(depo, f, baslik: ad, klasorId: klasorId);
@@ -88,7 +89,7 @@ Future<void> taramaSayfasiAc(BuildContext context, {String? klasorId}) async {
           ? kayitHatasiYazisi
           : e is PdfHatasi
           ? e.yazi
-          : 'Tarama yazılamadı',
+          : 'Tarama yazılamadı'.tr,
     );
   }
 }

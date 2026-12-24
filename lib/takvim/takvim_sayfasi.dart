@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ana/kabuk.dart';
 import '../gorevler/gorev_parcalari.dart';
 import '../ortak/bicim.dart';
@@ -65,12 +66,12 @@ class _TakvimSayfasiState extends State<TakvimSayfasi> {
               children: [
                 Expanded(
                   child: Dokun(
-                    etiket: '${aylar[ay.month - 1]} ${ay.year}, bugüne dön',
+                    etiket: '{0}, bugüne dön'.trp([ayYili(ay)]),
                     kucul: .99,
                     onTap: _bugun,
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: BuyukBaslik('${aylar[ay.month - 1]} ${ay.year}'),
+                      child: BuyukBaslik(ayYili(ay)),
                     ),
                   ),
                 ),
@@ -152,17 +153,17 @@ class _TakvimSayfasiState extends State<TakvimSayfasi> {
             onIncrease: () => kaydir(1),
             onDecrease: () => kaydir(-1),
             child: Dokun(
-              etiket: '${aylar[ad.month - 1]} ${ad.year}, bugüne dön',
+              etiket: '{0}, bugüne dön'.trp([ayYili(ad)]),
               kucul: .99,
               onTap: _bugun,
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: BuyukBaslik('${aylar[ad.month - 1]} ${ad.year}'),
+                child: BuyukBaslik(ayYili(ad)),
               ),
             ),
           ),
         ),
-        for (final (ad, h) in const [('Ay', false), ('Hafta', true)]) ...[
+        for (final (ad, h) in [('Ay'.tr, false), ('Hafta'.tr, true)]) ...[
           const SizedBox(width: 8),
           Cip(
             ad,
@@ -216,7 +217,7 @@ class _TakvimSayfasiState extends State<TakvimSayfasi> {
             ),
           ),
           Text(
-            '${gun.day} ${aylar[gun.month - 1]}',
+            gunAyYazisi(gun),
             style: TextStyle(fontSize: 15.5, color: r.ikincil),
           ),
         ],
@@ -293,7 +294,7 @@ class _BosGun extends StatelessWidget {
       borderRadius: BorderRadius.circular(24),
     ),
     child: Text(
-      'Bu gün için bir şey yok',
+      'Bu gün için bir şey yok'.tr,
       style: TextStyle(fontSize: 15, color: context.renk.ikincil),
     ),
   );
@@ -306,14 +307,14 @@ class _Is extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = context.renk, c = r.ton(g.renk);
-    final tur = g.etkinlik ? 'Etkinlik' : 'Görev';
-    final alt = g.bitti ? '$tur, bitti' : tur;
+    final tur = g.etkinlik ? 'Etkinlik'.tr : 'Görev'.tr;
+    final alt = g.bitti ? '{0}, bitti'.trp([tur]) : tur;
     return Dokun(
       etiket: [
         if (g.saat != null) saatYazisi(g.saat!),
         g.ad,
         alt,
-        'düzenle',
+        'düzenle'.tr,
       ].join(', '),
       kucul: .98,
       onTap: () => gorevAc(context, g),

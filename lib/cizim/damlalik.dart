@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
+import '../dil/dil.dart';
 import '../ortak/renkler.dart';
 import 'murekkep.dart';
 
@@ -100,7 +101,7 @@ class _DamlalikState extends State<Damlalik> {
   Widget build(BuildContext context) {
     final r = context.renk, c = _renk(), p = _yer;
     return Semantics(
-      label: 'Renk almak için kâğıda dokun',
+      label: 'Renk almak için kâğıda dokun'.tr,
       child: LayoutBuilder(
         builder: (_, k) => GestureDetector(
           behavior: HitTestBehavior.opaque,

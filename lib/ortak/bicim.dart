@@ -1,7 +1,12 @@
-/// Türkçe tarih ve süre yazıları.
+/// Seçili dile göre tarih, süre ve sıralama yazıları.
 library;
 
-const aylar = [
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
+
+import '../dil/dil.dart';
+
+const _aylar = [
   'Ocak',
   'Şubat',
   'Mart',
@@ -16,7 +21,7 @@ const aylar = [
   'Aralık',
 ];
 
-const gunler = [
+const _gunler = [
   'Pazartesi',
   'Salı',
   'Çarşamba',
@@ -26,7 +31,54 @@ const gunler = [
   'Pazar',
 ];
 
-const kisaGunler = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+const _kisaGunler = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+
+bool get _turkce => Dil.simdi == Dil.tr;
+
+final _kalipBellegi = <String, DateFormat>{};
+
+/// Seçili dilin tarih kalıbı ("d MMMM" yerine o dilin kendi sırası).
+String _kalip(String iskelet, DateTime t) {
+  final dil = Dil.simdi.kod;
+  final f = _kalipBellegi['$dil $iskelet'] ??= () {
+    initializeDateFormatting(dil);
+    return DateFormat(iskelet, dil)..useNativeDigits = false;
+  }();
+  return f.format(t);
+}
+
+/// Cümle içinde küçük yazılan ay ve gün adları tek başına dururken büyür.
+String _basHarf(String s) =>
+    s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
+
+/// "Aralık 2026"
+String ayYili(DateTime t) => _turkce
+    ? '${_aylar[t.month - 1]} ${t.year}'
+    : _basHarf(_kalip(DateFormat.YEAR_MONTH, t));
+
+/// "21 Aralık" ya da [yil] istenirse "21 Aralık 2025"
+String gunAyYazisi(DateTime t, {bool yil = false}) => _turkce
+    ? '${t.day} ${_aylar[t.month - 1]}${yil ? ' ${t.year}' : ''}'
+    : _kalip(yil ? DateFormat.YEAR_MONTH_DAY : DateFormat.MONTH_DAY, t);
+
+/// Pazartesiden başlayarak gün adları.
+List<String> get gunler => _turkce
+    ? _gunler
+    : [for (var i = 0; i < 7; i++) _basHarf(_kalip('cccc', _hafta(i)))];
+
+/// "Pzt" gibi kısa gün adları.
+List<String> get kisaGunler => _turkce
+    ? _kisaGunler
+    : [
+        for (var i = 0; i < 7; i++)
+          _basHarf(_kalip('ccc', _hafta(i)).replaceAll('.', '')),
+      ];
+
+/// 5 Ocak 2026 bir pazartesidir.
+DateTime _hafta(int i) => DateTime(2026, 1, 5 + i);
+
+/// Ondalıklı sayının ayırıcısını dile uydurur: "1,5" ya da "1.5".
+String ondalik(String s) => Dil.simdi.virgul ? s.replaceAll('.', ',') : s;
 
 DateTime gunBasi(DateTime t) => DateTime(t.year, t.month, t.day);
 
@@ -38,13 +90,13 @@ int gunFarki(DateTime a, DateTime b) => DateTime.utc(
 ).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
 
 /// "Bugün", "Dün", "21 Aralık" ya da başka yılsa "21 Aralık 2025".
-String gunYazisi(DateTime t, {DateTime? simdi}) {
+/// [kucuk] cümle içinde kullanım içindir: "bugün", "dün".
+String gunYazisi(DateTime t, {DateTime? simdi, bool kucuk = false}) {
   final n = simdi ?? DateTime.now();
   final fark = gunFarki(t, n);
-  if (fark == 0) return 'Bugün';
-  if (fark == 1) return 'Dün';
-  final yil = t.year == n.year ? '' : ' ${t.year}';
-  return '${t.day} ${aylar[t.month - 1]}$yil';
+  if (fark == 0) return kucuk ? 'bugün'.tr : 'Bugün'.tr;
+  if (fark == 1) return kucuk ? 'dün'.tr : 'Dün'.tr;
+  return gunAyYazisi(t, yil: t.year != n.year);
 }
 
 /// "Dün 23:00" gibi.
@@ -52,34 +104,40 @@ String gunSaatYazisi(DateTime t) =>
     '${gunYazisi(t)} ${t.hour.toString().padLeft(2, '0')}:'
     '${t.minute.toString().padLeft(2, '0')}';
 
-/// Türkçe kurallarla küçük harfe çevirir; aramada kullanılır.
-String kucukHarf(String s) =>
+/// Dilin kurallarıyla küçük harfe çevirir (Türkçede I, ı olur).
+String kucukHarf(String s) => _turkce ? _trKucuk(s) : s.toLowerCase();
+
+String _trKucuk(String s) =>
     s.replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase();
 
-/// Aramada büyük/küçük harf ve Türkçe harf farkını yok sayar.
+const _aksanli =
+    'ßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿāăąćĉċčďđēĕėęěĝğġģĥħĩīĭįıĵķĸĺļľłńņňŋōŏőœŕŗřśŝşšţťŧũūŭůűųŵŷźżžơưǎǐǒǔǖǘǚǜǟǡǣǧǩǫǭǰǵǹǻǽǿȁȃȅȇȉȋȍȏȑȓȕȗșțȟȧȩȫȭȯȱȳḁḃḅḇḉḋḍḏḑḓḕḗḙḛḝḟḡḣḥḧḩḫḭḯḱḳḵḷḹḻḽḿṁṃṅṇṉṋṍṏṑṓṕṗṙṛṝṟṡṣṥṧṩṫṭṯṱṳṵṷṹṻṽṿẁẃẅẇẉẋẍẏẑẓẕẖẗẘẙạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ';
+const _aksansiz =
+    'saaaaaaaceeeeiiiidnoooooouuuuytyaaaccccddeeeeegggghhiiiiijkkllllnnnnoooorrrsssstttuuuuuuwyzzzouaiouuuuuaaagkoojgnaaoaaeeiioorruusthaeooooyabbbcdddddeeeeefghhhhhiikkkllllmmmnnnnoooopprrrrsssssttttuuuuuvvwwwwwxxyzzzhtwyaaaaaaaaaaaaeeeeeeeeiioooooooooooouuuuuuuyyyy';
+
+final _sade = {
+  for (var i = 0; i < _aksanli.length; i++) _aksanli[i]: _aksansiz[i],
+};
+
+/// Aramada büyük/küçük harf ve aksan farkını yok sayar. Uzunluk değişmez;
+/// bulunan yer asıl yazıda da aynı yerdir.
 String aramaHali(String s) {
-  const harita = {
-    'ı': 'i',
-    'ğ': 'g',
-    'ü': 'u',
-    'ş': 's',
-    'ö': 'o',
-    'ç': 'c',
-    'â': 'a',
-    'î': 'i',
-    'û': 'u',
-  };
   final b = StringBuffer();
-  for (final h in kucukHarf(s).split('')) {
-    b.write(harita[h] ?? h);
+  for (final h in _trKucuk(s).split('')) {
+    b.write(_sade[h] ?? h);
   }
   return b.toString();
 }
 
 const _alfabe = 'abcçdefgğhıijklmnoöpqrsştuüvwxyz';
 
-/// Türkçe alfabe sırasıyla karşılaştırır (ç, c'den sonra gelir).
-int turkceSirala(String a, String b) {
+/// Alfabe sırasıyla karşılaştırır. Türkçede ç, c'den sonra gelir; öbür
+/// dillerde aksanlı harf, aksansızının yanında durur.
+int adSirala(String a, String b) {
+  if (!_turkce) {
+    final f = aramaHali(a).compareTo(aramaHali(b));
+    return f != 0 ? f : a.compareTo(b);
+  }
   final x = kucukHarf(a), y = kucukHarf(b);
   final n = x.length < y.length ? x.length : y.length;
   for (var i = 0; i < n; i++) {
@@ -103,8 +161,9 @@ String sureYazisi(Duration d) {
 }
 
 /// "23 Aralık, Çarşamba"
-String uzunGun(DateTime t) =>
-    '${t.day} ${aylar[t.month - 1]}, ${gunler[t.weekday - 1]}';
+String uzunGun(DateTime t) => _turkce
+    ? '${gunAyYazisi(t)}, ${_gunler[t.weekday - 1]}'
+    : _basHarf(_kalip(DateFormat.MONTH_WEEKDAY_DAY, t));
 
 /// Haftanın Pazartesi günü.
 DateTime haftaBasi(DateTime t) =>
@@ -118,12 +177,12 @@ String saatYazisi(int dk) =>
 String isGunu(DateTime gun, {DateTime? simdi}) {
   final n = simdi ?? DateTime.now();
   return switch (gunFarki(n, gun)) {
-    0 => 'Bugün',
-    1 => 'Yarın',
-    -1 => 'Dün',
+    0 => 'Bugün'.tr,
+    1 => 'Yarın'.tr,
+    -1 => 'Dün'.tr,
     _ =>
       gun.year == n.year || gunFarki(n, gun).abs() < 60
           ? uzunGun(gun)
-          : '${gun.day} ${aylar[gun.month - 1]} ${gun.year}',
+          : gunAyYazisi(gun, yil: true),
   };
 }

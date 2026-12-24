@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../dil/dil.dart';
 import '../ortak/duzen.dart';
 import '../ortak/hata.dart';
 import '../ortak/parcalar.dart';
@@ -164,11 +165,12 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     if (_yazilamadi) {
       final evet = await onayla(
         context,
-        baslik: 'Kaydedilmeden çıkılsın mı?',
+        baslik: 'Kaydedilmeden çıkılsın mı?'.tr,
         metin:
             'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların '
-            'kaybolur.',
-        evet: 'Yine de çık',
+                    'kaybolur.'
+                .tr,
+        evet: 'Yine de çık'.tr,
       );
       if (!evet || !mounted) return;
     }
@@ -402,8 +404,8 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     Navigator.of(context).pop();
     bildirimGoster(
       mesaj,
-      'Not çöpe atıldı',
-      eylem: 'Geri al',
+      'Not çöpe atıldı'.tr,
+      eylem: 'Geri al'.tr,
       onEylem: () => depo.sayfaGeriGetir(id),
     );
   }
@@ -524,7 +526,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       if (mounted) {
         bildir(
           context,
-          kayitHatasi(hata) ? kayitHatasiYazisi : 'Resim eklenemedi',
+          kayitHatasi(hata) ? kayitHatasiYazisi : 'Resim eklenemedi'.tr,
         );
       }
     }
@@ -551,7 +553,10 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       case SayfaIsi.sabitle:
         await _depo.sayfaSabitle(widget.id, !s.sabit);
         if (mounted) {
-          bildir(context, s.sabit ? 'Sabitleme kaldırıldı' : 'Sabitlendi');
+          bildir(
+            context,
+            s.sabit ? 'Sabitleme kaldırıldı'.tr : 'Sabitlendi'.tr,
+          );
         }
       case SayfaIsi.tasi:
         await secimiTasi(context, secim, acik: true);
@@ -746,7 +751,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
             blockComponentBuilders: notParcalari(
               r,
               boyut: boyut,
-              ipucu: 'Yazmaya başla',
+              ipucu: 'Yazmaya başla'.tr,
             ),
             commandShortcutEvents: notKisayollari,
             characterShortcutEvents: [
@@ -764,7 +769,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Dokun(
-                        etiket: 'Simgeyi değiştir',
+                        etiket: 'Simgeyi değiştir'.tr,
                         onTap: () => sayfaSimgesiSec(context, widget.id),
                         child: Padding(
                           padding: const EdgeInsets.only(bottom: 6),
@@ -843,7 +848,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     decoration: InputDecoration(
       isCollapsed: true,
       border: InputBorder.none,
-      hintText: 'Başlık',
+      hintText: 'Başlık@not'.tr,
       hintStyle: TextStyle(color: r.silik.withValues(alpha: .7)),
     ),
   );
@@ -865,7 +870,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
           children: [
             YuvarlakDugme(
               simge: S.geri,
-              etiket: 'Geri',
+              etiket: 'Geri'.tr,
               onTap: () {
                 if (_panel != null) _klavyeyiKapat();
                 WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -899,7 +904,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
             const SizedBox(width: 8),
             _GeriYinele(editor: e),
             const SizedBox(width: 8),
-            YuvarlakDugme(simge: S.ucNokta, etiket: 'Menü', onTap: _menu),
+            YuvarlakDugme(simge: S.ucNokta, etiket: 'Menü'.tr, onTap: _menu),
           ],
         ),
       ),
@@ -962,11 +967,11 @@ class _GeriYineleState extends State<_GeriYinele> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          dugme(S.geriAl, 'Geri al', u.undoStack.isNonEmpty, () {
+          dugme(S.geriAl, 'Geri al'.tr, u.undoStack.isNonEmpty, () {
             u.undo();
             setState(() {});
           }),
-          dugme(S.yinele, 'Yinele', u.redoStack.isNonEmpty, () {
+          dugme(S.yinele, 'Yinele'.tr, u.redoStack.isNonEmpty, () {
             widget.editor.yinele();
             setState(() {});
           }),
@@ -1036,11 +1041,12 @@ class _SecimBaloncugu extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (secili) dugme('Kes', () => cutCommand.execute(editor)),
-              if (secili) dugme('Kopyala', () => copyCommand.execute(editor)),
-              dugme('Yapıştır', () => pasteCommand.execute(editor)),
+              if (secili) dugme('Kes'.tr, () => cutCommand.execute(editor)),
+              if (secili)
+                dugme('Kopyala'.tr, () => copyCommand.execute(editor)),
+              dugme('Yapıştır'.tr, () => pasteCommand.execute(editor)),
               if (!secili)
-                dugme('Tümünü seç', () => selectAllCommand.execute(editor)),
+                dugme('Tümünü seç'.tr, () => selectAllCommand.execute(editor)),
             ],
           ),
         ),

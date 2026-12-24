@@ -1,6 +1,7 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 
+import '../../dil/dil.dart';
 import '../../ortak/parcalar.dart';
 import '../../ortak/renkler.dart';
 import '../../ortak/simgeler.dart';
@@ -9,7 +10,7 @@ import '../../ortak/simgeler.dart';
 abstract final class AcKapa {
   static const tur = 'ac_kapa';
   static const kapali = 'kapali';
-  static const bosYazisi = 'İçi boş. Yazmak için dokun.';
+  static String get bosYazisi => 'İçi boş. Yazmak için dokun.'.tr;
 
   static bool kapaliMi(Node n) => n.attributes[kapali] == true;
 }
@@ -192,7 +193,7 @@ class _AcKapaParcasiState extends State<AcKapaParcasi>
           children: [
             Semantics(
               button: true,
-              label: _kapali ? 'Aç' : 'Kapat',
+              label: _kapali ? 'Aç@liste'.tr : 'Kapat@liste'.tr,
               onTap: _degistir,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,

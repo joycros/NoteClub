@@ -305,7 +305,7 @@ void main() {
       await bas(t, 'Ana sayfa');
       b.dokunuldu!('takvim');
       await t.pumpAndSettle();
-      expect(find.textContaining(aylar[sinav.month - 1]), findsWidgets);
+      expect(find.textContaining(ayYili(sinav).split(' ').first), findsWidgets);
       await bitir(t);
     },
   );

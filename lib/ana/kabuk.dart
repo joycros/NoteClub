@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../dil/dil.dart';
 import '../gorevler/gorevler_sayfasi.dart';
 import '../kilit/kilit.dart';
 import '../kilit/kilit_ekrani.dart';
@@ -96,7 +97,7 @@ class KabukState extends State<Kabuk> {
     if (id != null && (Kilit.ornek?.klasorSorulur(id) ?? false)) {
       final ad = context.depoOku.klasorBul(id)?.ad;
       if (!await (Kilit.ornek!.sifreVar
-          ? sifreSor(context, alt: '“$ad” kilitli')
+          ? sifreSor(context, alt: '“{0}” kilitli'.trp([ad]))
           : sifreOlustur(context))) {
         return;
       }
@@ -278,7 +279,7 @@ class KabukState extends State<Kabuk> {
             child: Builder(
               builder: (context) => YuvarlakDugme(
                 simge: S.kutucuk,
-                etiket: 'Menü',
+                etiket: 'Menü'.tr,
                 boyut: 51,
                 simgeBoyut: 27,
                 onTap: () => solMenuAc(context, ust: m.padding.top + 70),
@@ -343,7 +344,7 @@ class KabukState extends State<Kabuk> {
     child: IgnorePointer(
       ignoring: _pencere == null,
       child: Semantics(
-        label: 'Kapat',
+        label: 'Kapat'.tr,
         button: true,
         hidden: _pencere == null,
         child: GestureDetector(
@@ -431,11 +432,11 @@ class _BosBolme extends StatelessWidget {
   const _BosBolme();
 
   @override
-  Widget build(BuildContext context) => const Center(
+  Widget build(BuildContext context) => Center(
     child: BosYazi(
       simge: S.notKagidi,
-      baslik: 'Açık sayfa yok',
-      alt: 'Soldan bir sayfa seç',
+      baslik: 'Açık sayfa yok'.tr,
+      alt: 'Soldan bir sayfa seç'.tr,
     ),
   );
 }

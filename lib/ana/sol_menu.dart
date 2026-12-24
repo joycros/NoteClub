@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ayarlar/ayarlar_sayfasi.dart';
 import '../kitaplik/cop_sayfasi.dart';
 import '../ortak/pencere.dart';
@@ -31,13 +32,13 @@ Future<void> solMenuAc(BuildContext context, {required double ust}) {
           children: [
             MenuSatiri(
               simge: S.surguler,
-              ad: 'Ana sayfayı özelleştir',
+              ad: 'Ana sayfayı özelleştir'.tr,
               onTap: () => kapatVe(() => ozellestirAc(kok)),
             ),
             MenuSatiri(
               simge: r.koyu ? S.ay : S.gunes,
-              ad: 'Tema',
-              bilgi: r.koyu ? 'Koyu' : 'Açık',
+              ad: 'Tema'.tr,
+              bilgi: r.koyu ? 'Koyu@tema'.tr : 'Açık@tema'.tr,
               onTap: () => context.depoOku.ayarYaz(
                 'tema',
                 (r.koyu ? TemaSecimi.acik : TemaSecimi.koyu).name,
@@ -45,7 +46,7 @@ Future<void> solMenuAc(BuildContext context, {required double ust}) {
             ),
             MenuSatiri(
               simge: S.cop,
-              ad: 'Çöp kutusu',
+              ad: 'Çöp kutusu'.tr,
               onTap: () => kapatVe(
                 () => Navigator.of(kok).push(
                   MaterialPageRoute<void>(builder: (_) => const CopSayfasi()),
@@ -54,7 +55,7 @@ Future<void> solMenuAc(BuildContext context, {required double ust}) {
             ),
             MenuSatiri(
               simge: S.cark,
-              ad: 'Ayarlar',
+              ad: 'Ayarlar'.tr,
               onTap: () => kapatVe(
                 () => Navigator.of(kok).push(
                   MaterialPageRoute<void>(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/renkler.dart';
 import '../ortak/secilen_simgeler.dart';
 import '../ortak/simgeler.dart';
@@ -28,7 +29,7 @@ class AlanRozeti extends StatelessWidget {
     final t = ad.trim();
     if (t.isEmpty) return '?';
     final h = t.characters.first;
-    return h == 'i' ? 'İ' : h.toUpperCase();
+    return h == 'i' && Dil.simdi == Dil.tr ? 'İ' : h.toUpperCase();
   }
 
   @override

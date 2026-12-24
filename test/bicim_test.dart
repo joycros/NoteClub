@@ -23,7 +23,7 @@ void main() {
 
   test('Türkçe sıralama', () {
     final l = ['Zeynep', 'çilek', 'Cam', 'ığdır', 'İnci', 'Şeker', 'su', 'dal'];
-    l.sort(turkceSirala);
+    l.sort(adSirala);
     expect(l, [
       'Cam',
       'çilek',

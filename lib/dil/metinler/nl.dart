@@ -1,0 +1,1 @@
+const nlMetinler = <String, String>{};

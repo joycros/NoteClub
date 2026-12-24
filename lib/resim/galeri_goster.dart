@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
@@ -69,7 +70,7 @@ class _GaleriGosterState extends State<GaleriGoster> {
                 top: m.top + 10,
                 child: YuvarlakDugme(
                   simge: S.carpi,
-                  etiket: 'Kapat',
+                  etiket: 'Kapat'.tr,
                   onTap: () => Navigator.pop(context),
                 ),
               ),
@@ -180,11 +181,11 @@ class _BuyutulenState extends State<_Buyutulen> {
           width: double.infinity,
           height: double.infinity,
           semanticLabel: widget.resim.aciklama.isEmpty
-              ? 'Resim'
+              ? 'Resim'.tr
               : widget.resim.aciklama,
-          errorBuilder: (_, _, _) => const Center(
+          errorBuilder: (_, _, _) => Center(
             child: Text(
-              'Resim bulunamadı',
+              'Resim bulunamadı'.tr,
               style: TextStyle(color: Colors.white70),
             ),
           ),

@@ -1,0 +1,1 @@
+const esMetinler = <String, String>{};

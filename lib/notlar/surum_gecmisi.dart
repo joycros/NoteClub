@@ -2,6 +2,7 @@ import 'package:appflowy_editor/appflowy_editor.dart' hide Path;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../dil/dil.dart';
 import '../ayarlar/ayar_parcalari.dart';
 import '../kitaplik/kitaplik_parcalari.dart';
 import '../ortak/bicim.dart';
@@ -46,11 +47,13 @@ class _SurumGecmisiState extends State<SurumGecmisi> {
   Future<void> _temizle() async {
     final evet = await onayla(
       context,
-      baslik: 'Geçmiş temizlensin mi?',
+      baslik: 'Geçmiş temizlensin mi?'.tr,
       metin:
-          'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi '
-          've öbür notların geçmişi durur. Bu işlem geri alınamaz.',
-      evet: 'Temizle',
+          'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun '
+                  'kendisi ve öbür notların geçmişi durur. Bu işlem geri '
+                  'alınamaz.'
+              .tr,
+      evet: 'Temizle'.tr,
     );
     if (!evet) return;
     await _depo.gecmisiTemizle(widget.sayfaId);
@@ -60,11 +63,12 @@ class _SurumGecmisiState extends State<SurumGecmisi> {
   Future<void> _sil(Surum s) async {
     final evet = await onayla(
       context,
-      baslik: 'Bu eski hal silinsin mi?',
+      baslik: 'Bu eski hal silinsin mi?'.tr,
       metin:
-          '${_zaman(s.zaman)} hali kalıcı olarak silinecek. Not değişmez. '
-          'Bu işlem geri alınamaz.',
-      evet: 'Sil',
+          '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri '
+                  'alınamaz.'
+              .trp([_zaman(s.zaman)]),
+      evet: 'Sil'.tr,
     );
     if (!evet) return;
     await _depo.surumSil(s.id);
@@ -85,26 +89,27 @@ class _SurumGecmisiState extends State<SurumGecmisi> {
     final r = context.renk;
     final l = _liste;
     return AltSayfa(
-      baslik: 'Sürüm geçmişi',
+      baslik: 'Sürüm geçmişi'.tr,
       sag: l == null || l.isEmpty
           ? null
-          : SilHapi('Geçmişi temizle', onTap: _temizle),
+          : SilHapi('Geçmişi temizle'.tr, onTap: _temizle),
       children: [
         if (l != null && l.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 110),
             child: BosYazi(
               simge: S.gecmis,
-              baslik: 'Henüz eski hali yok',
-              alt: 'Notu değiştirdikçe önceki halleri burada birikir',
+              baslik: 'Henüz eski hali yok'.tr,
+              alt: 'Notu değiştirdikçe önceki halleri burada birikir'.tr,
             ),
           ),
         if (l != null && l.isNotEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
             child: Text(
-              'Son ${DepoSurumler.enCok} eski hal saklanır. Birini silmek '
-              'için üstüne basılı tut.',
+              'Son {0} eski hal saklanır. Birini silmek için üstüne basılı '
+                      'tut.'
+                  .trp([DepoSurumler.enCok]),
               style: TextStyle(fontSize: 14, height: 1.4, color: r.ikincil),
             ),
           ),
@@ -195,7 +200,7 @@ class _OnizlemeState extends State<_Onizleme> {
   void _artikYok() {
     final mesaj = ScaffoldMessenger.of(context);
     Navigator.of(context).pop(false);
-    bildirimGoster(mesaj, 'Bu eski hal artık yok');
+    bildirimGoster(mesaj, 'Bu eski hal artık yok'.tr);
   }
 
   Future<void> _don() async {
@@ -210,7 +215,10 @@ class _OnizlemeState extends State<_Onizleme> {
     if (!mounted) return;
     if (!dondu) return _artikYok();
     gezgin.pop(true);
-    bildirimGoster(mesaj, '${_zaman(widget.surum.zaman)} haline dönüldü');
+    bildirimGoster(
+      mesaj,
+      '{0} haline dönüldü'.trp([_zaman(widget.surum.zaman)]),
+    );
   }
 
   @override
@@ -230,7 +238,7 @@ class _OnizlemeState extends State<_Onizleme> {
                   children: [
                     YuvarlakDugme(
                       simge: S.geri,
-                      etiket: 'Geri',
+                      etiket: 'Geri'.tr,
                       onTap: () => Navigator.of(context).maybePop(),
                     ),
                     const SizedBox(width: 14),
@@ -264,7 +272,7 @@ class _OnizlemeState extends State<_Onizleme> {
                           padding: const EdgeInsets.fromLTRB(22, 6, 22, 12),
                           child: BuyukBaslik(
                             widget.surum.baslik.isEmpty
-                                ? 'Adsız not'
+                                ? 'Adsız not'.tr
                                 : widget.surum.baslik,
                             boyut: 33,
                           ),
@@ -273,7 +281,10 @@ class _OnizlemeState extends State<_Onizleme> {
               ),
               Padding(
                 padding: EdgeInsets.fromLTRB(16, 10, 16, m.bottom + 16),
-                child: AnaDugme('Bu hale dön', onTap: e == null ? null : _don),
+                child: AnaDugme(
+                  'Bu hale dön'.tr,
+                  onTap: e == null ? null : _don,
+                ),
               ),
             ],
           ),

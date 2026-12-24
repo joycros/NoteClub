@@ -28,7 +28,7 @@ class _GunSecState extends State<_GunSec> {
         Padding(
           padding: const EdgeInsets.only(left: 10),
           child: PencereBasligi(
-            '${aylar[_ay.month - 1]} ${_ay.year}',
+            ayYili(_ay),
             sag: AyOklari(
               degis: (n) =>
                   setState(() => _ay = DateTime(_ay.year, _ay.month + n)),

@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import 'parcalar.dart';
 import 'renkler.dart';
 import 'simgeler.dart';
@@ -33,9 +34,9 @@ class _ResimEkrani extends StatelessWidget {
               maxScale: 8,
               child: Image.file(
                 dosya,
-                errorBuilder: (_, _, _) => const Center(
+                errorBuilder: (_, _, _) => Center(
                   child: Text(
-                    'Resim bulunamadı',
+                    'Resim bulunamadı'.tr,
                     style: TextStyle(color: Colors.white70),
                   ),
                 ),
@@ -47,7 +48,7 @@ class _ResimEkrani extends StatelessWidget {
             top: MediaQuery.paddingOf(context).top + 12,
             child: YuvarlakDugme(
               simge: S.geri,
-              etiket: 'Geri',
+              etiket: 'Geri'.tr,
               onTap: () => Navigator.of(context).maybePop(),
             ),
           ),

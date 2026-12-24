@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../dil/dil.dart';
 import '../veri/depo.dart';
 import 'ogeler.dart';
 
@@ -12,8 +13,9 @@ enum Arac {
   stil('Stili değiştir'),
   sekil('Şekil');
 
-  const Arac(this.ad);
-  final String ad;
+  const Arac(this._ad);
+  final String _ad;
+  String get ad => _ad.tr;
 }
 
 enum SekilTuru {
@@ -23,8 +25,9 @@ enum SekilTuru {
   ok('Ok'),
   cizgi('Düz çizgi');
 
-  const SekilTuru(this.ad);
-  final String ad;
+  const SekilTuru(this._ad);
+  final String _ad;
+  String get ad => _ad.tr;
 }
 
 /// Kalem ya da fosforlunun bütün ayarları; hazır kalem olarak da saklanır.

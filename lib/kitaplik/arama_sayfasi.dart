@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../dil/dil.dart';
 import '../ana/kabuk.dart';
 import '../ortak/bicim.dart';
 import '../ortak/duzen.dart';
@@ -58,7 +59,7 @@ class _AramaSayfasiState extends State<AramaSayfasi> {
                   children: [
                     YuvarlakDugme(
                       simge: S.geri,
-                      etiket: 'Geri',
+                      etiket: 'Geri'.tr,
                       onTap: () => Navigator.of(context).maybePop(),
                     ),
                     const SizedBox(width: 10),
@@ -70,7 +71,7 @@ class _AramaSayfasiState extends State<AramaSayfasi> {
                         textInputAction: TextInputAction.search,
                         style: TextStyle(fontSize: 16.5, color: r.yazi),
                         decoration: InputDecoration(
-                          hintText: '${depo.alan.ad} içinde ara',
+                          hintText: '{0} içinde ara'.trp([depo.alan.ad]),
                           hintStyle: TextStyle(color: r.silik),
                           filled: true,
                           isDense: true,
@@ -82,7 +83,7 @@ class _AramaSayfasiState extends State<AramaSayfasi> {
                           suffixIcon: aranan.isEmpty
                               ? null
                               : Dokun(
-                                  etiket: 'Temizle',
+                                  etiket: 'Temizle'.tr,
                                   onTap: () => setState(_yazi.clear),
                                   child: SizedBox(
                                     width: 46,
@@ -112,8 +113,8 @@ class _AramaSayfasiState extends State<AramaSayfasi> {
                           child: BosYazi(
                             simge: S.ara,
                             baslik: aranan.isEmpty
-                                ? 'Not, çizim ve klasörlerinde ara'
-                                : '“$aranan” bulunamadı',
+                                ? 'Not, çizim ve klasörlerinde ara'.tr
+                                : '“{0}” bulunamadı'.trp([aranan]),
                           ),
                         ),
                       )

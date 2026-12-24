@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -67,7 +68,7 @@ class _SayfalarState extends State<_Sayfalar> {
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: PencereBasligi('Sayfalar', alt: '${l.length} sayfa'),
+                child: PencereBasligi('Sayfalar'.tr, alt: '${l.length} sayfa'),
               ),
               const SizedBox(height: 12),
               Flexible(
@@ -85,7 +86,7 @@ class _SayfalarState extends State<_Sayfalar> {
                         ),
                     itemCount: l.length,
                     itemBuilder: (_, i) => Dokun(
-                      etiket: 'Sayfa ${i + 1}',
+                      etiket: 'Sayfa {0}'.trp([i + 1]),
                       secili: i == _secili,
                       onTap: () {
                         if (i == _secili) {
@@ -131,18 +132,18 @@ class _SayfalarState extends State<_Sayfalar> {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  dugme(S.arti, 'Ekle', () {
+                  dugme(S.arti, 'Ekle'.tr, () {
                     setState(() => _secili = d.sayfaEkle(sonra: _secili));
                     d.gorunum.sayfayaGit(_secili);
                   }),
-                  dugme(S.kopyala, 'Kopyala', () {
+                  dugme(S.kopyala, 'Kopyala'.tr, () {
                     d.sayfaKopyala(_secili);
                     setState(() => _secili++);
                     d.gorunum.sayfayaGit(_secili);
                   }),
                   dugme(
                     S.geriOk,
-                    'Öne al',
+                    'Öne al'.tr,
                     _secili == 0
                         ? null
                         : () {
@@ -152,7 +153,7 @@ class _SayfalarState extends State<_Sayfalar> {
                   ),
                   dugme(
                     S.ileriOk,
-                    'Arkaya al',
+                    'Arkaya al'.tr,
                     _secili >= l.length - 1
                         ? null
                         : () {
@@ -160,22 +161,23 @@ class _SayfalarState extends State<_Sayfalar> {
                             setState(() => _secili++);
                           },
                   ),
-                  dugme(S.cop, 'Sil', () async {
+                  dugme(S.cop, 'Sil'.tr, () async {
                     // Boş sayfada kaybolacak bir şey yok, sorulmaz.
                     if (!(l[_secili].bos && l[_secili].arka == null) &&
                         !await onayla(
                           context,
-                          baslik: '${_secili + 1}. sayfa silinsin mi?',
+                          baslik: '{0}. sayfa silinsin mi?'.trp([_secili + 1]),
                           metin:
-                              'Sayfa, üstündeki her şeyle birlikte silinecek. '
-                              'Çizimden çıkmadan geri al ile dönebilir.',
-                          evet: 'Sil',
+                              'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden '
+                                      'çıkmadan geri al ile dönebilir.'
+                                  .tr,
+                          evet: 'Sil'.tr,
                         )) {
                       return;
                     }
                     if (!context.mounted) return;
                     d.sayfaSil(_secili);
-                    bildir(context, 'Sayfa silindi, geri al ile döner');
+                    bildir(context, 'Sayfa silindi, geri al ile döner'.tr);
                   }, c: r.sil),
                 ],
               ),

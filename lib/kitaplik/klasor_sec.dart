@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../alanlar/alan_rozeti.dart';
 import '../kilit/kilit.dart';
 import '../ortak/parcalar.dart';
@@ -102,7 +103,7 @@ class KlasorSecici extends StatelessWidget {
           Row(
             children: [
               Dokun(
-                etiket: 'Geri',
+                etiket: 'Geri'.tr,
                 onTap: () {
                   final ust = depo.ustYer(y, alanlarVar: alanlar);
                   ust == null ? onGeri() : onYer(ust);
@@ -120,7 +121,7 @@ class KlasorSecici extends StatelessWidget {
                 duration: const Duration(milliseconds: 150),
                 opacity: ekle == null ? .35 : 1,
                 child: Dokun(
-                  etiket: 'Yeni klasör',
+                  etiket: 'Yeni klasör'.tr,
                   onTap: ekle,
                   child: Container(
                     width: 52,
@@ -166,7 +167,7 @@ class KlasorSecici extends StatelessWidget {
     final depo = context.depo;
     if (kilitli) {
       // Kilitli klasörün içi burada da görünmez ama içine eklenebilir.
-      return const _Bilgi('Bu klasör kilitli, içindekiler görünmez');
+      return _Bilgi('Bu klasör kilitli, içindekiler görünmez'.tr);
     }
     final satirlar = y.alan == null
         ? [
@@ -195,7 +196,7 @@ class KlasorSecici extends StatelessWidget {
           ];
     if (satirlar.isEmpty) {
       return _Bilgi(
-        y.klasor == null ? 'Henüz klasör yok' : 'Burada başka klasör yok',
+        y.klasor == null ? 'Henüz klasör yok'.tr : 'Burada başka klasör yok'.tr,
       );
     }
     return ListView(
@@ -214,9 +215,9 @@ class KlasorSecici extends StatelessWidget {
       simge: KlasorSimgesi(k.renk, genislik: _simgeEni),
       ad: k.ad,
       alt: kapali
-          ? 'Taşınacak klasör'
+          ? 'Taşınacak klasör'.tr
           : Kilit.ornek?.klasorSorulur(k.id) ?? false
-          ? 'Kilitli'
+          ? 'Kilitli'.tr
           : _sayi(
               depo.klasorler(ustId: k.id, alanId: k.alanId).length,
               depo.klasorSayfaSayisi(k.id),
@@ -227,9 +228,9 @@ class KlasorSecici extends StatelessWidget {
   }
 
   static String _sayi(int klasor, int sayfa) => klasor == 0 && sayfa == 0
-      ? 'Boş'
+      ? 'Boş'.tr
       : [
-          if (klasor > 0) '$klasor klasör',
+          if (klasor > 0) '{0} klasör'.trp([klasor]),
           if (sayfa > 0) '$sayfa sayfa',
         ].join(', ');
 }
@@ -343,7 +344,7 @@ class _Yol extends StatelessWidget {
     final r = context.renk;
     final depo = context.depo;
     final parcalar = <(String, KlasorYeri)>[
-      if (alanlar) ('Alanlar', (alan: null, klasor: null)),
+      if (alanlar) ('Alanlar'.tr, (alan: null, klasor: null)),
       if (yer.alan != null) ...[
         (depo.alanBul(yer.alan!)!.ad, (alan: yer.alan, klasor: null)),
         for (final k in depo.klasorYolu(yer.klasor))
@@ -351,7 +352,7 @@ class _Yol extends StatelessWidget {
       ],
     ];
     Widget hap(String ad, KlasorYeri y, bool son) => Dokun(
-      etiket: son ? 'Açık yer: $ad' : '$ad yerine dön',
+      etiket: son ? 'Açık yer: {0}'.trp([ad]) : '{0} yerine dön'.trp([ad]),
       onTap: son ? null : () => onYer(y),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 7),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../cizim/cizim_onizleme.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
@@ -127,7 +128,7 @@ class SayfaKutusu extends StatelessWidget {
     child: kilitli
         ? Center(
             child: Semantics(
-              label: 'Kilitli',
+              label: 'Kilitli'.tr,
               child: Simge(S.kilit, boyut: 34, renk: r.silik),
             ),
           )

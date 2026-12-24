@@ -448,7 +448,7 @@ void main() {
           await t.pumpAndSettle();
         }
         final h = DateTime(bugun.year, bugun.month + 14);
-        String ad(DateTime x) => '${aylar[x.month - 1]} ${x.year}, bugüne dön';
+        String ad(DateTime x) => '${ayYili(x)}, bugüne dön';
         await t.tap(dugme(ad(h)));
         await t.pumpAndSettle();
         expect(dugme(ad(bugun)), findsOneWidget);

@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../kitaplik/kitaplik_parcalari.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../veri/depo.dart';
 import 'ayar_parcalari.dart';
 
-const _yeni = {
-  'sirayla': 'Sırayla',
-  'rastgele': 'Rastgele',
-  'ayni': 'Hep aynı renk',
+Map<String, String> get _yeni => {
+  'sirayla': 'Sırayla'.tr,
+  'rastgele': 'Rastgele'.tr,
+  'ayni': 'Hep aynı renk'.tr,
 };
 
 /// Ayarlar satırında görünen kısa hali.
-String klasorRengiYazisi(Depo d) => _yeni[d.ayar('klasor_rengi')] ?? 'Sırayla';
+String klasorRengiYazisi(Depo d) =>
+    _yeni[d.ayar('klasor_rengi')] ?? 'Sırayla'.tr;
 
 /// Yeni klasörün rengi nasıl seçilsin? Var olan klasörler değişmez.
 class KlasorRenkleriSayfasi extends StatelessWidget {
@@ -36,10 +38,10 @@ class KlasorRenkleriSayfasi extends StatelessWidget {
     final kendi = d.ayar('alt_klasor_rengi') == 'kendi';
     final renk = VurguRenk.bul(d.ayar('klasor_rengi_secilen'));
     return AltSayfa(
-      baslik: 'Klasör renkleri',
+      baslik: 'Klasör renkleri'.tr,
       children: [
         AyarKarti(
-          baslik: 'Yeni klasör',
+          baslik: 'Yeni klasör'.tr,
           cizgiBasi: 16,
           children: [
             for (final MapEntry(:key, :value) in _yeni.entries)
@@ -53,7 +55,7 @@ class KlasorRenkleriSayfasi extends StatelessWidget {
                   children: [
                     for (final v in VurguRenk.values)
                       Dokun(
-                        etiket: 'Renk: ${v.okunus}',
+                        etiket: 'Renk: {0}'.trp([v.okunus]),
                         secili: v == renk,
                         onTap: () => d.ayarYaz('klasor_rengi_secilen', v.ad),
                         child: Container(
@@ -78,18 +80,20 @@ class KlasorRenkleriSayfasi extends StatelessWidget {
           ],
         ),
         AyarKarti(
-          baslik: 'Alt klasör',
+          baslik: 'Alt klasör'.tr,
           cizgiBasi: 16,
           children: [
-            satir('Üst klasörün rengi', !kendi, 'alt_klasor_rengi', 'ust'),
-            satir('Kendi rengi', kendi, 'alt_klasor_rengi', 'kendi'),
+            satir('Üst klasörün rengi'.tr, !kendi, 'alt_klasor_rengi', 'ust'),
+            satir('Kendi rengi'.tr, kendi, 'alt_klasor_rengi', 'kendi'),
           ],
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
             'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün '
-            'rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.',
+                    'rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e '
+                    'dokun.'
+                .tr,
             style: TextStyle(fontSize: 13.5, height: 1.45, color: r.ikincil),
           ),
         ),

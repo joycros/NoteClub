@@ -1,6 +1,7 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
 import '../ortak/simgeler.dart';
@@ -125,14 +126,14 @@ class _NotSeridiState extends State<NotSeridi> {
           Container(width: 1, color: r.cizgi),
           if (widget.panel == null)
             _Tus(
-              etiket: 'Klavyeyi kapat',
+              etiket: 'Klavyeyi kapat'.tr,
               onTap: widget.klavyeyiKapat,
               genislik: 52,
               child: Simge(S.klavye, renk: r.yazi.withValues(alpha: .85)),
             )
           else
             _Tus(
-              etiket: 'Paneli kapat',
+              etiket: 'Paneli kapat'.tr,
               onTap: () => widget.panelAc(null),
               genislik: 52,
               child: Simge(S.carpi, renk: r.yazi.withValues(alpha: .85)),
@@ -172,44 +173,48 @@ class _NotSeridiState extends State<NotSeridi> {
     return [
       _simgeTus(
         S.arti,
-        'Ekle',
+        'Ekle'.tr,
         () => _panel(NotPaneli.ekle),
         acik: widget.panel == NotPaneli.ekle,
       ),
       _yaziTus(
         'Aa',
-        'Yazı boyu',
+        'Yazı boyu'.tr,
         () => _panel(NotPaneli.yazi),
         acik: widget.panel == NotPaneli.yazi,
       ),
       if (e.secilenHucre != null) ..._tablo(),
       _simgeTus(
         S.yapilacak,
-        'Yapılacak',
+        'Yapılacak'.tr,
         e.yapilacakYap,
         acik: e.turMu(TodoListBlockKeys.type),
       ),
       _simgeTus(
         S.liste,
-        'Maddeli liste',
+        'Maddeli liste'.tr,
         () => e.turDegistir(BulletedListBlockKeys.type),
         acik: e.turMu(BulletedListBlockKeys.type),
       ),
       _kalin(),
       _simgeTus(
         S.vurgula,
-        'Vurgu rengi',
+        'Vurgu rengi'.tr,
         () => setState(() => _sira = _Sira.vurguRengi),
         acik: e.secimRengi(AppFlowyRichTextKeys.backgroundColor) != null,
       ),
-      _simgeTus(S.resim, 'Resim', y.resim),
-      _simgeTus(S.ses, 'Ses', y.ses),
-      _simgeTus(S.cizim, 'Çizim', y.cizim),
-      _simgeTus(S.baglanti, 'Bağlantı', y.baglanti),
-      _simgeTus(S.girinti, 'Girintiyi artır', () => indentCommand.execute(e)),
+      _simgeTus(S.resim, 'Resim'.tr, y.resim),
+      _simgeTus(S.ses, 'Ses'.tr, y.ses),
+      _simgeTus(S.cizim, 'Çizim'.tr, y.cizim),
+      _simgeTus(S.baglanti, 'Bağlantı'.tr, y.baglanti),
+      _simgeTus(
+        S.girinti,
+        'Girintiyi artır'.tr,
+        () => indentCommand.execute(e),
+      ),
       _simgeTus(
         S.girintiAzalt,
-        'Girintiyi azalt',
+        'Girintiyi azalt'.tr,
         () => outdentCommand.execute(e),
       ),
     ];
@@ -247,35 +252,35 @@ class _NotSeridiState extends State<NotSeridi> {
     return [
       _simgeTus(
         S.damla,
-        'Hücre rengi',
+        'Hücre rengi'.tr,
         () => setState(() => _sira = _Sira.hucreRengi),
       ),
       if (e.hucreAraligi.value case final a? when !a.tek)
-        tus('Temizle', 'Seçili hücreleri temizle', () {
+        tus('Temizle'.tr, 'Seçili hücreleri temizle'.tr, () {
           final t = e.secilenHucre?.parent;
           if (t != null) e.tabloTemizle(t, a);
         }),
-      tus('+ Satır', 'Satır ekle', () => e.tabloEkle(TableDirection.row)),
-      tus('+ Sütun', 'Sütun ekle', () => e.tabloEkle(TableDirection.col)),
+      tus('+ Satır'.tr, 'Satır ekle'.tr, () => e.tabloEkle(TableDirection.row)),
+      tus('+ Sütun'.tr, 'Sütun ekle'.tr, () => e.tabloEkle(TableDirection.col)),
       tus(
-        '− Satır',
-        'Satırı sil',
+        '− Satır'.tr,
+        'Satırı sil'.tr,
         () => e.tabloSil(TableDirection.row),
         sil: true,
       ),
       tus(
-        '− Sütun',
-        'Sütunu sil',
+        '− Sütun'.tr,
+        'Sütunu sil'.tr,
         () => e.tabloSil(TableDirection.col),
         sil: true,
       ),
-      tus('Tabloyu sil', 'Tabloyu sil', e.tabloyuKaldir, sil: true),
+      tus('Tabloyu sil'.tr, 'Tabloyu sil'.tr, e.tabloyuKaldir, sil: true),
     ];
   }
 
   Widget _kalin() => _yaziTus(
     'K',
-    'Kalın',
+    'Kalın'.tr,
     () => e.toggleAttribute(AppFlowyRichTextKeys.bold),
     acik: e.ozellikAcik(AppFlowyRichTextKeys.bold),
   );
@@ -285,7 +290,7 @@ class _NotSeridiState extends State<NotSeridi> {
     return [
       _simgeTus(
         S.araclaraDon,
-        'Araçlara dön',
+        'Araçlara dön'.tr,
         () => setState(() {
           _elleAna = true;
           _sira = _Sira.ana;
@@ -294,27 +299,27 @@ class _NotSeridiState extends State<NotSeridi> {
       _kalin(),
       _yaziTus(
         'İ',
-        'İtalik',
+        'İtalik'.tr,
         () => e.toggleAttribute(AppFlowyRichTextKeys.italic),
         acik: e.ozellikAcik(AppFlowyRichTextKeys.italic),
         stil: const TextStyle(fontStyle: FontStyle.italic),
       ),
       _yaziTus(
         'A',
-        'Altı çizili',
+        'Altı çizili'.tr,
         () => e.toggleAttribute(AppFlowyRichTextKeys.underline),
         acik: e.ozellikAcik(AppFlowyRichTextKeys.underline),
         stil: const TextStyle(decoration: TextDecoration.underline),
       ),
       _yaziTus(
         'A',
-        'Üstü çizili',
+        'Üstü çizili'.tr,
         () => e.toggleAttribute(AppFlowyRichTextKeys.strikethrough),
         acik: e.ozellikAcik(AppFlowyRichTextKeys.strikethrough),
         stil: const TextStyle(decoration: TextDecoration.lineThrough),
       ),
       _Tus(
-        etiket: 'Yazı rengi',
+        etiket: 'Yazı rengi'.tr,
         onTap: () => setState(() => _sira = _Sira.yaziRengi),
         child: Container(
           width: 21,
@@ -328,13 +333,13 @@ class _NotSeridiState extends State<NotSeridi> {
       ),
       _simgeTus(
         S.vurgula,
-        'Vurgu rengi',
+        'Vurgu rengi'.tr,
         () => setState(() => _sira = _Sira.vurguRengi),
         acik: e.secimRengi(AppFlowyRichTextKeys.backgroundColor) != null,
       ),
       _simgeTus(
         S.baglanti,
-        'Bağlantı',
+        'Bağlantı'.tr,
         widget.eylemler.baglanti,
         acik: e.selection != null && secilenBaglanti(e, e.selection!) != null,
       ),
@@ -373,7 +378,7 @@ class _NotSeridiState extends State<NotSeridi> {
     return [
       _simgeTus(
         S.araclaraDon,
-        'Araçlara dön',
+        'Araçlara dön'.tr,
         () => setState(
           () => _sira = e.selection?.isCollapsed ?? true
               ? _Sira.ana
@@ -381,7 +386,7 @@ class _NotSeridiState extends State<NotSeridi> {
         ),
       ),
       _Tus(
-        etiket: 'Renksiz',
+        etiket: 'Renksiz'.tr,
         acik: secili == null,
         onTap: () => sec(null),
         child: Text(
@@ -395,7 +400,7 @@ class _NotSeridiState extends State<NotSeridi> {
       ),
       for (final v in VurguRenk.values)
         _Tus(
-          etiket: 'Renk: ${v.okunus}',
+          etiket: 'Renk: {0}'.trp([v.okunus]),
           acik: renkBul(secili) == v,
           onTap: () => sec(v),
           child: Container(

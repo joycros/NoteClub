@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../dil/dil.dart';
 import '../ayarlar/ayar_parcalari.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../ortak/bicim.dart';
@@ -18,8 +19,8 @@ import '../veri/veritabani.dart';
 import 'yedek.dart';
 
 String boyutYazisi(int b) => b < 1000 * 1000
-    ? '${(b / 1000).ceil()} KB'
-    : '${(b / 1e6).toStringAsFixed(b < 1e7 ? 1 : 0).replaceAll('.', ',')} MB';
+    ? '{0} KB'.trp([(b / 1000).ceil()])
+    : '{0} MB'.trp([ondalik((b / 1e6).toStringAsFixed(b < 1e7 ? 1 : 0))]);
 
 /// Uzun süren işte ekranı kaplayan bekleme penceresi.
 Future<T> beklet<T>(
@@ -102,7 +103,7 @@ class _GeriYukleSayfasiState extends State<GeriYukleSayfasi> {
 
   Future<void> _yukle(String kaynak) async {
     if (KayitDenetimi.ornek.suruyor) {
-      bildir(context, 'Önce süren ses kaydını bitir');
+      bildir(context, 'Önce süren ses kaydını bitir'.tr);
       return;
     }
     final depo = context.depoOku;
@@ -113,22 +114,21 @@ class _GeriYukleSayfasiState extends State<GeriYukleSayfasi> {
     try {
       final b = await beklet(
         context,
-        'Yedek okunuyor…',
+        'Yedek okunuyor…'.tr,
         () => YedekKapisi.ornek.coz(kaynak, gecici.path),
       );
       if (!mounted) return;
       final evet = await onayla(
         context,
-        baslik: 'Bu yedeğe dönülsün mü?',
+        baslik: 'Bu yedeğe dönülsün mü?'.tr,
         metin:
-            '${b.zaman == null ? 'Yedekte' : '${gunSaatYazisi(b.zaman!)} '
-                      'yedeğinde'} ${b.sayfa} sayfa var. Şimdiki notlarının '
-            'yerine bunlar gelecek. Şimdiki halin de otomatik yedeklere '
-            'eklenecek, istersen ona dönebilirsin.',
-        evet: 'Geri yükle',
+            '${b.zaman == null ? 'Yedekte {0} sayfa var.'.trp([b.sayfa]) : '{0} yedeğinde {1} sayfa var.'.trp([gunSaatYazisi(b.zaman!), b.sayfa])} '
+            '${'Şimdiki notlarının yerine bunlar gelecek. Şimdiki halin de '
+                'otomatik yedeklere eklenecek, istersen ona dönebilirsin.'.tr}',
+        evet: 'Geri yükle'.tr,
       );
       if (!evet || !mounted) return;
-      final yeni = await beklet(context, 'Geri yükleniyor…', () async {
+      final yeni = await beklet(context, 'Geri yükleniyor…'.tr, () async {
         // Yanda açık sayfalar son yazılanları kaydedip kapansın.
         acikSayfalar.toList().forEach(acikSayfayiKapat);
         await Future<void>.delayed(const Duration(milliseconds: 400));
@@ -141,7 +141,7 @@ class _GeriYukleSayfasiState extends State<GeriYukleSayfasi> {
           bilgi: b,
         );
       });
-      await uygulamayiYenile(yeni, 'Geri yüklendi: ${b.sayfa} sayfa');
+      await uygulamayiYenile(yeni, 'Geri yüklendi: {0} sayfa'.trp([b.sayfa]));
     } on Object catch (e) {
       debugPrint('Geri yüklenemedi: $e');
       if (depo.kapandi) {
@@ -164,11 +164,12 @@ class _GeriYukleSayfasiState extends State<GeriYukleSayfasi> {
     return FutureBuilder(
       future: _durum,
       builder: (context, d) => AltSayfa(
-        baslik: 'Yedekten geri yükle',
+        baslik: 'Yedekten geri yükle'.tr,
         alt: Text(
-          'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse '
-          'onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan '
-          'dosyayı yeni telefona taşı.',
+          'Otomatik yedekler uygulamanın içinde durur; uygulama '
+                  'silinirse onlar da silinir. Telefon değiştirirken "Şimdi '
+                  'yedekle" ile çıkan dosyayı yeni telefona taşı.'
+              .tr,
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 13.5, height: 1.5, color: r.ikincil),
         ),
@@ -177,8 +178,8 @@ class _GeriYukleSayfasiState extends State<GeriYukleSayfasi> {
             children: [
               AyarSatiri(
                 simge: S.kitaplik,
-                ad: 'Dosyadan seç',
-                aciklama: 'Belgeler › Noteclub klasöründeki yedek',
+                ad: 'Dosyadan seç'.tr,
+                aciklama: 'Belgeler › Noteclub klasöründeki yedek'.tr,
                 ok: true,
                 onTap: _dosyadan,
               ),
@@ -186,12 +187,12 @@ class _GeriYukleSayfasiState extends State<GeriYukleSayfasi> {
           ),
           if (d.data case final y?)
             AyarKarti(
-              baslik: 'Otomatik yedekler',
+              baslik: 'Otomatik yedekler'.tr,
               children: [
                 if (y.yedekler.isEmpty)
-                  const AyarSatiri(
-                    ad: 'Henüz yok',
-                    aciklama: 'İlk yedek bu gece alınır',
+                  AyarSatiri(
+                    ad: 'Henüz yok'.tr,
+                    aciklama: 'İlk yedek bu gece alınır'.tr,
                   ),
                 for (final x in y.yedekler)
                   AyarSatiri(

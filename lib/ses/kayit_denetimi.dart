@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 
+import '../dil/dil.dart';
 import '../ortak/bicim.dart';
 import '../veri/depo.dart';
 import '../veri/dosyalar.dart';
@@ -196,7 +197,7 @@ class KayitDenetimi extends ChangeNotifier {
           // Sayfa bu sırada kalıcı silinmiş; ses kaybolmasın.
           await depo.sesSayfasiEkle(
             SesIcerigi(dosya: k.dosya, sure: k.sure),
-            baslik: 'Kurtarılan kayıt',
+            baslik: 'Kurtarılan kayıt'.tr,
           );
         }
       };
@@ -240,6 +241,7 @@ class KayitDenetimi extends ChangeNotifier {
 }
 
 /// "Ses kaydı, 24 Aralık 13.05"
-String kayitAdi(DateTime t) =>
-    'Ses kaydı, ${t.day} ${aylar[t.month - 1]} '
-    '${saatYazisi(t.hour * 60 + t.minute)}';
+String kayitAdi(DateTime t) => 'Ses kaydı, {0} {1}'.trp([
+  gunAyYazisi(t),
+  saatYazisi(t.hour * 60 + t.minute),
+]);

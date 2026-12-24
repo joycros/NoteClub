@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import 'bolme.dart';
 import 'duzen.dart';
 import 'parcalar.dart';
@@ -224,7 +225,7 @@ class _CamYolu<T> extends PopupRoute<T> {
   @override
   bool get barrierDismissible => true;
   @override
-  String? get barrierLabel => 'Kapat';
+  String? get barrierLabel => 'Kapat'.tr;
   @override
   Widget buildModalBarrier() => disariKapatir
       ? AnimatedBuilder(
@@ -403,7 +404,7 @@ Future<bool> onayla(
                 children: [
                   Expanded(
                     child: AnaDugme(
-                      'Vazgeç',
+                      'Vazgeç'.tr,
                       ikincil: true,
                       onTap: () => Navigator.pop(context, false),
                     ),

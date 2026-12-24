@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import '../gorevler/gorev_parcalari.dart';
 import '../ortak/bicim.dart';
 import '../ortak/parcalar.dart';
@@ -38,7 +39,9 @@ class _BugunBolumuState extends State<BugunBolumu> {
             children: [
               Expanded(
                 child: BuyukBaslik(
-                  gunFarki(gun, bugun) == 0 ? 'Bugün' : gunler[gun.weekday - 1],
+                  gunFarki(gun, bugun) == 0
+                      ? 'Bugün'.tr
+                      : gunler[gun.weekday - 1],
                   boyut: 34,
                 ),
               ),
@@ -173,7 +176,7 @@ class _Isler extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = context.renk, l = context.depo.gununIsleri(gun);
-    if (l.isEmpty) return const BolumBos('Bu gün için görev yok');
+    if (l.isEmpty) return BolumBos('Bu gün için görev yok'.tr);
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -199,7 +202,7 @@ class _Isler extends StatelessWidget {
     etiket: [
       g.ad,
       if (g.saat != null) saatYazisi(g.saat!),
-      'düzenle',
+      'düzenle'.tr,
     ].join(', '),
     kucul: .98,
     onTap: () => gorevAc(context, g),
