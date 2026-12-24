@@ -125,6 +125,10 @@ def disaridan():
     dokun("Ekle")
     dokun("Resim")
     dokun("Kişisel kitaplığı", bekle=4)
+    son = time.time() + 20
+    while f"{PAKET}/" in kabuk("dumpsys activity activities | grep -i resumedactivity | head -1"):
+        assert time.time() < son, "Galeri açılmadı"
+        time.sleep(1)
     cek("09_galeri")
     time.sleep(3)
     geri(2)

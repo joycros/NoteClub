@@ -57,8 +57,18 @@ class KilitKanali(private val a: Activity, m: BinaryMessenger) {
         }
     }
 
-    /** Uygulama kendi açtığı galeri, dosya ya da paylaşma ekranına geçiyor. */
-    fun disari() = kanal.invokeMethod("disari", null)
+    /**
+     * Uygulama kendi açtığı galeri, dosya ya da paylaşma ekranına geçiyor.
+     * Resim seçici bunu arka iş parçacığından çağırır; Flutter'a yalnız ana
+     * iş parçacığından haber verilebilir.
+     */
+    fun disari() {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            kanal.invokeMethod("disari", null)
+        } else {
+            ana.post { kanal.invokeMethod("disari", null) }
+        }
+    }
 
     fun birak() {
         kanal.setMethodCallHandler(null)

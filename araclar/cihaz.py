@@ -225,6 +225,8 @@ def hata_var_mi():
         or (f"ANR in {PAKET}" in s)
         # Çizim motoru eski Android'de "hata: başarılı" diye bir satır yazar; hata değildir.
         or ("E/flutter" in s and "EGL Error: Success" not in s)
+        or ("Failed to handle message" in s)
+        or ("Failed to handle method call" in s)
         or ("Fatal signal" in s and "noteclub" in s)
     ]
     (CIKTI / "logcat.txt").write_text(g[-400000:])

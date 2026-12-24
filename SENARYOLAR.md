@@ -25,6 +25,8 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 | Bazı düğmelerin adı ekran okuyucuda iki kez ya da hiç okunmuyordu | v0.0.9'da düzeldi |
 | Nota formül ya da resim ekleyip dönünce "Yapıştır, Tümünü seç" kutusu kendiliğinden açılıyor, imleç bazen şeridin altında kalıyordu | v0.0.9'da düzeldi |
 | Telefon tamamen dolup sonra yer açılınca kayıtlar takılı kalıyor, uygulama kapanana kadar hiçbir şey kaydolmuyordu | v0.0.9'da düzeldi |
+| Kilit özelliği eklenince galeriden resim seçme hiç açılmaz olmuştu | v0.0.9 çıkmadan düzeldi |
+| Yavaş telefonda nota formül ekleyip dönünce imleç ve araç şeridi kayboluyordu | v0.0.9'da düzeldi |
 
 ## Emülatörde denenen uzun senaryolar
 
