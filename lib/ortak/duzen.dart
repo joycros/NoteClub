@@ -39,6 +39,9 @@ extension DuzenBul on BuildContext {
 }
 
 /// Geniş ekranda uzun satır olmasın diye listeyi ortalayan yan boşluk.
+/// Dikey tablette kenarlar telefondakinden bu kadar geniştir.
+double ekKenar(BuildContext context) => context.duzen == Duzen.dikey ? 12 : 0;
+
 double yanBosluk(double en, {double enCok = 720, double enAz = 0}) =>
     en - enAz * 2 <= enCok ? enAz : (en - enCok) / 2;
 

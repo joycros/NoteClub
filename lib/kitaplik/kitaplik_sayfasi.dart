@@ -92,7 +92,12 @@ class _IcerikState extends State<_Icerik> {
     return CustomScrollView(
       slivers: [
         SliverPadding(
-          padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top + 10),
+          padding: EdgeInsets.fromLTRB(
+            ekKenar(context),
+            MediaQuery.paddingOf(context).top + 10,
+            ekKenar(context),
+            0,
+          ),
           sliver: SliverList.list(
             children: [
               _UstSira(
@@ -111,6 +116,7 @@ class _IcerikState extends State<_Icerik> {
                 height: 44,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
+                  clipBehavior: Clip.none,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   children: [
                     for (final MapEntry(:key, :value) in _suzgecler.entries)
@@ -147,7 +153,7 @@ class _IcerikState extends State<_Icerik> {
         ),
         if (kutular)
           SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: EdgeInsets.symmetric(horizontal: 16 + ekKenar(context)),
             sliver: SliverGrid.builder(
               gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                 maxCrossAxisExtent: 210,
@@ -168,7 +174,7 @@ class _IcerikState extends State<_Icerik> {
           )
         else
           SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: EdgeInsets.symmetric(horizontal: 16 + ekKenar(context)),
             sliver: SliverGrid.builder(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 // Dikey tablette iki sütun.
@@ -291,6 +297,13 @@ class _Baslik extends StatelessWidget {
       return const Padding(
         padding: EdgeInsets.symmetric(horizontal: 21),
         child: BuyukBaslik('Kitaplık'),
+      );
+    }
+    // Yatay tablette yukarıdaki yol yeter.
+    if (context.duzen == Duzen.yatay) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 21),
+        child: BuyukBaslik(k.ad),
       );
     }
     return Padding(

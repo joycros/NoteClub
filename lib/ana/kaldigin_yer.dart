@@ -36,6 +36,7 @@ class KaldiginYer extends StatelessWidget {
               return SizedBox(
                 height: n == 0 ? 164 : 190,
                 child: ListView.separated(
+                  clipBehavior: Clip.none,
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   itemCount: l.length,

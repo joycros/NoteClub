@@ -41,9 +41,11 @@ class AnaSayfa extends StatelessWidget {
         alt: 'Sol üstteki menüden açabilirsin',
       ),
     );
-    final dolgu = EdgeInsets.only(
-      top: MediaQuery.paddingOf(context).top + 10,
-      bottom: altMenuBoslugu(context),
+    final dolgu = EdgeInsets.fromLTRB(
+      ekKenar(context),
+      MediaQuery.paddingOf(context).top + 10,
+      ekKenar(context),
+      altMenuBoslugu(context),
     );
     if (context.duzen != Duzen.yatay) {
       return ListView(
@@ -77,8 +79,12 @@ class AnaSayfa extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (final l in [sol, sag])
-                if (l.isNotEmpty) Expanded(child: Column(children: l)),
+              for (final (l, pay) in [(sol, 57), (sag, 62)])
+                if (l.isNotEmpty)
+                  Expanded(
+                    flex: pay,
+                    child: Column(children: l),
+                  ),
             ],
           ),
       ],
@@ -302,6 +308,7 @@ class _KitaplikBolumu extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: KlasorIzgarasi(
+              dikeyde: 2,
               klasorler: l,
               kart: (k) => KlasorKarti(k, onTap: () => kabuk.klasorAc(k.id)),
             ),

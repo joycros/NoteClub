@@ -666,7 +666,10 @@ class _CizimSayfasiState extends State<CizimSayfasi>
         CizimSeridi.aracYeri(_panel == _Panel.ekle ? null : d.araclar.arac);
     return _panelYeri(
       d,
-      sol: (x - 108).clamp(16, math.max(16, en - 306 - 16)),
+      sol: (x - (y == _HapYeri.ust ? 22 : 108)).clamp(
+        16,
+        math.max(16, en - 306 - 16),
+      ),
       ust: switch (y) {
         _HapYeri.cubuk => 14,
         _HapYeri.ust => 12 + CizimSeridi.hapBoyu + 12,

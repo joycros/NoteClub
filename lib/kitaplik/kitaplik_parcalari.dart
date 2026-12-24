@@ -292,15 +292,19 @@ class KlasorIzgarasi extends StatelessWidget {
     super.key,
     required this.klasorler,
     required this.kart,
+    this.dikeyde = 3,
   });
   final List<Klasor> klasorler;
+
+  /// Dikey tabletteki sütun sayısı.
+  final int dikeyde;
   final Widget Function(Klasor) kart;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, c) {
       final n = context.duzen == Duzen.dikey
-          ? 3
+          ? dikeyde
           : (c.maxWidth / (context.duzen.tablet ? 250 : 175)).round().clamp(
               2,
               6,
