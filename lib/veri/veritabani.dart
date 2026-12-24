@@ -186,6 +186,10 @@ Future<void> _surum7(DatabaseExecutor db) async {
 /// İlk açılışta hazır gelen çalışma alanının adı; kullanıcı değiştirebilir.
 const ilkAlanAdi = 'Kişisel@alan';
 
+/// Örnek notların durumu: `bekliyor`, `eklendi` ya da `gecildi`. Boşsa
+/// kayıt eski sürümden gelmiştir, örnek konmaz.
+const ornekAyari = 'ornek';
+
 /// Uygulamanın kullandığı veritabanı; denemelerde başkası konur.
 DatabaseFactory get veritabaniFabrikasi => _fabrika ?? databaseFactory;
 set veritabaniFabrikasi(DatabaseFactory? f) => _fabrika = f;
@@ -200,7 +204,15 @@ Future<Database> veritabaniAc(
   options: OpenDatabaseOptions(
     version: surum,
     onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
-    onCreate: (db, yeni) => _gecir(db, 0, yeni),
+    onCreate: (db, yeni) async {
+      await _gecir(db, 0, yeni);
+      // Örnek notlar yalnız ilk kurulumda gelir; güncellemede gelmez.
+      await db.insert('ayarlar', {
+        'anahtar': ornekAyari,
+        'deger': 'bekliyor',
+        'degisme': DateTime.now().millisecondsSinceEpoch,
+      });
+    },
     onUpgrade: _gecir,
   ),
 );

@@ -8,6 +8,7 @@ import 'package:sqflite/sqflite.dart';
 
 import 'ayarlar/lisanslar.dart';
 import 'dil/dil.dart';
+import 'ornek/ornekler.dart';
 import 'ortak/hata.dart';
 import 'ses/kayit_denetimi.dart';
 import 'uygulama.dart';
@@ -37,6 +38,7 @@ Future<void> _baslat() async {
     final yol = p.join(klasor, 'noteclub.db');
     yarimYuklemeyiToparla(yol);
     final depo = await Depo.ac(veritabaniFabrikasi, yol);
+    await ilkOrnekleriKoy(depo);
     runApp(NoteclubUygulamasi(depo: depo));
     unawaited(
       YedekKapisi.ornek

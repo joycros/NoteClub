@@ -20,6 +20,7 @@ part 'depo_gorevler.dart';
 part 'depo_islemler.dart';
 part 'depo_kilit.dart';
 part 'depo_klasorler.dart';
+part 'depo_ornekler.dart';
 part 'depo_sayfalar.dart';
 part 'depo_surumler.dart';
 

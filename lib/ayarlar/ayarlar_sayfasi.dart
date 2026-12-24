@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../dil/dil.dart';
 import '../kilit/kilit.dart';
 import '../kilit/kilit_ayarlari.dart';
+import '../ornek/ornekler.dart';
 import '../ortak/bicim.dart';
 import '../ortak/cihaz.dart';
 import '../ortak/parcalar.dart';
@@ -104,6 +105,28 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
       Izin.depolama,
       'Dosya izni olmadan yedek telefona yazılamaz'.tr,
     );
+  }
+
+  bool _ekliyor = false;
+
+  Future<void> _ornekEkle() async {
+    // Çift dokunuş iki klasör açmasın.
+    if (_ekliyor) return;
+    _ekliyor = true;
+    try {
+      await ornekleriEkle(context.depoOku);
+      if (mounted) bildir(context, 'Örnek notlar eklendi'.tr);
+    } on Object catch (e) {
+      debugPrint('Örnek notlar eklenemedi: $e');
+      if (mounted) {
+        bildir(
+          context,
+          'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.'.tr,
+        );
+      }
+    } finally {
+      _ekliyor = false;
+    }
   }
 
   void _git(Widget sayfa) => Navigator.of(
@@ -224,6 +247,17 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
               ad: 'Yedekten geri yükle'.tr,
               ok: true,
               onTap: () => _git(const GeriYukleSayfasi()),
+            ),
+          ],
+        ),
+        AyarKarti(
+          baslik: 'Örnekler'.tr,
+          children: [
+            AyarSatiri(
+              simge: S.klasorEkle,
+              ad: 'Örnek notları ekle'.tr,
+              aciklama: '“Örnekler” klasörüne beş dolu not koyar'.tr,
+              onTap: _ornekEkle,
             ),
           ],
         ),

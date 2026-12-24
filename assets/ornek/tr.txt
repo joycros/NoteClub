@@ -1,0 +1,124 @@
+=== hosgeldin | {uygulama}'a hoş geldin | yildiz | sari
+Bu not kısa bir tur. İstediğin yere dokunup değiştirebilirsin, bozmaktan korkma.
+! yesil | Yazdığın her şey **yalnız bu telefonda** durur. Hesap açman gerekmez, internet de istemez.
+## Yazmaya başla
+Boş bir yere dokun ve yaz. Klavyenin üstündeki **+** yeni parça ekler, **Aa** yazının biçimini değiştirir.
+Yazın **kalın**, *italik*, __altı çizili__ ya da ~~üstü çizili~~ olabilir. Önemli yeri ==sari:vurgular==, istersen {mavi:renklendirirsin}.
+## Hemen dene
+[ ] Soldaki kutuya dokun, iş bitsin
+[ ] Bu satırın sonunda Enter'a bas, yeni madde ekle
+[x] Biten iş böyle görünür
+## Uzun notları toparla
++- Başlığın yanındaki oka dokun, içi açılsın
+  Ayrıntılar burada saklanır, not kısa görünür.
+  - İçine liste, tablo ve resim de koyabilirsin.
+## + menüsünde neler var?
+- **{{Çizim}}**: parmağınla ya da kalemle çiz
+- **{{Belge tara}}**: kâğıdın fotoğrafını düzgün bir sayfaya çevir
+- **{{Ses}}**: dersi kaydet, aldığın notlar o ana bağlansın
+- **{{Tablo}}**, **{{Formül}}**, **{{Bilgi kutusu}}** ve dahası
+## Düzenli kal
+1. {{Kitaplık}} bölümünde klasör aç, rengini seç.
+2. Bir sayfaya uzun bas: taşı, kopyala ya da sil.
+3. Yanlışlıkla sildiğin her şey {{Çöp kutusu}} içinde bekler.
+## Öbür örnekler
+- [[fizik]]
+- [[hafta]]
+- [[gezi]]
+- [[cizim]]
+---
+> Örnekleri istemezsen {{Örnekler}} klasörünü sil. Geri istersen: {{Ayarlar}}, {{Örnek notları ekle}}.
+=== fizik | Fizik: Düzgün hızlanan hareket | atom | mavi
+! mavi | Hız her saniye **aynı miktarda** değişiyorsa hareket düzgün hızlanandır.
+## Formüller
+$$ v = v_0 + a t
+$$ x = v_0 t + \frac{1}{2} a t^2
+$$ v^2 = v_0^2 + 2 a x
+- **v₀** ilk hız, **v** son hız (m/s)
+- **a** ivme (m/s²)
+- **x** alınan yol (m)
+## Örnek: duran araba, a = 2 m/s²
+| t (s) | v (m/s) | x (m)
+| 0 | 0 | 0
+| 1 | 2 | 1
+| 2 | 4 | 4
+| 3 | 6 | 9
+| 4 | 8 | 16
+## Hız zaman grafiği
+@cizim grafik
+Doğrunun altındaki {yesil:yeşil alan} alınan yolu verir.
+## Kendini sına
++- Araba 5 saniyede kaç metre gider?
+  $$ x = \frac{1}{2} \cdot 2 \cdot 5^2 = 25
+  ==sari:25 metre== gider.
++- İvme sıfır olursa ne olur?
+  Hız hiç değişmez. Buna düzgün doğrusal hareket denir.
++- Fren yapan arabanın ivmesi neden eksidir?
+  Çünkü hız her saniye azalır; ivme hareketin tersine bakar.
+## Sınavdan önce
+[x] Formülleri bakmadan yaz
+[ ] Grafiği kendin çiz
+[ ] Üç soru daha çöz
+=== hafta | Haftalık plan | hedef | mercan
+> Pazar akşamı beş dakika ayır, haftanı buradan kur.
+## Bu haftanın üç işi
+[x] Fizik notlarını temize çek
+[ ] Sunumun ilk halini bitir
+[ ] Gezi için otel ayırt
+## Program
+| Gün | Sabah | Akşam
+| Pazartesi | Ders | Spor
+| Salı | Sunum | Kitap
+| Çarşamba | Ders | Arkadaşlar
+| Perşembe | Sunum | Spor
+| Cuma | Alışveriş | Film
+## Hatırlatma kur
+! mavi | Takvime yarın saat 10.00 için örnek bir etkinlik koyduk: **{etkinlik}**. İstersen sil.
+1. **+** düğmesine dokun, {{Görev}} ya da {{Etkinlik}} seç.
+2. Gününü ve saatini seç, {{Kaydet}} de.
+3. Bildirime izin verdiysen vakti gelince telefonun haber verir.
+## Hafta biterken
++- Neler iyi gitti?
+  - Her akşam yarım saat okudum.
++- Gelecek hafta neyi değiştireyim?
+  - Telefonu gece başka odada bırakacağım.
+=== gezi | Kapadokya gezisi | ucak | turkuaz
+@resim gezi
+**3 gün, 2 gece, 2 kişi.** Bahar ya da sonbahar en güzel zaman.
+! sari | Balonlar yalnız hava uygunsa kalkar. İlk sabaha koy ki olmazsa ertesi gün denersin.
+## Gün gün
+### 1. gün: Göreme
+- Gün doğarken balonlar
+- Göreme Açık Hava Müzesi
+- Akşamüstü Uçhisar Kalesi
+### 2. gün: Yerin altı
+- Derinkuyu yeraltı şehri
+- Ihlara Vadisi'nde yürüyüş
+### 3. gün: Avanos
+- Çömlek atölyesi
+- Kızılırmak kıyısında kahvaltı
+## Bütçe (örnek tutarlar)
+| Harcama | Tutar
+| Yol | 4.000 ₺
+| Otel, 2 gece | 6.000 ₺
+| Yemek | 3.500 ₺
+| Müzeler | 1.500 ₺
+| Toplam | 15.000 ₺
+## Çanta
+[ ] Kalın bir hırka, sabahlar serin olur
+[ ] Rahat yürüyüş ayakkabısı
+[ ] Şarj aleti
+[ ] Kimlik
+## İlgili not
+Otel işini unutma: [[hafta]]
+=== cizim | Çizim örneği | palet | lila
+=== etkinlik | {uygulama}'ı keşfet
+=== yazi
+baslik = Kalemlerim
+vurgu = Önemli yeri vurgula
+sekil = Şekiller
+su = Su döngüsü
+buhar = Buharlaşma
+yogun = Yoğunlaşma
+yagis = Yağış
+deniz = Deniz
