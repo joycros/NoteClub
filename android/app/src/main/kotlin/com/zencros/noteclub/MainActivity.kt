@@ -4,6 +4,7 @@ import android.app.UiModeManager
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -17,6 +18,14 @@ class MainActivity : FlutterActivity() {
     private var hatirlatma: HatirlatmaKanali? = null
     private var kilit: KilitKanali? = null
     private var yedek: YedekKanali? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Bağlı klavye kullanılınca Android bütün ekranın çevresine çizgi çekmesin.
+        if (Build.VERSION.SDK_INT >= 26) {
+            findViewById<View>(FLUTTER_VIEW_ID)?.defaultFocusHighlightEnabled = false
+        }
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -37,6 +46,7 @@ class MainActivity : FlutterActivity() {
                 "dosyaSec" -> secici.sec(
                     cagri.argument<List<String>>("turler")!!,
                     cagri.argument<Boolean>("coklu") ?: false,
+                    cagri.argument<String>("klasor"),
                     sonuc,
                 )
                 "telefondakiSesler" -> secici.sesler(sonuc)

@@ -43,9 +43,14 @@ class Dugum:
         return f"{self.etiket}\n{self.yazi}".strip()
 
 
+# Ekran ağacının geçici yeri; telefon doluyken bellekteki /dev kullanılır.
+AGAC = ["/sdcard/a.xml"]
+
+
 def agac():
     for _ in range(12):
-        c = kabuk("uiautomator dump /sdcard/a.xml >/dev/null 2>&1; cat /sdcard/a.xml; rm -f /sdcard/a.xml", sessiz=True)
+        y = AGAC[0]
+        c = kabuk(f"uiautomator dump {y} >/dev/null 2>&1; cat {y}; rm -f {y}", sessiz=True)
         i = c.find("<?xml")
         if i >= 0:
             try:

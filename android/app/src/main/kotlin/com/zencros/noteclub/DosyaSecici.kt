@@ -5,8 +5,10 @@ import android.content.ActivityNotFoundException
 import android.content.ContentUris
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.webkit.MimeTypeMap
@@ -24,13 +26,23 @@ class DosyaSecici(private val a: Activity) {
     private val ana = Handler(Looper.getMainLooper())
     private var bekleyen: MethodChannel.Result? = null
 
-    fun sec(turler: List<String>, coklu: Boolean, sonuc: MethodChannel.Result) {
+    fun sec(turler: List<String>, coklu: Boolean, klasor: String?, sonuc: MethodChannel.Result) {
         if (bekleyen != null) return sonuc.success(emptyList<Any>())
         val i = Intent(Intent.ACTION_OPEN_DOCUMENT)
             .addCategory(Intent.CATEGORY_OPENABLE)
             .setType(if (turler.size == 1) turler[0] else "*/*")
             .putExtra(Intent.EXTRA_MIME_TYPES, turler.toTypedArray())
             .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, coklu)
+        if (klasor != null && Build.VERSION.SDK_INT >= 26) {
+            // Seçici doğrudan bu klasörde açılsın; klasör yoksa her zamanki gibi açılır.
+            i.putExtra(
+                DocumentsContract.EXTRA_INITIAL_URI,
+                DocumentsContract.buildDocumentUri(
+                    "com.android.externalstorage.documents",
+                    "primary:$klasor",
+                ),
+            )
+        }
         bekleyen = sonuc
         try {
             @Suppress("DEPRECATION")

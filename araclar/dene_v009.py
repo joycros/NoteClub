@@ -198,10 +198,8 @@ def geri_yukle():
     dokun("Dosyadan seç", tam=False, bekle=2)
     cek("15_dosya")
     ad = kabuk("ls /sdcard/Documents/Noteclub").strip().splitlines()[0]
-    if not var(ad):
-        dokun("Show roots")
-        dokun("Documents")
-        dokun("Noteclub", bekle=1.5)
+    # Seçici doğrudan yedeklerin klasöründe açılır.
+    bul(ad, tam=False, sure=10)
     dosya_sec(ad)
     bul("Bu yedeğe dönülsün mü?", sure=30)
     cek("16_onay")
@@ -229,10 +227,6 @@ def bozuk_yedek():
     ayarlar()
     dokun("Yedekten geri yükle", bekle=2)
     dokun("Dosyadan seç", tam=False, bekle=2)
-    if not var("yarim.zip"):
-        dokun("Show roots")
-        dokun("Documents")
-        dokun("Noteclub", bekle=1.5)
     dosya_sec("yarim.zip")
     bul("bozuk", tam=False)
     cek("18_bozuk")

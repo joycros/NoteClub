@@ -53,14 +53,16 @@ class Cihaz {
   Future<void> ayarlariAc() => _kanal.invokeMethod<void>('ayarlar');
 
   /// Telefonun dosya seçicisini açar; vazgeçilirse liste boştur. Dönen
-  /// dosyalar geçici kopyalardır.
+  /// dosyalar geçici kopyalardır. [klasor] verilirse seçici orada açılır.
   Future<List<GelenDosya>> dosyaSec(
     List<String> turler, {
     bool coklu = false,
+    String? klasor,
   }) async => _dosyalar(
     await _kanal.invokeListMethod<Object?>('dosyaSec', {
       'turler': turler,
       'coklu': coklu,
+      'klasor': klasor,
     }),
   );
 

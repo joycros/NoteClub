@@ -123,6 +123,7 @@ def dolu_telefon():
     kabuk(f"fallocate -l {max(1, bos - 60)}K /data/local/tmp/dolgu || true")
     kabuk("dd if=/dev/zero of=/data/local/tmp/dolgu2 bs=4096 2>/dev/null || true", sessiz=True)
     print(kabuk("df /data | tail -1"))
+    AGAC[0] = "/dev/a.xml"
     try:
         for i in range(4):
             yaz(f" yer yokken yazilan satir {i}")
@@ -133,6 +134,7 @@ def dolu_telefon():
         assert any("satir 3" in x for x in gorunen), "Yazılan ekrandan kayboldu"
     finally:
         kabuk("rm -f /data/local/tmp/dolgu /data/local/tmp/dolgu2")
+        AGAC[0] = "/sdcard/a.xml"
     time.sleep(8)
     ana()
     oldur()

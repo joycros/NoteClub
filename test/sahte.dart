@@ -112,6 +112,7 @@ class SahteCihaz extends Cihaz {
   Future<List<GelenDosya>> dosyaSec(
     List<String> turler, {
     bool coklu = false,
+    String? klasor,
   }) async => secilecek;
   @override
   Future<List<TelefonSesi>> telefondakiSesler() async => sesler;

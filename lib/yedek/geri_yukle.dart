@@ -87,7 +87,7 @@ class _GeriYukleSayfasiState extends State<GeriYukleSayfasi> {
         'application/zip',
         'application/x-zip-compressed',
         'application/octet-stream',
-      ]);
+      ], klasor: 'Documents/Noteclub');
     } on Object catch (e) {
       if (mounted) bildir(context, yedekHatasi(e));
       return;
