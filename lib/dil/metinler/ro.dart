@@ -12,11 +12,9 @@ const roMetinler = <String, String>{
   'Tamam': 'Gata',
   'Son çalışma alanı silinemez': 'Ultimul spațiu de lucru nu poate fi șters',
   '“{0}” silinsin mi?': 'Ștergi „{0}”?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
-      '{0} Tot spațiul ajunge în „Spații de lucru șterse”, de unde îl poți recupera.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} Tot spațiul ajunge în „Spații de lucru șterse”, de unde îl poți recupera.',
   'İçinde sayfa yok.': 'Nu conține pagini.',
-  'İçinde {0} sayfa var.':
-      'Conține {0} pagină.|Conține {0} pagini.|Conține {0} de pagini.',
+  'İçinde {0} sayfa var.': 'Conține {0} pagină.|Conține {0} pagini.|Conține {0} de pagini.',
   'Sil': 'Șterge',
   '“{0}” silindi': '„{0}” a fost șters',
   'Geri al': 'Anulează acțiunea',
@@ -76,17 +74,13 @@ const roMetinler = <String, String>{
   'Çöp kutusu': 'Coș de gunoi',
   'Ayarlar': 'Setări',
   'Geri': 'Înapoi',
-  'Kilitli sayfaların da yedeğe girecek':
-      'Paginile tale blocate intră și ele în copie',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
-      'Fișierul copiei nu are parolă. Cine îl are poate citi și paginile tale blocate, așa că păstrează-l într-un loc de încredere.',
+  'Kilitli sayfaların da yedeğe girecek': 'Paginile tale blocate intră și ele în copie',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'Fișierul copiei nu are parolă. Cine îl are poate citi și paginile tale blocate, așa că păstrează-l într-un loc de încredere.',
   'Yedekle': 'Fă o copie',
   'Yedekleniyor…': 'Se face copia…',
-  'Belgeler › {uygulama} klasörüne yedeklendi':
-      'Salvat în Documente › {uygulama}',
+  'Belgeler › {uygulama} klasörüne yedeklendi': 'Salvat în Documente › {uygulama}',
   'Paylaş': 'Distribuie',
-  'Dosya izni olmadan yedek telefona yazılamaz':
-      'Fără acces la fișiere, copia nu poate fi salvată pe telefon',
+  'Dosya izni olmadan yedek telefona yazılamaz': 'Fără acces la fișiere, copia nu poate fi salvată pe telefon',
   'Gece yedeği için yer kalmadı': 'Nu a fost loc pentru copia de noapte',
   'Henüz yedek yok': 'Nicio copie încă',
   'Son yedek: {0}': 'Ultima copie: {0}',
@@ -117,17 +111,13 @@ const roMetinler = <String, String>{
   'Alt klasör': 'Subdosare',
   'Üst klasörün rengi': 'Culoarea dosarului părinte',
   'Kendi rengi': 'Culoare proprie',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
-      'Se aplică doar dosarelor create de acum înainte. Ca să schimbi culoarea unui dosar, ține apăsat pe el și atinge Mai multe.',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'Se aplică doar dosarelor create de acum înainte. Ca să schimbi culoarea unui dosar, ține apăsat pe el și atinge Mai multe.',
   'KaTeX yazı tipleri': 'Fonturi KaTeX',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX și Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
-      '{uygulama} folosește acest pachet nemodificat, sub opțiunea Mozilla Public License 2.0.\nCod sursă: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} folosește acest pachet nemodificat, sub opțiunea Mozilla Public License 2.0.\nCod sursă: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'Cod deschis',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
-      '{uygulama} {0}\n{1}. Toate drepturile rezervate.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
-      '{uygulama} este făcut cu aceste componente cu cod deschis. Le poți citi fără internet.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. Toate drepturile rezervate.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} este făcut cu aceste componente cu cod deschis. Le poți citi fără internet.',
   'Hazır kalemlerim': 'Stilourile mele salvate',
   'Hazır kalemlerden çıkar': 'Scoate din stilourile salvate',
   'Hazır kalem olarak kaydet': 'Salvează ca stilou',
@@ -137,8 +127,7 @@ const roMetinler = <String, String>{
   'Koyuluk': 'Opacitate',
   'Çizgileri düzleştir': 'Îndreaptă linia',
   'Metin kalınlığını ayarla': 'Potrivește la înălțimea textului',
-  'Sık kullandığın kalemi yıldızla buraya ekle.':
-      'Atinge steaua ca să salvezi aici stilourile folosite des.',
+  'Sık kullandığın kalemi yıldızla buraya ekle.': 'Atinge steaua ca să salvezi aici stilourile folosite des.',
   '{0}, kalınlık {1}': '{0}, grosime {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, scoate din listă',
   'Silgi': 'Radieră',
@@ -161,8 +150,7 @@ const roMetinler = <String, String>{
   'Şekil': 'Formă',
   '{0} artır': 'Adaugă {0}',
   'Sayfa kilitli, çizim yapılmıyor': 'Pagina este blocată, nu poți desena',
-  'Değiştirmek istediğin çizgiye dokun':
-      'Atinge linia pe care vrei s-o schimbi',
+  'Değiştirmek istediğin çizgiye dokun': 'Atinge linia pe care vrei s-o schimbi',
   'Çizim kâğıdı': 'Hârtie de desen',
   '{0} sayfadan {1}.': 'Pagina {1} din {0}',
   'Sayfa ekle': 'Adaugă pagină',
@@ -192,11 +180,9 @@ const roMetinler = <String, String>{
   'Bu sayfa resim olarak': 'Pagina aceasta ca imagine',
   'Resim olarak': 'Ca imagine',
   'Paylaşılamadı': 'Nu s-a putut distribui',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
-      'O parte vine dintr-o versiune mai nouă; nu se vede, dar se păstrează',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'O parte vine dintr-o versiune mai nouă; nu se vede, dar se păstrează',
   'Kaydedilmeden çıkılsın mı?': 'Ieși fără să salvezi?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
-      'Poate nu mai e loc pe telefon. Dacă ieși, ultimele linii se pierd.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'Poate nu mai e loc pe telefon. Dacă ieși, ultimele linii se pierd.',
   'Yine de çık': 'Ieși oricum',
   'Cetvelin kenarına yakın çiz': 'Desenează lângă marginea riglei',
   'Cetvel kapandı': 'Riglă oprită',
@@ -214,8 +200,7 @@ const roMetinler = <String, String>{
   'Çizimin adı': 'Numele desenului',
   'Ad': 'Nume',
   'Sayfa zaten boş': 'Pagina este deja goală',
-  'Hepsi silindi, geri al ile dönebilirsin':
-      'S-a șters tot, anulează acțiunea ca să revină',
+  'Hepsi silindi, geri al ile dönebilirsin': 'S-a șters tot, anulează acțiunea ca să revină',
   'Notun içindeki çizim': 'Desen în notă',
   'Ad: {0}': 'Nume: {0}',
   'Yinele': 'Refă',
@@ -289,15 +274,12 @@ const roMetinler = <String, String>{
   'Öne al': 'Adu în față',
   'Arkaya al': 'Trimite în spate',
   '{0}. sayfa silinsin mi?': 'Ștergi pagina {0}?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
-      'Pagina se șterge cu tot ce e pe ea. Poți anula acțiunea cât timp nu ieși din desen.',
-  'Sayfa silindi, geri al ile döner':
-      'Pagină ștearsă, anulează acțiunea ca să revină',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'Pagina se șterge cu tot ce e pe ea. Poți anula acțiunea cât timp nu ieși din desen.',
+  'Sayfa silindi, geri al ile döner': 'Pagină ștearsă, anulează acțiunea ca să revină',
   'Cetvel': 'Riglă',
   'Sayfa kilidi': 'Blochează pagina',
   'Araç şeridi': 'Bara de instrumente',
-  'Sürükleyip sırala, istemediğini gizle':
-      'Trage ca să ordonezi, ascunde ce nu folosești',
+  'Sürükleyip sırala, istemediğini gizle': 'Trage ca să ordonezi, ascunde ce nu folosești',
   '{0}, sürükleyip taşı': '{0}, trage ca să muți',
   'İlk haline dön': 'Revino la valorile inițiale',
   'Yazı ekle': 'Adaugă text',
@@ -319,8 +301,7 @@ const roMetinler = <String, String>{
   'Saat, {0}': 'Oră, {0}',
   'Saat': 'Oră',
   'Bitenler silinsin mi?': 'Ștergi sarcinile terminate?',
-  '{0} biten görev kalıcı olarak silinir.':
-      '{0} sarcină terminată va fi ștearsă definitiv.|{0} sarcini terminate vor fi șterse definitiv.|{0} de sarcini terminate vor fi șterse definitiv.',
+  '{0} biten görev kalıcı olarak silinir.': '{0} sarcină terminată va fi ștearsă definitiv.|{0} sarcini terminate vor fi șterse definitiv.|{0} de sarcini terminate vor fi șterse definitiv.',
   'Henüz görev yok': 'Nicio sarcină încă',
   'Eklemek için + düğmesine dokun': 'Atinge + ca să adaugi',
   'Yaklaşan': 'Următoarele',
@@ -331,12 +312,10 @@ const roMetinler = <String, String>{
   'Hepsini göster ({0})': 'Arată toate ({0})',
   'Bugün görevin yok': 'Nicio sarcină azi',
   'Bugünkü görevler bitti': 'Sarcinile de azi sunt gata',
-  'Bugün {0} görevin var':
-      'Ai {0} sarcină azi|Ai {0} sarcini azi|Ai {0} de sarcini azi',
+  'Bugün {0} görevin var': 'Ai {0} sarcină azi|Ai {0} sarcini azi|Ai {0} de sarcini azi',
   'Yaklaşanlar aşağıda': 'Următoarele sunt mai jos',
   '{0} / {1} tamamlandı': '{0} / {1} gata',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
-      'Salvat. Notificările sunt oprite, memento-ul nu va apărea.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'Salvat. Notificările sunt oprite, memento-ul nu va apărea.',
   'Dakika': 'Minut',
   'Saatsiz': 'Fără oră',
   'Hemen': 'Imediat',
@@ -358,37 +337,30 @@ const roMetinler = <String, String>{
   'Arka plana alınca kilitle': 'Blochează în fundal',
   'Gizlilik': 'Confidențialitate',
   'Önizlemeyi gizle': 'Ascunde previzualizarea',
-  'Son uygulamalarda notların görünmez':
-      'Notele nu se văd în aplicațiile recente',
+  'Son uygulamalarda notların görünmez': 'Notele nu se văd în aplicațiile recente',
   '{uygulama} kilidini aç': 'Deblochează {uygulama}',
-  'Parmak izi çok denendi, şifreni gir':
-      'Prea multe încercări cu amprenta, introdu codul',
+  'Parmak izi çok denendi, şifreni gir': 'Prea multe încercări cu amprenta, introdu codul',
   'Şifre yanlış': 'Cod greșit',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
-      'Telefonul nu are blocare de ecran, deci codul nu poate fi resetat',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'Telefonul nu are blocare de ecran, deci codul nu poate fi resetat',
   'Yeni şifre koymak için': 'Pentru a seta un cod nou',
   'Şifreni gir': 'Introdu codul',
   'Şifremi unuttum': 'Am uitat codul',
   'Yeni şifre': 'Cod nou',
   'Şifreyi yeniden gir': 'Introdu-l din nou',
   '{0} haneli bir şifre seç': 'Alege un cod de {0} cifre',
-  'İki şifre aynı değildi, baştan gir':
-      'Codurile nu sunt la fel, ia-o de la capăt',
+  'İki şifre aynı değildi, baştan gir': 'Codurile nu sunt la fel, ia-o de la capăt',
   '6 haneli yap': 'Folosește 6 cifre',
   '4 haneli yap': 'Folosește 4 cifre',
   'Kilitli sayfayı kapat': 'Închide paginile blocate',
   'Telefonunda ekran kilidi yok': 'Telefonul nu are blocare de ecran',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
-      'Dacă uiți codul, notele blocate nu se mai pot deschide. E mai sigur să pui întâi o blocare de ecran din setările telefonului.',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'Dacă uiți codul, notele blocate nu se mai pot deschide. E mai sigur să pui întâi o blocare de ecran din setările telefonului.',
   'Yine de devam et': 'Continuă oricum',
   'Kilidi kaldır': 'Scoate blocarea',
   'Kilitle': 'Blochează',
   'Kilitlendi': 'Blocat',
   'Kilidi kaldırıldı': 'Blocare scoasă',
-  'Şifreye bakılamadı, yeniden dene':
-      'Codul nu a putut fi verificat, încearcă din nou',
-  'Çok yanlış denendi. {0} saniye bekle':
-      'Prea multe greșeli. Așteaptă {0} secundă|Prea multe greșeli. Așteaptă {0} secunde|Prea multe greșeli. Așteaptă {0} de secunde',
+  'Şifreye bakılamadı, yeniden dene': 'Codul nu a putut fi verificat, încearcă din nou',
+  'Çok yanlış denendi. {0} saniye bekle': 'Prea multe greșeli. Așteaptă {0} secundă|Prea multe greșeli. Așteaptă {0} secunde|Prea multe greșeli. Așteaptă {0} de secunde',
   '{0} hane girildi, {1} hanelik': '{0} din {1} cifre introduse',
   'Son haneyi sil': 'Șterge ultima cifră',
   '{0} içinde ara': 'Caută în {0}',
@@ -396,17 +368,14 @@ const roMetinler = <String, String>{
   '“{0}” bulunamadı': '„{0}” nu a fost găsit',
   'Geri getir': 'Restaurează',
   'Kalıcı olarak silinsin mi?': 'Ștergi definitiv?',
-  '{0} silinecek. Bu işlem geri alınamaz.':
-      'Se șterge: {0}. Acțiunea nu poate fi anulată.',
+  '{0} silinecek. Bu işlem geri alınamaz.': 'Se șterge: {0}. Acțiunea nu poate fi anulată.',
   'Geri getirildi: {0}': 'Restaurat: {0}',
   'Çöp kutusu boşaltılsın mı?': 'Golești coșul?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
-      '{0} element va fi șters definitiv. Acțiunea nu poate fi anulată.|{0} elemente vor fi șterse definitiv. Acțiunea nu poate fi anulată.|{0} de elemente vor fi șterse definitiv. Acțiunea nu poate fi anulată.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} element va fi șters definitiv. Acțiunea nu poate fi anulată.|{0} elemente vor fi șterse definitiv. Acțiunea nu poate fi anulată.|{0} de elemente vor fi șterse definitiv. Acțiunea nu poate fi anulată.',
   'Boşalt': 'Golește',
   'Çöpte kilitli sayfa var': 'În coș sunt pagini blocate',
   'Çöp kutusunu boşalt': 'Golește coșul',
-  'Yalnız “{0}” alanından silinenler burada durur.':
-      'Aici e doar ce s-a șters din „{0}”.',
+  'Yalnız “{0}” alanından silinenler burada durur.': 'Aici e doar ce s-a șters din „{0}”.',
   'Çöp kutusu boş': 'Coșul este gol',
   '{0}, {1} silindi': '{0}, șters {1}',
   'Klasör': 'Dosar',
@@ -419,8 +388,7 @@ const roMetinler = <String, String>{
   '{0} öğe': '{0} element|{0} elemente|{0} de elemente',
   '{0} çöpe atıldı': 'În coș: {0}',
   'Kopyalansın mı?': 'Creezi o copie?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
-      'Copia ocupă cam {0} MB pe telefon.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'Copia ocupă cam {0} MB pe telefon.',
   '{0} kopyalandı': 'Copiat: {0}',
   '{0} taşındı: {1}': 'Mutat: {0} → {1}',
   'Nereye taşınsın?': 'Unde muți?',
@@ -446,8 +414,7 @@ const roMetinler = <String, String>{
   'Üst klasöre dön': 'Înapoi la dosarul părinte',
   'Klasörü düzenle': 'Editează dosarul',
   'Klasör adı': 'Numele dosarului',
-  'Bu klasör kilitli, içindekiler görünmez':
-      'Dosarul este blocat, conținutul e ascuns',
+  'Bu klasör kilitli, içindekiler görünmez': 'Dosarul este blocat, conținutul e ascuns',
   'Henüz klasör yok': 'Niciun dosar încă',
   'Burada başka klasör yok': 'Nu există alt dosar aici',
   'Taşınacak klasör': 'Dosarul mutat',
@@ -474,18 +441,12 @@ const roMetinler = <String, String>{
   'Resim sayfası çöpe atılacak.': 'Pagina cu fotografii va fi mutată în coș.',
   'Ses kaydı çöpe atılacak.': 'Înregistrarea va fi mutată în coș.',
   'Klasör çöpe atılacak. {0}': 'Dosarul va fi mutat în coș. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
-      'Dosarul va fi mutat în coș cu {0} pagină din el. {1}|Dosarul va fi mutat în coș cu {0} pagini din el. {1}|Dosarul va fi mutat în coș cu {0} de pagini din el. {1}',
-  '{0} öğe silinsin mi?':
-      'Ștergi {0} element?|Ștergi {0} elemente?|Ștergi {0} de elemente?',
-  '{0} sayfa çöpe atılacak. {1}':
-      '{0} pagină va fi mutată în coș. {1}|{0} pagini vor fi mutate în coș. {1}|{0} de pagini vor fi mutate în coș. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
-      'Cu tot cu ce e în dosare, {0} pagină va fi mutată în coș. {1}|Cu tot cu ce e în dosare, {0} pagini vor fi mutate în coș. {1}|Cu tot cu ce e în dosare, {0} de pagini vor fi mutate în coș. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
-      'Evenimentele nu ajung în coș. Le readuce doar „Anulează acțiunea”, imediat după ștergere.',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
-      'Sarcinile nu ajung în coș. Le readuce doar „Anulează acțiunea”, imediat după ștergere.',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'Dosarul va fi mutat în coș cu {0} pagină din el. {1}|Dosarul va fi mutat în coș cu {0} pagini din el. {1}|Dosarul va fi mutat în coș cu {0} de pagini din el. {1}',
+  '{0} öğe silinsin mi?': 'Ștergi {0} element?|Ștergi {0} elemente?|Ștergi {0} de elemente?',
+  '{0} sayfa çöpe atılacak. {1}': '{0} pagină va fi mutată în coș. {1}|{0} pagini vor fi mutate în coș. {1}|{0} de pagini vor fi mutate în coș. {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'Cu tot cu ce e în dosare, {0} pagină va fi mutată în coș. {1}|Cu tot cu ce e în dosare, {0} pagini vor fi mutate în coș. {1}|Cu tot cu ce e în dosare, {0} de pagini vor fi mutate în coș. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Evenimentele nu ajung în coș. Le readuce doar „Anulează acțiunea”, imediat după ștergere.',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Sarcinile nu ajung în coș. Le readuce doar „Anulează acțiunea”, imediat după ștergere.',
   'Tam ekran': 'Ecran complet',
   'Yan yana aç': 'Deschide alăturat',
   'Sayfaların genişliğini ayarla': 'Ajustează lățimea paginilor',
@@ -535,10 +496,8 @@ const roMetinler = <String, String>{
   '{0}[Ses: {1}]': '{0}[Audio: {1}]',
   '{0}[Çizim]': '{0}[Desen]',
   'Yazı olarak': 'Ca text',
-  'Not boş, paylaşılacak yazı yok':
-      'Nota e goală, nu există text de distribuit',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
-      'Poate nu mai e loc pe telefon. Dacă ieși, ultimul text se pierde.',
+  'Not boş, paylaşılacak yazı yok': 'Nota e goală, nu există text de distribuit',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'Poate nu mai e loc pe telefon. Dacă ieși, ultimul text se pierde.',
   'Not çöpe atıldı': 'Notă mutată în coș',
   'Yazmaya başla': 'Începe să scrii',
   'Başlık@not': 'Titlu',
@@ -607,17 +566,13 @@ const roMetinler = <String, String>{
   'Sayfaya sığdır': 'Potrivește la pagină',
   'Tablo menüsü': 'Meniul tabelului',
   'Geçmiş temizlensin mi?': 'Golești istoricul?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
-      'Toate versiunile vechi ale acestei note vor fi șterse definitiv. Nota și istoricul celorlalte note rămân. Acțiunea nu poate fi anulată.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'Toate versiunile vechi ale acestei note vor fi șterse definitiv. Nota și istoricul celorlalte note rămân. Acțiunea nu poate fi anulată.',
   'Bu eski hal silinsin mi?': 'Ștergi această versiune veche?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
-      'Versiunea „{0}” va fi ștearsă definitiv. Nota nu se schimbă. Acțiunea nu poate fi anulată.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'Versiunea „{0}” va fi ștearsă definitiv. Nota nu se schimbă. Acțiunea nu poate fi anulată.',
   'Geçmişi temizle': 'Golește istoricul',
   'Henüz eski hali yok': 'Nicio versiune veche încă',
-  'Notu değiştirdikçe önceki halleri burada birikir':
-      'Când nota se schimbă, versiunile anterioare se adună aici',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
-      'Se păstrează ultimele {0} versiuni. Ține apăsat pe una ca s-o ștergi.',
+  'Notu değiştirdikçe önceki halleri burada birikir': 'Când nota se schimbă, versiunile anterioare se adună aici',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'Se păstrează ultimele {0} versiuni. Ține apăsat pe una ca s-o ștergi.',
   'Bu eski hal artık yok': 'Această versiune veche nu mai există',
   '{0} haline dönüldü': 'Versiune restaurată: {0}',
   'Adsız not': 'Notă fără titlu',
@@ -632,8 +587,7 @@ const roMetinler = <String, String>{
   'Ses kaydı durakladı': 'Înregistrare în pauză',
   'Bitir': 'Termină',
   'Şifreyle aç': 'Folosește codul',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
-      'Nu s-a putut salva. Poate nu mai e loc pe telefon.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'Nu s-a putut salva. Poate nu mai e loc pe telefon.',
   'Vazgeç': 'Renunță',
   'Pembe': 'Roz',
   'Simge yok': 'Fără pictogramă',
@@ -680,16 +634,13 @@ const roMetinler = <String, String>{
   'Sağlık': 'Sănătate',
   'Telefonla aynı': 'Ca telefonul',
   'Dosya alınamadı': 'Fișierul nu a putut fi luat',
-  '{0} PDF eklendi':
-      '{0} PDF adăugat|{0} PDF-uri adăugate|{0} de PDF-uri adăugate',
+  '{0} PDF eklendi': '{0} PDF adăugat|{0} PDF-uri adăugate|{0} de PDF-uri adăugate',
   'Bu PDF parolalı, açılamadı': 'PDF-ul are parolă și nu se deschide',
-  'Bu dosya açılamadı, bozuk olabilir':
-      'Fișierul nu se deschide, poate e deteriorat',
+  'Bu dosya açılamadı, bozuk olabilir': 'Fișierul nu se deschide, poate e deteriorat',
   'Galeriden seç': 'Alege din galerie',
   'Fotoğraf çek': 'Fă o fotografie',
   'Resim silinsin mi?': 'Ștergi fotografia?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
-      'Fotografia nu ajunge în coș. O readuce doar „Anulează acțiunea”, imediat după ștergere.',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Fotografia nu ajunge în coș. O readuce doar „Anulează acțiunea”, imediat după ștergere.',
   'Resim silindi': 'Fotografie ștearsă',
   'Açıklama yaz': 'Scrie o descriere',
   'Açıklamayı değiştir': 'Schimbă descrierea',
@@ -700,18 +651,15 @@ const roMetinler = <String, String>{
   'Resim ekle': 'Adaugă fotografie',
   'Henüz resim yok': 'Nicio fotografie încă',
   'Bir resim açılamadı': 'O fotografie nu a putut fi deschisă',
-  '{0} resim açılamadı':
-      '{0} fotografie nu a putut fi deschisă|{0} fotografii nu au putut fi deschise|{0} de fotografii nu au putut fi deschise',
-  'Kamera izni olmadan fotoğraf çekilemez':
-      'Fără acces la cameră nu poți fotografia',
+  '{0} resim açılamadı': '{0} fotografie nu a putut fi deschisă|{0} fotografii nu au putut fi deschise|{0} de fotografii nu au putut fi deschise',
+  'Kamera izni olmadan fotoğraf çekilemez': 'Fără acces la cameră nu poți fotografia',
   'Resim alınamadı': 'Fotografia nu a putut fi făcută',
   'Resimler, {0}': 'Fotografie, {0}',
   'Açıklama': 'Descriere',
   'Bu resimde ne var?': 'Ce se vede în fotografie?',
   'Kurtarılan kayıt': 'Înregistrare salvată de la pierdere',
   'Ses kaydı, {0} {1}': 'Înregistrare, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
-      'Fără acces la fișierele audio, sunetele din telefon nu pot fi afișate',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'Fără acces la fișierele audio, sunetele din telefon nu pot fi afișate',
   'Bu ses dosyası açılamadı': 'Fișierul audio nu a putut fi deschis',
   'Ses ekle': 'Adaugă audio',
   'Kayda başla': 'Începe înregistrarea',
@@ -721,30 +669,24 @@ const roMetinler = <String, String>{
   'Başka dosya seç': 'Alege alt fișier',
   '{0}, {1}, ekle': '{0}, {1}, adaugă',
   'Bir ses kaydı zaten sürüyor': 'E deja o înregistrare în curs',
-  'Mikrofon izni olmadan ses kaydedilemez':
-      'Fără acces la microfon nu se poate înregistra',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
-      'Înregistrarea nu a putut porni. Poate altă aplicație folosește microfonul.',
+  'Mikrofon izni olmadan ses kaydedilemez': 'Fără acces la microfon nu se poate înregistra',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'Înregistrarea nu a putut porni. Poate altă aplicație folosește microfonul.',
   'Sesin yeri': 'Poziția în audio',
   'Durdur': 'Oprește',
   'Dinle': 'Ascultă',
   'İşaret {0}': 'Semn {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
-      'Înregistrarea nu a putut fi salvată. Va fi recuperată la deschiderea aplicației.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'Înregistrarea nu a putut fi salvată. Va fi recuperată la deschiderea aplicației.',
   'Düzenle': 'Editează',
   'Not silinsin mi?': 'Ștergi nota?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
-      'Nota de pe înregistrare va fi ștearsă, înregistrarea rămâne. O readuce doar „Anulează acțiunea”, imediat după.',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'Nota de pe înregistrare va fi ștearsă, înregistrarea rămâne. O readuce doar „Anulează acțiunea”, imediat după.',
   'Not silindi': 'Notă ștearsă',
   'İşaret kaldırıldı': 'Semn eliminat',
   'Paylaşılacak ses yok': 'Nu există audio de distribuit',
   'Kayıt yazılıyor': 'Se salvează înregistrarea',
   'Kayıt hazırlanıyor': 'Se pregătește înregistrarea',
   'Bu sayfada ses yok': 'Pagina nu are audio',
-  'Kaydederken yazdığın not o ana bağlanır.':
-      'O notă scrisă în timpul înregistrării se leagă de acel moment.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
-      'O notă scrisă în timp ce asculți se leagă de acel moment; atinge-o ca să ajungi acolo.',
+  'Kaydederken yazdığın not o ana bağlanır.': 'O notă scrisă în timpul înregistrării se leagă de acel moment.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'O notă scrisă în timp ce asculți se leagă de acel moment; atinge-o ca să ajungi acolo.',
   'Kaydı bitir': 'Termină înregistrarea',
   'Durakladı': 'În pauză',
   'Kayda devam et': 'Continuă înregistrarea',
@@ -769,19 +711,16 @@ const roMetinler = <String, String>{
   'Köşeleri düzelt': 'Ajustează colțurile',
   'Belge bulunamadı': 'Documentul nu a fost găsit',
   'Başka bir fotoğrafla dene': 'Încearcă altă fotografie',
-  'Sarı noktaları belgenin köşelerine sürükle':
-      'Trage punctele galbene pe colțurile documentului',
+  'Sarı noktaları belgenin köşelerine sürükle': 'Trage punctele galbene pe colțurile documentului',
   'Hazırlanıyor': 'Se pregătește',
   'Kullan': 'Folosește',
   'Çekilen fotoğraf': 'Fotografia făcută',
   'Belge': 'Document',
   'Özgün': 'Original',
-  'Fotoğraf çekilemedi, yeniden dene':
-      'Fotografia nu a putut fi făcută, încearcă din nou',
+  'Fotoğraf çekilemedi, yeniden dene': 'Fotografia nu a putut fi făcută, încearcă din nou',
   'Son sayfa çıkarıldı': 'Ultima pagină a fost eliminată',
   'Tarama silinsin mi?': 'Renunți la scanare?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.':
-      '{0} pagină fotografiată nu va fi salvată.|{0} pagini fotografiate nu vor fi salvate.|{0} de pagini fotografiate nu vor fi salvate.',
+  'Çektiğin {0} sayfa kaydedilmeyecek.': '{0} pagină fotografiată nu va fi salvată.|{0} pagini fotografiate nu vor fi salvate.|{0} de pagini fotografiate nu vor fi salvate.',
   'Işığı kapat': 'Stinge lumina',
   'Işığı aç': 'Aprinde lumina',
   'Belge bulundu': 'Document găsit',
@@ -792,20 +731,16 @@ const roMetinler = <String, String>{
   'Bitti': 'Gata',
   'Bitti, {0} sayfa': 'Gata, {0} pagină|Gata, {0} pagini|Gata, {0} de pagini',
   'Bitti  {0}': 'Gata  {0}',
-  'Taramak için kamera izni gerekiyor':
-      'Scanarea are nevoie de acces la cameră',
+  'Taramak için kamera izni gerekiyor': 'Scanarea are nevoie de acces la cameră',
   'Kamera açılamadı': 'Camera nu a putut fi deschisă',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
-      'Ce fotografiezi rămâne doar pe acest telefon. Chiar și fără acces, poți transforma o fotografie din galerie în document.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
-      'Poate o folosește altă aplicație. Poți și să transformi o fotografie din galerie în document.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'Ce fotografiezi rămâne doar pe acest telefon. Chiar și fără acces, poți transforma o fotografie din galerie în document.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'Poate o folosește altă aplicație. Poți și să transformi o fotografie din galerie în document.',
   'Ayarları aç': 'Deschide setările',
   'Yeniden dene': 'Încearcă din nou',
   'Tarama, {0}': 'Scanare, {0}',
   'Tarama yazılamadı': 'Scanarea nu a putut fi salvată',
   'Notların açılamadı': 'Notele tale nu au putut fi deschise',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
-      'Nu s-a șters nimic. Eliberează puțin loc pe telefon și încearcă din nou.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'Nu s-a șters nimic. Eliberează puțin loc pe telefon și încearcă din nou.',
   'Adsız çizim': 'Desen fără titlu',
   'Adsız ses': 'Audio fără titlu',
   'Adsız resimler': 'Fotografii fără titlu',
@@ -818,34 +753,25 @@ const roMetinler = <String, String>{
   'Bu yedeğe dönülsün mü?': 'Revii la această copie?',
   'Geri yükle': 'Restaurează',
   'Geri yükleniyor…': 'Se restaurează…',
-  'Geri yüklendi: {0} sayfa':
-      'Restaurat: {0} pagină|Restaurat: {0} pagini|Restaurat: {0} de pagini',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
-      'Copiile automate stau în aplicație; dacă o ștergi, dispar. Când schimbi telefonul, mută fișierul din „Fă o copie acum” pe cel nou.',
+  'Geri yüklendi: {0} sayfa': 'Restaurat: {0} pagină|Restaurat: {0} pagini|Restaurat: {0} de pagini',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'Copiile automate stau în aplicație; dacă o ștergi, dispar. Când schimbi telefonul, mută fișierul din „Fă o copie acum” pe cel nou.',
   'Dosyadan seç': 'Alege fișier',
   'Belgeler › {uygulama} klasöründeki yedek': 'Copii în Documente › {uygulama}',
   'Otomatik yedekler': 'Copii automate',
   'Henüz yok': 'Niciuna încă',
   'İlk yedek bu gece alınır': 'Prima se face la noapte',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
-      'Nu e destul loc pe telefon. Eliberează puțin și încearcă din nou',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'Nu e destul loc pe telefon. Eliberează puțin și încearcă din nou',
   'Dosya izni verilmedi': 'Nu s-a dat acces la fișiere',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
-      'Fișierul copiei este deteriorat sau incomplet. Nu s-a schimbat nimic',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'Fișierul copiei este deteriorat sau incomplet. Nu s-a schimbat nimic',
   'Bu dosya bir {uygulama} yedeği değil': 'Fișierul nu este o copie {uygulama}',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
-      'Copia a fost făcută cu un {uygulama} mai nou. Actualizează întâi aplicația',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
-      'Nu a reușit. Nu s-a schimbat nimic, poți încerca din nou',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'Copia a fost făcută cu un {uygulama} mai nou. Actualizează întâi aplicația',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'Nu a reușit. Nu s-a schimbat nimic, poți încerca din nou',
   'Örnek notları ekle': 'Adaugă note exemplu',
-  '“Örnekler” klasörüne beş dolu not koyar':
-      'Pune cinci note complete în dosarul „Exemple”',
+  '“Örnekler” klasörüne beş dolu not koyar': 'Pune cinci note complete în dosarul „Exemple”',
   'Örnek notlar eklendi': 'Note exemplu adăugate',
   'Örnekler': 'Exemple',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
-      'Partea aceasta vine dintr-o versiune mai nouă. Nu se vede aici, dar se păstrează.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
-      'Pagina a fost făcută cu un {uygulama} mai nou. Nu se deschide aici, dar nu a fost ștearsă; se va deschide după actualizarea aplicației.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'Partea aceasta vine dintr-o versiune mai nouă. Nu se vede aici, dar se păstrează.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'Pagina a fost făcută cu un {uygulama} mai nou. Nu se deschide aici, dar nu a fost ștearsă; se va deschide după actualizarea aplicației.',
   'Yazdır': 'Tipărește',
   'Kâğıt desenini de yazdır': 'Tipărește și modelul hârtiei',
   'Yazdırma ekranı açılamadı': 'Ecranul de tipărire nu a putut fi deschis',
@@ -859,4 +785,14 @@ const roMetinler = <String, String>{
   'durdur': 'oprește',
   'dinle': 'ascultă',
   '{0} (kopya)': '{0} (copie)',
+  '{uygulama} hakkında': 'Despre {uygulama}',
+  'Uygulama adı': 'Numele aplicației',
+  'Geliştirici': 'Dezvoltator',
+  'Web sitesi': 'Site web',
+  'Notların yalnız bu telefonda durur': 'Notițele tale rămân doar pe acest telefon',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'Nu ai nevoie de cont, iar aplicația nu se conectează la internet.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'Textele, desenele, imaginile și înregistrările tale rămân pe acest telefon. Dezvoltatorul nu le poate vedea.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'Ceva iese din telefon doar când ceri tu: când partajezi, tipărești sau faci o copie de rezervă.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'Permisiunile pentru cameră, microfon și notificări sunt cerute doar când folosești funcția respectivă.',
+  'Reklam ve kullanım takibi yoktur.': 'Nu există reclame și nici urmărirea utilizării.',
 };

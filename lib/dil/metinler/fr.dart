@@ -12,8 +12,7 @@ const frMetinler = <String, String>{
   'Tamam': 'Terminé',
   'Son çalışma alanı silinemez': 'Le dernier espace ne peut pas être supprimé',
   '“{0}” silinsin mi?': 'Supprimer « {0} » ?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
-      '{0} L’espace entier va dans « Espaces supprimés », d’où tu peux le restaurer.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} L’espace entier va dans « Espaces supprimés », d’où tu peux le restaurer.',
   'İçinde sayfa yok.': 'Il ne contient aucune page.',
   'İçinde {0} sayfa var.': 'Il contient {0} page.|Il contient {0} pages.',
   'Sil': 'Supprimer',
@@ -37,8 +36,7 @@ const frMetinler = <String, String>{
   'Kaldığın yer': 'Reprendre',
   'Sabitlenenler': 'Épinglées',
   'Bütün bölümler kapalı': 'Toutes les sections sont masquées',
-  'Sol üstteki menüden açabilirsin':
-      'Tu peux les activer dans le menu en haut à gauche',
+  'Sol üstteki menüden açabilirsin': 'Tu peux les activer dans le menu en haut à gauche',
   'Çalışma alanı: {0}': 'Espace de travail : {0}',
   'Ara': 'Rechercher',
   'Menü': 'Menu',
@@ -65,8 +63,7 @@ const frMetinler = <String, String>{
   '“{0}” kilitli': '« {0} » est sous verrou',
   'Açık sayfa yok': 'Aucune page ouverte',
   'Soldan bir sayfa seç': 'Choisis une page à gauche',
-  'Açtığın son sayfalar burada görünür':
-      'Les dernières pages ouvertes apparaissent ici',
+  'Açtığın son sayfalar burada görünür': 'Les dernières pages ouvertes apparaissent ici',
   'Ana sayfayı özelleştir': 'Personnaliser l’accueil',
   'Sıfırla': 'Réinitialiser',
   '{0} yukarı': 'Monter {0}',
@@ -77,19 +74,14 @@ const frMetinler = <String, String>{
   'Çöp kutusu': 'Corbeille',
   'Ayarlar': 'Réglages',
   'Geri': 'Retour',
-  'Kilitli sayfaların da yedeğe girecek':
-      'Tes pages verrouillées seront aussi dans la sauvegarde',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
-      'Le fichier de sauvegarde n’a pas de mot de passe. Qui l’obtient peut lire tes pages verrouillées ; garde-le en lieu sûr.',
+  'Kilitli sayfaların da yedeğe girecek': 'Tes pages verrouillées seront aussi dans la sauvegarde',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'Le fichier de sauvegarde n’a pas de mot de passe. Qui l’obtient peut lire tes pages verrouillées ; garde-le en lieu sûr.',
   'Yedekle': 'Sauvegarder',
   'Yedekleniyor…': 'Sauvegarde en cours…',
-  'Belgeler › {uygulama} klasörüne yedeklendi':
-      'Sauvegardé dans Documents › {uygulama}',
+  'Belgeler › {uygulama} klasörüne yedeklendi': 'Sauvegardé dans Documents › {uygulama}',
   'Paylaş': 'Partager',
-  'Dosya izni olmadan yedek telefona yazılamaz':
-      'Sans l’accès aux fichiers, la sauvegarde ne peut pas être enregistrée sur le téléphone',
-  'Gece yedeği için yer kalmadı':
-      'Pas assez de place pour la sauvegarde de nuit',
+  'Dosya izni olmadan yedek telefona yazılamaz': 'Sans l’accès aux fichiers, la sauvegarde ne peut pas être enregistrée sur le téléphone',
+  'Gece yedeği için yer kalmadı': 'Pas assez de place pour la sauvegarde de nuit',
   'Henüz yedek yok': 'Aucune sauvegarde',
   'Son yedek: {0}': 'Dernière sauvegarde : {0}',
   'Görünüm': 'Apparence',
@@ -119,17 +111,13 @@ const frMetinler = <String, String>{
   'Alt klasör': 'Sous-dossier',
   'Üst klasörün rengi': 'Couleur du dossier parent',
   'Kendi rengi': 'Sa propre couleur',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
-      'Ne concerne que les dossiers créés à partir de maintenant. Pour changer la couleur d’un dossier, appuie longuement dessus puis touche Plus.',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'Ne concerne que les dossiers créés à partir de maintenant. Pour changer la couleur d’un dossier, appuie longuement dessus puis touche Plus.',
   'KaTeX yazı tipleri': 'Polices KaTeX',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX et Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
-      '{uygulama} utilise ce paquet sans modification, sous la Mozilla Public License 2.0.\nCode source : github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} utilise ce paquet sans modification, sous la Mozilla Public License 2.0.\nCode source : github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'Code ouvert',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
-      '{uygulama} {0}\n{1}. Tous droits réservés.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
-      '{uygulama} est fait avec ces éléments à code ouvert. Tu peux aussi les lire hors ligne.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. Tous droits réservés.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} est fait avec ces éléments à code ouvert. Tu peux aussi les lire hors ligne.',
   'Hazır kalemlerim': 'Mes stylos enregistrés',
   'Hazır kalemlerden çıkar': 'Retirer des stylos enregistrés',
   'Hazır kalem olarak kaydet': 'Enregistrer comme stylo',
@@ -139,8 +127,7 @@ const frMetinler = <String, String>{
   'Koyuluk': 'Opacité',
   'Çizgileri düzleştir': 'Redresser les lignes',
   'Metin kalınlığını ayarla': 'Adapter à la hauteur du texte',
-  'Sık kullandığın kalemi yıldızla buraya ekle.':
-      'Touche l’étoile pour garder ici les stylos que tu utilises souvent.',
+  'Sık kullandığın kalemi yıldızla buraya ekle.': 'Touche l’étoile pour garder ici les stylos que tu utilises souvent.',
   '{0}, kalınlık {1}': '{0}, épaisseur {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, retirer de la liste',
   'Silgi': 'Gomme',
@@ -162,8 +149,7 @@ const frMetinler = <String, String>{
   'Stili değiştir': 'Changer le style',
   'Şekil': 'Forme',
   '{0} artır': 'Augmenter {0}',
-  'Sayfa kilitli, çizim yapılmıyor':
-      'La page est verrouillée, impossible de dessiner',
+  'Sayfa kilitli, çizim yapılmıyor': 'La page est verrouillée, impossible de dessiner',
   'Değiştirmek istediğin çizgiye dokun': 'Touche le trait que tu veux changer',
   'Çizim kâğıdı': 'Papier à dessin',
   '{0} sayfadan {1}.': 'Page {1} sur {0}',
@@ -194,11 +180,9 @@ const frMetinler = <String, String>{
   'Bu sayfa resim olarak': 'Cette page en image',
   'Resim olarak': 'En image',
   'Paylaşılamadı': 'Partage impossible',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
-      'Une partie vient d’une version plus récente ; elle n’est pas visible mais elle est conservée',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'Une partie vient d’une version plus récente ; elle n’est pas visible mais elle est conservée',
   'Kaydedilmeden çıkılsın mı?': 'Quitter sans enregistrer ?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
-      'Le téléphone est peut-être plein. Si tu quittes, tes derniers traits seront perdus.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'Le téléphone est peut-être plein. Si tu quittes, tes derniers traits seront perdus.',
   'Yine de çık': 'Quitter quand même',
   'Cetvelin kenarına yakın çiz': 'Dessine près du bord de la règle',
   'Cetvel kapandı': 'Règle désactivée',
@@ -216,8 +200,7 @@ const frMetinler = <String, String>{
   'Çizimin adı': 'Nom du dessin',
   'Ad': 'Nom',
   'Sayfa zaten boş': 'La page est déjà vide',
-  'Hepsi silindi, geri al ile dönebilirsin':
-      'Tout est effacé ; annuler le fait revenir',
+  'Hepsi silindi, geri al ile dönebilirsin': 'Tout est effacé ; annuler le fait revenir',
   'Notun içindeki çizim': 'Dessin dans la note',
   'Ad: {0}': 'Nom : {0}',
   'Yinele': 'Rétablir',
@@ -291,15 +274,12 @@ const frMetinler = <String, String>{
   'Öne al': 'Avancer',
   'Arkaya al': 'Reculer',
   '{0}. sayfa silinsin mi?': 'Supprimer la page {0} ?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
-      'La page sera supprimée avec tout son contenu. Tu peux annuler tant que tu restes dans le dessin.',
-  'Sayfa silindi, geri al ile döner':
-      'Page supprimée ; annuler la fait revenir',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'La page sera supprimée avec tout son contenu. Tu peux annuler tant que tu restes dans le dessin.',
+  'Sayfa silindi, geri al ile döner': 'Page supprimée ; annuler la fait revenir',
   'Cetvel': 'Règle',
   'Sayfa kilidi': 'Verrou de page',
   'Araç şeridi': 'Barre d’outils',
-  'Sürükleyip sırala, istemediğini gizle':
-      'Fais glisser pour ordonner, masque ce qui ne sert pas',
+  'Sürükleyip sırala, istemediğini gizle': 'Fais glisser pour ordonner, masque ce qui ne sert pas',
   '{0}, sürükleyip taşı': '{0}, faire glisser pour déplacer',
   'İlk haline dön': 'Rétablir l’ordre d’origine',
   'Yazı ekle': 'Ajouter du texte',
@@ -321,8 +301,7 @@ const frMetinler = <String, String>{
   'Saat, {0}': 'Heure, {0}',
   'Saat': 'Heure',
   'Bitenler silinsin mi?': 'Supprimer les tâches terminées ?',
-  '{0} biten görev kalıcı olarak silinir.':
-      '{0} tâche terminée sera supprimée définitivement.|{0} tâches terminées seront supprimées définitivement.',
+  '{0} biten görev kalıcı olarak silinir.': '{0} tâche terminée sera supprimée définitivement.|{0} tâches terminées seront supprimées définitivement.',
   'Henüz görev yok': 'Aucune tâche',
   'Eklemek için + düğmesine dokun': 'Touche + pour ajouter',
   'Yaklaşan': 'À venir',
@@ -333,12 +312,10 @@ const frMetinler = <String, String>{
   'Hepsini göster ({0})': 'Tout afficher ({0})',
   'Bugün görevin yok': 'Aucune tâche aujourd’hui',
   'Bugünkü görevler bitti': 'Les tâches du jour sont faites',
-  'Bugün {0} görevin var':
-      'Tu as {0} tâche aujourd’hui|Tu as {0} tâches aujourd’hui',
+  'Bugün {0} görevin var': 'Tu as {0} tâche aujourd’hui|Tu as {0} tâches aujourd’hui',
   'Yaklaşanlar aşağıda': 'Les prochaines sont plus bas',
   '{0} / {1} tamamlandı': '{0} / {1} terminées',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
-      'Enregistré. Les notifications sont désactivées, tu n’auras pas de rappel.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'Enregistré. Les notifications sont désactivées, tu n’auras pas de rappel.',
   'Dakika': 'Minute',
   'Saatsiz': 'Sans heure',
   'Hemen': 'Tout de suite',
@@ -360,57 +337,45 @@ const frMetinler = <String, String>{
   'Arka plana alınca kilitle': 'Verrouiller en arrière-plan',
   'Gizlilik': 'Confidentialité',
   'Önizlemeyi gizle': 'Masquer l’aperçu',
-  'Son uygulamalarda notların görünmez':
-      'Tes notes n’apparaissent pas dans les applis récentes',
+  'Son uygulamalarda notların görünmez': 'Tes notes n’apparaissent pas dans les applis récentes',
   '{uygulama} kilidini aç': 'Déverrouiller {uygulama}',
-  'Parmak izi çok denendi, şifreni gir':
-      'Trop d’essais avec l’empreinte, saisis ton code',
+  'Parmak izi çok denendi, şifreni gir': 'Trop d’essais avec l’empreinte, saisis ton code',
   'Şifre yanlış': 'Code incorrect',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
-      'Ton téléphone n’a pas de verrouillage d’écran, le code ne peut donc pas être réinitialisé',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'Ton téléphone n’a pas de verrouillage d’écran, le code ne peut donc pas être réinitialisé',
   'Yeni şifre koymak için': 'Pour définir un nouveau code',
   'Şifreni gir': 'Saisis ton code',
   'Şifremi unuttum': 'J’ai oublié mon code',
   'Yeni şifre': 'Nouveau code',
   'Şifreyi yeniden gir': 'Saisis-le encore une fois',
   '{0} haneli bir şifre seç': 'Choisis un code à {0} chiffres',
-  'İki şifre aynı değildi, baştan gir':
-      'Les codes ne sont pas identiques, recommence',
+  'İki şifre aynı değildi, baştan gir': 'Les codes ne sont pas identiques, recommence',
   '6 haneli yap': 'Utiliser 6 chiffres',
   '4 haneli yap': 'Utiliser 4 chiffres',
   'Kilitli sayfayı kapat': 'Fermer la page verrouillée',
-  'Telefonunda ekran kilidi yok':
-      'Ton téléphone n’a pas de verrouillage d’écran',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
-      'Si tu oublies ton code, tu ne pourras plus ouvrir tes notes verrouillées. Il vaut mieux d’abord activer un verrouillage d’écran dans les réglages du téléphone.',
+  'Telefonunda ekran kilidi yok': 'Ton téléphone n’a pas de verrouillage d’écran',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'Si tu oublies ton code, tu ne pourras plus ouvrir tes notes verrouillées. Il vaut mieux d’abord activer un verrouillage d’écran dans les réglages du téléphone.',
   'Yine de devam et': 'Continuer quand même',
   'Kilidi kaldır': 'Retirer le verrou',
   'Kilitle': 'Verrouiller',
   'Kilitlendi': 'Verrou activé',
   'Kilidi kaldırıldı': 'Verrou retiré',
-  'Şifreye bakılamadı, yeniden dene':
-      'Impossible de vérifier le code, réessaie',
-  'Çok yanlış denendi. {0} saniye bekle':
-      'Trop d’essais. Attends {0} seconde|Trop d’essais. Attends {0} secondes',
+  'Şifreye bakılamadı, yeniden dene': 'Impossible de vérifier le code, réessaie',
+  'Çok yanlış denendi. {0} saniye bekle': 'Trop d’essais. Attends {0} seconde|Trop d’essais. Attends {0} secondes',
   '{0} hane girildi, {1} hanelik': '{0} chiffres saisis sur {1}',
   'Son haneyi sil': 'Effacer le dernier chiffre',
   '{0} içinde ara': 'Rechercher dans {0}',
-  'Not, çizim ve klasörlerinde ara':
-      'Cherche dans tes notes, dessins et dossiers',
+  'Not, çizim ve klasörlerinde ara': 'Cherche dans tes notes, dessins et dossiers',
   '“{0}” bulunamadı': '« {0} » est introuvable',
   'Geri getir': 'Restaurer',
   'Kalıcı olarak silinsin mi?': 'Supprimer définitivement ?',
-  '{0} silinecek. Bu işlem geri alınamaz.':
-      'Sera supprimé : {0}. C’est irréversible.',
+  '{0} silinecek. Bu işlem geri alınamaz.': 'Sera supprimé : {0}. C’est irréversible.',
   'Geri getirildi: {0}': 'Restauré : {0}',
   'Çöp kutusu boşaltılsın mı?': 'Vider la corbeille ?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
-      '{0} élément sera supprimé définitivement. C’est irréversible.|{0} éléments seront supprimés définitivement. C’est irréversible.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} élément sera supprimé définitivement. C’est irréversible.|{0} éléments seront supprimés définitivement. C’est irréversible.',
   'Boşalt': 'Vider',
   'Çöpte kilitli sayfa var': 'Il y a des pages verrouillées dans la corbeille',
   'Çöp kutusunu boşalt': 'Vider la corbeille',
-  'Yalnız “{0}” alanından silinenler burada durur.':
-      'Seul ce qui a été supprimé de « {0} » est ici.',
+  'Yalnız “{0}” alanından silinenler burada durur.': 'Seul ce qui a été supprimé de « {0} » est ici.',
   'Çöp kutusu boş': 'La corbeille est vide',
   '{0}, {1} silindi': '{0}, suppression : {1}',
   'Klasör': 'Dossier',
@@ -423,8 +388,7 @@ const frMetinler = <String, String>{
   '{0} öğe': '{0} élément|{0} éléments',
   '{0} çöpe atıldı': 'À la corbeille : {0}',
   'Kopyalansın mı?': 'Faire une copie ?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
-      'La copie prendra environ {0} Mo sur le téléphone.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'La copie prendra environ {0} Mo sur le téléphone.',
   '{0} kopyalandı': 'Copié : {0}',
   '{0} taşındı: {1}': 'Déplacé : {0} → {1}',
   'Nereye taşınsın?': 'Où le déplacer ?',
@@ -450,8 +414,7 @@ const frMetinler = <String, String>{
   'Üst klasöre dön': 'Revenir au dossier parent',
   'Klasörü düzenle': 'Modifier le dossier',
   'Klasör adı': 'Nom du dossier',
-  'Bu klasör kilitli, içindekiler görünmez':
-      'Ce dossier est verrouillé, son contenu est masqué',
+  'Bu klasör kilitli, içindekiler görünmez': 'Ce dossier est verrouillé, son contenu est masqué',
   'Henüz klasör yok': 'Aucun dossier',
   'Burada başka klasör yok': 'Aucun autre dossier ici',
   'Taşınacak klasör': 'Dossier déplacé',
@@ -471,25 +434,19 @@ const frMetinler = <String, String>{
   '{0} seçili': '{0} dans la sélection',
   'Seçimi kapat, {0} seçili': 'Fermer la sélection, {0}',
   'Diğer': 'Plus',
-  'İstersen çöpten geri getirebilirsin.':
-      'Tu pourras restaurer depuis la corbeille.',
+  'İstersen çöpten geri getirebilirsin.': 'Tu pourras restaurer depuis la corbeille.',
   'Not çöpe atılacak.': 'La note ira à la corbeille.',
   'Çizim çöpe atılacak.': 'Le dessin ira à la corbeille.',
   'PDF çöpe atılacak.': 'Le PDF ira à la corbeille.',
   'Resim sayfası çöpe atılacak.': 'La page d’images ira à la corbeille.',
   'Ses kaydı çöpe atılacak.': 'L’enregistrement ira à la corbeille.',
   'Klasör çöpe atılacak. {0}': 'Le dossier ira à la corbeille. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
-      'Le dossier ira à la corbeille avec la {0} page qu’il contient. {1}|Le dossier ira à la corbeille avec les {0} pages qu’il contient. {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'Le dossier ira à la corbeille avec la {0} page qu’il contient. {1}|Le dossier ira à la corbeille avec les {0} pages qu’il contient. {1}',
   '{0} öğe silinsin mi?': 'Supprimer {0} élément ?|Supprimer {0} éléments ?',
-  '{0} sayfa çöpe atılacak. {1}':
-      '{0} page ira à la corbeille. {1}|{0} pages iront à la corbeille. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
-      'Avec le contenu des dossiers, {0} page ira à la corbeille. {1}|Avec le contenu des dossiers, {0} pages iront à la corbeille. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
-      'Les événements ne vont pas à la corbeille. Seul « Annuler », juste après la suppression, les fait revenir.',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
-      'Les tâches ne vont pas à la corbeille. Seul « Annuler », juste après la suppression, les fait revenir.',
+  '{0} sayfa çöpe atılacak. {1}': '{0} page ira à la corbeille. {1}|{0} pages iront à la corbeille. {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'Avec le contenu des dossiers, {0} page ira à la corbeille. {1}|Avec le contenu des dossiers, {0} pages iront à la corbeille. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Les événements ne vont pas à la corbeille. Seul « Annuler », juste après la suppression, les fait revenir.',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Les tâches ne vont pas à la corbeille. Seul « Annuler », juste après la suppression, les fait revenir.',
   'Tam ekran': 'Plein écran',
   'Yan yana aç': 'Ouvrir côte à côte',
   'Sayfaların genişliğini ayarla': 'Régler la largeur des pages',
@@ -540,8 +497,7 @@ const frMetinler = <String, String>{
   '{0}[Çizim]': '{0}[Dessin]',
   'Yazı olarak': 'En texte',
   'Not boş, paylaşılacak yazı yok': 'La note est vide, aucun texte à partager',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
-      'Le téléphone est peut-être plein. Si tu quittes, tes derniers mots seront perdus.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'Le téléphone est peut-être plein. Si tu quittes, tes derniers mots seront perdus.',
   'Not çöpe atıldı': 'Note mise à la corbeille',
   'Yazmaya başla': 'Commence à écrire',
   'Başlık@not': 'Titre',
@@ -610,17 +566,13 @@ const frMetinler = <String, String>{
   'Sayfaya sığdır': 'Ajuster à la page',
   'Tablo menüsü': 'Menu du tableau',
   'Geçmiş temizlensin mi?': 'Effacer l’historique ?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
-      'Toutes les anciennes versions de cette note seront supprimées définitivement. La note et l’historique des autres notes restent. C’est irréversible.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'Toutes les anciennes versions de cette note seront supprimées définitivement. La note et l’historique des autres notes restent. C’est irréversible.',
   'Bu eski hal silinsin mi?': 'Supprimer cette ancienne version ?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
-      'La version « {0} » sera supprimée définitivement. La note ne change pas. C’est irréversible.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'La version « {0} » sera supprimée définitivement. La note ne change pas. C’est irréversible.',
   'Geçmişi temizle': 'Effacer l’historique',
   'Henüz eski hali yok': 'Aucune ancienne version',
-  'Notu değiştirdikçe önceki halleri burada birikir':
-      'Quand tu modifies la note, ses versions précédentes s’ajoutent ici',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
-      'Les {0} dernières versions sont gardées. Appuie longuement sur l’une d’elles pour la supprimer.',
+  'Notu değiştirdikçe önceki halleri burada birikir': 'Quand tu modifies la note, ses versions précédentes s’ajoutent ici',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'Les {0} dernières versions sont gardées. Appuie longuement sur l’une d’elles pour la supprimer.',
   'Bu eski hal artık yok': 'Cette ancienne version n’existe plus',
   '{0} haline dönüldü': 'Version restaurée : {0}',
   'Adsız not': 'Note sans titre',
@@ -635,8 +587,7 @@ const frMetinler = <String, String>{
   'Ses kaydı durakladı': 'Enregistrement en pause',
   'Bitir': 'Terminer',
   'Şifreyle aç': 'Utiliser le code',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
-      'Enregistrement impossible. Le téléphone est peut-être plein.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'Enregistrement impossible. Le téléphone est peut-être plein.',
   'Vazgeç': 'Annuler',
   'Pembe': 'Rose',
   'Simge yok': 'Sans icône',
@@ -684,15 +635,12 @@ const frMetinler = <String, String>{
   'Telefonla aynı': 'Comme le téléphone',
   'Dosya alınamadı': 'Impossible d’obtenir le fichier',
   '{0} PDF eklendi': '{0} PDF ajouté|{0} PDF ajoutés',
-  'Bu PDF parolalı, açılamadı':
-      'Ce PDF a un mot de passe et n’a pas pu être ouvert',
-  'Bu dosya açılamadı, bozuk olabilir':
-      'Impossible d’ouvrir ce fichier, il est peut-être abîmé',
+  'Bu PDF parolalı, açılamadı': 'Ce PDF a un mot de passe et n’a pas pu être ouvert',
+  'Bu dosya açılamadı, bozuk olabilir': 'Impossible d’ouvrir ce fichier, il est peut-être abîmé',
   'Galeriden seç': 'Choisir dans la galerie',
   'Fotoğraf çek': 'Prendre une photo',
   'Resim silinsin mi?': 'Supprimer l’image ?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
-      'Les images ne vont pas à la corbeille. Seul « Annuler », juste après la suppression, les fait revenir.',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Les images ne vont pas à la corbeille. Seul « Annuler », juste après la suppression, les fait revenir.',
   'Resim silindi': 'Image supprimée',
   'Açıklama yaz': 'Écrire une légende',
   'Açıklamayı değiştir': 'Changer la légende',
@@ -703,18 +651,15 @@ const frMetinler = <String, String>{
   'Resim ekle': 'Ajouter une image',
   'Henüz resim yok': 'Aucune image',
   'Bir resim açılamadı': 'Une image n’a pas pu être ouverte',
-  '{0} resim açılamadı':
-      '{0} image n’a pas pu être ouverte|{0} images n’ont pas pu être ouvertes',
-  'Kamera izni olmadan fotoğraf çekilemez':
-      'Sans l’accès à l’appareil photo, impossible de prendre une photo',
+  '{0} resim açılamadı': '{0} image n’a pas pu être ouverte|{0} images n’ont pas pu être ouvertes',
+  'Kamera izni olmadan fotoğraf çekilemez': 'Sans l’accès à l’appareil photo, impossible de prendre une photo',
   'Resim alınamadı': 'Impossible d’obtenir l’image',
   'Resimler, {0}': 'Images, {0}',
   'Açıklama': 'Légende',
   'Bu resimde ne var?': 'Qu’y a-t-il sur cette image ?',
   'Kurtarılan kayıt': 'Enregistrement récupéré',
   'Ses kaydı, {0} {1}': 'Enregistrement, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
-      'Sans l’accès aux fichiers audio, les audios du téléphone ne peuvent pas être affichés',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'Sans l’accès aux fichiers audio, les audios du téléphone ne peuvent pas être affichés',
   'Bu ses dosyası açılamadı': 'Impossible d’ouvrir ce fichier audio',
   'Ses ekle': 'Ajouter un audio',
   'Kayda başla': 'Démarrer l’enregistrement',
@@ -724,30 +669,24 @@ const frMetinler = <String, String>{
   'Başka dosya seç': 'Choisir un autre fichier',
   '{0}, {1}, ekle': '{0}, {1}, ajouter',
   'Bir ses kaydı zaten sürüyor': 'Un enregistrement est déjà en cours',
-  'Mikrofon izni olmadan ses kaydedilemez':
-      'Sans l’accès au micro, impossible d’enregistrer',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
-      'Impossible de démarrer l’enregistrement. Une autre appli utilise peut-être le micro.',
+  'Mikrofon izni olmadan ses kaydedilemez': 'Sans l’accès au micro, impossible d’enregistrer',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'Impossible de démarrer l’enregistrement. Une autre appli utilise peut-être le micro.',
   'Sesin yeri': 'Position dans l’audio',
   'Durdur': 'Arrêter',
   'Dinle': 'Écouter',
   'İşaret {0}': 'Repère {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
-      'Impossible de sauver l’enregistrement. Il sera récupéré à l’ouverture de l’appli.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'Impossible de sauver l’enregistrement. Il sera récupéré à l’ouverture de l’appli.',
   'Düzenle': 'Modifier',
   'Not silinsin mi?': 'Supprimer la note ?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
-      'Cette note de l’enregistrement sera supprimée, l’audio reste. Seul « Annuler », juste après, la fait revenir.',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'Cette note de l’enregistrement sera supprimée, l’audio reste. Seul « Annuler », juste après, la fait revenir.',
   'Not silindi': 'Note supprimée',
   'İşaret kaldırıldı': 'Repère retiré',
   'Paylaşılacak ses yok': 'Aucun audio à partager',
   'Kayıt yazılıyor': 'Sauvegarde de l’enregistrement',
   'Kayıt hazırlanıyor': 'Préparation de l’enregistrement',
   'Bu sayfada ses yok': 'Aucun audio sur cette page',
-  'Kaydederken yazdığın not o ana bağlanır.':
-      'La note écrite pendant l’enregistrement est liée à cet instant.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
-      'La note écrite pendant l’écoute est liée à cet instant ; touche-la pour y revenir.',
+  'Kaydederken yazdığın not o ana bağlanır.': 'La note écrite pendant l’enregistrement est liée à cet instant.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'La note écrite pendant l’écoute est liée à cet instant ; touche-la pour y revenir.',
   'Kaydı bitir': 'Terminer l’enregistrement',
   'Durakladı': 'En pause',
   'Kayda devam et': 'Reprendre l’enregistrement',
@@ -772,19 +711,16 @@ const frMetinler = <String, String>{
   'Köşeleri düzelt': 'Ajuster les coins',
   'Belge bulunamadı': 'Document introuvable',
   'Başka bir fotoğrafla dene': 'Essaie avec une autre photo',
-  'Sarı noktaları belgenin köşelerine sürükle':
-      'Fais glisser les points jaunes sur les coins du document',
+  'Sarı noktaları belgenin köşelerine sürükle': 'Fais glisser les points jaunes sur les coins du document',
   'Hazırlanıyor': 'Préparation',
   'Kullan': 'Utiliser',
   'Çekilen fotoğraf': 'Photo prise',
   'Belge': 'Document',
   'Özgün': 'Original',
-  'Fotoğraf çekilemedi, yeniden dene':
-      'Impossible de prendre la photo, réessaie',
+  'Fotoğraf çekilemedi, yeniden dene': 'Impossible de prendre la photo, réessaie',
   'Son sayfa çıkarıldı': 'Dernière page retirée',
   'Tarama silinsin mi?': 'Supprimer le scan ?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.':
-      'La {0} page prise ne sera pas enregistrée.|Les {0} pages prises ne seront pas enregistrées.',
+  'Çektiğin {0} sayfa kaydedilmeyecek.': 'La {0} page prise ne sera pas enregistrée.|Les {0} pages prises ne seront pas enregistrées.',
   'Işığı kapat': 'Éteindre la lumière',
   'Işığı aç': 'Allumer la lumière',
   'Belge bulundu': 'Document trouvé',
@@ -795,20 +731,16 @@ const frMetinler = <String, String>{
   'Bitti': 'Terminé',
   'Bitti, {0} sayfa': 'Terminé, {0} page|Terminé, {0} pages',
   'Bitti  {0}': 'Terminé  {0}',
-  'Taramak için kamera izni gerekiyor':
-      'Le scan a besoin de l’accès à l’appareil photo',
+  'Taramak için kamera izni gerekiyor': 'Le scan a besoin de l’accès à l’appareil photo',
   'Kamera açılamadı': 'Impossible d’ouvrir l’appareil photo',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
-      'Ce que tu prends reste sur ce téléphone. Sans donner l’accès, tu peux aussi transformer une photo de ta galerie en document.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
-      'Une autre appli l’utilise peut-être. Tu peux aussi transformer une photo de ta galerie en document.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'Ce que tu prends reste sur ce téléphone. Sans donner l’accès, tu peux aussi transformer une photo de ta galerie en document.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'Une autre appli l’utilise peut-être. Tu peux aussi transformer une photo de ta galerie en document.',
   'Ayarları aç': 'Ouvrir les réglages',
   'Yeniden dene': 'Réessayer',
   'Tarama, {0}': 'Scan, {0}',
   'Tarama yazılamadı': 'Impossible d’enregistrer le scan',
   'Notların açılamadı': 'Impossible d’ouvrir tes notes',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
-      'Rien n’a été supprimé. Libère un peu de place sur le téléphone et réessaie.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'Rien n’a été supprimé. Libère un peu de place sur le téléphone et réessaie.',
   'Adsız çizim': 'Dessin sans titre',
   'Adsız ses': 'Audio sans titre',
   'Adsız resimler': 'Images sans titre',
@@ -822,39 +754,28 @@ const frMetinler = <String, String>{
   'Geri yükle': 'Restaurer',
   'Geri yükleniyor…': 'Restauration en cours…',
   'Geri yüklendi: {0} sayfa': 'Restauré : {0} page|Restauré : {0} pages',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
-      'Les sauvegardes automatiques sont dans l’appli ; si tu la supprimes, elles disparaissent aussi. En changeant de téléphone, emporte le fichier créé par « Sauvegarder maintenant ».',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'Les sauvegardes automatiques sont dans l’appli ; si tu la supprimes, elles disparaissent aussi. En changeant de téléphone, emporte le fichier créé par « Sauvegarder maintenant ».',
   'Dosyadan seç': 'Choisir un fichier',
-  'Belgeler › {uygulama} klasöründeki yedek':
-      'Une sauvegarde dans Documents › {uygulama}',
+  'Belgeler › {uygulama} klasöründeki yedek': 'Une sauvegarde dans Documents › {uygulama}',
   'Otomatik yedekler': 'Sauvegardes automatiques',
   'Henüz yok': 'Aucune',
   'İlk yedek bu gece alınır': 'La première sauvegarde se fait cette nuit',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
-      'Il n’y a pas assez de place sur le téléphone. Libère-en un peu et réessaie',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'Il n’y a pas assez de place sur le téléphone. Libère-en un peu et réessaie',
   'Dosya izni verilmedi': 'L’accès aux fichiers n’a pas été donné',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
-      'Cette sauvegarde est abîmée ou incomplète. Rien n’a changé',
-  'Bu dosya bir {uygulama} yedeği değil':
-      'Ce fichier n’est pas une sauvegarde {uygulama}',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
-      'Cette sauvegarde vient d’un {uygulama} plus récent. Mets d’abord l’appli à jour',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
-      'Ça n’a pas marché. Rien n’a changé, tu peux réessayer',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'Cette sauvegarde est abîmée ou incomplète. Rien n’a changé',
+  'Bu dosya bir {uygulama} yedeği değil': 'Ce fichier n’est pas une sauvegarde {uygulama}',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'Cette sauvegarde vient d’un {uygulama} plus récent. Mets d’abord l’appli à jour',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'Ça n’a pas marché. Rien n’a changé, tu peux réessayer',
   'Örnek notları ekle': 'Ajouter les notes d’exemple',
-  '“Örnekler” klasörüne beş dolu not koyar':
-      'Met cinq notes complètes dans le dossier « Exemples »',
+  '“Örnekler” klasörüne beş dolu not koyar': 'Met cinq notes complètes dans le dossier « Exemples »',
   'Örnek notlar eklendi': 'Notes d’exemple ajoutées',
   'Örnekler': 'Exemples',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
-      'Cette partie vient d’une version plus récente. Elle n’est pas visible ici mais elle est conservée.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
-      'Cette page a été faite avec un {uygulama} plus récent. Elle ne s’ouvre pas ici mais elle n’est pas supprimée ; elle s’ouvrira après la mise à jour de l’appli.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'Cette partie vient d’une version plus récente. Elle n’est pas visible ici mais elle est conservée.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'Cette page a été faite avec un {uygulama} plus récent. Elle ne s’ouvre pas ici mais elle n’est pas supprimée ; elle s’ouvrira après la mise à jour de l’appli.',
   'Yazdır': 'Imprimer',
   'Kâğıt desenini de yazdır': 'Imprimer aussi le motif du papier',
   'Yazdırma ekranı açılamadı': 'Impossible d’ouvrir l’écran d’impression',
-  'Telefonunda yazdırma hizmeti yok':
-      'Ton téléphone n’a pas de service d’impression',
+  'Telefonunda yazdırma hizmeti yok': 'Ton téléphone n’a pas de service d’impression',
   'PDF olarak paylaş': 'Partager en PDF',
   'Yazdırılacak bir şey yok': 'Rien à imprimer',
   '{0} sayfa': '{0} page|{0} pages',
@@ -864,4 +785,14 @@ const frMetinler = <String, String>{
   'durdur': 'arrêter',
   'dinle': 'écouter',
   '{0} (kopya)': '{0} (copie)',
+  '{uygulama} hakkında': 'À propos de {uygulama}',
+  'Uygulama adı': 'Nom de l\'application',
+  'Geliştirici': 'Développeur',
+  'Web sitesi': 'Site web',
+  'Notların yalnız bu telefonda durur': 'Tes notes restent uniquement sur ce téléphone',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'Aucun compte n\'est nécessaire et l\'application ne se connecte pas à Internet.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'Tes textes, dessins, images et enregistrements restent sur ce téléphone. Le développeur ne peut pas les voir.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'Rien ne quitte le téléphone sans que tu le demandes : partage, impression ou sauvegarde.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'L\'accès à l\'appareil photo, au micro et aux notifications n\'est demandé que lorsque tu utilises la fonction.',
+  'Reklam ve kullanım takibi yoktur.': 'Il n\'y a ni publicité ni suivi de l\'utilisation.',
 };
