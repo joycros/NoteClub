@@ -106,9 +106,14 @@ jobs:
 
   # İmzalı APK emülatörde açılmadan, bir önceki sürümün üstüne kurulup
   # notlar durmadan yayımlanmaz.
+  # Bir önceki sürümün ve ilk sürümün üstüne kurulur; notlar durmalı.
   guncelleme:
     needs: apk
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        eski: [onceki, ilk]
     timeout-minutes: 30
     env:
       SURUM: ${{ inputs.surum || github.ref_name }}
@@ -117,12 +122,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: apk
-      - name: Önceki sürümü indir
+      - name: Eski sürümü indir
         env:
+          ESKI: ${{ matrix.eski }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          ONCEKI=$(gh release list --limit 50 --json tagName --jq '.[].tagName' | grep -vx "$SURUM" | sort -V | tail -1 || true)
+          SEC=$([ "$ESKI" = ilk ] && echo head || echo tail)
+          ONCEKI=$(gh release list --limit 50 --json tagName --jq '.[].tagName' | grep -vx "$SURUM" | sort -V | $SEC -1 || true)
           echo "Önceki: ${ONCEKI:-yok}"
           [ -z "$ONCEKI" ] || gh release download "$ONCEKI" --pattern '*.apk' --output eski.apk
       - name: Emülatörü aç
