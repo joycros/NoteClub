@@ -26,6 +26,8 @@ CFG="$ANDROID_AVD_HOME/deneme.avd/config.ini"
 # swangle ve Skia ile aynı ekranlar sorunsuz.
 # Android 7 ise yalnız eski çizici ile ve kamerasız açılıyor.
 CIZIM=swangle_indirect; KAMERA=virtualscene; CEKIRDEK=4
+# Eski Android'de sanal oda kamerası fotoğraf çekemiyor.
+[ "$API" -lt 30 ] && KAMERA=emulated
 [ "$API" -lt 26 ] && { CIZIM=swiftshader_indirect; KAMERA=none; CEKIRDEK=2; }
 nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -gpu "$CIZIM" \
   -no-snapshot -noaudio -no-boot-anim -camera-back "$KAMERA" -cores "$CEKIRDEK" > cikti/emulator.log 2>&1 &
