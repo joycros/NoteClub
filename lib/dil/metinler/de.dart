@@ -612,7 +612,7 @@ const deMetinler = <String, String>{
   'Sayfaya sığdır': 'An Seite anpassen',
   'Tablo menüsü': 'Tabellenmenü',
   'Geçmiş temizlensin mi?': 'Verlauf löschen?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'Alle älteren Versionen dieser Notiz werden endgültig gelöscht. Die Notiz selbst und der Verlauf anderer Notizen bleiben. Das lässt sich nicht rückgängig machen.',
   'Bu eski hal silinsin mi?': 'Diese ältere Version löschen?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

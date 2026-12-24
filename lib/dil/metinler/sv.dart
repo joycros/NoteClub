@@ -608,7 +608,7 @@ const svMetinler = <String, String>{
   'Sayfaya sığdır': 'Anpassa till sidan',
   'Tablo menüsü': 'Tabellmeny',
   'Geçmiş temizlensin mi?': 'Rensa historiken?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'Alla gamla versioner av anteckningen tas bort permanent. Anteckningen och andra anteckningars historik finns kvar. Det går inte att ångra.',
   'Bu eski hal silinsin mi?': 'Ta bort den här gamla versionen?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

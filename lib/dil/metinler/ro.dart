@@ -607,7 +607,7 @@ const roMetinler = <String, String>{
   'Sayfaya sığdır': 'Potrivește la pagină',
   'Tablo menüsü': 'Meniul tabelului',
   'Geçmiş temizlensin mi?': 'Golești istoricul?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'Toate versiunile vechi ale acestei note vor fi șterse definitiv. Nota și istoricul celorlalte note rămân. Acțiunea nu poate fi anulată.',
   'Bu eski hal silinsin mi?': 'Ștergi această versiune veche?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

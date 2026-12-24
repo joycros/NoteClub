@@ -604,7 +604,7 @@ const itMetinler = <String, String>{
   'Sayfaya sığdır': 'Adatta alla pagina',
   'Tablo menüsü': 'Menu tabella',
   'Geçmiş temizlensin mi?': 'Cancellare la cronologia?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'Tutte le vecchie versioni di questa nota saranno eliminate per sempre. La nota e la cronologia delle altre note restano. Non si può annullare.',
   'Bu eski hal silinsin mi?': 'Eliminare questa vecchia versione?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

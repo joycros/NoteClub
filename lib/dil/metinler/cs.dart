@@ -602,7 +602,7 @@ const csMetinler = <String, String>{
   'Sayfaya sığdır': 'Přizpůsobit stránce',
   'Tablo menüsü': 'Nabídka tabulky',
   'Geçmiş temizlensin mi?': 'Vymazat historii?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'Všechny staré verze této poznámky budou trvale smazány. Poznámka i historie ostatních poznámek zůstanou. Tohle nelze vrátit.',
   'Bu eski hal silinsin mi?': 'Smazat tuto starou verzi?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

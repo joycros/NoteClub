@@ -603,7 +603,7 @@ const huMetinler = <String, String>{
   'Sayfaya sığdır': 'Igazítás az oldalhoz',
   'Tablo menüsü': 'Táblázat menüje',
   'Geçmiş temizlensin mi?': 'Törlöd az előzményeket?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'A jegyzet minden régi verziója véglegesen törlődik. Maga a jegyzet és a többi jegyzet előzményei megmaradnak. Ez nem vonható vissza.',
   'Bu eski hal silinsin mi?': 'Törlöd ezt a régi verziót?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

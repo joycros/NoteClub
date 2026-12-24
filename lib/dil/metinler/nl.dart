@@ -609,7 +609,7 @@ const nlMetinler = <String, String>{
   'Sayfaya sığdır': 'Aanpassen aan pagina',
   'Tablo menüsü': 'Tabelmenu',
   'Geçmiş temizlensin mi?': 'Geschiedenis wissen?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'Alle oude versies van deze notitie worden definitief verwijderd. De notitie zelf en de geschiedenis van andere notities blijven. Dit kan niet ongedaan worden gemaakt.',
   'Bu eski hal silinsin mi?': 'Deze oude versie verwijderen?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

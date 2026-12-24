@@ -21,7 +21,7 @@ Yazın **kalın**, *italik*, __altı çizili__ ya da ~~üstü çizili~~ olabilir
 1. {{Kitaplık}} bölümünde klasör aç, rengini seç.
 2. Bir sayfaya uzun bas: taşı, kopyala ya da sil.
 3. Yanlışlıkla sildiğin her şey {{Çöp kutusu}} içinde bekler.
-## Öbür örnekler
+## Diğer örnekler
 - [[fizik]]
 - [[hafta]]
 - [[gezi]]

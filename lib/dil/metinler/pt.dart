@@ -605,7 +605,7 @@ const ptMetinler = <String, String>{
   'Sayfaya sığdır': 'Ajustar à página',
   'Tablo menüsü': 'Menu da tabela',
   'Geçmiş temizlensin mi?': 'Limpar o histórico?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'Todas as versões antigas desta nota serão excluídas para sempre. A nota e o histórico das outras notas ficam. Não dá para desfazer.',
   'Bu eski hal silinsin mi?': 'Excluir esta versão antiga?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

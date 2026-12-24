@@ -607,7 +607,7 @@ const idMetinler = <String, String>{
   'Sayfaya sığdır': 'Paskan ke halaman',
   'Tablo menüsü': 'Menu tabel',
   'Geçmiş temizlensin mi?': 'Bersihkan riwayat?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'Semua versi lama catatan ini akan dihapus selamanya. Catatan ini dan riwayat catatan lain tetap ada. Ini tidak bisa diurungkan.',
   'Bu eski hal silinsin mi?': 'Hapus versi lama ini?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

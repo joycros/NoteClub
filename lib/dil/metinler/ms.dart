@@ -603,7 +603,7 @@ const msMetinler = <String, String>{
   'Sayfaya sığdır': 'Muatkan pada halaman',
   'Tablo menüsü': 'Menu jadual',
   'Geçmiş temizlensin mi?': 'Kosongkan sejarah?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'Semua versi lama nota ini akan dipadam selama-lamanya. Nota ini dan sejarah nota lain kekal. Ini tidak boleh dibuat asal.',
   'Bu eski hal silinsin mi?': 'Padam versi lama ini?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

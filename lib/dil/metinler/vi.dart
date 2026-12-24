@@ -595,7 +595,7 @@ const viMetinler = <String, String>{
   'Sayfaya sığdır': 'Vừa với trang',
   'Tablo menüsü': 'Menu bảng',
   'Geçmiş temizlensin mi?': 'Xóa lịch sử?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'Mọi phiên bản cũ của ghi chú này sẽ bị xóa vĩnh viễn. Ghi chú và lịch sử của ghi chú khác vẫn còn. Không thể hoàn tác.',
   'Bu eski hal silinsin mi?': 'Xóa phiên bản cũ này?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

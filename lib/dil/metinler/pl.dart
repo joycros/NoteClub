@@ -610,7 +610,7 @@ const plMetinler = <String, String>{
   'Sayfaya sığdır': 'Dopasuj do strony',
   'Tablo menüsü': 'Menu tabeli',
   'Geçmiş temizlensin mi?': 'Wyczyścić historię?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'Wszystkie stare wersje tej notatki zostaną trwale usunięte. Sama notatka i historia innych notatek zostają. Tego nie można cofnąć.',
   'Bu eski hal silinsin mi?': 'Usunąć tę starą wersję?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

@@ -50,7 +50,7 @@ class _SurumGecmisiState extends State<SurumGecmisi> {
       baslik: 'Geçmiş temizlensin mi?'.tr,
       metin:
           'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun '
-                  'kendisi ve öbür notların geçmişi durur. Bu işlem geri '
+                  'kendisi ve diğer notların geçmişi durur. Bu işlem geri '
                   'alınamaz.'
               .tr,
       evet: 'Temizle'.tr,

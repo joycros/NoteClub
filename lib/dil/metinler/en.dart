@@ -605,7 +605,7 @@ const enMetinler = <String, String>{
   'Sayfaya sığdır': 'Fit to page',
   'Tablo menüsü': 'Table menu',
   'Geçmiş temizlensin mi?': 'Clear history?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'All older versions of this note will be permanently deleted. The note itself and the history of your other notes stay. This can\'t be undone.',
   'Bu eski hal silinsin mi?': 'Delete this older version?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':

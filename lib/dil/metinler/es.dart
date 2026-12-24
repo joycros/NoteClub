@@ -606,7 +606,7 @@ const esMetinler = <String, String>{
   'Sayfaya sığdır': 'Ajustar a la página',
   'Tablo menüsü': 'Menú de la tabla',
   'Geçmiş temizlensin mi?': '¿Borrar el historial?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve öbür notların geçmişi durur. Bu işlem geri alınamaz.':
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
       'Se eliminarán para siempre todas las versiones antiguas de esta nota. La nota y el historial de las demás se conservan. No se puede deshacer.',
   'Bu eski hal silinsin mi?': '¿Eliminar esta versión antigua?',
   '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
