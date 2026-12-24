@@ -31,12 +31,14 @@ nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -gpu "$CIZIM" \
   -no-snapshot -noaudio -no-boot-anim -camera-back virtualscene -cores 4 > cikti/emulator.log 2>&1 &
 E=$!
 acildi=
-for _ in $(seq 120); do
+for _ in $(seq 90); do
   kill -0 "$E" 2>/dev/null || { echo "Emülatör kapandı"; break; }
   if [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then acildi=1; break; fi
   sleep 3
 done
-if [ -z "$acildi" ]; then tail -60 cikti/emulator.log; adb devices; exit 1; fi
+if [ -z "$acildi" ]; then
+  timeout 20 adb logcat -d 2>/dev/null | grep -E "FATAL|crash|E/|F/" | tail -40 | cut -c1-200 || true
+  tail -60 cikti/emulator.log; adb devices; exit 1; fi
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put secure show_ime_with_hard_keyboard 1

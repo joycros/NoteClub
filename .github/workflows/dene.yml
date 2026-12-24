@@ -86,9 +86,9 @@ jobs:
           /tmp/ortam/bin/python araclar/ekran_bas.py
 
       - name: Emülatör kaydı
-        if: failure()
+        if: failure() || cancelled()
         run: |
-          tail -30 cikti/emulator.log | cut -c1-300 || true
+          tail -60 cikti/emulator.log | cut -c1-300 || true
           free -m
           sudo dmesg | tail -20 | cut -c1-300
 

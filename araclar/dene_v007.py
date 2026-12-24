@@ -55,6 +55,7 @@ def kurulum():
                  ("bozuk.pdf", "Download"), ("kimya.wav", "Music")):
         kabuk(f"mkdir -p /sdcard/{k}")
         adb("push", f"/tmp/{f}", f"/sdcard/{k}/{f}")
+        kabuk(f"am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/{k}/{f}", sessiz=True)
     kabuk("content call --uri content://media/external/file --method scan_volume --arg external_primary", sessiz=True)
     ac()
     bul("Bugün", sure=40)
