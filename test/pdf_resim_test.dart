@@ -15,6 +15,7 @@ import 'package:noteclub/kitaplik/sayfa_ac.dart';
 import 'package:noteclub/ortak/cihaz.dart';
 import 'package:noteclub/pdf/pdf_ekle.dart';
 import 'package:noteclub/pdf/pdf_motoru.dart';
+import 'package:noteclub/ortak/parcalar.dart';
 import 'package:noteclub/resim/resim_icerigi.dart';
 import 'package:noteclub/resim/resim_sayfasi.dart';
 import 'package:noteclub/tara/kamera.dart';
@@ -413,7 +414,13 @@ void main() {
       await t.gorun(find.text('Fotoğraf açılamadı'));
       await t.pumpAndSettle();
       await t.tap(dugme('Vazgeç'));
-      await t.bekle();
+      // Önceki fotoğraf silinene kadar düğme kapalıdır; yavaş makinede uzun sürer.
+      await t.gorun(
+        find.byWidgetPredicate(
+          (w) => w is Dokun && w.etiket == 'Çek' && w.onTap != null,
+        ),
+      );
+      await t.pumpAndSettle();
       k.foto = (await t.runAsync(foto))!;
       await t.tap(dugme('Çek'));
       await t.gorun(find.byType(RawImage));
