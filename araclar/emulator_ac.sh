@@ -12,7 +12,11 @@ mkdir -p "$ANDROID_AVD_HOME"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
-GORUNTU="system-images;android-${API};google_apis;x86_64"
+# Eski Android'lerde Google klavyesi ekranın üstüne tanıtım kutusu açıyor;
+# onlarda sade klavyeli görüntü kullanılır.
+TUR=google_apis
+[ "$API" -lt 30 ] && TUR=default
+GORUNTU="system-images;android-${API};${TUR};x86_64"
 (yes || true) 2>/dev/null | "$SDK/sdkmanager" --licenses >/dev/null 2>&1 || true
 "$SDK/sdkmanager" --install "emulator" "platform-tools" "$GORUNTU" >/dev/null
 echo no | "$SDK/avdmanager" create avd -f -n deneme -k "$GORUNTU" -d "$PROFIL" >/dev/null
