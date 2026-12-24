@@ -109,7 +109,7 @@ class GorevKarti extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 70),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(0, 11, 18, 11),
+                  padding: const EdgeInsetsDirectional.fromSTEB(0, 11, 18, 11),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,

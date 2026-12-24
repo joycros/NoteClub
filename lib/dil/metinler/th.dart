@@ -12,7 +12,8 @@ const thMetinler = <String, String>{
   'Tamam': 'ตกลง',
   'Son çalışma alanı silinemez': 'ลบพื้นที่ทำงานสุดท้ายไม่ได้',
   '“{0}” silinsin mi?': 'ลบ “{0}” หรือไม่',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': 'พื้นที่ทำงาน {0} ทั้งหมดจะย้ายไปที่ “พื้นที่ทำงานที่ลบ” และกู้คืนได้จากที่นั่น',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      'พื้นที่ทำงาน {0} ทั้งหมดจะย้ายไปที่ “พื้นที่ทำงานที่ลบ” และกู้คืนได้จากที่นั่น',
   'İçinde sayfa yok.': 'ไม่มีหน้าอยู่ข้างใน',
   'İçinde {0} sayfa var.': 'มี {0} หน้าอยู่ข้างใน',
   'Sil': 'ลบ',
@@ -75,12 +76,15 @@ const thMetinler = <String, String>{
   'Ayarlar': 'การตั้งค่า',
   'Geri': 'กลับ',
   'Kilitli sayfaların da yedeğe girecek': 'หน้าที่ล็อกจะรวมอยู่ในข้อมูลสำรอง',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'ไฟล์สำรองไม่มีรหัสผ่าน ใครที่มีไฟล์ก็อ่านหน้าที่ล็อกได้ โปรดเก็บไว้ในที่ที่ไว้ใจ',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'ไฟล์สำรองไม่มีรหัสผ่าน ใครที่มีไฟล์ก็อ่านหน้าที่ล็อกได้ โปรดเก็บไว้ในที่ที่ไว้ใจ',
   'Yedekle': 'สำรองข้อมูล',
   'Yedekleniyor…': 'กำลังสำรอง…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'สำรองไว้ในโฟลเดอร์ Documents › {uygulama} แล้ว',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'สำรองไว้ในโฟลเดอร์ Documents › {uygulama} แล้ว',
   'Paylaş': 'แชร์',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'บันทึกข้อมูลสำรองลงโทรศัพท์ไม่ได้หากไม่อนุญาตให้เข้าถึงไฟล์',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'บันทึกข้อมูลสำรองลงโทรศัพท์ไม่ได้หากไม่อนุญาตให้เข้าถึงไฟล์',
   'Gece yedeği için yer kalmadı': 'พื้นที่ไม่พอสำหรับการสำรองตอนกลางคืน',
   'Henüz yedek yok': 'ยังไม่มีข้อมูลสำรอง',
   'Son yedek: {0}': 'สำรองล่าสุด: {0}',
@@ -111,13 +115,17 @@ const thMetinler = <String, String>{
   'Alt klasör': 'โฟลเดอร์ย่อย',
   'Üst klasörün rengi': 'สีของโฟลเดอร์แม่',
   'Kendi rengi': 'สีของตัวเอง',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'มีผลเฉพาะโฟลเดอร์ที่สร้างหลังจากนี้ ถ้าจะเปลี่ยนสีโฟลเดอร์เดียว ให้แตะค้างแล้วแตะ “เพิ่มเติม”',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'มีผลเฉพาะโฟลเดอร์ที่สร้างหลังจากนี้ ถ้าจะเปลี่ยนสีโฟลเดอร์เดียว ให้แตะค้างแล้วแตะ “เพิ่มเติม”',
   'KaTeX yazı tipleri': 'ฟอนต์ KaTeX',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX และ Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} ใช้แพ็กเกจนี้ภายใต้ Mozilla Public License 2.0 โดยไม่แก้ไข\nซอร์สโค้ด: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} ใช้แพ็กเกจนี้ภายใต้ Mozilla Public License 2.0 โดยไม่แก้ไข\nซอร์สโค้ด: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'โอเพนซอร์ส',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1} สงวนลิขสิทธิ์',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} สร้างด้วยส่วนประกอบโอเพนซอร์สเหล่านี้ อ่านได้โดยไม่ต้องใช้อินเทอร์เน็ต',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1} สงวนลิขสิทธิ์',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} สร้างด้วยส่วนประกอบโอเพนซอร์สเหล่านี้ อ่านได้โดยไม่ต้องใช้อินเทอร์เน็ต',
   'Hazır kalemlerim': 'ปากกาของฉัน',
   'Hazır kalemlerden çıkar': 'เอาออกจากปากกาของฉัน',
   'Hazır kalem olarak kaydet': 'บันทึกในปากกาของฉัน',
@@ -127,7 +135,8 @@ const thMetinler = <String, String>{
   'Koyuluk': 'ความเข้ม',
   'Çizgileri düzleştir': 'ทำเส้นให้ตรง',
   'Metin kalınlığını ayarla': 'พอดีกับความสูงตัวอักษร',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'แตะดาวเพื่อเพิ่มปากกาที่ใช้บ่อยไว้ที่นี่',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'แตะดาวเพื่อเพิ่มปากกาที่ใช้บ่อยไว้ที่นี่',
   '{0}, kalınlık {1}': '{0} หนา {1}',
   '{0} {1}, listeden çıkar': '{0} {1} เอาออกจากรายการ',
   'Silgi': 'ยางลบ',
@@ -180,9 +189,11 @@ const thMetinler = <String, String>{
   'Bu sayfa resim olarak': 'หน้านี้เป็นรูปภาพ',
   'Resim olarak': 'เป็นรูปภาพ',
   'Paylaşılamadı': 'แชร์ไม่สำเร็จ',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'บางส่วนมาจากเวอร์ชันที่ใหม่กว่า มองไม่เห็นแต่ยังเก็บไว้',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'บางส่วนมาจากเวอร์ชันที่ใหม่กว่า มองไม่เห็นแต่ยังเก็บไว้',
   'Kaydedilmeden çıkılsın mı?': 'ออกโดยไม่บันทึกหรือไม่',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'พื้นที่ในโทรศัพท์อาจเต็ม ถ้าออก สิ่งที่วาดล่าสุดจะหายไป',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'พื้นที่ในโทรศัพท์อาจเต็ม ถ้าออก สิ่งที่วาดล่าสุดจะหายไป',
   'Yine de çık': 'ออกเลย',
   'Cetvelin kenarına yakın çiz': 'วาดใกล้ขอบไม้บรรทัด',
   'Cetvel kapandı': 'ปิดไม้บรรทัดแล้ว',
@@ -274,12 +285,14 @@ const thMetinler = <String, String>{
   'Öne al': 'เลื่อนไปข้างหน้า',
   'Arkaya al': 'เลื่อนไปข้างหลัง',
   '{0}. sayfa silinsin mi?': 'ลบหน้า {0} หรือไม่',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'หน้านี้และทุกอย่างบนหน้าจะถูกลบ เลิกทำได้จนกว่าจะออกจากภาพวาด',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'หน้านี้และทุกอย่างบนหน้าจะถูกลบ เลิกทำได้จนกว่าจะออกจากภาพวาด',
   'Sayfa silindi, geri al ile döner': 'ลบหน้าแล้ว เลิกทำได้',
   'Cetvel': 'ไม้บรรทัด',
   'Sayfa kilidi': 'ล็อกหน้า',
   'Araç şeridi': 'แถบเครื่องมือ',
-  'Sürükleyip sırala, istemediğini gizle': 'ลากเพื่อเรียงลำดับ ซ่อนสิ่งที่ไม่ใช้',
+  'Sürükleyip sırala, istemediğini gizle':
+      'ลากเพื่อเรียงลำดับ ซ่อนสิ่งที่ไม่ใช้',
   '{0}, sürükleyip taşı': '{0} ลากเพื่อย้าย',
   'İlk haline dön': 'กลับเป็นแบบเดิม',
   'Yazı ekle': 'เพิ่มข้อความ',
@@ -301,7 +314,8 @@ const thMetinler = <String, String>{
   'Saat, {0}': 'เวลา {0}',
   'Saat': 'เวลา',
   'Bitenler silinsin mi?': 'ลบงานที่เสร็จแล้วหรือไม่',
-  '{0} biten görev kalıcı olarak silinir.': 'งานที่เสร็จแล้ว {0} รายการจะถูกลบถาวร',
+  '{0} biten görev kalıcı olarak silinir.':
+      'งานที่เสร็จแล้ว {0} รายการจะถูกลบถาวร',
   'Henüz görev yok': 'ยังไม่มีงาน',
   'Eklemek için + düğmesine dokun': 'แตะ + เพื่อเพิ่ม',
   'Yaklaşan': 'กำลังจะมาถึง',
@@ -315,7 +329,8 @@ const thMetinler = <String, String>{
   'Bugün {0} görevin var': 'วันนี้มี {0} งาน',
   'Yaklaşanlar aşağıda': 'งานที่กำลังจะมาถึงอยู่ด้านล่าง',
   '{0} / {1} tamamlandı': 'เสร็จ {0} / {1}',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'บันทึกแล้ว แต่ปิดการแจ้งเตือนอยู่ จึงไม่มีการเตือน',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'บันทึกแล้ว แต่ปิดการแจ้งเตือนอยู่ จึงไม่มีการเตือน',
   'Dakika': 'นาที',
   'Saatsiz': 'ไม่มีเวลา',
   'Hemen': 'ทันที',
@@ -339,9 +354,11 @@ const thMetinler = <String, String>{
   'Önizlemeyi gizle': 'ซ่อนตัวอย่าง',
   'Son uygulamalarda notların görünmez': 'โน้ตจะไม่แสดงในหน้าแอปล่าสุด',
   '{uygulama} kilidini aç': 'ปลดล็อก {uygulama}',
-  'Parmak izi çok denendi, şifreni gir': 'ลองลายนิ้วมือหลายครั้งเกินไป โปรดใส่รหัส',
+  'Parmak izi çok denendi, şifreni gir':
+      'ลองลายนิ้วมือหลายครั้งเกินไป โปรดใส่รหัส',
   'Şifre yanlış': 'รหัสไม่ถูกต้อง',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'โทรศัพท์ไม่มีล็อกหน้าจอ จึงรีเซ็ตรหัสไม่ได้',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'โทรศัพท์ไม่มีล็อกหน้าจอ จึงรีเซ็ตรหัสไม่ได้',
   'Yeni şifre koymak için': 'เพื่อตั้งรหัสใหม่',
   'Şifreni gir': 'ใส่รหัส',
   'Şifremi unuttum': 'ลืมรหัส',
@@ -353,7 +370,8 @@ const thMetinler = <String, String>{
   '4 haneli yap': 'ใช้ 4 หลัก',
   'Kilitli sayfayı kapat': 'ปิดหน้าที่ล็อก',
   'Telefonunda ekran kilidi yok': 'โทรศัพท์ไม่มีล็อกหน้าจอ',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'ถ้าลืมรหัส จะไม่มีทางเปิดโน้ตที่ล็อกได้ ตั้งล็อกหน้าจอในการตั้งค่าโทรศัพท์ก่อนจะปลอดภัยกว่า',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'ถ้าลืมรหัส จะไม่มีทางเปิดโน้ตที่ล็อกได้ ตั้งล็อกหน้าจอในการตั้งค่าโทรศัพท์ก่อนจะปลอดภัยกว่า',
   'Yine de devam et': 'ทำต่อเลย',
   'Kilidi kaldır': 'ปลดล็อก',
   'Kilitle': 'ล็อก',
@@ -371,11 +389,13 @@ const thMetinler = <String, String>{
   '{0} silinecek. Bu işlem geri alınamaz.': '{0} จะถูกลบ และกู้คืนไม่ได้',
   'Geri getirildi: {0}': 'กู้คืนแล้ว: {0}',
   'Çöp kutusu boşaltılsın mı?': 'ล้างถังขยะหรือไม่',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} รายการจะถูกลบถาวร และกู้คืนไม่ได้',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} รายการจะถูกลบถาวร และกู้คืนไม่ได้',
   'Boşalt': 'ล้าง',
   'Çöpte kilitli sayfa var': 'มีหน้าที่ล็อกอยู่ในถังขยะ',
   'Çöp kutusunu boşalt': 'ล้างถังขยะ',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'ที่นี่มีเฉพาะสิ่งที่ลบจาก “{0}”',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'ที่นี่มีเฉพาะสิ่งที่ลบจาก “{0}”',
   'Çöp kutusu boş': 'ถังขยะว่าง',
   '{0}, {1} silindi': '{0}, ลบเมื่อ {1}',
   'Klasör': 'โฟลเดอร์',
@@ -388,7 +408,8 @@ const thMetinler = <String, String>{
   '{0} öğe': '{0} รายการ',
   '{0} çöpe atıldı': 'ย้ายไปถังขยะแล้ว: {0}',
   'Kopyalansın mı?': 'สร้างสำเนาหรือไม่',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'สำเนาจะใช้พื้นที่ในโทรศัพท์ประมาณ {0} MB',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'สำเนาจะใช้พื้นที่ในโทรศัพท์ประมาณ {0} MB',
   '{0} kopyalandı': 'คัดลอกแล้ว: {0}',
   '{0} taşındı: {1}': 'ย้ายแล้ว: {0} → {1}',
   'Nereye taşınsın?': 'ย้ายไปที่ไหน',
@@ -414,7 +435,8 @@ const thMetinler = <String, String>{
   'Üst klasöre dön': 'ไปที่โฟลเดอร์แม่',
   'Klasörü düzenle': 'แก้ไขโฟลเดอร์',
   'Klasör adı': 'ชื่อโฟลเดอร์',
-  'Bu klasör kilitli, içindekiler görünmez': 'โฟลเดอร์นี้ล็อกอยู่ จึงไม่แสดงสิ่งที่อยู่ข้างใน',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'โฟลเดอร์นี้ล็อกอยู่ จึงไม่แสดงสิ่งที่อยู่ข้างใน',
   'Henüz klasör yok': 'ยังไม่มีโฟลเดอร์',
   'Burada başka klasör yok': 'ไม่มีโฟลเดอร์อื่นที่นี่',
   'Taşınacak klasör': 'โฟลเดอร์ที่จะย้าย',
@@ -441,12 +463,16 @@ const thMetinler = <String, String>{
   'Resim sayfası çöpe atılacak.': 'หน้ารูปภาพจะย้ายไปถังขยะ',
   'Ses kaydı çöpe atılacak.': 'เสียงที่บันทึกจะย้ายไปถังขยะ',
   'Klasör çöpe atılacak. {0}': 'โฟลเดอร์จะย้ายไปถังขยะ {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'โฟลเดอร์และ {0} หน้าข้างในจะย้ายไปถังขยะ {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'โฟลเดอร์และ {0} หน้าข้างในจะย้ายไปถังขยะ {1}',
   '{0} öğe silinsin mi?': 'ลบ {0} รายการหรือไม่',
   '{0} sayfa çöpe atılacak. {1}': '{0} หน้าจะย้ายไปถังขยะ {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'รวมสิ่งที่อยู่ในโฟลเดอร์ {0} หน้าจะย้ายไปถังขยะ {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'กิจกรรมไม่ไปอยู่ในถังขยะ กู้คืนได้ด้วย “เลิกทำ” ทันทีหลังลบเท่านั้น',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'งานไม่ไปอยู่ในถังขยะ กู้คืนได้ด้วย “เลิกทำ” ทันทีหลังลบเท่านั้น',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'รวมสิ่งที่อยู่ในโฟลเดอร์ {0} หน้าจะย้ายไปถังขยะ {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'กิจกรรมไม่ไปอยู่ในถังขยะ กู้คืนได้ด้วย “เลิกทำ” ทันทีหลังลบเท่านั้น',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'งานไม่ไปอยู่ในถังขยะ กู้คืนได้ด้วย “เลิกทำ” ทันทีหลังลบเท่านั้น',
   'Tam ekran': 'เต็มจอ',
   'Yan yana aç': 'เปิดเคียงข้างกัน',
   'Sayfaların genişliğini ayarla': 'ปรับความกว้างของหน้า',
@@ -497,7 +523,8 @@ const thMetinler = <String, String>{
   '{0}[Çizim]': '{0}[ภาพวาด]',
   'Yazı olarak': 'เป็นข้อความ',
   'Not boş, paylaşılacak yazı yok': 'โน้ตว่าง ไม่มีข้อความให้แชร์',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'พื้นที่ในโทรศัพท์อาจเต็ม ถ้าออก สิ่งที่เขียนล่าสุดจะหายไป',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'พื้นที่ในโทรศัพท์อาจเต็ม ถ้าออก สิ่งที่เขียนล่าสุดจะหายไป',
   'Not çöpe atıldı': 'ย้ายโน้ตไปถังขยะแล้ว',
   'Yazmaya başla': 'เริ่มเขียน',
   'Başlık@not': 'หัวเรื่อง',
@@ -566,13 +593,17 @@ const thMetinler = <String, String>{
   'Sayfaya sığdır': 'พอดีกับหน้า',
   'Tablo menüsü': 'เมนูตาราง',
   'Geçmiş temizlensin mi?': 'ล้างประวัติหรือไม่',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'เวอร์ชันก่อนหน้าทั้งหมดของโน้ตนี้จะถูกลบถาวร ตัวโน้ตและประวัติของโน้ตอื่นยังอยู่ กู้คืนไม่ได้',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'เวอร์ชันก่อนหน้าทั้งหมดของโน้ตนี้จะถูกลบถาวร ตัวโน้ตและประวัติของโน้ตอื่นยังอยู่ กู้คืนไม่ได้',
   'Bu eski hal silinsin mi?': 'ลบเวอร์ชันก่อนหน้านี้หรือไม่',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'เวอร์ชัน {0} จะถูกลบถาวร โน้ตไม่เปลี่ยน กู้คืนไม่ได้',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      'เวอร์ชัน {0} จะถูกลบถาวร โน้ตไม่เปลี่ยน กู้คืนไม่ได้',
   'Geçmişi temizle': 'ล้างประวัติ',
   'Henüz eski hali yok': 'ยังไม่มีเวอร์ชันก่อนหน้า',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'เมื่อแก้โน้ต เวอร์ชันก่อนหน้าจะสะสมที่นี่',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'เก็บเวอร์ชันล่าสุด {0} รายการ แตะค้างเพื่อลบทีละรายการ',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'เมื่อแก้โน้ต เวอร์ชันก่อนหน้าจะสะสมที่นี่',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'เก็บเวอร์ชันล่าสุด {0} รายการ แตะค้างเพื่อลบทีละรายการ',
   'Bu eski hal artık yok': 'ไม่มีเวอร์ชันนี้แล้ว',
   '{0} haline dönüldü': 'กลับไปที่เวอร์ชัน {0} แล้ว',
   'Adsız not': 'โน้ตไม่มีชื่อ',
@@ -587,7 +618,8 @@ const thMetinler = <String, String>{
   'Ses kaydı durakladı': 'หยุดบันทึกเสียงชั่วคราว',
   'Bitir': 'เสร็จ',
   'Şifreyle aç': 'เปิดด้วยรหัส',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'บันทึกไม่สำเร็จ พื้นที่ในโทรศัพท์อาจเต็ม',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'บันทึกไม่สำเร็จ พื้นที่ในโทรศัพท์อาจเต็ม',
   'Vazgeç': 'ยกเลิก',
   'Pembe': 'ชมพู',
   'Simge yok': 'ไม่มีไอคอน',
@@ -640,7 +672,8 @@ const thMetinler = <String, String>{
   'Galeriden seç': 'เลือกจากแกลเลอรี',
   'Fotoğraf çek': 'ถ่ายรูป',
   'Resim silinsin mi?': 'ลบรูปภาพหรือไม่',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'รูปภาพไม่ไปอยู่ในถังขยะ กู้คืนได้ด้วย “เลิกทำ” ทันทีหลังลบเท่านั้น',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'รูปภาพไม่ไปอยู่ในถังขยะ กู้คืนได้ด้วย “เลิกทำ” ทันทีหลังลบเท่านั้น',
   'Resim silindi': 'ลบรูปภาพแล้ว',
   'Açıklama yaz': 'เขียนคำอธิบาย',
   'Açıklamayı değiştir': 'เปลี่ยนคำอธิบาย',
@@ -652,14 +685,16 @@ const thMetinler = <String, String>{
   'Henüz resim yok': 'ยังไม่มีรูปภาพ',
   'Bir resim açılamadı': 'เปิดรูปภาพหนึ่งรูปไม่สำเร็จ',
   '{0} resim açılamadı': 'เปิดรูปภาพ {0} รูปไม่สำเร็จ',
-  'Kamera izni olmadan fotoğraf çekilemez': 'ถ่ายรูปไม่ได้หากไม่อนุญาตให้ใช้กล้อง',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'ถ่ายรูปไม่ได้หากไม่อนุญาตให้ใช้กล้อง',
   'Resim alınamadı': 'รับรูปภาพไม่สำเร็จ',
   'Resimler, {0}': 'รูปภาพ, {0}',
   'Açıklama': 'คำอธิบาย',
   'Bu resimde ne var?': 'รูปนี้มีอะไร',
   'Kurtarılan kayıt': 'เสียงที่กู้คืน',
   'Ses kaydı, {0} {1}': 'เสียงบันทึก, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'แสดงเสียงในโทรศัพท์ไม่ได้หากไม่อนุญาตให้เข้าถึงไฟล์เสียง',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'แสดงเสียงในโทรศัพท์ไม่ได้หากไม่อนุญาตให้เข้าถึงไฟล์เสียง',
   'Bu ses dosyası açılamadı': 'เปิดไฟล์เสียงนี้ไม่สำเร็จ',
   'Ses ekle': 'เพิ่มเสียง',
   'Kayda başla': 'เริ่มบันทึก',
@@ -669,24 +704,30 @@ const thMetinler = <String, String>{
   'Başka dosya seç': 'เลือกไฟล์อื่น',
   '{0}, {1}, ekle': '{0}, {1}, เพิ่ม',
   'Bir ses kaydı zaten sürüyor': 'กำลังบันทึกเสียงอยู่แล้ว',
-  'Mikrofon izni olmadan ses kaydedilemez': 'บันทึกเสียงไม่ได้หากไม่อนุญาตให้ใช้ไมโครโฟน',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'เริ่มบันทึกไม่สำเร็จ แอปอื่นอาจกำลังใช้ไมโครโฟน',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'บันทึกเสียงไม่ได้หากไม่อนุญาตให้ใช้ไมโครโฟน',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'เริ่มบันทึกไม่สำเร็จ แอปอื่นอาจกำลังใช้ไมโครโฟน',
   'Sesin yeri': 'ตำแหน่งในเสียง',
   'Durdur': 'หยุด',
   'Dinle': 'ฟัง',
   'İşaret {0}': 'เครื่องหมาย {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'บันทึกไฟล์เสียงไม่สำเร็จ จะกู้คืนเมื่อเปิดแอป',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'บันทึกไฟล์เสียงไม่สำเร็จ จะกู้คืนเมื่อเปิดแอป',
   'Düzenle': 'แก้ไข',
   'Not silinsin mi?': 'ลบโน้ตหรือไม่',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'โน้ตที่เขียนไว้บนเสียงนี้จะถูกลบ เสียงยังอยู่ กู้คืนได้ด้วย “เลิกทำ” ทันทีหลังลบเท่านั้น',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'โน้ตที่เขียนไว้บนเสียงนี้จะถูกลบ เสียงยังอยู่ กู้คืนได้ด้วย “เลิกทำ” ทันทีหลังลบเท่านั้น',
   'Not silindi': 'ลบโน้ตแล้ว',
   'İşaret kaldırıldı': 'เอาเครื่องหมายออกแล้ว',
   'Paylaşılacak ses yok': 'ไม่มีเสียงให้แชร์',
   'Kayıt yazılıyor': 'กำลังบันทึกไฟล์เสียง',
   'Kayıt hazırlanıyor': 'กำลังเตรียมบันทึก',
   'Bu sayfada ses yok': 'หน้านี้ไม่มีเสียง',
-  'Kaydederken yazdığın not o ana bağlanır.': 'โน้ตที่เขียนระหว่างบันทึกจะผูกกับช่วงเวลานั้น',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'โน้ตที่เขียนระหว่างฟังจะผูกกับช่วงเวลานั้น แตะแล้วเสียงจะไปที่ตรงนั้น',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'โน้ตที่เขียนระหว่างบันทึกจะผูกกับช่วงเวลานั้น',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'โน้ตที่เขียนระหว่างฟังจะผูกกับช่วงเวลานั้น แตะแล้วเสียงจะไปที่ตรงนั้น',
   'Kaydı bitir': 'จบการบันทึก',
   'Durakladı': 'หยุดชั่วคราว',
   'Kayda devam et': 'บันทึกต่อ',
@@ -711,7 +752,8 @@ const thMetinler = <String, String>{
   'Köşeleri düzelt': 'ปรับมุม',
   'Belge bulunamadı': 'ไม่พบเอกสาร',
   'Başka bir fotoğrafla dene': 'ลองภาพอื่น',
-  'Sarı noktaları belgenin köşelerine sürükle': 'ลากจุดสีเหลืองไปที่มุมของเอกสาร',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'ลากจุดสีเหลืองไปที่มุมของเอกสาร',
   'Hazırlanıyor': 'กำลังเตรียม',
   'Kullan': 'ใช้',
   'Çekilen fotoğraf': 'ภาพที่ถ่าย',
@@ -733,14 +775,17 @@ const thMetinler = <String, String>{
   'Bitti  {0}': 'เสร็จ  {0}',
   'Taramak için kamera izni gerekiyor': 'ต้องอนุญาตให้ใช้กล้องเพื่อสแกน',
   'Kamera açılamadı': 'เปิดกล้องไม่สำเร็จ',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'ภาพที่ถ่ายอยู่ในโทรศัพท์เครื่องนี้เท่านั้น แม้ไม่อนุญาตก็ใช้ภาพในแกลเลอรีทำเป็นเอกสารได้',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'แอปอื่นอาจกำลังใช้อยู่ จะใช้ภาพในแกลเลอรีทำเป็นเอกสารก็ได้',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'ภาพที่ถ่ายอยู่ในโทรศัพท์เครื่องนี้เท่านั้น แม้ไม่อนุญาตก็ใช้ภาพในแกลเลอรีทำเป็นเอกสารได้',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'แอปอื่นอาจกำลังใช้อยู่ จะใช้ภาพในแกลเลอรีทำเป็นเอกสารก็ได้',
   'Ayarları aç': 'เปิดการตั้งค่า',
   'Yeniden dene': 'ลองอีกครั้ง',
   'Tarama, {0}': 'สแกน, {0}',
   'Tarama yazılamadı': 'บันทึกสแกนไม่สำเร็จ',
   'Notların açılamadı': 'เปิดโน้ตไม่สำเร็จ',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'ไม่มีอะไรถูกลบ ลองเพิ่มพื้นที่ว่างในโทรศัพท์แล้วลองอีกครั้ง',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'ไม่มีอะไรถูกลบ ลองเพิ่มพื้นที่ว่างในโทรศัพท์แล้วลองอีกครั้ง',
   'Adsız çizim': 'ภาพวาดไม่มีชื่อ',
   'Adsız ses': 'เสียงไม่มีชื่อ',
   'Adsız resimler': 'รูปภาพไม่มีชื่อ',
@@ -754,24 +799,34 @@ const thMetinler = <String, String>{
   'Geri yükle': 'กู้คืน',
   'Geri yükleniyor…': 'กำลังกู้คืน…',
   'Geri yüklendi: {0} sayfa': 'กู้คืน {0} หน้าแล้ว',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'ข้อมูลสำรองอัตโนมัติอยู่ในแอปและจะหายไปเมื่อลบแอป เมื่อเปลี่ยนโทรศัพท์ ให้ย้ายไฟล์ที่สร้างด้วย “สำรองตอนนี้” ไปเครื่องใหม่',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'ข้อมูลสำรองอัตโนมัติอยู่ในแอปและจะหายไปเมื่อลบแอป เมื่อเปลี่ยนโทรศัพท์ ให้ย้ายไฟล์ที่สร้างด้วย “สำรองตอนนี้” ไปเครื่องใหม่',
   'Dosyadan seç': 'เลือกจากไฟล์',
-  'Belgeler › {uygulama} klasöründeki yedek': 'ข้อมูลสำรองในโฟลเดอร์ Documents › {uygulama}',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'ข้อมูลสำรองในโฟลเดอร์ Documents › {uygulama}',
   'Otomatik yedekler': 'ข้อมูลสำรองอัตโนมัติ',
   'Henüz yok': 'ยังไม่มี',
   'İlk yedek bu gece alınır': 'จะสำรองครั้งแรกคืนนี้',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'พื้นที่ในโทรศัพท์ไม่พอ เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'พื้นที่ในโทรศัพท์ไม่พอ เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง',
   'Dosya izni verilmedi': 'ไม่ได้รับอนุญาตให้เข้าถึงไฟล์',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'ไฟล์สำรองนี้เสียหรือไม่ครบ ไม่มีอะไรเปลี่ยน',
-  'Bu dosya bir {uygulama} yedeği değil': 'ไฟล์นี้ไม่ใช่ข้อมูลสำรองของ {uygulama}',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'ข้อมูลสำรองนี้มาจาก {uygulama} ที่ใหม่กว่า อัปเดตแอปก่อน',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'ไม่สำเร็จ ไม่มีอะไรเปลี่ยน ลองอีกครั้งได้',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'ไฟล์สำรองนี้เสียหรือไม่ครบ ไม่มีอะไรเปลี่ยน',
+  'Bu dosya bir {uygulama} yedeği değil':
+      'ไฟล์นี้ไม่ใช่ข้อมูลสำรองของ {uygulama}',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'ข้อมูลสำรองนี้มาจาก {uygulama} ที่ใหม่กว่า อัปเดตแอปก่อน',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'ไม่สำเร็จ ไม่มีอะไรเปลี่ยน ลองอีกครั้งได้',
   'Örnek notları ekle': 'เพิ่มโน้ตตัวอย่าง',
-  '“Örnekler” klasörüne beş dolu not koyar': 'ใส่โน้ตห้ารายการที่มีเนื้อหาไว้ในโฟลเดอร์ “ตัวอย่าง”',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      'ใส่โน้ตห้ารายการที่มีเนื้อหาไว้ในโฟลเดอร์ “ตัวอย่าง”',
   'Örnek notlar eklendi': 'เพิ่มโน้ตตัวอย่างแล้ว',
   'Örnekler': 'ตัวอย่าง',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'ส่วนนี้มาจากเวอร์ชันที่ใหม่กว่า ไม่แสดงที่นี่แต่จะไม่ถูกลบ',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'หน้านี้สร้างใน {uygulama} ที่ใหม่กว่า เปิดที่นี่ไม่ได้แต่ไม่ถูกลบ อัปเดตแอปแล้วจะเปิดได้',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'ส่วนนี้มาจากเวอร์ชันที่ใหม่กว่า ไม่แสดงที่นี่แต่จะไม่ถูกลบ',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'หน้านี้สร้างใน {uygulama} ที่ใหม่กว่า เปิดที่นี่ไม่ได้แต่ไม่ถูกลบ อัปเดตแอปแล้วจะเปิดได้',
   'Yazdır': 'พิมพ์',
   'Kâğıt desenini de yazdır': 'พิมพ์ลายกระดาษด้วย',
   'Yazdırma ekranı açılamadı': 'เปิดหน้าจอพิมพ์ไม่สำเร็จ',
@@ -789,10 +844,15 @@ const thMetinler = <String, String>{
   'Uygulama adı': 'ชื่อแอป',
   'Geliştirici': 'ผู้พัฒนา',
   'Web sitesi': 'เว็บไซต์',
-  'Notların yalnız bu telefonda durur': 'โน้ตของคุณอยู่ในโทรศัพท์เครื่องนี้เท่านั้น',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'ไม่ต้องสร้างบัญชี และแอปไม่เชื่อมต่ออินเทอร์เน็ต',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'สิ่งที่เขียน ภาพวาด รูปภาพ และเสียงบันทึกอยู่ในโทรศัพท์เครื่องนี้ ผู้พัฒนามองไม่เห็น',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'สิ่งใดจะออกจากโทรศัพท์ก็ต่อเมื่อคุณสั่งเอง: แชร์ พิมพ์ หรือสำรองข้อมูล',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'จะขออนุญาตใช้กล้อง ไมโครโฟน และการแจ้งเตือนเฉพาะเมื่อใช้คุณสมบัตินั้น',
+  'Notların yalnız bu telefonda durur':
+      'โน้ตของคุณอยู่ในโทรศัพท์เครื่องนี้เท่านั้น',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'ไม่ต้องสร้างบัญชี และแอปไม่เชื่อมต่ออินเทอร์เน็ต',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'สิ่งที่เขียน ภาพวาด รูปภาพ และเสียงบันทึกอยู่ในโทรศัพท์เครื่องนี้ ผู้พัฒนามองไม่เห็น',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'สิ่งใดจะออกจากโทรศัพท์ก็ต่อเมื่อคุณสั่งเอง: แชร์ พิมพ์ หรือสำรองข้อมูล',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'จะขออนุญาตใช้กล้อง ไมโครโฟน และการแจ้งเตือนเฉพาะเมื่อใช้คุณสมบัตินั้น',
   'Reklam ve kullanım takibi yoktur.': 'ไม่มีโฆษณาและไม่มีการติดตามการใช้งาน',
 };

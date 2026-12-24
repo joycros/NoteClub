@@ -106,7 +106,7 @@ class _AlanHapi extends StatelessWidget {
       onTap: () => alanMenusuAc(context, ust: ust),
       child: Container(
         height: 50,
-        padding: const EdgeInsets.fromLTRB(9, 0, 21, 0),
+        padding: const EdgeInsetsDirectional.fromSTEB(9, 0, 21, 0),
         decoration: BoxDecoration(
           color: r.dugme.withValues(alpha: r.koyu ? .8 : 1),
           borderRadius: BorderRadius.circular(25),
@@ -143,11 +143,14 @@ class _UstSiraYatay extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = context.renk;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 24, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 24, 0),
       child: Row(
         children: [
           const Expanded(
-            child: Align(alignment: Alignment.centerLeft, child: _AlanHapi()),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: _AlanHapi(),
+            ),
           ),
           const SizedBox(width: 20),
           Dokun(
@@ -229,7 +232,7 @@ class BolumBasligi extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = context.renk;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(18, 0, 16, 9),
+      padding: const EdgeInsetsDirectional.fromSTEB(18, 0, 16, 9),
       child: Row(
         children: [
           Expanded(

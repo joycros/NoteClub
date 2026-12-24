@@ -92,7 +92,7 @@ class _SesKutusuState extends State<_SesKutusu> {
     return GestureDetector(
       onLongPress: _menu,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(10, 10, 6, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(10, 10, 6, 10),
         decoration: BoxDecoration(
           color: r.panelKutu,
           borderRadius: BorderRadius.circular(20),

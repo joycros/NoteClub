@@ -10,9 +10,11 @@ const nlMetinler = <String, String>{
   '{0} alanını geri getir': 'Werkruimte {0} herstellen',
   '{0} alanını kalıcı sil': 'Werkruimte {0} definitief verwijderen',
   'Tamam': 'Klaar',
-  'Son çalışma alanı silinemez': 'De laatste werkruimte kan niet worden verwijderd',
+  'Son çalışma alanı silinemez':
+      'De laatste werkruimte kan niet worden verwijderd',
   '“{0}” silinsin mi?': '“{0}” verwijderen?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} De hele werkruimte gaat naar “Verwijderde werkruimtes”, daar kun je hem terughalen.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} De hele werkruimte gaat naar “Verwijderde werkruimtes”, daar kun je hem terughalen.',
   'İçinde sayfa yok.': 'Er zitten geen pagina\'s in.',
   'İçinde {0} sayfa var.': 'Er zit {0} pagina in.|Er zitten {0} pagina\'s in.',
   'Sil': 'Verwijderen',
@@ -36,7 +38,8 @@ const nlMetinler = <String, String>{
   'Kaldığın yer': 'Ga verder',
   'Sabitlenenler': 'Vastgezet',
   'Bütün bölümler kapalı': 'Alle onderdelen staan uit',
-  'Sol üstteki menüden açabilirsin': 'Je kunt ze aanzetten in het menu linksboven',
+  'Sol üstteki menüden açabilirsin':
+      'Je kunt ze aanzetten in het menu linksboven',
   'Çalışma alanı: {0}': 'Werkruimte: {0}',
   'Ara': 'Zoeken',
   'Menü': 'Menu',
@@ -63,7 +66,8 @@ const nlMetinler = <String, String>{
   '“{0}” kilitli': '“{0}” is vergrendeld',
   'Açık sayfa yok': 'Geen pagina open',
   'Soldan bir sayfa seç': 'Kies links een pagina',
-  'Açtığın son sayfalar burada görünür': 'De laatst geopende pagina\'s verschijnen hier',
+  'Açtığın son sayfalar burada görünür':
+      'De laatst geopende pagina\'s verschijnen hier',
   'Ana sayfayı özelleştir': 'Startscherm aanpassen',
   'Sıfırla': 'Standaard',
   '{0} yukarı': '{0} omhoog',
@@ -74,13 +78,17 @@ const nlMetinler = <String, String>{
   'Çöp kutusu': 'Prullenbak',
   'Ayarlar': 'Instellingen',
   'Geri': 'Terug',
-  'Kilitli sayfaların da yedeğe girecek': 'Je vergrendelde pagina\'s gaan ook mee in de back-up',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'Het back-upbestand heeft geen wachtwoord. Wie het heeft, kan ook je vergrendelde pagina\'s lezen. Bewaar het op een plek die je vertrouwt.',
+  'Kilitli sayfaların da yedeğe girecek':
+      'Je vergrendelde pagina\'s gaan ook mee in de back-up',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'Het back-upbestand heeft geen wachtwoord. Wie het heeft, kan ook je vergrendelde pagina\'s lezen. Bewaar het op een plek die je vertrouwt.',
   'Yedekle': 'Back-up maken',
   'Yedekleniyor…': 'Back-up maken…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'Opgeslagen in Documenten › {uygulama}',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'Opgeslagen in Documenten › {uygulama}',
   'Paylaş': 'Delen',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'Zonder toegang tot bestanden kan de back-up niet op de telefoon worden opgeslagen',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'Zonder toegang tot bestanden kan de back-up niet op de telefoon worden opgeslagen',
   'Gece yedeği için yer kalmadı': 'Geen ruimte voor de nachtelijke back-up',
   'Henüz yedek yok': 'Nog geen back-up',
   'Son yedek: {0}': 'Laatste back-up: {0}',
@@ -111,13 +119,17 @@ const nlMetinler = <String, String>{
   'Alt klasör': 'Submappen',
   'Üst klasörün rengi': 'Kleur van bovenliggende map',
   'Kendi rengi': 'Eigen kleur',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'Geldt alleen voor mappen die je vanaf nu maakt. Wil je de kleur van een map wijzigen, houd hem ingedrukt en tik op Meer.',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'Geldt alleen voor mappen die je vanaf nu maakt. Wil je de kleur van een map wijzigen, houd hem ingedrukt en tik op Meer.',
   'KaTeX yazı tipleri': 'KaTeX-lettertypen',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX en Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} gebruikt dit pakket ongewijzigd, onder de keuze Mozilla Public License 2.0.\nBroncode: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} gebruikt dit pakket ongewijzigd, onder de keuze Mozilla Public License 2.0.\nBroncode: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'Open source',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. Alle rechten voorbehouden.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} is gemaakt met deze opensourceonderdelen. Je kunt dit ook zonder internet lezen.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. Alle rechten voorbehouden.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} is gemaakt met deze opensourceonderdelen. Je kunt dit ook zonder internet lezen.',
   'Hazır kalemlerim': 'Mijn opgeslagen pennen',
   'Hazır kalemlerden çıkar': 'Uit opgeslagen pennen halen',
   'Hazır kalem olarak kaydet': 'Opslaan als pen',
@@ -127,7 +139,8 @@ const nlMetinler = <String, String>{
   'Koyuluk': 'Dekking',
   'Çizgileri düzleştir': 'Lijn rechttrekken',
   'Metin kalınlığını ayarla': 'Aanpassen aan teksthoogte',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'Tik op de ster om je favoriete pennen hier op te slaan.',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'Tik op de ster om je favoriete pennen hier op te slaan.',
   '{0}, kalınlık {1}': '{0}, dikte {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, uit de lijst halen',
   'Silgi': 'Gum',
@@ -149,7 +162,8 @@ const nlMetinler = <String, String>{
   'Stili değiştir': 'Stijl wijzigen',
   'Şekil': 'Vorm',
   '{0} artır': '{0} toevoegen',
-  'Sayfa kilitli, çizim yapılmıyor': 'De pagina is vergrendeld, tekenen kan niet',
+  'Sayfa kilitli, çizim yapılmıyor':
+      'De pagina is vergrendeld, tekenen kan niet',
   'Değiştirmek istediğin çizgiye dokun': 'Tik op de lijn die je wilt wijzigen',
   'Çizim kâğıdı': 'Tekenpapier',
   '{0} sayfadan {1}.': 'Pagina {1} van {0}',
@@ -180,9 +194,11 @@ const nlMetinler = <String, String>{
   'Bu sayfa resim olarak': 'Deze pagina als afbeelding',
   'Resim olarak': 'Als afbeelding',
   'Paylaşılamadı': 'Delen is niet gelukt',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'Een deel komt uit een nieuwere versie; je ziet het niet, maar het blijft bewaard',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'Een deel komt uit een nieuwere versie; je ziet het niet, maar het blijft bewaard',
   'Kaydedilmeden çıkılsın mı?': 'Afsluiten zonder op te slaan?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'Misschien is de telefoon vol. Als je afsluit, gaan je laatste lijnen verloren.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'Misschien is de telefoon vol. Als je afsluit, gaan je laatste lijnen verloren.',
   'Yine de çık': 'Toch afsluiten',
   'Cetvelin kenarına yakın çiz': 'Teken langs de rand van de liniaal',
   'Cetvel kapandı': 'Liniaal uit',
@@ -200,7 +216,8 @@ const nlMetinler = <String, String>{
   'Çizimin adı': 'Naam van de tekening',
   'Ad': 'Naam',
   'Sayfa zaten boş': 'De pagina is al leeg',
-  'Hepsi silindi, geri al ile dönebilirsin': 'Alles gewist, maak ongedaan om het terug te halen',
+  'Hepsi silindi, geri al ile dönebilirsin':
+      'Alles gewist, maak ongedaan om het terug te halen',
   'Notun içindeki çizim': 'Tekening in de notitie',
   'Ad: {0}': 'Naam: {0}',
   'Yinele': 'Opnieuw',
@@ -274,12 +291,15 @@ const nlMetinler = <String, String>{
   'Öne al': 'Naar voren',
   'Arkaya al': 'Naar achteren',
   '{0}. sayfa silinsin mi?': 'Pagina {0} verwijderen?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'De pagina wordt verwijderd met alles erop. Je kunt dit ongedaan maken zolang je de tekening open hebt.',
-  'Sayfa silindi, geri al ile döner': 'Pagina verwijderd, maak ongedaan om hem terug te halen',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'De pagina wordt verwijderd met alles erop. Je kunt dit ongedaan maken zolang je de tekening open hebt.',
+  'Sayfa silindi, geri al ile döner':
+      'Pagina verwijderd, maak ongedaan om hem terug te halen',
   'Cetvel': 'Liniaal',
   'Sayfa kilidi': 'Pagina vergrendelen',
   'Araç şeridi': 'Werkbalk',
-  'Sürükleyip sırala, istemediğini gizle': 'Sleep om te ordenen, verberg wat je niet nodig hebt',
+  'Sürükleyip sırala, istemediğini gizle':
+      'Sleep om te ordenen, verberg wat je niet nodig hebt',
   '{0}, sürükleyip taşı': '{0}, sleep om te verplaatsen',
   'İlk haline dön': 'Standaard herstellen',
   'Yazı ekle': 'Tekst toevoegen',
@@ -301,7 +321,8 @@ const nlMetinler = <String, String>{
   'Saat, {0}': 'Tijd, {0}',
   'Saat': 'Tijd',
   'Bitenler silinsin mi?': 'Voltooide taken verwijderen?',
-  '{0} biten görev kalıcı olarak silinir.': '{0} voltooide taak wordt definitief verwijderd.|{0} voltooide taken worden definitief verwijderd.',
+  '{0} biten görev kalıcı olarak silinir.':
+      '{0} voltooide taak wordt definitief verwijderd.|{0} voltooide taken worden definitief verwijderd.',
   'Henüz görev yok': 'Nog geen taken',
   'Eklemek için + düğmesine dokun': 'Tik op + om er een toe te voegen',
   'Yaklaşan': 'Aankomend',
@@ -315,7 +336,8 @@ const nlMetinler = <String, String>{
   'Bugün {0} görevin var': 'Je hebt vandaag {0} taak|Je hebt vandaag {0} taken',
   'Yaklaşanlar aşağıda': 'Aankomende staan hieronder',
   '{0} / {1} tamamlandı': '{0} / {1} klaar',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'Opgeslagen. Meldingen staan uit, je krijgt geen herinnering.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'Opgeslagen. Meldingen staan uit, je krijgt geen herinnering.',
   'Dakika': 'Minuut',
   'Saatsiz': 'Zonder tijd',
   'Hemen': 'Meteen',
@@ -337,30 +359,37 @@ const nlMetinler = <String, String>{
   'Arka plana alınca kilitle': 'Vergrendelen op de achtergrond',
   'Gizlilik': 'Privacy',
   'Önizlemeyi gizle': 'Voorbeeld verbergen',
-  'Son uygulamalarda notların görünmez': 'Je notities zijn niet te zien bij recente apps',
+  'Son uygulamalarda notların görünmez':
+      'Je notities zijn niet te zien bij recente apps',
   '{uygulama} kilidini aç': '{uygulama} ontgrendelen',
-  'Parmak izi çok denendi, şifreni gir': 'Te vaak geprobeerd met vingerafdruk, voer je code in',
+  'Parmak izi çok denendi, şifreni gir':
+      'Te vaak geprobeerd met vingerafdruk, voer je code in',
   'Şifre yanlış': 'Verkeerde code',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'Je telefoon heeft geen schermvergrendeling, dus de code kan niet opnieuw worden ingesteld',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'Je telefoon heeft geen schermvergrendeling, dus de code kan niet opnieuw worden ingesteld',
   'Yeni şifre koymak için': 'Om een nieuwe code in te stellen',
   'Şifreni gir': 'Voer je code in',
   'Şifremi unuttum': 'Code vergeten',
   'Yeni şifre': 'Nieuwe code',
   'Şifreyi yeniden gir': 'Nogmaals invoeren',
   '{0} haneli bir şifre seç': 'Kies een code van {0} cijfers',
-  'İki şifre aynı değildi, baştan gir': 'De codes zijn niet gelijk, begin opnieuw',
+  'İki şifre aynı değildi, baştan gir':
+      'De codes zijn niet gelijk, begin opnieuw',
   '6 haneli yap': '6 cijfers gebruiken',
   '4 haneli yap': '4 cijfers gebruiken',
   'Kilitli sayfayı kapat': 'Vergrendelde pagina\'s sluiten',
   'Telefonunda ekran kilidi yok': 'Je telefoon heeft geen schermvergrendeling',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'Als je de code vergeet, gaan je vergrendelde notities niet meer open. Stel liever eerst een schermvergrendeling in bij de telefooninstellingen.',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'Als je de code vergeet, gaan je vergrendelde notities niet meer open. Stel liever eerst een schermvergrendeling in bij de telefooninstellingen.',
   'Yine de devam et': 'Toch doorgaan',
   'Kilidi kaldır': 'Vergrendeling verwijderen',
   'Kilitle': 'Vergrendelen',
   'Kilitlendi': 'Vergrendeld',
   'Kilidi kaldırıldı': 'Vergrendeling verwijderd',
-  'Şifreye bakılamadı, yeniden dene': 'De code kon niet worden gecontroleerd, probeer opnieuw',
-  'Çok yanlış denendi. {0} saniye bekle': 'Te vaak fout. Wacht {0} seconde|Te vaak fout. Wacht {0} seconden',
+  'Şifreye bakılamadı, yeniden dene':
+      'De code kon niet worden gecontroleerd, probeer opnieuw',
+  'Çok yanlış denendi. {0} saniye bekle':
+      'Te vaak fout. Wacht {0} seconde|Te vaak fout. Wacht {0} seconden',
   '{0} hane girildi, {1} hanelik': '{0} van {1} cijfers ingevoerd',
   'Son haneyi sil': 'Laatste cijfer wissen',
   '{0} içinde ara': 'Zoek in {0}',
@@ -368,14 +397,18 @@ const nlMetinler = <String, String>{
   '“{0}” bulunamadı': '“{0}” niet gevonden',
   'Geri getir': 'Herstellen',
   'Kalıcı olarak silinsin mi?': 'Definitief verwijderen?',
-  '{0} silinecek. Bu işlem geri alınamaz.': 'Wordt verwijderd: {0}. Dit kan niet ongedaan worden gemaakt.',
+  '{0} silinecek. Bu işlem geri alınamaz.':
+      'Wordt verwijderd: {0}. Dit kan niet ongedaan worden gemaakt.',
   'Geri getirildi: {0}': 'Hersteld: {0}',
   'Çöp kutusu boşaltılsın mı?': 'Prullenbak legen?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} item wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.|{0} items worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} item wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.|{0} items worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.',
   'Boşalt': 'Legen',
-  'Çöpte kilitli sayfa var': 'Er zitten vergrendelde pagina\'s in de prullenbak',
+  'Çöpte kilitli sayfa var':
+      'Er zitten vergrendelde pagina\'s in de prullenbak',
   'Çöp kutusunu boşalt': 'Prullenbak legen',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'Hier staat alleen wat uit “{0}” is verwijderd.',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'Hier staat alleen wat uit “{0}” is verwijderd.',
   'Çöp kutusu boş': 'De prullenbak is leeg',
   '{0}, {1} silindi': '{0}, verwijderd {1}',
   'Klasör': 'Map',
@@ -388,7 +421,8 @@ const nlMetinler = <String, String>{
   '{0} öğe': '{0} item|{0} items',
   '{0} çöpe atıldı': 'Naar de prullenbak: {0}',
   'Kopyalansın mı?': 'Kopie maken?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'De kopie neemt ongeveer {0} MB in op de telefoon.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'De kopie neemt ongeveer {0} MB in op de telefoon.',
   '{0} kopyalandı': 'Gekopieerd: {0}',
   '{0} taşındı: {1}': 'Verplaatst: {0} → {1}',
   'Nereye taşınsın?': 'Waarheen verplaatsen?',
@@ -414,7 +448,8 @@ const nlMetinler = <String, String>{
   'Üst klasöre dön': 'Terug naar bovenliggende map',
   'Klasörü düzenle': 'Map bewerken',
   'Klasör adı': 'Mapnaam',
-  'Bu klasör kilitli, içindekiler görünmez': 'Deze map is vergrendeld, de inhoud is verborgen',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'Deze map is vergrendeld, de inhoud is verborgen',
   'Henüz klasör yok': 'Nog geen mappen',
   'Burada başka klasör yok': 'Hier is geen andere map',
   'Taşınacak klasör': 'De te verplaatsen map',
@@ -434,19 +469,25 @@ const nlMetinler = <String, String>{
   '{0} seçili': '{0} geselecteerd',
   'Seçimi kapat, {0} seçili': 'Selectie sluiten, {0} geselecteerd',
   'Diğer': 'Meer',
-  'İstersen çöpten geri getirebilirsin.': 'Je kunt het terughalen uit de prullenbak.',
+  'İstersen çöpten geri getirebilirsin.':
+      'Je kunt het terughalen uit de prullenbak.',
   'Not çöpe atılacak.': 'De notitie gaat naar de prullenbak.',
   'Çizim çöpe atılacak.': 'De tekening gaat naar de prullenbak.',
   'PDF çöpe atılacak.': 'De pdf gaat naar de prullenbak.',
   'Resim sayfası çöpe atılacak.': 'De fotopagina gaat naar de prullenbak.',
   'Ses kaydı çöpe atılacak.': 'De opname gaat naar de prullenbak.',
   'Klasör çöpe atılacak. {0}': 'De map gaat naar de prullenbak. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'De map gaat met de {0} pagina erin naar de prullenbak. {1}|De map gaat met de {0} pagina\'s erin naar de prullenbak. {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'De map gaat met de {0} pagina erin naar de prullenbak. {1}|De map gaat met de {0} pagina\'s erin naar de prullenbak. {1}',
   '{0} öğe silinsin mi?': '{0} item verwijderen?|{0} items verwijderen?',
-  '{0} sayfa çöpe atılacak. {1}': '{0} pagina gaat naar de prullenbak. {1}|{0} pagina\'s gaan naar de prullenbak. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'Met de inhoud van de mappen erbij gaat {0} pagina naar de prullenbak. {1}|Met de inhoud van de mappen erbij gaan {0} pagina\'s naar de prullenbak. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Afspraken gaan niet naar de prullenbak. Alleen “Ongedaan maken” direct na het verwijderen haalt ze terug.',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Taken gaan niet naar de prullenbak. Alleen “Ongedaan maken” direct na het verwijderen haalt ze terug.',
+  '{0} sayfa çöpe atılacak. {1}':
+      '{0} pagina gaat naar de prullenbak. {1}|{0} pagina\'s gaan naar de prullenbak. {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'Met de inhoud van de mappen erbij gaat {0} pagina naar de prullenbak. {1}|Met de inhoud van de mappen erbij gaan {0} pagina\'s naar de prullenbak. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Afspraken gaan niet naar de prullenbak. Alleen “Ongedaan maken” direct na het verwijderen haalt ze terug.',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Taken gaan niet naar de prullenbak. Alleen “Ongedaan maken” direct na het verwijderen haalt ze terug.',
   'Tam ekran': 'Volledig scherm',
   'Yan yana aç': 'Naast elkaar openen',
   'Sayfaların genişliğini ayarla': 'Breedte van de pagina\'s aanpassen',
@@ -496,8 +537,10 @@ const nlMetinler = <String, String>{
   '{0}[Ses: {1}]': '{0}[Audio: {1}]',
   '{0}[Çizim]': '{0}[Tekening]',
   'Yazı olarak': 'Als tekst',
-  'Not boş, paylaşılacak yazı yok': 'De notitie is leeg, er is geen tekst om te delen',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'Misschien is de telefoon vol. Als je afsluit, gaat je laatste tekst verloren.',
+  'Not boş, paylaşılacak yazı yok':
+      'De notitie is leeg, er is geen tekst om te delen',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'Misschien is de telefoon vol. Als je afsluit, gaat je laatste tekst verloren.',
   'Not çöpe atıldı': 'Notitie naar de prullenbak verplaatst',
   'Yazmaya başla': 'Begin met schrijven',
   'Başlık@not': 'Titel',
@@ -566,13 +609,17 @@ const nlMetinler = <String, String>{
   'Sayfaya sığdır': 'Aanpassen aan pagina',
   'Tablo menüsü': 'Tabelmenu',
   'Geçmiş temizlensin mi?': 'Geschiedenis wissen?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'Alle oude versies van deze notitie worden definitief verwijderd. De notitie zelf en de geschiedenis van andere notities blijven. Dit kan niet ongedaan worden gemaakt.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'Alle oude versies van deze notitie worden definitief verwijderd. De notitie zelf en de geschiedenis van andere notities blijven. Dit kan niet ongedaan worden gemaakt.',
   'Bu eski hal silinsin mi?': 'Deze oude versie verwijderen?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'De versie “{0}” wordt definitief verwijderd. De notitie verandert niet. Dit kan niet ongedaan worden gemaakt.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      'De versie “{0}” wordt definitief verwijderd. De notitie verandert niet. Dit kan niet ongedaan worden gemaakt.',
   'Geçmişi temizle': 'Geschiedenis wissen',
   'Henüz eski hali yok': 'Nog geen oude versies',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'Als de notitie verandert, komen eerdere versies hier',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'De laatste {0} versies worden bewaard. Houd er een ingedrukt om hem te verwijderen.',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'Als de notitie verandert, komen eerdere versies hier',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'De laatste {0} versies worden bewaard. Houd er een ingedrukt om hem te verwijderen.',
   'Bu eski hal artık yok': 'Deze oude versie bestaat niet meer',
   '{0} haline dönüldü': 'Versie teruggezet: {0}',
   'Adsız not': 'Naamloze notitie',
@@ -587,7 +634,8 @@ const nlMetinler = <String, String>{
   'Ses kaydı durakladı': 'Opname gepauzeerd',
   'Bitir': 'Stop',
   'Şifreyle aç': 'Code gebruiken',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'Opslaan is niet gelukt. Misschien is de telefoon vol.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'Opslaan is niet gelukt. Misschien is de telefoon vol.',
   'Vazgeç': 'Annuleren',
   'Pembe': 'Roze',
   'Simge yok': 'Geen pictogram',
@@ -635,12 +683,15 @@ const nlMetinler = <String, String>{
   'Telefonla aynı': 'Zelfde als telefoon',
   'Dosya alınamadı': 'Het bestand kon niet worden opgehaald',
   '{0} PDF eklendi': '{0} pdf toegevoegd|{0} pdf\'s toegevoegd',
-  'Bu PDF parolalı, açılamadı': 'Deze pdf heeft een wachtwoord en gaat niet open',
-  'Bu dosya açılamadı, bozuk olabilir': 'Dit bestand gaat niet open, misschien is het beschadigd',
+  'Bu PDF parolalı, açılamadı':
+      'Deze pdf heeft een wachtwoord en gaat niet open',
+  'Bu dosya açılamadı, bozuk olabilir':
+      'Dit bestand gaat niet open, misschien is het beschadigd',
   'Galeriden seç': 'Uit galerij kiezen',
   'Fotoğraf çek': 'Foto maken',
   'Resim silinsin mi?': 'Foto verwijderen?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'De foto gaat niet naar de prullenbak. Alleen “Ongedaan maken” direct na het verwijderen haalt hem terug.',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'De foto gaat niet naar de prullenbak. Alleen “Ongedaan maken” direct na het verwijderen haalt hem terug.',
   'Resim silindi': 'Foto verwijderd',
   'Açıklama yaz': 'Bijschrift schrijven',
   'Açıklamayı değiştir': 'Bijschrift wijzigen',
@@ -651,15 +702,18 @@ const nlMetinler = <String, String>{
   'Resim ekle': 'Foto toevoegen',
   'Henüz resim yok': 'Nog geen foto\'s',
   'Bir resim açılamadı': 'Eén foto kon niet worden geopend',
-  '{0} resim açılamadı': '{0} foto kon niet worden geopend|{0} foto\'s konden niet worden geopend',
-  'Kamera izni olmadan fotoğraf çekilemez': 'Zonder toegang tot de camera kun je geen foto maken',
+  '{0} resim açılamadı':
+      '{0} foto kon niet worden geopend|{0} foto\'s konden niet worden geopend',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'Zonder toegang tot de camera kun je geen foto maken',
   'Resim alınamadı': 'De foto kon niet worden gemaakt',
   'Resimler, {0}': 'Foto, {0}',
   'Açıklama': 'Bijschrift',
   'Bu resimde ne var?': 'Wat staat er op deze foto?',
   'Kurtarılan kayıt': 'Geredde opname',
   'Ses kaydı, {0} {1}': 'Opname, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'Zonder toegang tot audiobestanden kan de audio op de telefoon niet worden getoond',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'Zonder toegang tot audiobestanden kan de audio op de telefoon niet worden getoond',
   'Bu ses dosyası açılamadı': 'Dit audiobestand kon niet worden geopend',
   'Ses ekle': 'Audio toevoegen',
   'Kayda başla': 'Opname starten',
@@ -669,24 +723,30 @@ const nlMetinler = <String, String>{
   'Başka dosya seç': 'Ander bestand kiezen',
   '{0}, {1}, ekle': '{0}, {1}, toevoegen',
   'Bir ses kaydı zaten sürüyor': 'Er loopt al een opname',
-  'Mikrofon izni olmadan ses kaydedilemez': 'Zonder toegang tot de microfoon kan er niet worden opgenomen',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'De opname kon niet starten. Misschien gebruikt een andere app de microfoon.',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'Zonder toegang tot de microfoon kan er niet worden opgenomen',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'De opname kon niet starten. Misschien gebruikt een andere app de microfoon.',
   'Sesin yeri': 'Positie in audio',
   'Durdur': 'Stoppen',
   'Dinle': 'Luisteren',
   'İşaret {0}': 'Markering {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'De opname kon niet worden opgeslagen. Hij wordt gered als de app opent.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'De opname kon niet worden opgeslagen. Hij wordt gered als de app opent.',
   'Düzenle': 'Bewerken',
   'Not silinsin mi?': 'Notitie verwijderen?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'De notitie bij de opname wordt verwijderd, de opname blijft. Alleen “Ongedaan maken” direct erna haalt hem terug.',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'De notitie bij de opname wordt verwijderd, de opname blijft. Alleen “Ongedaan maken” direct erna haalt hem terug.',
   'Not silindi': 'Notitie verwijderd',
   'İşaret kaldırıldı': 'Markering verwijderd',
   'Paylaşılacak ses yok': 'Er is geen audio om te delen',
   'Kayıt yazılıyor': 'Opname wordt opgeslagen',
   'Kayıt hazırlanıyor': 'Opname wordt voorbereid',
   'Bu sayfada ses yok': 'Deze pagina heeft geen audio',
-  'Kaydederken yazdığın not o ana bağlanır.': 'Een notitie die je tijdens het opnemen schrijft, hoort bij dat moment.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'Een notitie die je tijdens het luisteren schrijft, hoort bij dat moment; tik erop om erheen te gaan.',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'Een notitie die je tijdens het opnemen schrijft, hoort bij dat moment.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'Een notitie die je tijdens het luisteren schrijft, hoort bij dat moment; tik erop om erheen te gaan.',
   'Kaydı bitir': 'Opname stoppen',
   'Durakladı': 'Gepauzeerd',
   'Kayda devam et': 'Verder opnemen',
@@ -711,16 +771,19 @@ const nlMetinler = <String, String>{
   'Köşeleri düzelt': 'Hoeken aanpassen',
   'Belge bulunamadı': 'Document niet gevonden',
   'Başka bir fotoğrafla dene': 'Probeer een andere foto',
-  'Sarı noktaları belgenin köşelerine sürükle': 'Sleep de gele punten naar de hoeken van het document',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'Sleep de gele punten naar de hoeken van het document',
   'Hazırlanıyor': 'Voorbereiden',
   'Kullan': 'Gebruiken',
   'Çekilen fotoğraf': 'Gemaakte foto',
   'Belge': 'Document',
   'Özgün': 'Origineel',
-  'Fotoğraf çekilemedi, yeniden dene': 'De foto kon niet worden gemaakt, probeer opnieuw',
+  'Fotoğraf çekilemedi, yeniden dene':
+      'De foto kon niet worden gemaakt, probeer opnieuw',
   'Son sayfa çıkarıldı': 'Laatste pagina verwijderd',
   'Tarama silinsin mi?': 'Scan weggooien?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': 'De {0} pagina die je hebt gemaakt wordt niet opgeslagen.|De {0} pagina\'s die je hebt gemaakt worden niet opgeslagen.',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      'De {0} pagina die je hebt gemaakt wordt niet opgeslagen.|De {0} pagina\'s die je hebt gemaakt worden niet opgeslagen.',
   'Işığı kapat': 'Licht uitzetten',
   'Işığı aç': 'Licht aanzetten',
   'Belge bulundu': 'Document gevonden',
@@ -731,16 +794,20 @@ const nlMetinler = <String, String>{
   'Bitti': 'Klaar',
   'Bitti, {0} sayfa': 'Klaar, {0} pagina|Klaar, {0} pagina\'s',
   'Bitti  {0}': 'Klaar  {0}',
-  'Taramak için kamera izni gerekiyor': 'Voor het scannen is toegang tot de camera nodig',
+  'Taramak için kamera izni gerekiyor':
+      'Voor het scannen is toegang tot de camera nodig',
   'Kamera açılamadı': 'De camera kon niet worden geopend',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'Wat je vastlegt blijft op deze telefoon. Ook zonder toegang kun je een foto uit de galerij in een document veranderen.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'Misschien gebruikt een andere app de camera. Je kunt ook een foto uit de galerij in een document veranderen.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'Wat je vastlegt blijft op deze telefoon. Ook zonder toegang kun je een foto uit de galerij in een document veranderen.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'Misschien gebruikt een andere app de camera. Je kunt ook een foto uit de galerij in een document veranderen.',
   'Ayarları aç': 'Instellingen openen',
   'Yeniden dene': 'Opnieuw proberen',
   'Tarama, {0}': 'Scan, {0}',
   'Tarama yazılamadı': 'De scan kon niet worden opgeslagen',
   'Notların açılamadı': 'Je notities konden niet worden geopend',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'Er is niets verwijderd. Maak wat ruimte vrij op de telefoon en probeer het opnieuw.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'Er is niets verwijderd. Maak wat ruimte vrij op de telefoon en probeer het opnieuw.',
   'Adsız çizim': 'Naamloze tekening',
   'Adsız ses': 'Naamloze audio',
   'Adsız resimler': 'Naamloze foto\'s',
@@ -753,25 +820,36 @@ const nlMetinler = <String, String>{
   'Bu yedeğe dönülsün mü?': 'Terug naar deze back-up?',
   'Geri yükle': 'Terugzetten',
   'Geri yükleniyor…': 'Wordt teruggezet…',
-  'Geri yüklendi: {0} sayfa': 'Teruggezet: {0} pagina|Teruggezet: {0} pagina\'s',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'Automatische back-ups staan in de app; verwijder je de app, dan zijn ze weg. Neem bij een nieuwe telefoon het bestand van “Nu back-up maken” mee.',
+  'Geri yüklendi: {0} sayfa':
+      'Teruggezet: {0} pagina|Teruggezet: {0} pagina\'s',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'Automatische back-ups staan in de app; verwijder je de app, dan zijn ze weg. Neem bij een nieuwe telefoon het bestand van “Nu back-up maken” mee.',
   'Dosyadan seç': 'Bestand kiezen',
-  'Belgeler › {uygulama} klasöründeki yedek': 'Back-ups in Documenten › {uygulama}',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'Back-ups in Documenten › {uygulama}',
   'Otomatik yedekler': 'Automatische back-ups',
   'Henüz yok': 'Nog geen',
   'İlk yedek bu gece alınır': 'De eerste wordt vannacht gemaakt',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'Er is niet genoeg ruimte op de telefoon. Maak wat ruimte vrij en probeer opnieuw',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'Er is niet genoeg ruimte op de telefoon. Maak wat ruimte vrij en probeer opnieuw',
   'Dosya izni verilmedi': 'Geen toegang tot bestanden gegeven',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'Dit back-upbestand is beschadigd of onvolledig. Er is niets veranderd',
-  'Bu dosya bir {uygulama} yedeği değil': 'Dit bestand is geen back-up van {uygulama}',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'Deze back-up is gemaakt met een nieuwere {uygulama}. Werk eerst de app bij',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'Het is niet gelukt. Er is niets veranderd, je kunt het opnieuw proberen',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'Dit back-upbestand is beschadigd of onvolledig. Er is niets veranderd',
+  'Bu dosya bir {uygulama} yedeği değil':
+      'Dit bestand is geen back-up van {uygulama}',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'Deze back-up is gemaakt met een nieuwere {uygulama}. Werk eerst de app bij',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'Het is niet gelukt. Er is niets veranderd, je kunt het opnieuw proberen',
   'Örnek notları ekle': 'Voorbeeldnotities toevoegen',
-  '“Örnekler” klasörüne beş dolu not koyar': 'Zet vijf gevulde notities in de map “Voorbeelden”',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      'Zet vijf gevulde notities in de map “Voorbeelden”',
   'Örnek notlar eklendi': 'Voorbeeldnotities toegevoegd',
   'Örnekler': 'Voorbeelden',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'Dit deel komt uit een nieuwere versie. Je ziet het hier niet, maar het blijft bewaard.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'Deze pagina is gemaakt met een nieuwere {uygulama}. Hij gaat hier niet open, maar is niet verwijderd; na het bijwerken van de app gaat hij open.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'Dit deel komt uit een nieuwere versie. Je ziet het hier niet, maar het blijft bewaard.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'Deze pagina is gemaakt met een nieuwere {uygulama}. Hij gaat hier niet open, maar is niet verwijderd; na het bijwerken van de app gaat hij open.',
   'Yazdır': 'Afdrukken',
   'Kâğıt desenini de yazdır': 'Papierpatroon ook afdrukken',
   'Yazdırma ekranı açılamadı': 'Het afdrukscherm kon niet worden geopend',
@@ -789,10 +867,16 @@ const nlMetinler = <String, String>{
   'Uygulama adı': 'Naam van de app',
   'Geliştirici': 'Ontwikkelaar',
   'Web sitesi': 'Website',
-  'Notların yalnız bu telefonda durur': 'Je notities blijven alleen op deze telefoon',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'Je hebt geen account nodig en de app maakt geen verbinding met internet.',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'Je teksten, tekeningen, afbeeldingen en opnamen blijven op deze telefoon. De ontwikkelaar kan ze niet zien.',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'Er gaat alleen iets van de telefoon als jij erom vraagt: bij delen, afdrukken of een back-up maken.',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'Toegang tot camera, microfoon en meldingen wordt pas gevraagd als je die functie gebruikt.',
-  'Reklam ve kullanım takibi yoktur.': 'Er zijn geen advertenties en je gebruik wordt niet gevolgd.',
+  'Notların yalnız bu telefonda durur':
+      'Je notities blijven alleen op deze telefoon',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'Je hebt geen account nodig en de app maakt geen verbinding met internet.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'Je teksten, tekeningen, afbeeldingen en opnamen blijven op deze telefoon. De ontwikkelaar kan ze niet zien.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'Er gaat alleen iets van de telefoon als jij erom vraagt: bij delen, afdrukken of een back-up maken.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'Toegang tot camera, microfoon en meldingen wordt pas gevraagd als je die functie gebruikt.',
+  'Reklam ve kullanım takibi yoktur.':
+      'Er zijn geen advertenties en je gebruik wordt niet gevolgd.',
 };

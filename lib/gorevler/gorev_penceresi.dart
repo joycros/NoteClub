@@ -203,7 +203,7 @@ class _GorevPenceresiState extends State<GorevPenceresi> {
             onTap: _saatSor,
             child: Container(
               height: 54,
-              padding: const EdgeInsets.fromLTRB(18, 0, 14, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(18, 0, 14, 0),
               decoration: BoxDecoration(
                 color: kutu,
                 borderRadius: BorderRadius.circular(27),

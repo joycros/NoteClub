@@ -351,7 +351,7 @@ class _SesSayfasiState extends State<SesSayfasi> {
   Widget _bilgi(Renkler r, String metin) => SizedBox(
     height: 56,
     child: Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: Text(metin, style: TextStyle(fontSize: 15.5, color: r.ikincil)),
     ),
   );
@@ -363,30 +363,32 @@ class _SesSayfasiState extends State<SesSayfasi> {
       Expanded(
         child: c.bozuk
             ? _bilgi(r, 'Bu ses dosyası açılamadı'.tr)
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SesCizgisi(
-                    yer: c.yer,
-                    sure: c.sure,
-                    git: c.git,
-                    isaretler: i.isaretler,
-                  ),
-                  Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    spacing: 8,
-                    children: [
-                      Text(
-                        sureYazisi(c.yer),
-                        style: TextStyle(fontSize: 13.5, color: r.ikincil),
-                      ),
-                      Text(
-                        sureYazisi(c.sure),
-                        style: TextStyle(fontSize: 13.5, color: r.ikincil),
-                      ),
-                    ],
-                  ),
-                ],
+            : SoldanSaga(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SesCizgisi(
+                      yer: c.yer,
+                      sure: c.sure,
+                      git: c.git,
+                      isaretler: i.isaretler,
+                    ),
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      spacing: 8,
+                      children: [
+                        Text(
+                          sureYazisi(c.yer),
+                          style: TextStyle(fontSize: 13.5, color: r.ikincil),
+                        ),
+                        Text(
+                          sureYazisi(c.sure),
+                          style: TextStyle(fontSize: 13.5, color: r.ikincil),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
       ),
     ],
@@ -503,14 +505,14 @@ class _SesSayfasiState extends State<SesSayfasi> {
     onTap: () => _calar == null || _kaydediyor ? _notMenusu(n) : _ana(n.an),
     onLongPress: () => _notMenusu(n),
     child: Padding(
-      padding: const EdgeInsets.fromLTRB(24, 11, 20, 11),
+      padding: const EdgeInsetsDirectional.fromSTEB(24, 11, 20, 11),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 56),
             child: Padding(
-              padding: const EdgeInsets.only(top: 2.5, right: 8),
+              padding: const EdgeInsetsDirectional.only(top: 2.5, end: 8),
               child: Text(
                 sureYazisi(n.an),
                 style: TextStyle(
@@ -537,7 +539,7 @@ class _SesSayfasiState extends State<SesSayfasi> {
     final dolu = _yazi.text.trim().isNotEmpty;
     return Container(
       constraints: const BoxConstraints(minHeight: 58),
-      padding: const EdgeInsets.fromLTRB(22, 5, 6, 5),
+      padding: const EdgeInsetsDirectional.fromSTEB(22, 5, 6, 5),
       decoration: BoxDecoration(
         color: r.dugme.withValues(alpha: r.koyu ? .55 : 1),
         borderRadius: BorderRadius.circular(29),

@@ -12,7 +12,8 @@ const urMetinler = <String, String>{
   'Tamam': 'ٹھیک ہے',
   'Son çalışma alanı silinemez': 'آخری ورک اسپیس حذف نہیں ہو سکتی',
   '“{0}” silinsin mi?': '”{0}“ حذف کریں؟',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} پوری ورک اسپیس ”حذف شدہ ورک اسپیس“ میں چلی جائے گی، وہاں سے بحال ہو سکتی ہے۔',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} پوری ورک اسپیس ”حذف شدہ ورک اسپیس“ میں چلی جائے گی، وہاں سے بحال ہو سکتی ہے۔',
   'İçinde sayfa yok.': 'اندر کوئی صفحہ نہیں ہے۔',
   'İçinde {0} sayfa var.': 'اندر {0} صفحہ ہے۔|اندر {0} صفحات ہیں۔',
   'Sil': 'حذف کریں',
@@ -63,7 +64,8 @@ const urMetinler = <String, String>{
   '“{0}” kilitli': '”{0}“ مقفل ہے',
   'Açık sayfa yok': 'کوئی صفحہ کھلا نہیں ہے',
   'Soldan bir sayfa seç': 'ساتھ والی فہرست سے صفحہ چنیں',
-  'Açtığın son sayfalar burada görünür': 'حال ہی میں کھولے گئے صفحات یہاں نظر آئیں گے',
+  'Açtığın son sayfalar burada görünür':
+      'حال ہی میں کھولے گئے صفحات یہاں نظر آئیں گے',
   'Ana sayfayı özelleştir': 'ہوم ترتیب دیں',
   'Sıfırla': 'ری سیٹ کریں',
   '{0} yukarı': '{0} اوپر کریں',
@@ -75,12 +77,15 @@ const urMetinler = <String, String>{
   'Ayarlar': 'ترتیبات',
   'Geri': 'واپس',
   'Kilitli sayfaların da yedeğe girecek': 'مقفل صفحات بھی بیک اپ میں جائیں گے',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'بیک اپ فائل پر پاس ورڈ نہیں ہوتا۔ جس کے پاس فائل ہو، وہ مقفل صفحات بھی پڑھ سکتا ہے۔ اسے بھروسے کی جگہ رکھیں۔',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'بیک اپ فائل پر پاس ورڈ نہیں ہوتا۔ جس کے پاس فائل ہو، وہ مقفل صفحات بھی پڑھ سکتا ہے۔ اسے بھروسے کی جگہ رکھیں۔',
   'Yedekle': 'بیک اپ لیں',
   'Yedekleniyor…': 'بیک اپ لیا جا رہا ہے…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'Documents › {uygulama} فولڈر میں بیک اپ ہو گیا',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'Documents › {uygulama} فولڈر میں بیک اپ ہو گیا',
   'Paylaş': 'شیئر کریں',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'فائل کی اجازت کے بغیر بیک اپ فون میں محفوظ نہیں ہو سکتا',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'فائل کی اجازت کے بغیر بیک اپ فون میں محفوظ نہیں ہو سکتا',
   'Gece yedeği için yer kalmadı': 'رات کے بیک اپ کے لیے جگہ نہیں بچی',
   'Henüz yedek yok': 'ابھی کوئی بیک اپ نہیں ہے',
   'Son yedek: {0}': 'آخری بیک اپ: {0}',
@@ -111,13 +116,17 @@ const urMetinler = <String, String>{
   'Alt klasör': 'ذیلی فولڈر',
   'Üst klasörün rengi': 'اوپر والے فولڈر کا رنگ',
   'Kendi rengi': 'اپنا رنگ',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'یہ صرف آئندہ بنائے جانے والے فولڈروں پر لاگو ہوگا۔ کسی ایک فولڈر کا رنگ بدلنے کے لیے اسے دبا کر رکھیں اور ”مزید“ پر ٹیپ کریں۔',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'یہ صرف آئندہ بنائے جانے والے فولڈروں پر لاگو ہوگا۔ کسی ایک فولڈر کا رنگ بدلنے کے لیے اسے دبا کر رکھیں اور ”مزید“ پر ٹیپ کریں۔',
   'KaTeX yazı tipleri': 'KaTeX فونٹ',
   'AndroidX, CameraX ve Kotlin': 'AndroidX، CameraX اور Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} یہ پیکیج Mozilla Public License 2.0 کے تحت، بغیر تبدیلی کے استعمال کرتا ہے۔\nسورس کوڈ: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} یہ پیکیج Mozilla Public License 2.0 کے تحت، بغیر تبدیلی کے استعمال کرتا ہے۔\nسورس کوڈ: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'اوپن سورس',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}۔ جملہ حقوق محفوظ ہیں۔',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} ان اوپن سورس حصوں سے بنا ہے۔ انہیں انٹرنیٹ کے بغیر بھی پڑھا جا سکتا ہے۔',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}۔ جملہ حقوق محفوظ ہیں۔',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} ان اوپن سورس حصوں سے بنا ہے۔ انہیں انٹرنیٹ کے بغیر بھی پڑھا جا سکتا ہے۔',
   'Hazır kalemlerim': 'میرے قلم',
   'Hazır kalemlerden çıkar': 'میرے قلم سے ہٹائیں',
   'Hazır kalem olarak kaydet': 'میرے قلم میں محفوظ کریں',
@@ -127,7 +136,8 @@ const urMetinler = <String, String>{
   'Koyuluk': 'گہرائی',
   'Çizgileri düzleştir': 'لکیریں سیدھی کریں',
   'Metin kalınlığını ayarla': 'لکھائی کی اونچائی کے برابر',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'جو قلم اکثر استعمال کرتے ہیں، اسے ستارے سے یہاں شامل کریں۔',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'جو قلم اکثر استعمال کرتے ہیں، اسے ستارے سے یہاں شامل کریں۔',
   '{0}, kalınlık {1}': '{0}، موٹائی {1}',
   '{0} {1}, listeden çıkar': '{0} {1}، فہرست سے ہٹائیں',
   'Silgi': 'ربڑ',
@@ -180,9 +190,11 @@ const urMetinler = <String, String>{
   'Bu sayfa resim olarak': 'یہ صفحہ تصویر کے طور پر',
   'Resim olarak': 'تصویر کے طور پر',
   'Paylaşılamadı': 'شیئر نہیں ہو سکا',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'اس کا کچھ حصہ نئے ورژن کا ہے؛ نظر نہیں آتا مگر محفوظ ہے',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'اس کا کچھ حصہ نئے ورژن کا ہے؛ نظر نہیں آتا مگر محفوظ ہے',
   'Kaydedilmeden çıkılsın mı?': 'محفوظ کیے بغیر نکلیں؟',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'شاید فون میں جگہ نہیں بچی۔ نکلنے پر آخری ڈرائنگ ضائع ہو جائے گی۔',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'شاید فون میں جگہ نہیں بچی۔ نکلنے پر آخری ڈرائنگ ضائع ہو جائے گی۔',
   'Yine de çık': 'پھر بھی نکلیں',
   'Cetvelin kenarına yakın çiz': 'پیمانے کے کنارے کے پاس بنائیں',
   'Cetvel kapandı': 'پیمانہ بند ہو گیا',
@@ -274,12 +286,14 @@ const urMetinler = <String, String>{
   'Öne al': 'آگے کریں',
   'Arkaya al': 'پیچھے کریں',
   '{0}. sayfa silinsin mi?': 'صفحہ {0} حذف کریں؟',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'صفحہ اپنی ہر چیز سمیت حذف ہو جائے گا۔ ڈرائنگ سے نکلنے تک اسے واپس لے سکتے ہیں۔',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'صفحہ اپنی ہر چیز سمیت حذف ہو جائے گا۔ ڈرائنگ سے نکلنے تک اسے واپس لے سکتے ہیں۔',
   'Sayfa silindi, geri al ile döner': 'صفحہ حذف ہو گیا، واپس لے سکتے ہیں',
   'Cetvel': 'پیمانہ',
   'Sayfa kilidi': 'صفحے کا قفل',
   'Araç şeridi': 'ٹول بار',
-  'Sürükleyip sırala, istemediğini gizle': 'گھسیٹ کر ترتیب دیں، جو نہیں چاہیے اسے چھپائیں',
+  'Sürükleyip sırala, istemediğini gizle':
+      'گھسیٹ کر ترتیب دیں، جو نہیں چاہیے اسے چھپائیں',
   '{0}, sürükleyip taşı': '{0}، گھسیٹ کر منتقل کریں',
   'İlk haline dön': 'پہلے جیسا کریں',
   'Yazı ekle': 'متن شامل کریں',
@@ -301,7 +315,8 @@ const urMetinler = <String, String>{
   'Saat, {0}': 'وقت، {0}',
   'Saat': 'وقت',
   'Bitenler silinsin mi?': 'مکمل کام حذف کریں؟',
-  '{0} biten görev kalıcı olarak silinir.': '{0} مکمل کام ہمیشہ کے لیے حذف ہو جائے گا۔|{0} مکمل کام ہمیشہ کے لیے حذف ہو جائیں گے۔',
+  '{0} biten görev kalıcı olarak silinir.':
+      '{0} مکمل کام ہمیشہ کے لیے حذف ہو جائے گا۔|{0} مکمل کام ہمیشہ کے لیے حذف ہو جائیں گے۔',
   'Henüz görev yok': 'ابھی کوئی کام نہیں ہے',
   'Eklemek için + düğmesine dokun': 'شامل کرنے کے لیے + پر ٹیپ کریں',
   'Yaklaşan': 'آنے والے',
@@ -315,7 +330,8 @@ const urMetinler = <String, String>{
   'Bugün {0} görevin var': 'آج {0} کام ہے|آج {0} کام ہیں',
   'Yaklaşanlar aşağıda': 'آنے والے کام نیچے ہیں',
   '{0} / {1} tamamlandı': '{0} / {1} مکمل',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'محفوظ ہو گیا۔ اطلاعات بند ہیں، اس لیے یاد دہانی نہیں آئے گی۔',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'محفوظ ہو گیا۔ اطلاعات بند ہیں، اس لیے یاد دہانی نہیں آئے گی۔',
   'Dakika': 'منٹ',
   'Saatsiz': 'بغیر وقت',
   'Hemen': 'فوراً',
@@ -337,30 +353,37 @@ const urMetinler = <String, String>{
   'Arka plana alınca kilitle': 'پس منظر میں جانے پر مقفل کریں',
   'Gizlilik': 'رازداری',
   'Önizlemeyi gizle': 'پیش نظارہ چھپائیں',
-  'Son uygulamalarda notların görünmez': 'حالیہ ایپس میں آپ کے نوٹ نظر نہیں آئیں گے',
+  'Son uygulamalarda notların görünmez':
+      'حالیہ ایپس میں آپ کے نوٹ نظر نہیں آئیں گے',
   '{uygulama} kilidini aç': '{uygulama} کا قفل کھولیں',
-  'Parmak izi çok denendi, şifreni gir': 'فنگر پرنٹ کی بہت کوششیں ہوئیں، پاس کوڈ ڈالیں',
+  'Parmak izi çok denendi, şifreni gir':
+      'فنگر پرنٹ کی بہت کوششیں ہوئیں، پاس کوڈ ڈالیں',
   'Şifre yanlış': 'پاس کوڈ غلط ہے',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'فون پر اسکرین لاک نہیں ہے، اس لیے پاس کوڈ ری سیٹ نہیں ہو سکتا',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'فون پر اسکرین لاک نہیں ہے، اس لیے پاس کوڈ ری سیٹ نہیں ہو سکتا',
   'Yeni şifre koymak için': 'نیا پاس کوڈ رکھنے کے لیے',
   'Şifreni gir': 'پاس کوڈ ڈالیں',
   'Şifremi unuttum': 'پاس کوڈ بھول گئے',
   'Yeni şifre': 'نیا پاس کوڈ',
   'Şifreyi yeniden gir': 'پاس کوڈ دوبارہ ڈالیں',
   '{0} haneli bir şifre seç': '{0} ہندسوں کا پاس کوڈ چنیں',
-  'İki şifre aynı değildi, baştan gir': 'دونوں پاس کوڈ ایک جیسے نہیں تھے، پھر سے شروع کریں',
+  'İki şifre aynı değildi, baştan gir':
+      'دونوں پاس کوڈ ایک جیسے نہیں تھے، پھر سے شروع کریں',
   '6 haneli yap': '6 ہندسوں کا کریں',
   '4 haneli yap': '4 ہندسوں کا کریں',
   'Kilitli sayfayı kapat': 'مقفل صفحہ بند کریں',
   'Telefonunda ekran kilidi yok': 'فون پر اسکرین لاک نہیں ہے',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'پاس کوڈ بھولنے پر مقفل نوٹ کھولنے کا کوئی طریقہ نہیں ہوگا۔ پہلے فون کی ترتیبات میں اسکرین لاک لگانا زیادہ محفوظ ہے۔',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'پاس کوڈ بھولنے پر مقفل نوٹ کھولنے کا کوئی طریقہ نہیں ہوگا۔ پہلے فون کی ترتیبات میں اسکرین لاک لگانا زیادہ محفوظ ہے۔',
   'Yine de devam et': 'پھر بھی جاری رکھیں',
   'Kilidi kaldır': 'قفل ہٹائیں',
   'Kilitle': 'مقفل کریں',
   'Kilitlendi': 'مقفل ہو گیا',
   'Kilidi kaldırıldı': 'قفل ہٹا دیا گیا',
-  'Şifreye bakılamadı, yeniden dene': 'پاس کوڈ کی جانچ نہیں ہو سکی، دوبارہ کوشش کریں',
-  'Çok yanlış denendi. {0} saniye bekle': 'بہت بار غلط ڈالا۔ {0} سیکنڈ رکیں|بہت بار غلط ڈالا۔ {0} سیکنڈ رکیں',
+  'Şifreye bakılamadı, yeniden dene':
+      'پاس کوڈ کی جانچ نہیں ہو سکی، دوبارہ کوشش کریں',
+  'Çok yanlış denendi. {0} saniye bekle':
+      'بہت بار غلط ڈالا۔ {0} سیکنڈ رکیں|بہت بار غلط ڈالا۔ {0} سیکنڈ رکیں',
   '{0} hane girildi, {1} hanelik': '{1} میں سے {0} ہندسے ڈالے گئے',
   'Son haneyi sil': 'آخری ہندسہ مٹائیں',
   '{0} içinde ara': '{0} میں تلاش کریں',
@@ -368,14 +391,17 @@ const urMetinler = <String, String>{
   '“{0}” bulunamadı': '”{0}“ نہیں ملا',
   'Geri getir': 'بحال کریں',
   'Kalıcı olarak silinsin mi?': 'ہمیشہ کے لیے حذف کریں؟',
-  '{0} silinecek. Bu işlem geri alınamaz.': '{0} حذف ہو جائے گا۔ اسے واپس نہیں لیا جا سکتا۔',
+  '{0} silinecek. Bu işlem geri alınamaz.':
+      '{0} حذف ہو جائے گا۔ اسے واپس نہیں لیا جا سکتا۔',
   'Geri getirildi: {0}': 'بحال ہو گیا: {0}',
   'Çöp kutusu boşaltılsın mı?': 'کوڑے دان خالی کریں؟',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} چیز ہمیشہ کے لیے حذف ہو جائے گی۔ اسے واپس نہیں لیا جا سکتا۔|{0} چیزیں ہمیشہ کے لیے حذف ہو جائیں گی۔ اسے واپس نہیں لیا جا سکتا۔',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} چیز ہمیشہ کے لیے حذف ہو جائے گی۔ اسے واپس نہیں لیا جا سکتا۔|{0} چیزیں ہمیشہ کے لیے حذف ہو جائیں گی۔ اسے واپس نہیں لیا جا سکتا۔',
   'Boşalt': 'خالی کریں',
   'Çöpte kilitli sayfa var': 'کوڑے دان میں مقفل صفحات ہیں',
   'Çöp kutusunu boşalt': 'کوڑے دان خالی کریں',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'یہاں صرف ”{0}“ سے حذف کی گئی چیزیں رہتی ہیں۔',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'یہاں صرف ”{0}“ سے حذف کی گئی چیزیں رہتی ہیں۔',
   'Çöp kutusu boş': 'کوڑے دان خالی ہے',
   '{0}, {1} silindi': '{0}، {1} حذف ہوا',
   'Klasör': 'فولڈر',
@@ -388,7 +414,8 @@ const urMetinler = <String, String>{
   '{0} öğe': '{0} چیز|{0} چیزیں',
   '{0} çöpe atıldı': 'کوڑے دان میں چلا گیا: {0}',
   'Kopyalansın mı?': 'کاپی بنائیں؟',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'کاپی فون میں تقریباً {0} MB جگہ لے گی۔',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'کاپی فون میں تقریباً {0} MB جگہ لے گی۔',
   '{0} kopyalandı': 'کاپی ہوا: {0}',
   '{0} taşındı: {1}': 'منتقل ہوا: {0} ← {1}',
   'Nereye taşınsın?': 'کہاں منتقل کریں؟',
@@ -414,7 +441,8 @@ const urMetinler = <String, String>{
   'Üst klasöre dön': 'اوپر والے فولڈر پر جائیں',
   'Klasörü düzenle': 'فولڈر میں ترمیم',
   'Klasör adı': 'فولڈر کا نام',
-  'Bu klasör kilitli, içindekiler görünmez': 'یہ فولڈر مقفل ہے، اندر کی چیزیں نظر نہیں آئیں گی',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'یہ فولڈر مقفل ہے، اندر کی چیزیں نظر نہیں آئیں گی',
   'Henüz klasör yok': 'ابھی کوئی فولڈر نہیں ہے',
   'Burada başka klasör yok': 'یہاں کوئی اور فولڈر نہیں ہے',
   'Taşınacak klasör': 'منتقل ہونے والا فولڈر',
@@ -434,19 +462,25 @@ const urMetinler = <String, String>{
   '{0} seçili': '{0} چنے گئے',
   'Seçimi kapat, {0} seçili': 'انتخاب بند کریں، {0} چنے گئے',
   'Diğer': 'مزید',
-  'İstersen çöpten geri getirebilirsin.': 'چاہیں تو کوڑے دان سے بحال کر سکتے ہیں۔',
+  'İstersen çöpten geri getirebilirsin.':
+      'چاہیں تو کوڑے دان سے بحال کر سکتے ہیں۔',
   'Not çöpe atılacak.': 'نوٹ کوڑے دان میں چلا جائے گا۔',
   'Çizim çöpe atılacak.': 'ڈرائنگ کوڑے دان میں چلی جائے گی۔',
   'PDF çöpe atılacak.': 'PDF کوڑے دان میں چلی جائے گی۔',
   'Resim sayfası çöpe atılacak.': 'تصویروں کا صفحہ کوڑے دان میں چلا جائے گا۔',
   'Ses kaydı çöpe atılacak.': 'ریکارڈنگ کوڑے دان میں چلی جائے گی۔',
   'Klasör çöpe atılacak. {0}': 'فولڈر کوڑے دان میں چلا جائے گا۔ {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'فولڈر اندر کے {0} صفحے سمیت کوڑے دان میں چلا جائے گا۔ {1}|فولڈر اندر کے {0} صفحات سمیت کوڑے دان میں چلا جائے گا۔ {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'فولڈر اندر کے {0} صفحے سمیت کوڑے دان میں چلا جائے گا۔ {1}|فولڈر اندر کے {0} صفحات سمیت کوڑے دان میں چلا جائے گا۔ {1}',
   '{0} öğe silinsin mi?': '{0} چیز حذف کریں؟|{0} چیزیں حذف کریں؟',
-  '{0} sayfa çöpe atılacak. {1}': '{0} صفحہ کوڑے دان میں چلا جائے گا۔ {1}|{0} صفحات کوڑے دان میں چلے جائیں گے۔ {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'فولڈر کے اندر کی چیزوں سمیت {0} صفحہ کوڑے دان میں چلا جائے گا۔ {1}|فولڈر کے اندر کی چیزوں سمیت {0} صفحات کوڑے دان میں چلے جائیں گے۔ {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'تقریب کوڑے دان میں نہیں جاتی۔ حذف کرنے کے فوراً بعد صرف ”واپس لیں“ سے لوٹ سکتی ہے۔',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'کام کوڑے دان میں نہیں جاتا۔ حذف کرنے کے فوراً بعد صرف ”واپس لیں“ سے لوٹ سکتا ہے۔',
+  '{0} sayfa çöpe atılacak. {1}':
+      '{0} صفحہ کوڑے دان میں چلا جائے گا۔ {1}|{0} صفحات کوڑے دان میں چلے جائیں گے۔ {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'فولڈر کے اندر کی چیزوں سمیت {0} صفحہ کوڑے دان میں چلا جائے گا۔ {1}|فولڈر کے اندر کی چیزوں سمیت {0} صفحات کوڑے دان میں چلے جائیں گے۔ {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'تقریب کوڑے دان میں نہیں جاتی۔ حذف کرنے کے فوراً بعد صرف ”واپس لیں“ سے لوٹ سکتی ہے۔',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'کام کوڑے دان میں نہیں جاتا۔ حذف کرنے کے فوراً بعد صرف ”واپس لیں“ سے لوٹ سکتا ہے۔',
   'Tam ekran': 'پوری اسکرین',
   'Yan yana aç': 'ساتھ ساتھ کھولیں',
   'Sayfaların genişliğini ayarla': 'صفحات کی چوڑائی بدلیں',
@@ -497,7 +531,8 @@ const urMetinler = <String, String>{
   '{0}[Çizim]': '{0}[ڈرائنگ]',
   'Yazı olarak': 'متن کے طور پر',
   'Not boş, paylaşılacak yazı yok': 'نوٹ خالی ہے، شیئر کرنے کے لیے متن نہیں ہے',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'شاید فون میں جگہ نہیں بچی۔ نکلنے پر آخری لکھا ہوا ضائع ہو جائے گا۔',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'شاید فون میں جگہ نہیں بچی۔ نکلنے پر آخری لکھا ہوا ضائع ہو جائے گا۔',
   'Not çöpe atıldı': 'نوٹ کوڑے دان میں چلا گیا',
   'Yazmaya başla': 'لکھنا شروع کریں',
   'Başlık@not': 'عنوان',
@@ -566,13 +601,17 @@ const urMetinler = <String, String>{
   'Sayfaya sığdır': 'صفحے کے مطابق کریں',
   'Tablo menüsü': 'جدول مینو',
   'Geçmiş temizlensin mi?': 'تاریخچہ صاف کریں؟',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'اس نوٹ کے تمام پرانے ورژن ہمیشہ کے لیے حذف ہو جائیں گے۔ نوٹ خود اور دیگر نوٹوں کا تاریخچہ باقی رہے گا۔ اسے واپس نہیں لیا جا سکتا۔',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'اس نوٹ کے تمام پرانے ورژن ہمیشہ کے لیے حذف ہو جائیں گے۔ نوٹ خود اور دیگر نوٹوں کا تاریخچہ باقی رہے گا۔ اسے واپس نہیں لیا جا سکتا۔',
   'Bu eski hal silinsin mi?': 'یہ پرانا ورژن حذف کریں؟',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': '{0} والا ورژن ہمیشہ کے لیے حذف ہو جائے گا۔ نوٹ نہیں بدلے گا۔ اسے واپس نہیں لیا جا سکتا۔',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      '{0} والا ورژن ہمیشہ کے لیے حذف ہو جائے گا۔ نوٹ نہیں بدلے گا۔ اسے واپس نہیں لیا جا سکتا۔',
   'Geçmişi temizle': 'تاریخچہ صاف کریں',
   'Henüz eski hali yok': 'ابھی کوئی پرانا ورژن نہیں ہے',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'نوٹ بدلنے پر اس کی پرانی شکلیں یہاں جمع ہوتی ہیں',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'آخری {0} پرانے ورژن رکھے جاتے ہیں۔ کسی ایک کو حذف کرنے کے لیے دبا کر رکھیں۔',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'نوٹ بدلنے پر اس کی پرانی شکلیں یہاں جمع ہوتی ہیں',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'آخری {0} پرانے ورژن رکھے جاتے ہیں۔ کسی ایک کو حذف کرنے کے لیے دبا کر رکھیں۔',
   'Bu eski hal artık yok': 'یہ پرانا ورژن اب نہیں ہے',
   '{0} haline dönüldü': '{0} والا ورژن واپس آ گیا',
   'Adsız not': 'بے نام نوٹ',
@@ -587,7 +626,8 @@ const urMetinler = <String, String>{
   'Ses kaydı durakladı': 'آڈیو ریکارڈنگ رکی ہوئی ہے',
   'Bitir': 'ختم کریں',
   'Şifreyle aç': 'پاس کوڈ سے کھولیں',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'محفوظ نہیں ہو سکا۔ شاید فون میں جگہ نہیں بچی۔',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'محفوظ نہیں ہو سکا۔ شاید فون میں جگہ نہیں بچی۔',
   'Vazgeç': 'منسوخ کریں',
   'Pembe': 'گلابی',
   'Simge yok': 'کوئی آئیکن نہیں',
@@ -640,7 +680,8 @@ const urMetinler = <String, String>{
   'Galeriden seç': 'گیلری سے چنیں',
   'Fotoğraf çek': 'تصویر کھینچیں',
   'Resim silinsin mi?': 'تصویر حذف کریں؟',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'تصویر کوڑے دان میں نہیں جاتی۔ حذف کرنے کے فوراً بعد صرف ”واپس لیں“ سے لوٹ سکتی ہے۔',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'تصویر کوڑے دان میں نہیں جاتی۔ حذف کرنے کے فوراً بعد صرف ”واپس لیں“ سے لوٹ سکتی ہے۔',
   'Resim silindi': 'تصویر حذف ہو گئی',
   'Açıklama yaz': 'تفصیل لکھیں',
   'Açıklamayı değiştir': 'تفصیل بدلیں',
@@ -652,14 +693,16 @@ const urMetinler = <String, String>{
   'Henüz resim yok': 'ابھی کوئی تصویر نہیں ہے',
   'Bir resim açılamadı': 'ایک تصویر نہیں کھل سکی',
   '{0} resim açılamadı': '{0} تصویر نہیں کھل سکی|{0} تصویریں نہیں کھل سکیں',
-  'Kamera izni olmadan fotoğraf çekilemez': 'کیمرے کی اجازت کے بغیر تصویر نہیں کھینچی جا سکتی',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'کیمرے کی اجازت کے بغیر تصویر نہیں کھینچی جا سکتی',
   'Resim alınamadı': 'تصویر نہیں مل سکی',
   'Resimler, {0}': 'تصویریں، {0}',
   'Açıklama': 'تفصیل',
   'Bu resimde ne var?': 'اس تصویر میں کیا ہے؟',
   'Kurtarılan kayıt': 'بچائی گئی ریکارڈنگ',
   'Ses kaydı, {0} {1}': 'ریکارڈنگ، {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'آڈیو فائلوں کی اجازت کے بغیر فون کی آڈیو نہیں دکھائی جا سکتیں',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'آڈیو فائلوں کی اجازت کے بغیر فون کی آڈیو نہیں دکھائی جا سکتیں',
   'Bu ses dosyası açılamadı': 'یہ آڈیو فائل نہیں کھل سکی',
   'Ses ekle': 'آڈیو شامل کریں',
   'Kayda başla': 'ریکارڈنگ شروع کریں',
@@ -669,24 +712,30 @@ const urMetinler = <String, String>{
   'Başka dosya seç': 'دوسری فائل چنیں',
   '{0}, {1}, ekle': '{0}، {1}، شامل کریں',
   'Bir ses kaydı zaten sürüyor': 'ایک ریکارڈنگ پہلے سے چل رہی ہے',
-  'Mikrofon izni olmadan ses kaydedilemez': 'مائیک کی اجازت کے بغیر ریکارڈنگ نہیں ہو سکتی',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'ریکارڈنگ شروع نہیں ہو سکی۔ شاید کوئی اور ایپ مائیک استعمال کر رہی ہے۔',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'مائیک کی اجازت کے بغیر ریکارڈنگ نہیں ہو سکتی',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'ریکارڈنگ شروع نہیں ہو سکی۔ شاید کوئی اور ایپ مائیک استعمال کر رہی ہے۔',
   'Sesin yeri': 'آڈیو میں مقام',
   'Durdur': 'روکیں',
   'Dinle': 'سنیں',
   'İşaret {0}': 'نشان {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'ریکارڈنگ محفوظ نہیں ہو سکی۔ ایپ کھلنے پر بچا لی جائے گی۔',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'ریکارڈنگ محفوظ نہیں ہو سکی۔ ایپ کھلنے پر بچا لی جائے گی۔',
   'Düzenle': 'ترمیم',
   'Not silinsin mi?': 'نوٹ حذف کریں؟',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'ریکارڈنگ پر لکھا یہ نوٹ حذف ہو جائے گا، ریکارڈنگ رہے گی۔ فوراً بعد صرف ”واپس لیں“ سے لوٹ سکتا ہے۔',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'ریکارڈنگ پر لکھا یہ نوٹ حذف ہو جائے گا، ریکارڈنگ رہے گی۔ فوراً بعد صرف ”واپس لیں“ سے لوٹ سکتا ہے۔',
   'Not silindi': 'نوٹ حذف ہو گیا',
   'İşaret kaldırıldı': 'نشان ہٹا دیا گیا',
   'Paylaşılacak ses yok': 'شیئر کرنے کے لیے آڈیو نہیں ہے',
   'Kayıt yazılıyor': 'ریکارڈنگ محفوظ ہو رہی ہے',
   'Kayıt hazırlanıyor': 'ریکارڈنگ تیار ہو رہی ہے',
   'Bu sayfada ses yok': 'اس صفحے پر آڈیو نہیں ہے',
-  'Kaydederken yazdığın not o ana bağlanır.': 'ریکارڈنگ کے دوران لکھا نوٹ اسی لمحے سے جڑ جاتا ہے۔',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'سنتے ہوئے لکھا نوٹ اسی لمحے سے جڑ جاتا ہے، ٹیپ کرنے پر آڈیو وہیں پہنچتی ہے۔',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'ریکارڈنگ کے دوران لکھا نوٹ اسی لمحے سے جڑ جاتا ہے۔',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'سنتے ہوئے لکھا نوٹ اسی لمحے سے جڑ جاتا ہے، ٹیپ کرنے پر آڈیو وہیں پہنچتی ہے۔',
   'Kaydı bitir': 'ریکارڈنگ ختم کریں',
   'Durakladı': 'رکا ہوا',
   'Kayda devam et': 'ریکارڈنگ جاری رکھیں',
@@ -711,16 +760,19 @@ const urMetinler = <String, String>{
   'Köşeleri düzelt': 'کونے درست کریں',
   'Belge bulunamadı': 'دستاویز نہیں ملی',
   'Başka bir fotoğrafla dene': 'دوسری تصویر آزمائیں',
-  'Sarı noktaları belgenin köşelerine sürükle': 'پیلے نقطے دستاویز کے کونوں تک گھسیٹیں',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'پیلے نقطے دستاویز کے کونوں تک گھسیٹیں',
   'Hazırlanıyor': 'تیار ہو رہا ہے',
   'Kullan': 'استعمال کریں',
   'Çekilen fotoğraf': 'کھینچی گئی تصویر',
   'Belge': 'دستاویز',
   'Özgün': 'اصل',
-  'Fotoğraf çekilemedi, yeniden dene': 'تصویر نہیں کھینچی جا سکی، دوبارہ کوشش کریں',
+  'Fotoğraf çekilemedi, yeniden dene':
+      'تصویر نہیں کھینچی جا سکی، دوبارہ کوشش کریں',
   'Son sayfa çıkarıldı': 'آخری صفحہ نکال دیا گیا',
   'Tarama silinsin mi?': 'اسکین حذف کریں؟',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': 'کھینچا گیا {0} صفحہ محفوظ نہیں ہوگا۔|کھینچے گئے {0} صفحات محفوظ نہیں ہوں گے۔',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      'کھینچا گیا {0} صفحہ محفوظ نہیں ہوگا۔|کھینچے گئے {0} صفحات محفوظ نہیں ہوں گے۔',
   'Işığı kapat': 'روشنی بند کریں',
   'Işığı aç': 'روشنی جلائیں',
   'Belge bulundu': 'دستاویز مل گئی',
@@ -733,14 +785,17 @@ const urMetinler = <String, String>{
   'Bitti  {0}': 'ہو گیا  {0}',
   'Taramak için kamera izni gerekiyor': 'اسکین کے لیے کیمرے کی اجازت چاہیے',
   'Kamera açılamadı': 'کیمرا نہیں کھل سکا',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'کھینچی گئی تصویریں صرف اسی فون میں رہتی ہیں۔ اجازت دیے بغیر بھی گیلری کی تصویر کو دستاویز بنا سکتے ہیں۔',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'شاید کوئی اور ایپ اسے استعمال کر رہی ہے۔ گیلری کی تصویر کو بھی دستاویز بنا سکتے ہیں۔',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'کھینچی گئی تصویریں صرف اسی فون میں رہتی ہیں۔ اجازت دیے بغیر بھی گیلری کی تصویر کو دستاویز بنا سکتے ہیں۔',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'شاید کوئی اور ایپ اسے استعمال کر رہی ہے۔ گیلری کی تصویر کو بھی دستاویز بنا سکتے ہیں۔',
   'Ayarları aç': 'ترتیبات کھولیں',
   'Yeniden dene': 'دوبارہ کوشش کریں',
   'Tarama, {0}': 'اسکین، {0}',
   'Tarama yazılamadı': 'اسکین محفوظ نہیں ہو سکا',
   'Notların açılamadı': 'نوٹ نہیں کھل سکے',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'کچھ بھی حذف نہیں ہوا۔ فون میں تھوڑی جگہ بنا کر دوبارہ کوشش کریں۔',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'کچھ بھی حذف نہیں ہوا۔ فون میں تھوڑی جگہ بنا کر دوبارہ کوشش کریں۔',
   'Adsız çizim': 'بے نام ڈرائنگ',
   'Adsız ses': 'بے نام آڈیو',
   'Adsız resimler': 'بے نام تصویریں',
@@ -754,24 +809,34 @@ const urMetinler = <String, String>{
   'Geri yükle': 'بحال کریں',
   'Geri yükleniyor…': 'بحال ہو رہا ہے…',
   'Geri yüklendi: {0} sayfa': '{0} صفحہ بحال ہو گیا|{0} صفحات بحال ہو گئے',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'خودکار بیک اپ ایپ کے اندر رہتے ہیں اور ایپ حذف ہونے پر ساتھ چلے جاتے ہیں۔ فون بدلتے وقت ”ابھی بیک اپ لیں“ سے بنی فائل نئے فون میں لے جائیں۔',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'خودکار بیک اپ ایپ کے اندر رہتے ہیں اور ایپ حذف ہونے پر ساتھ چلے جاتے ہیں۔ فون بدلتے وقت ”ابھی بیک اپ لیں“ سے بنی فائل نئے فون میں لے جائیں۔',
   'Dosyadan seç': 'فائل سے چنیں',
-  'Belgeler › {uygulama} klasöründeki yedek': 'Documents › {uygulama} فولڈر کا بیک اپ',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'Documents › {uygulama} فولڈر کا بیک اپ',
   'Otomatik yedekler': 'خودکار بیک اپ',
   'Henüz yok': 'ابھی نہیں',
   'İlk yedek bu gece alınır': 'پہلا بیک اپ آج رات لیا جائے گا',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'فون میں جگہ کم ہے۔ تھوڑی جگہ بنا کر دوبارہ کوشش کریں',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'فون میں جگہ کم ہے۔ تھوڑی جگہ بنا کر دوبارہ کوشش کریں',
   'Dosya izni verilmedi': 'فائل کی اجازت نہیں دی گئی',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'یہ بیک اپ فائل خراب یا نامکمل ہے۔ کچھ نہیں بدلا',
-  'Bu dosya bir {uygulama} yedeği değil': 'یہ فائل {uygulama} کا بیک اپ نہیں ہے',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'یہ بیک اپ نئے {uygulama} کا ہے۔ پہلے ایپ اپ ڈیٹ کریں',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'نہیں ہو سکا۔ کچھ نہیں بدلا، دوبارہ کوشش کر سکتے ہیں',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'یہ بیک اپ فائل خراب یا نامکمل ہے۔ کچھ نہیں بدلا',
+  'Bu dosya bir {uygulama} yedeği değil':
+      'یہ فائل {uygulama} کا بیک اپ نہیں ہے',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'یہ بیک اپ نئے {uygulama} کا ہے۔ پہلے ایپ اپ ڈیٹ کریں',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'نہیں ہو سکا۔ کچھ نہیں بدلا، دوبارہ کوشش کر سکتے ہیں',
   'Örnek notları ekle': 'نمونہ نوٹ شامل کریں',
-  '“Örnekler” klasörüne beş dolu not koyar': '”نمونے“ فولڈر میں پانچ بھرے ہوئے نوٹ رکھتا ہے',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      '”نمونے“ فولڈر میں پانچ بھرے ہوئے نوٹ رکھتا ہے',
   'Örnek notlar eklendi': 'نمونہ نوٹ شامل ہو گئے',
   'Örnekler': 'نمونے',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'یہ حصہ نئے ورژن کا ہے۔ یہاں نظر نہیں آتا مگر حذف نہیں ہوگا۔',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'یہ صفحہ نئے {uygulama} میں بنا ہے۔ یہاں نہیں کھلتا مگر حذف نہیں ہوا؛ ایپ اپ ڈیٹ کرنے پر کھلے گا۔',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'یہ حصہ نئے ورژن کا ہے۔ یہاں نظر نہیں آتا مگر حذف نہیں ہوگا۔',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'یہ صفحہ نئے {uygulama} میں بنا ہے۔ یہاں نہیں کھلتا مگر حذف نہیں ہوا؛ ایپ اپ ڈیٹ کرنے پر کھلے گا۔',
   'Yazdır': 'پرنٹ کریں',
   'Kâğıt desenini de yazdır': 'کاغذ کا نقش بھی پرنٹ کریں',
   'Yazdırma ekranı açılamadı': 'پرنٹ اسکرین نہیں کھل سکی',
@@ -790,9 +855,13 @@ const urMetinler = <String, String>{
   'Geliştirici': 'ڈویلپر',
   'Web sitesi': 'ویب سائٹ',
   'Notların yalnız bu telefonda durur': 'آپ کے نوٹ صرف اسی فون میں رہتے ہیں',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'اکاؤنٹ بنانے کی ضرورت نہیں، ایپ انٹرنیٹ سے نہیں جڑتی۔',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'آپ کی تحریریں، ڈرائنگ، تصویریں اور ریکارڈنگ اسی فون میں رہتی ہیں۔ ڈویلپر انہیں نہیں دیکھ سکتا۔',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'فون سے کچھ صرف تب باہر جاتا ہے جب آپ خود چاہیں: شیئر، پرنٹ یا بیک اپ کرنے پر۔',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'کیمرے، مائیک اور اطلاعات کی اجازت صرف اس سہولت کے استعمال پر مانگی جاتی ہے۔',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'اکاؤنٹ بنانے کی ضرورت نہیں، ایپ انٹرنیٹ سے نہیں جڑتی۔',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'آپ کی تحریریں، ڈرائنگ، تصویریں اور ریکارڈنگ اسی فون میں رہتی ہیں۔ ڈویلپر انہیں نہیں دیکھ سکتا۔',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'فون سے کچھ صرف تب باہر جاتا ہے جب آپ خود چاہیں: شیئر، پرنٹ یا بیک اپ کرنے پر۔',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'کیمرے، مائیک اور اطلاعات کی اجازت صرف اس سہولت کے استعمال پر مانگی جاتی ہے۔',
   'Reklam ve kullanım takibi yoktur.': 'نہ اشتہار ہیں، نہ استعمال کی نگرانی۔',
 };

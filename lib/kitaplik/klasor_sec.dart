@@ -298,7 +298,7 @@ class _Satir extends StatelessWidget {
                 ),
                 if (kilitli)
                   const Padding(
-                    padding: EdgeInsets.only(left: 8),
+                    padding: EdgeInsetsDirectional.only(start: 8),
                     child: KilitIsareti(),
                   ),
                 if (onTap != null) ...[
@@ -386,7 +386,7 @@ class _Yol extends StatelessWidget {
       ),
     );
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: SingleChildScrollView(
         // Yol uzunsa sonu görünür.
         key: ValueKey(yer),

@@ -7,21 +7,31 @@ import 'dart:ui';
 import 'package:flutter/widgets.dart' show WidgetsBinding, Element;
 
 import '../ortak/surum.dart';
+import 'metinler/ar.dart';
+import 'metinler/bn.dart';
 import 'metinler/cs.dart';
 import 'metinler/de.dart';
 import 'metinler/en.dart';
 import 'metinler/es.dart';
+import 'metinler/fil.dart';
 import 'metinler/fr.dart';
+import 'metinler/hi.dart';
 import 'metinler/hu.dart';
 import 'metinler/id.dart';
 import 'metinler/it.dart';
+import 'metinler/ja.dart';
+import 'metinler/ko.dart';
 import 'metinler/ms.dart';
 import 'metinler/nl.dart';
 import 'metinler/pl.dart';
 import 'metinler/pt.dart';
 import 'metinler/ro.dart';
+import 'metinler/ru.dart';
 import 'metinler/sv.dart';
+import 'metinler/th.dart';
+import 'metinler/ur.dart';
 import 'metinler/vi.dart';
+import 'metinler/zh.dart';
 
 /// Sayıya göre değişen yazının hangi biçimi kullanılacak?
 int _iki(int n) => n == 1 ? 0 : 1;
@@ -44,6 +54,23 @@ int _romence(int n) => n == 1
     ? 1
     : 2;
 
+int _rusca(int n) {
+  final a = n % 10, b = n % 100;
+  if (a == 1 && b != 11) return 0;
+  return a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2;
+}
+
+/// Sıfır, bir, iki, 3-10, 11-99 ve yüzler ayrı yazılır.
+int _arapca(int n) {
+  if (n < 3) return n < 0 ? 5 : n;
+  final b = n % 100;
+  return b >= 3 && b <= 10
+      ? 3
+      : b >= 11
+      ? 4
+      : 5;
+}
+
 enum Dil {
   tr('Türkçe', {}, _tek),
   en('English', enMetinler, _iki, virgul: false),
@@ -60,7 +87,17 @@ enum Dil {
   ro('Română', roMetinler, _romence),
   cs('Čeština', csMetinler, _cekce),
   sv('Svenska', svMetinler, _iki),
-  hu('Magyar', huMetinler, _iki);
+  hu('Magyar', huMetinler, _iki),
+  ru('Русский', ruMetinler, _rusca),
+  zh('中文（简体）', zhMetinler, _tek, virgul: false),
+  ja('日本語', jaMetinler, _tek, virgul: false),
+  ko('한국어', koMetinler, _tek, virgul: false),
+  hi('हिन्दी', hiMetinler, _sifirBir, virgul: false),
+  ar('العربية', arMetinler, _arapca, virgul: false),
+  bn('বাংলা', bnMetinler, _sifirBir, virgul: false),
+  ur('اردو', urMetinler, _iki, virgul: false),
+  th('ไทย', thMetinler, _tek, virgul: false),
+  fil('Filipino', filMetinler, _sifirBir, virgul: false);
 
   const Dil(this.ad, this.metinler, this.bicim, {this.virgul = true});
 
@@ -76,6 +113,9 @@ enum Dil {
   final bool virgul;
 
   String get kod => name;
+
+  /// Sağdan sola mı yazılır?
+  bool get sagdan => this == Dil.ar || this == Dil.ur;
   Locale get yer => Locale(name);
 
   /// Ekranda kullanılan dil.

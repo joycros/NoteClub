@@ -17,6 +17,29 @@ class SimgeVeri {
 }
 
 abstract final class S {
+  /// Yön gösterenler; sağdan sola yazılan dillerde aynalanır.
+  static const yonlu = {
+    geri,
+    ileriOk,
+    geriOk,
+    geriAl,
+    yinele,
+    gorevler,
+    satirlar,
+    surguler,
+    liste,
+    acKapa,
+    yapilacak,
+    alinti,
+    araclaraDon,
+    girinti,
+    girintiAzalt,
+    altaYaz,
+    klasorEkle,
+    tasi,
+    sagaOk,
+  };
+
   // Gezinme
   static const dunya = SimgeVeri(
     'M12 3.500a8.500 8.500 0 110 17 8.500 8.500 0 010-17zM3.500 12h17M12 3.500c2.500 2.500 3.500 5.300 3.500 8.500s-1 6-3.500 8.500c-2.500-2.500-3.500-5.300-3.500-8.500s1-6 3.500-8.500z',
@@ -244,6 +267,10 @@ class _YolYazici extends PathProxy {
 }
 
 /// Çizgi simge parçası.
+/// Yana bakan okun aşağıya dönmesi; aynalanmış ok öteki yöne döner.
+double ceyrekDonus(BuildContext context) =>
+    Directionality.of(context) == TextDirection.rtl ? -.25 : .25;
+
 class Simge extends StatelessWidget {
   const Simge(
     this.veri, {
@@ -267,6 +294,18 @@ class Simge extends StatelessWidget {
         IconTheme.of(context).color ??
         DefaultTextStyle.of(context).style.color ??
         const Color(0xFFFFFFFF);
+    final ters =
+        S.yonlu.contains(veri) &&
+        Directionality.maybeOf(context) == TextDirection.rtl;
+    if (ters) {
+      return Transform.flip(
+        flipX: true,
+        child: CustomPaint(
+          size: Size.square(boyut),
+          painter: _SimgeBoyaci(veri, c, dolu, kalinlik ?? veri.kalinlik),
+        ),
+      );
+    }
     return CustomPaint(
       size: Size.square(boyut),
       painter: _SimgeBoyaci(veri, c, dolu, kalinlik ?? veri.kalinlik),

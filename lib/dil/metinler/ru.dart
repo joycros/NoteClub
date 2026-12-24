@@ -12,9 +12,11 @@ const ruMetinler = <String, String>{
   'Tamam': 'Готово',
   'Son çalışma alanı silinemez': 'Последнее пространство нельзя удалить',
   '“{0}” silinsin mi?': 'Удалить «{0}»?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} Пространство целиком переместится в «Удалённые пространства», оттуда его можно вернуть.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} Пространство целиком переместится в «Удалённые пространства», оттуда его можно вернуть.',
   'İçinde sayfa yok.': 'Внутри нет страниц.',
-  'İçinde {0} sayfa var.': 'Внутри {0} страница.|Внутри {0} страницы.|Внутри {0} страниц.',
+  'İçinde {0} sayfa var.':
+      'Внутри {0} страница.|Внутри {0} страницы.|Внутри {0} страниц.',
   'Sil': 'Удалить',
   '“{0}” silindi': '«{0}» удалено',
   'Geri al': 'Отменить',
@@ -63,7 +65,8 @@ const ruMetinler = <String, String>{
   '“{0}” kilitli': '«{0}» заблокировано',
   'Açık sayfa yok': 'Нет открытой страницы',
   'Soldan bir sayfa seç': 'Выберите страницу слева',
-  'Açtığın son sayfalar burada görünür': 'Здесь появятся недавно открытые страницы',
+  'Açtığın son sayfalar burada görünür':
+      'Здесь появятся недавно открытые страницы',
   'Ana sayfayı özelleştir': 'Настроить главную',
   'Sıfırla': 'Сбросить',
   '{0} yukarı': '{0}: выше',
@@ -74,13 +77,17 @@ const ruMetinler = <String, String>{
   'Çöp kutusu': 'Корзина',
   'Ayarlar': 'Настройки',
   'Geri': 'Назад',
-  'Kilitli sayfaların da yedeğe girecek': 'Заблокированные страницы тоже попадут в копию',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'У файла копии нет пароля. Любой, к кому он попадёт, сможет прочитать и заблокированные страницы. Храните его в надёжном месте.',
+  'Kilitli sayfaların da yedeğe girecek':
+      'Заблокированные страницы тоже попадут в копию',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'У файла копии нет пароля. Любой, к кому он попадёт, сможет прочитать и заблокированные страницы. Храните его в надёжном месте.',
   'Yedekle': 'Создать копию',
   'Yedekleniyor…': 'Создаётся копия…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'Копия сохранена в папку Документы › {uygulama}',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'Копия сохранена в папку Документы › {uygulama}',
   'Paylaş': 'Поделиться',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'Без доступа к файлам копию нельзя сохранить на телефон',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'Без доступа к файлам копию нельзя сохранить на телефон',
   'Gece yedeği için yer kalmadı': 'Для ночной копии не хватило места',
   'Henüz yedek yok': 'Копий пока нет',
   'Son yedek: {0}': 'Последняя копия: {0}',
@@ -111,13 +118,17 @@ const ruMetinler = <String, String>{
   'Alt klasör': 'Вложенная папка',
   'Üst klasörün rengi': 'Цвет родительской папки',
   'Kendi rengi': 'Свой цвет',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'Действует только на новые папки. Чтобы изменить цвет одной папки, нажмите на неё и удерживайте, затем выберите «Ещё».',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'Действует только на новые папки. Чтобы изменить цвет одной папки, нажмите на неё и удерживайте, затем выберите «Ещё».',
   'KaTeX yazı tipleri': 'Шрифты KaTeX',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX и Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} использует этот пакет без изменений по лицензии Mozilla Public License 2.0.\nИсходный код: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} использует этот пакет без изменений по лицензии Mozilla Public License 2.0.\nИсходный код: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'Открытый код',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. Все права защищены.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} создан с этими компонентами с открытым кодом. Читать можно и без интернета.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. Все права защищены.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} создан с этими компонентами с открытым кодом. Читать можно и без интернета.',
   'Hazır kalemlerim': 'Мои перья',
   'Hazır kalemlerden çıkar': 'Убрать из моих перьев',
   'Hazır kalem olarak kaydet': 'Сохранить как своё перо',
@@ -127,7 +138,8 @@ const ruMetinler = <String, String>{
   'Koyuluk': 'Плотность',
   'Çizgileri düzleştir': 'Выпрямлять линии',
   'Metin kalınlığını ayarla': 'По высоте текста',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'Нажмите на звезду, чтобы сохранить здесь любимое перо.',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'Нажмите на звезду, чтобы сохранить здесь любимое перо.',
   '{0}, kalınlık {1}': '{0}, толщина {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, убрать из списка',
   'Silgi': 'Ластик',
@@ -150,7 +162,8 @@ const ruMetinler = <String, String>{
   'Şekil': 'Фигура',
   '{0} artır': '{0}: больше',
   'Sayfa kilitli, çizim yapılmıyor': 'Страница заблокирована, рисовать нельзя',
-  'Değiştirmek istediğin çizgiye dokun': 'Нажмите на линию, которую хотите изменить',
+  'Değiştirmek istediğin çizgiye dokun':
+      'Нажмите на линию, которую хотите изменить',
   'Çizim kâğıdı': 'Лист для рисования',
   '{0} sayfadan {1}.': 'Страница {1} из {0}',
   'Sayfa ekle': 'Добавить страницу',
@@ -180,9 +193,11 @@ const ruMetinler = <String, String>{
   'Bu sayfa resim olarak': 'Эту страницу картинкой',
   'Resim olarak': 'Картинкой',
   'Paylaşılamadı': 'Не удалось поделиться',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'Часть создана в более новой версии: её не видно, но она сохранена',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'Часть создана в более новой версии: её не видно, но она сохранена',
   'Kaydedilmeden çıkılsın mı?': 'Выйти без сохранения?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'Возможно, на телефоне нет места. Если выйти, последние линии пропадут.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'Возможно, на телефоне нет места. Если выйти, последние линии пропадут.',
   'Yine de çık': 'Всё равно выйти',
   'Cetvelin kenarına yakın çiz': 'Рисуйте у края линейки',
   'Cetvel kapandı': 'Линейка убрана',
@@ -274,12 +289,14 @@ const ruMetinler = <String, String>{
   'Öne al': 'Переместить вперёд',
   'Arkaya al': 'Переместить назад',
   '{0}. sayfa silinsin mi?': 'Удалить страницу {0}?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'Страница удалится вместе со всем, что на ней. Пока вы не вышли из рисунка, это можно отменить.',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'Страница удалится вместе со всем, что на ней. Пока вы не вышли из рисунка, это можно отменить.',
   'Sayfa silindi, geri al ile döner': 'Страница удалена, можно отменить',
   'Cetvel': 'Линейка',
   'Sayfa kilidi': 'Блокировка страницы',
   'Araç şeridi': 'Панель инструментов',
-  'Sürükleyip sırala, istemediğini gizle': 'Перетащите, чтобы поменять порядок, скройте лишнее',
+  'Sürükleyip sırala, istemediğini gizle':
+      'Перетащите, чтобы поменять порядок, скройте лишнее',
   '{0}, sürükleyip taşı': '{0}, перетащите',
   'İlk haline dön': 'Вернуть как было',
   'Yazı ekle': 'Добавить текст',
@@ -301,7 +318,8 @@ const ruMetinler = <String, String>{
   'Saat, {0}': 'Время: {0}',
   'Saat': 'Время',
   'Bitenler silinsin mi?': 'Удалить выполненные?',
-  '{0} biten görev kalıcı olarak silinir.': '{0} выполненная задача удалится навсегда.|{0} выполненные задачи удалятся навсегда.|{0} выполненных задач удалятся навсегда.',
+  '{0} biten görev kalıcı olarak silinir.':
+      '{0} выполненная задача удалится навсегда.|{0} выполненные задачи удалятся навсегда.|{0} выполненных задач удалятся навсегда.',
   'Henüz görev yok': 'Задач пока нет',
   'Eklemek için + düğmesine dokun': 'Нажмите +, чтобы добавить',
   'Yaklaşan': 'Скоро',
@@ -312,10 +330,12 @@ const ruMetinler = <String, String>{
   'Hepsini göster ({0})': 'Показать все ({0})',
   'Bugün görevin yok': 'На сегодня задач нет',
   'Bugünkü görevler bitti': 'Задачи на сегодня выполнены',
-  'Bugün {0} görevin var': 'На сегодня {0} задача|На сегодня {0} задачи|На сегодня {0} задач',
+  'Bugün {0} görevin var':
+      'На сегодня {0} задача|На сегодня {0} задачи|На сегодня {0} задач',
   'Yaklaşanlar aşağıda': 'Предстоящие ниже',
   '{0} / {1} tamamlandı': '{0} / {1} выполнено',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'Сохранено. Уведомления выключены, напоминание не придёт.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'Сохранено. Уведомления выключены, напоминание не придёт.',
   'Dakika': 'Минуты',
   'Saatsiz': 'Без времени',
   'Hemen': 'Сразу',
@@ -337,11 +357,13 @@ const ruMetinler = <String, String>{
   'Arka plana alınca kilitle': 'Блокировать в фоне',
   'Gizlilik': 'Конфиденциальность',
   'Önizlemeyi gizle': 'Скрывать предпросмотр',
-  'Son uygulamalarda notların görünmez': 'Заметок не видно в списке недавних приложений',
+  'Son uygulamalarda notların görünmez':
+      'Заметок не видно в списке недавних приложений',
   '{uygulama} kilidini aç': 'Откройте {uygulama}',
   'Parmak izi çok denendi, şifreni gir': 'Слишком много попыток, введите код',
   'Şifre yanlış': 'Неверный код',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'На телефоне нет блокировки экрана, поэтому код нельзя сбросить',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'На телефоне нет блокировки экрана, поэтому код нельзя сбросить',
   'Yeni şifre koymak için': 'Чтобы задать новый код',
   'Şifreni gir': 'Введите код',
   'Şifremi unuttum': 'Не помню код',
@@ -353,14 +375,17 @@ const ruMetinler = <String, String>{
   '4 haneli yap': 'Сделать 4 цифры',
   'Kilitli sayfayı kapat': 'Закрыть заблокированную страницу',
   'Telefonunda ekran kilidi yok': 'На телефоне нет блокировки экрана',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'Если вы забудете код, открыть заблокированные заметки будет нельзя. Надёжнее сначала включить блокировку экрана в настройках телефона.',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'Если вы забудете код, открыть заблокированные заметки будет нельзя. Надёжнее сначала включить блокировку экрана в настройках телефона.',
   'Yine de devam et': 'Всё равно продолжить',
   'Kilidi kaldır': 'Снять блокировку',
   'Kilitle': 'Заблокировать',
   'Kilitlendi': 'Заблокировано',
   'Kilidi kaldırıldı': 'Блокировка снята',
-  'Şifreye bakılamadı, yeniden dene': 'Не удалось проверить код, попробуйте ещё раз',
-  'Çok yanlış denendi. {0} saniye bekle': 'Слишком много ошибок. Подождите {0} секунду|Слишком много ошибок. Подождите {0} секунды|Слишком много ошибок. Подождите {0} секунд',
+  'Şifreye bakılamadı, yeniden dene':
+      'Не удалось проверить код, попробуйте ещё раз',
+  'Çok yanlış denendi. {0} saniye bekle':
+      'Слишком много ошибок. Подождите {0} секунду|Слишком много ошибок. Подождите {0} секунды|Слишком много ошибок. Подождите {0} секунд',
   '{0} hane girildi, {1} hanelik': 'Введено цифр: {0} из {1}',
   'Son haneyi sil': 'Стереть последнюю цифру',
   '{0} içinde ara': 'Искать в {0}',
@@ -368,14 +393,17 @@ const ruMetinler = <String, String>{
   '“{0}” bulunamadı': '«{0}» не найдено',
   'Geri getir': 'Вернуть',
   'Kalıcı olarak silinsin mi?': 'Удалить навсегда?',
-  '{0} silinecek. Bu işlem geri alınamaz.': '{0}: удалится. Это нельзя отменить.',
+  '{0} silinecek. Bu işlem geri alınamaz.':
+      '{0}: удалится. Это нельзя отменить.',
   'Geri getirildi: {0}': 'Возвращено: {0}',
   'Çöp kutusu boşaltılsın mı?': 'Очистить корзину?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} объект удалится навсегда. Это нельзя отменить.|{0} объекта удалятся навсегда. Это нельзя отменить.|{0} объектов удалятся навсегда. Это нельзя отменить.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} объект удалится навсегда. Это нельзя отменить.|{0} объекта удалятся навсегда. Это нельзя отменить.|{0} объектов удалятся навсегда. Это нельзя отменить.',
   'Boşalt': 'Очистить',
   'Çöpte kilitli sayfa var': 'В корзине есть заблокированные страницы',
   'Çöp kutusunu boşalt': 'Очистить корзину',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'Здесь только удалённое из «{0}».',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'Здесь только удалённое из «{0}».',
   'Çöp kutusu boş': 'Корзина пуста',
   '{0}, {1} silindi': '{0}, удалено {1}',
   'Klasör': 'Папка',
@@ -388,7 +416,8 @@ const ruMetinler = <String, String>{
   '{0} öğe': '{0} объект|{0} объекта|{0} объектов',
   '{0} çöpe atıldı': 'В корзине: {0}',
   'Kopyalansın mı?': 'Создать копию?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'Копия займёт на телефоне около {0} МБ.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'Копия займёт на телефоне около {0} МБ.',
   '{0} kopyalandı': 'Скопировано: {0}',
   '{0} taşındı: {1}': 'Перемещено: {0} → {1}',
   'Nereye taşınsın?': 'Куда переместить?',
@@ -414,7 +443,8 @@ const ruMetinler = <String, String>{
   'Üst klasöre dön': 'В родительскую папку',
   'Klasörü düzenle': 'Изменить папку',
   'Klasör adı': 'Название папки',
-  'Bu klasör kilitli, içindekiler görünmez': 'Папка заблокирована, содержимое скрыто',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'Папка заблокирована, содержимое скрыто',
   'Henüz klasör yok': 'Папок пока нет',
   'Burada başka klasör yok': 'Других папок здесь нет',
   'Taşınacak klasör': 'Перемещаемая папка',
@@ -441,12 +471,18 @@ const ruMetinler = <String, String>{
   'Resim sayfası çöpe atılacak.': 'Страница с фото попадёт в корзину.',
   'Ses kaydı çöpe atılacak.': 'Запись попадёт в корзину.',
   'Klasör çöpe atılacak. {0}': 'Папка попадёт в корзину. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'Папка попадёт в корзину вместе с {0} страницей. {1}|Папка попадёт в корзину вместе с {0} страницами. {1}|Папка попадёт в корзину вместе с {0} страницами. {1}',
-  '{0} öğe silinsin mi?': 'Удалить {0} объект?|Удалить {0} объекта?|Удалить {0} объектов?',
-  '{0} sayfa çöpe atılacak. {1}': '{0} страница попадёт в корзину. {1}|{0} страницы попадут в корзину. {1}|{0} страниц попадут в корзину. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'Вместе с содержимым папок {0} страница попадёт в корзину. {1}|Вместе с содержимым папок {0} страницы попадут в корзину. {1}|Вместе с содержимым папок {0} страниц попадут в корзину. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'События не попадают в корзину. Вернуть можно только сразу, кнопкой «Отменить».',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Задачи не попадают в корзину. Вернуть можно только сразу, кнопкой «Отменить».',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'Папка попадёт в корзину вместе с {0} страницей. {1}|Папка попадёт в корзину вместе с {0} страницами. {1}|Папка попадёт в корзину вместе с {0} страницами. {1}',
+  '{0} öğe silinsin mi?':
+      'Удалить {0} объект?|Удалить {0} объекта?|Удалить {0} объектов?',
+  '{0} sayfa çöpe atılacak. {1}':
+      '{0} страница попадёт в корзину. {1}|{0} страницы попадут в корзину. {1}|{0} страниц попадут в корзину. {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'Вместе с содержимым папок {0} страница попадёт в корзину. {1}|Вместе с содержимым папок {0} страницы попадут в корзину. {1}|Вместе с содержимым папок {0} страниц попадут в корзину. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'События не попадают в корзину. Вернуть можно только сразу, кнопкой «Отменить».',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Задачи не попадают в корзину. Вернуть можно только сразу, кнопкой «Отменить».',
   'Tam ekran': 'На весь экран',
   'Yan yana aç': 'Открыть рядом',
   'Sayfaların genişliğini ayarla': 'Изменить ширину страниц',
@@ -497,7 +533,8 @@ const ruMetinler = <String, String>{
   '{0}[Çizim]': '{0}[Рисунок]',
   'Yazı olarak': 'Текстом',
   'Not boş, paylaşılacak yazı yok': 'Заметка пуста, текста нет',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'Возможно, на телефоне нет места. Если выйти, последний текст пропадёт.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'Возможно, на телефоне нет места. Если выйти, последний текст пропадёт.',
   'Not çöpe atıldı': 'Заметка в корзине',
   'Yazmaya başla': 'Начните писать',
   'Başlık@not': 'Заголовок',
@@ -566,13 +603,17 @@ const ruMetinler = <String, String>{
   'Sayfaya sığdır': 'По ширине страницы',
   'Tablo menüsü': 'Меню таблицы',
   'Geçmiş temizlensin mi?': 'Очистить историю?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'Все прежние версии этой заметки удалятся навсегда. Сама заметка и история других заметок останутся. Это нельзя отменить.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'Все прежние версии этой заметки удалятся навсегда. Сама заметка и история других заметок останутся. Это нельзя отменить.',
   'Bu eski hal silinsin mi?': 'Удалить эту версию?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'Версия «{0}» удалится навсегда. Заметка не изменится. Это нельзя отменить.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      'Версия «{0}» удалится навсегда. Заметка не изменится. Это нельзя отменить.',
   'Geçmişi temizle': 'Очистить историю',
   'Henüz eski hali yok': 'Прежних версий пока нет',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'Когда вы меняете заметку, прежние версии собираются здесь',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'Хранятся последние версии: {0}. Чтобы удалить одну, нажмите и удерживайте.',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'Когда вы меняете заметку, прежние версии собираются здесь',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'Хранятся последние версии: {0}. Чтобы удалить одну, нажмите и удерживайте.',
   'Bu eski hal artık yok': 'Этой версии больше нет',
   '{0} haline dönüldü': 'Возвращена версия: {0}',
   'Adsız not': 'Заметка без названия',
@@ -587,7 +628,8 @@ const ruMetinler = <String, String>{
   'Ses kaydı durakladı': 'Запись на паузе',
   'Bitir': 'Закончить',
   'Şifreyle aç': 'Ввести код',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'Не удалось сохранить. Возможно, на телефоне нет места.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'Не удалось сохранить. Возможно, на телефоне нет места.',
   'Vazgeç': 'Отмена',
   'Pembe': 'Розовый',
   'Simge yok': 'Без значка',
@@ -636,11 +678,13 @@ const ruMetinler = <String, String>{
   'Dosya alınamadı': 'Не удалось получить файл',
   '{0} PDF eklendi': 'Добавлен {0} PDF|Добавлено {0} PDF|Добавлено {0} PDF',
   'Bu PDF parolalı, açılamadı': 'У этого PDF есть пароль, открыть не удалось',
-  'Bu dosya açılamadı, bozuk olabilir': 'Файл не открылся, возможно, он повреждён',
+  'Bu dosya açılamadı, bozuk olabilir':
+      'Файл не открылся, возможно, он повреждён',
   'Galeriden seç': 'Выбрать из галереи',
   'Fotoğraf çek': 'Сделать фото',
   'Resim silinsin mi?': 'Удалить фото?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Фото не попадают в корзину. Вернуть можно только сразу, кнопкой «Отменить».',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Фото не попадают в корзину. Вернуть можно только сразу, кнопкой «Отменить».',
   'Resim silindi': 'Фото удалено',
   'Açıklama yaz': 'Добавить подпись',
   'Açıklamayı değiştir': 'Изменить подпись',
@@ -651,15 +695,18 @@ const ruMetinler = <String, String>{
   'Resim ekle': 'Добавить фото',
   'Henüz resim yok': 'Фото пока нет',
   'Bir resim açılamadı': 'Одно фото не открылось',
-  '{0} resim açılamadı': '{0} фото не открылось|{0} фото не открылись|{0} фото не открылись',
-  'Kamera izni olmadan fotoğraf çekilemez': 'Без доступа к камере нельзя сделать фото',
+  '{0} resim açılamadı':
+      '{0} фото не открылось|{0} фото не открылись|{0} фото не открылись',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'Без доступа к камере нельзя сделать фото',
   'Resim alınamadı': 'Не удалось получить фото',
   'Resimler, {0}': 'Фото, {0}',
   'Açıklama': 'Подпись',
   'Bu resimde ne var?': 'Что на этом фото?',
   'Kurtarılan kayıt': 'Восстановленная запись',
   'Ses kaydı, {0} {1}': 'Запись, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'Без доступа к аудио нельзя показать файлы на телефоне',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'Без доступа к аудио нельзя показать файлы на телефоне',
   'Bu ses dosyası açılamadı': 'Не удалось открыть этот аудиофайл',
   'Ses ekle': 'Добавить аудио',
   'Kayda başla': 'Начать запись',
@@ -669,24 +716,30 @@ const ruMetinler = <String, String>{
   'Başka dosya seç': 'Выбрать другой файл',
   '{0}, {1}, ekle': '{0}, {1}, добавить',
   'Bir ses kaydı zaten sürüyor': 'Запись уже идёт',
-  'Mikrofon izni olmadan ses kaydedilemez': 'Без доступа к микрофону записать звук нельзя',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'Не удалось начать запись. Возможно, микрофон занят другим приложением.',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'Без доступа к микрофону записать звук нельзя',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'Не удалось начать запись. Возможно, микрофон занят другим приложением.',
   'Sesin yeri': 'Место в записи',
   'Durdur': 'Остановить',
   'Dinle': 'Слушать',
   'İşaret {0}': 'Метка {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'Не удалось сохранить запись. Она восстановится при запуске приложения.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'Не удалось сохранить запись. Она восстановится при запуске приложения.',
   'Düzenle': 'Изменить',
   'Not silinsin mi?': 'Удалить заметку?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'Заметка к записи удалится, сама запись останется. Вернуть можно только сразу, кнопкой «Отменить».',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'Заметка к записи удалится, сама запись останется. Вернуть можно только сразу, кнопкой «Отменить».',
   'Not silindi': 'Заметка удалена',
   'İşaret kaldırıldı': 'Метка убрана',
   'Paylaşılacak ses yok': 'Нет аудио, чтобы поделиться',
   'Kayıt yazılıyor': 'Запись сохраняется',
   'Kayıt hazırlanıyor': 'Запись готовится',
   'Bu sayfada ses yok': 'На этой странице нет аудио',
-  'Kaydederken yazdığın not o ana bağlanır.': 'Заметка, сделанная во время записи, привязывается к этому моменту.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'Заметка, сделанная при прослушивании, привязывается к моменту. Нажмите на неё, чтобы перейти туда.',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'Заметка, сделанная во время записи, привязывается к этому моменту.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'Заметка, сделанная при прослушивании, привязывается к моменту. Нажмите на неё, чтобы перейти туда.',
   'Kaydı bitir': 'Закончить запись',
   'Durakladı': 'На паузе',
   'Kayda devam et': 'Продолжить запись',
@@ -711,16 +764,19 @@ const ruMetinler = <String, String>{
   'Köşeleri düzelt': 'Поправьте углы',
   'Belge bulunamadı': 'Документ не найден',
   'Başka bir fotoğrafla dene': 'Попробуйте другое фото',
-  'Sarı noktaları belgenin köşelerine sürükle': 'Перетащите жёлтые точки на углы документа',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'Перетащите жёлтые точки на углы документа',
   'Hazırlanıyor': 'Подготовка',
   'Kullan': 'Использовать',
   'Çekilen fotoğraf': 'Сделанное фото',
   'Belge': 'Документ',
   'Özgün': 'Исходный',
-  'Fotoğraf çekilemedi, yeniden dene': 'Не удалось сделать фото, попробуйте ещё раз',
+  'Fotoğraf çekilemedi, yeniden dene':
+      'Не удалось сделать фото, попробуйте ещё раз',
   'Son sayfa çıkarıldı': 'Последняя страница убрана',
   'Tarama silinsin mi?': 'Удалить скан?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': '{0} снятая страница не сохранится.|{0} снятые страницы не сохранятся.|{0} снятых страниц не сохранятся.',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      '{0} снятая страница не сохранится.|{0} снятые страницы не сохранятся.|{0} снятых страниц не сохранятся.',
   'Işığı kapat': 'Выключить свет',
   'Işığı aç': 'Включить свет',
   'Belge bulundu': 'Документ найден',
@@ -729,18 +785,23 @@ const ruMetinler = <String, String>{
   'Son sayfayı çıkar': 'Убрать последнюю страницу',
   'Çek': 'Снять',
   'Bitti': 'Готово',
-  'Bitti, {0} sayfa': 'Готово, {0} страница|Готово, {0} страницы|Готово, {0} страниц',
+  'Bitti, {0} sayfa':
+      'Готово, {0} страница|Готово, {0} страницы|Готово, {0} страниц',
   'Bitti  {0}': 'Готово  {0}',
-  'Taramak için kamera izni gerekiyor': 'Для сканирования нужен доступ к камере',
+  'Taramak için kamera izni gerekiyor':
+      'Для сканирования нужен доступ к камере',
   'Kamera açılamadı': 'Не удалось открыть камеру',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'Снимки остаются только на этом телефоне. Превратить в документ фото из галереи можно и без доступа.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'Возможно, камера занята другим приложением. Можно взять фото из галереи.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'Снимки остаются только на этом телефоне. Превратить в документ фото из галереи можно и без доступа.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'Возможно, камера занята другим приложением. Можно взять фото из галереи.',
   'Ayarları aç': 'Открыть настройки',
   'Yeniden dene': 'Попробовать ещё раз',
   'Tarama, {0}': 'Скан, {0}',
   'Tarama yazılamadı': 'Не удалось сохранить скан',
   'Notların açılamadı': 'Не удалось открыть заметки',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'Ничего не удалено. Освободите место на телефоне и попробуйте ещё раз.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'Ничего не удалено. Освободите место на телефоне и попробуйте ещё раз.',
   'Adsız çizim': 'Рисунок без названия',
   'Adsız ses': 'Аудио без названия',
   'Adsız resimler': 'Фото без названия',
@@ -753,25 +814,35 @@ const ruMetinler = <String, String>{
   'Bu yedeğe dönülsün mü?': 'Вернуться к этой копии?',
   'Geri yükle': 'Восстановить',
   'Geri yükleniyor…': 'Восстановление…',
-  'Geri yüklendi: {0} sayfa': 'Восстановлена {0} страница|Восстановлено {0} страницы|Восстановлено {0} страниц',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'Автоматические копии хранятся внутри приложения. Если удалить приложение, удалятся и они. При смене телефона перенесите на новый файл, созданный кнопкой «Создать копию сейчас».',
+  'Geri yüklendi: {0} sayfa':
+      'Восстановлена {0} страница|Восстановлено {0} страницы|Восстановлено {0} страниц',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'Автоматические копии хранятся внутри приложения. Если удалить приложение, удалятся и они. При смене телефона перенесите на новый файл, созданный кнопкой «Создать копию сейчас».',
   'Dosyadan seç': 'Выбрать файл',
-  'Belgeler › {uygulama} klasöründeki yedek': 'Копия в папке Документы › {uygulama}',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'Копия в папке Документы › {uygulama}',
   'Otomatik yedekler': 'Автоматические копии',
   'Henüz yok': 'Пока нет',
   'İlk yedek bu gece alınır': 'Первая копия будет создана этой ночью',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'На телефоне не хватает места. Освободите немного и попробуйте ещё раз',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'На телефоне не хватает места. Освободите немного и попробуйте ещё раз',
   'Dosya izni verilmedi': 'Доступ к файлам не дан',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'Файл копии повреждён или неполный. Ничего не изменилось',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'Файл копии повреждён или неполный. Ничего не изменилось',
   'Bu dosya bir {uygulama} yedeği değil': 'Этот файл не копия {uygulama}',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'Копия создана в более новой версии {uygulama}. Сначала обновите приложение',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'Не получилось. Ничего не изменилось, можно попробовать ещё раз',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'Копия создана в более новой версии {uygulama}. Сначала обновите приложение',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'Не получилось. Ничего не изменилось, можно попробовать ещё раз',
   'Örnek notları ekle': 'Добавить примеры заметок',
-  '“Örnekler” klasörüne beş dolu not koyar': 'Добавит в папку «Примеры» пять готовых заметок',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      'Добавит в папку «Примеры» пять готовых заметок',
   'Örnek notlar eklendi': 'Примеры добавлены',
   'Örnekler': 'Примеры',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'Эта часть создана в более новой версии. Здесь её не видно, но она сохранена.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'Страница создана в более новой версии {uygulama}. Здесь она не открывается, но не удалена. Откроется после обновления приложения.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'Эта часть создана в более новой версии. Здесь её не видно, но она сохранена.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'Страница создана в более новой версии {uygulama}. Здесь она не открывается, но не удалена. Откроется после обновления приложения.',
   'Yazdır': 'Печать',
   'Kâğıt desenini de yazdır': 'Печатать и узор бумаги',
   'Yazdırma ekranı açılamadı': 'Не удалось открыть экран печати',
@@ -789,10 +860,15 @@ const ruMetinler = <String, String>{
   'Uygulama adı': 'Название',
   'Geliştirici': 'Разработчик',
   'Web sitesi': 'Сайт',
-  'Notların yalnız bu telefonda durur': 'Заметки хранятся только на этом телефоне',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'Аккаунт не нужен, приложение не выходит в интернет.',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'Тексты, рисунки, фото и аудиозаписи хранятся на этом телефоне. Разработчик их не видит.',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'С телефона что-то уходит, только когда вы сами этого хотите: делитесь, печатаете или создаёте копию.',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'Доступ к камере, микрофону и уведомлениям спрашивается, только когда вы пользуетесь этой функцией.',
+  'Notların yalnız bu telefonda durur':
+      'Заметки хранятся только на этом телефоне',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'Аккаунт не нужен, приложение не выходит в интернет.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'Тексты, рисунки, фото и аудиозаписи хранятся на этом телефоне. Разработчик их не видит.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'С телефона что-то уходит, только когда вы сами этого хотите: делитесь, печатаете или создаёте копию.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'Доступ к камере, микрофону и уведомлениям спрашивается, только когда вы пользуетесь этой функцией.',
   'Reklam ve kullanım takibi yoktur.': 'Нет рекламы и слежки.',
 };

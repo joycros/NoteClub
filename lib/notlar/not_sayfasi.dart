@@ -600,9 +600,9 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
                       child: Stack(
                         children: [
                           Positioned.fill(child: _yaziAlani(r, e)),
-                          Positioned(
-                            left: 0,
-                            right: 0,
+                          PositionedDirectional(
+                            start: 0,
+                            end: 0,
                             top: 0,
                             child: _ustCubuk(r, e),
                           ),
@@ -655,15 +655,15 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     final sol = (m.size.width - en) / 2;
     final alt = m.padding.bottom + 20;
     return [
-      Positioned(
-        left: sol,
+      PositionedDirectional(
+        start: sol,
         width: math.min(402, m.size.width - sol - 16),
         bottom: alt + NotSeridi.hapBoyu + 12,
         top: m.padding.top + 12,
         child: IgnorePointer(
           ignoring: _panel == null,
           child: Align(
-            alignment: Alignment.bottomLeft,
+            alignment: AlignmentDirectional.bottomStart,
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 180),
               transitionBuilder: (c, a) => CamGecisi(gecis: a, child: c),
@@ -699,8 +699,8 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
           ),
         ),
       ),
-      Positioned(
-        left: sol,
+      PositionedDirectional(
+        start: sol,
         width: en,
         bottom: alt,
         child: TapRegion(
@@ -764,7 +764,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
                 children: [
                   if (secilenSimgeler[_sayfa?.simge] case final i?)
                     Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Dokun(
                         etiket: 'Simgeyi değiştir'.tr,
                         onTap: () => sayfaSimgesiSec(context, widget.id),

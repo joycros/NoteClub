@@ -101,25 +101,32 @@ class _SaatSecState extends State<_SaatSec> {
                       borderRadius: BorderRadius.circular(18),
                     ),
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _teker('Saat'.tr, _s, 24, (i) => _dk = i * 60 + _dk % 60),
-                      Text(
-                        ':',
-                        style: TextStyle(
-                          fontSize: 27,
-                          fontWeight: FontWeight.w600,
-                          color: r.yazi,
+                  SoldanSaga(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        _teker(
+                          'Saat'.tr,
+                          _s,
+                          24,
+                          (i) => _dk = i * 60 + _dk % 60,
                         ),
-                      ),
-                      _teker(
-                        'Dakika'.tr,
-                        _d,
-                        60,
-                        (i) => _dk = _dk ~/ 60 * 60 + i,
-                      ),
-                    ],
+                        Text(
+                          ':',
+                          style: TextStyle(
+                            fontSize: 27,
+                            fontWeight: FontWeight.w600,
+                            color: r.yazi,
+                          ),
+                        ),
+                        _teker(
+                          'Dakika'.tr,
+                          _d,
+                          60,
+                          (i) => _dk = _dk ~/ 60 * 60 + i,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

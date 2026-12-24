@@ -120,7 +120,7 @@ class _KagitPenceresiState extends State<_KagitPenceresi> {
   }
 
   Widget _etiket(String s) => Padding(
-    padding: const EdgeInsets.fromLTRB(4, 0, 0, 7),
+    padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 0, 7),
     child: Text(s, style: TextStyle(fontSize: 13, color: context.renk.ikincil)),
   );
 

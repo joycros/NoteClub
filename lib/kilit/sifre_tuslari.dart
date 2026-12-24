@@ -248,14 +248,16 @@ class _SifreTuslariState extends State<SifreTuslari>
           );
     Widget sira(List<Widget> l) => Padding(
       padding: const EdgeInsets.only(bottom: 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          for (final (i, w) in l.indexed) ...[
-            if (i > 0) const SizedBox(width: 26),
-            w,
+      child: SoldanSaga(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            for (final (i, w) in l.indexed) ...[
+              if (i > 0) const SizedBox(width: 26),
+              w,
+            ],
           ],
-        ],
+        ),
       ),
     );
 
@@ -298,6 +300,7 @@ class _SifreTuslariState extends State<SifreTuslari>
                   child: c,
                 ),
                 child: Row(
+                  textDirection: TextDirection.ltr,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     for (var i = 0; i < widget.hane; i++)

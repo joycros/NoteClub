@@ -70,9 +70,13 @@ class _Kart extends StatelessWidget {
         color: sayfa.tur.renk.acikTon,
         child: Stack(
           children: [
-            Positioned(right: -8, bottom: -14, child: _KagitResmi(sayfa.tur)),
+            PositionedDirectional(
+              end: -8,
+              bottom: -14,
+              child: _KagitResmi(sayfa.tur),
+            ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 15, 34, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 15, 34, 0),
               child: MediaQuery.withClampedTextScaling(
                 maxScaleFactor: 1.2,
                 child: Column(

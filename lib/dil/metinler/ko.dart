@@ -12,7 +12,8 @@ const koMetinler = <String, String>{
   'Tamam': '확인',
   'Son çalışma alanı silinemez': '마지막 작업 공간은 삭제할 수 없습니다',
   '“{0}” silinsin mi?': '“{0}”을(를) 삭제할까요?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} 작업 공간 전체가 ‘삭제한 작업 공간’으로 이동하며, 거기서 복원할 수 있습니다.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} 작업 공간 전체가 ‘삭제한 작업 공간’으로 이동하며, 거기서 복원할 수 있습니다.',
   'İçinde sayfa yok.': '안에 페이지가 없습니다.',
   'İçinde {0} sayfa var.': '안에 페이지 {0}개가 있습니다.',
   'Sil': '삭제',
@@ -75,12 +76,14 @@ const koMetinler = <String, String>{
   'Ayarlar': '설정',
   'Geri': '뒤로',
   'Kilitli sayfaların da yedeğe girecek': '잠긴 페이지도 백업에 포함됩니다',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': '백업 파일에는 비밀번호가 없습니다. 파일을 가진 사람은 잠긴 페이지도 읽을 수 있으니 믿을 수 있는 곳에 보관하세요.',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      '백업 파일에는 비밀번호가 없습니다. 파일을 가진 사람은 잠긴 페이지도 읽을 수 있으니 믿을 수 있는 곳에 보관하세요.',
   'Yedekle': '백업',
   'Yedekleniyor…': '백업 중…',
   'Belgeler › {uygulama} klasörüne yedeklendi': '문서 › {uygulama} 폴더에 백업했습니다',
   'Paylaş': '공유',
-  'Dosya izni olmadan yedek telefona yazılamaz': '파일 권한이 없으면 백업을 휴대전화에 저장할 수 없습니다',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      '파일 권한이 없으면 백업을 휴대전화에 저장할 수 없습니다',
   'Gece yedeği için yer kalmadı': '야간 백업을 할 공간이 부족합니다',
   'Henüz yedek yok': '아직 백업이 없습니다',
   'Son yedek: {0}': '마지막 백업: {0}',
@@ -111,13 +114,17 @@ const koMetinler = <String, String>{
   'Alt klasör': '하위 폴더',
   'Üst klasörün rengi': '상위 폴더 색상',
   'Kendi rengi': '자체 색상',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': '앞으로 만드는 폴더에만 적용됩니다. 폴더 하나의 색을 바꾸려면 길게 누른 다음 ‘더보기’를 누르세요.',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      '앞으로 만드는 폴더에만 적용됩니다. 폴더 하나의 색을 바꾸려면 길게 누른 다음 ‘더보기’를 누르세요.',
   'KaTeX yazı tipleri': 'KaTeX 글꼴',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX, Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama}은 이 패키지를 Mozilla Public License 2.0에 따라 수정 없이 사용합니다.\n소스 코드: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama}은 이 패키지를 Mozilla Public License 2.0에 따라 수정 없이 사용합니다.\n소스 코드: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': '오픈 소스',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. 모든 권리 보유.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama}은 이 오픈 소스 구성 요소로 만들어졌습니다. 인터넷 없이도 읽을 수 있습니다.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. 모든 권리 보유.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama}은 이 오픈 소스 구성 요소로 만들어졌습니다. 인터넷 없이도 읽을 수 있습니다.',
   'Hazır kalemlerim': '내 펜 모음',
   'Hazır kalemlerden çıkar': '펜 모음에서 빼기',
   'Hazır kalem olarak kaydet': '펜 모음에 저장',
@@ -180,9 +187,11 @@ const koMetinler = <String, String>{
   'Bu sayfa resim olarak': '이 페이지를 사진으로',
   'Resim olarak': '사진으로',
   'Paylaşılamadı': '공유하지 못했습니다',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': '일부는 최신 버전의 내용입니다. 보이지 않지만 그대로 있습니다',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      '일부는 최신 버전의 내용입니다. 보이지 않지만 그대로 있습니다',
   'Kaydedilmeden çıkılsın mı?': '저장하지 않고 나갈까요?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': '휴대전화 공간이 부족할 수 있습니다. 나가면 마지막에 그린 내용이 사라집니다.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      '휴대전화 공간이 부족할 수 있습니다. 나가면 마지막에 그린 내용이 사라집니다.',
   'Yine de çık': '그래도 나가기',
   'Cetvelin kenarına yakın çiz': '자 가장자리를 따라 그리세요',
   'Cetvel kapandı': '자를 껐습니다',
@@ -274,7 +283,8 @@ const koMetinler = <String, String>{
   'Öne al': '앞으로 이동',
   'Arkaya al': '뒤로 이동',
   '{0}. sayfa silinsin mi?': '{0}페이지를 삭제할까요?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': '페이지와 그 위의 모든 내용이 삭제됩니다. 그림을 나가기 전까지 실행 취소할 수 있습니다.',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      '페이지와 그 위의 모든 내용이 삭제됩니다. 그림을 나가기 전까지 실행 취소할 수 있습니다.',
   'Sayfa silindi, geri al ile döner': '페이지를 삭제했습니다. 실행 취소로 되돌릴 수 있습니다',
   'Cetvel': '자',
   'Sayfa kilidi': '페이지 잠금',
@@ -315,7 +325,8 @@ const koMetinler = <String, String>{
   'Bugün {0} görevin var': '오늘 할 일이 {0}개 있습니다',
   'Yaklaşanlar aşağıda': '예정된 할 일은 아래에 있습니다',
   '{0} / {1} tamamlandı': '{0} / {1} 완료',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': '저장했습니다. 알림이 꺼져 있어 미리 알림이 오지 않습니다.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      '저장했습니다. 알림이 꺼져 있어 미리 알림이 오지 않습니다.',
   'Dakika': '분',
   'Saatsiz': '시간 없음',
   'Hemen': '즉시',
@@ -341,7 +352,8 @@ const koMetinler = <String, String>{
   '{uygulama} kilidini aç': '{uygulama} 잠금 해제',
   'Parmak izi çok denendi, şifreni gir': '지문 시도가 너무 많습니다. 비밀번호를 입력하세요',
   'Şifre yanlış': '비밀번호가 틀렸습니다',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': '휴대전화에 화면 잠금이 없어 비밀번호를 재설정할 수 없습니다',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      '휴대전화에 화면 잠금이 없어 비밀번호를 재설정할 수 없습니다',
   'Yeni şifre koymak için': '새 비밀번호를 설정하려면',
   'Şifreni gir': '비밀번호를 입력하세요',
   'Şifremi unuttum': '비밀번호를 잊었습니다',
@@ -353,7 +365,8 @@ const koMetinler = <String, String>{
   '4 haneli yap': '4자리로 하기',
   'Kilitli sayfayı kapat': '잠긴 페이지 닫기',
   'Telefonunda ekran kilidi yok': '휴대전화에 화면 잠금이 없습니다',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': '비밀번호를 잊으면 잠긴 노트를 열 방법이 없습니다. 먼저 휴대전화 설정에서 화면 잠금을 설정하는 것이 더 안전합니다.',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      '비밀번호를 잊으면 잠긴 노트를 열 방법이 없습니다. 먼저 휴대전화 설정에서 화면 잠금을 설정하는 것이 더 안전합니다.',
   'Yine de devam et': '그래도 계속',
   'Kilidi kaldır': '잠금 해제',
   'Kilitle': '잠금',
@@ -371,11 +384,13 @@ const koMetinler = <String, String>{
   '{0} silinecek. Bu işlem geri alınamaz.': '{0} 삭제. 이 작업은 되돌릴 수 없습니다.',
   'Geri getirildi: {0}': '복원됨: {0}',
   'Çöp kutusu boşaltılsın mı?': '휴지통을 비울까요?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '항목 {0}개가 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '항목 {0}개가 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.',
   'Boşalt': '비우기',
   'Çöpte kilitli sayfa var': '휴지통에 잠긴 페이지가 있습니다',
   'Çöp kutusunu boşalt': '휴지통 비우기',
-  'Yalnız “{0}” alanından silinenler burada durur.': '“{0}”에서 삭제한 것만 여기에 보관됩니다.',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      '“{0}”에서 삭제한 것만 여기에 보관됩니다.',
   'Çöp kutusu boş': '휴지통이 비어 있습니다',
   '{0}, {1} silindi': '{0}, {1} 삭제됨',
   'Klasör': '폴더',
@@ -388,7 +403,8 @@ const koMetinler = <String, String>{
   '{0} öğe': '항목 {0}개',
   '{0} çöpe atıldı': '휴지통으로 이동: {0}',
   'Kopyalansın mı?': '복사본을 만들까요?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': '복사본은 휴대전화 공간을 약 {0}MB 차지합니다.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      '복사본은 휴대전화 공간을 약 {0}MB 차지합니다.',
   '{0} kopyalandı': '복사됨: {0}',
   '{0} taşındı: {1}': '이동됨: {0} → {1}',
   'Nereye taşınsın?': '어디로 옮길까요?',
@@ -441,12 +457,16 @@ const koMetinler = <String, String>{
   'Resim sayfası çöpe atılacak.': '사진 페이지를 휴지통으로 옮깁니다.',
   'Ses kaydı çöpe atılacak.': '녹음을 휴지통으로 옮깁니다.',
   'Klasör çöpe atılacak. {0}': '폴더를 휴지통으로 옮깁니다. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': '폴더를 안에 있는 페이지 {0}개와 함께 휴지통으로 옮깁니다. {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      '폴더를 안에 있는 페이지 {0}개와 함께 휴지통으로 옮깁니다. {1}',
   '{0} öğe silinsin mi?': '항목 {0}개를 삭제할까요?',
   '{0} sayfa çöpe atılacak. {1}': '페이지 {0}개를 휴지통으로 옮깁니다. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': '폴더 안의 내용까지 페이지 {0}개를 휴지통으로 옮깁니다. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': '일정은 휴지통으로 가지 않습니다. 삭제한 직후 ‘실행 취소’로만 되돌릴 수 있습니다.',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': '할 일은 휴지통으로 가지 않습니다. 삭제한 직후 ‘실행 취소’로만 되돌릴 수 있습니다.',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      '폴더 안의 내용까지 페이지 {0}개를 휴지통으로 옮깁니다. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      '일정은 휴지통으로 가지 않습니다. 삭제한 직후 ‘실행 취소’로만 되돌릴 수 있습니다.',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      '할 일은 휴지통으로 가지 않습니다. 삭제한 직후 ‘실행 취소’로만 되돌릴 수 있습니다.',
   'Tam ekran': '전체 화면',
   'Yan yana aç': '나란히 열기',
   'Sayfaların genişliğini ayarla': '페이지 너비 조절',
@@ -497,7 +517,8 @@ const koMetinler = <String, String>{
   '{0}[Çizim]': '{0}[그림]',
   'Yazı olarak': '텍스트로',
   'Not boş, paylaşılacak yazı yok': '노트가 비어 있어 공유할 텍스트가 없습니다',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': '휴대전화 공간이 부족할 수 있습니다. 나가면 마지막에 쓴 내용이 사라집니다.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      '휴대전화 공간이 부족할 수 있습니다. 나가면 마지막에 쓴 내용이 사라집니다.',
   'Not çöpe atıldı': '노트를 휴지통으로 옮겼습니다',
   'Yazmaya başla': '여기에 쓰세요',
   'Başlık@not': '제목',
@@ -566,13 +587,16 @@ const koMetinler = <String, String>{
   'Sayfaya sığdır': '페이지에 맞추기',
   'Tablo menüsü': '표 메뉴',
   'Geçmiş temizlensin mi?': '기록을 지울까요?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': '이 노트의 이전 버전이 모두 영구 삭제됩니다. 노트 자체와 다른 노트의 기록은 그대로 남습니다. 이 작업은 되돌릴 수 없습니다.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      '이 노트의 이전 버전이 모두 영구 삭제됩니다. 노트 자체와 다른 노트의 기록은 그대로 남습니다. 이 작업은 되돌릴 수 없습니다.',
   'Bu eski hal silinsin mi?': '이 이전 버전을 삭제할까요?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': '{0} 버전이 영구 삭제됩니다. 노트는 바뀌지 않습니다. 이 작업은 되돌릴 수 없습니다.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      '{0} 버전이 영구 삭제됩니다. 노트는 바뀌지 않습니다. 이 작업은 되돌릴 수 없습니다.',
   'Geçmişi temizle': '기록 지우기',
   'Henüz eski hali yok': '아직 이전 버전이 없습니다',
   'Notu değiştirdikçe önceki halleri burada birikir': '노트를 바꾸면 이전 상태가 여기에 쌓입니다',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': '최근 이전 버전 {0}개를 보관합니다. 하나를 삭제하려면 길게 누르세요.',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      '최근 이전 버전 {0}개를 보관합니다. 하나를 삭제하려면 길게 누르세요.',
   'Bu eski hal artık yok': '이 이전 버전은 더 이상 없습니다',
   '{0} haline dönüldü': '{0} 버전으로 되돌렸습니다',
   'Adsız not': '제목 없는 노트',
@@ -587,7 +611,8 @@ const koMetinler = <String, String>{
   'Ses kaydı durakladı': '녹음이 일시정지되었습니다',
   'Bitir': '끝내기',
   'Şifreyle aç': '비밀번호로 열기',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': '저장하지 못했습니다. 휴대전화 공간이 부족할 수 있습니다.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      '저장하지 못했습니다. 휴대전화 공간이 부족할 수 있습니다.',
   'Vazgeç': '취소',
   'Pembe': '분홍색',
   'Simge yok': '아이콘 없음',
@@ -640,7 +665,8 @@ const koMetinler = <String, String>{
   'Galeriden seç': '갤러리에서 선택',
   'Fotoğraf çek': '사진 찍기',
   'Resim silinsin mi?': '사진을 삭제할까요?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': '사진은 휴지통으로 가지 않습니다. 삭제한 직후 ‘실행 취소’로만 되돌릴 수 있습니다.',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      '사진은 휴지통으로 가지 않습니다. 삭제한 직후 ‘실행 취소’로만 되돌릴 수 있습니다.',
   'Resim silindi': '사진을 삭제했습니다',
   'Açıklama yaz': '설명 쓰기',
   'Açıklamayı değiştir': '설명 바꾸기',
@@ -659,7 +685,8 @@ const koMetinler = <String, String>{
   'Bu resimde ne var?': '이 사진에는 무엇이 있나요?',
   'Kurtarılan kayıt': '복구한 녹음',
   'Ses kaydı, {0} {1}': '녹음, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': '오디오 파일 권한이 없으면 휴대전화의 오디오를 볼 수 없습니다',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      '오디오 파일 권한이 없으면 휴대전화의 오디오를 볼 수 없습니다',
   'Bu ses dosyası açılamadı': '이 오디오 파일을 열지 못했습니다',
   'Ses ekle': '오디오 추가',
   'Kayda başla': '녹음 시작',
@@ -670,15 +697,18 @@ const koMetinler = <String, String>{
   '{0}, {1}, ekle': '{0}, {1}, 추가',
   'Bir ses kaydı zaten sürüyor': '이미 녹음 중입니다',
   'Mikrofon izni olmadan ses kaydedilemez': '마이크 권한이 없으면 녹음할 수 없습니다',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': '녹음을 시작하지 못했습니다. 다른 앱이 마이크를 쓰고 있을 수 있습니다.',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      '녹음을 시작하지 못했습니다. 다른 앱이 마이크를 쓰고 있을 수 있습니다.',
   'Sesin yeri': '재생 위치',
   'Durdur': '멈춤',
   'Dinle': '듣기',
   'İşaret {0}': '표시 {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': '녹음을 저장하지 못했습니다. 앱을 열면 복구됩니다.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      '녹음을 저장하지 못했습니다. 앱을 열면 복구됩니다.',
   'Düzenle': '편집',
   'Not silinsin mi?': '메모를 삭제할까요?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': '녹음에 추가한 이 메모가 삭제되고 녹음은 남습니다. 직후 ‘실행 취소’로만 되돌릴 수 있습니다.',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      '녹음에 추가한 이 메모가 삭제되고 녹음은 남습니다. 직후 ‘실행 취소’로만 되돌릴 수 있습니다.',
   'Not silindi': '메모를 삭제했습니다',
   'İşaret kaldırıldı': '표시를 제거했습니다',
   'Paylaşılacak ses yok': '공유할 오디오가 없습니다',
@@ -686,7 +716,8 @@ const koMetinler = <String, String>{
   'Kayıt hazırlanıyor': '녹음 준비 중',
   'Bu sayfada ses yok': '이 페이지에 오디오가 없습니다',
   'Kaydederken yazdığın not o ana bağlanır.': '녹음 중에 쓴 메모는 그 순간에 연결됩니다.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': '들으면서 쓴 메모는 그 순간에 연결되고, 누르면 그곳으로 이동합니다.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      '들으면서 쓴 메모는 그 순간에 연결되고, 누르면 그곳으로 이동합니다.',
   'Kaydı bitir': '녹음 끝내기',
   'Durakladı': '일시정지됨',
   'Kayda devam et': '녹음 계속하기',
@@ -733,14 +764,17 @@ const koMetinler = <String, String>{
   'Bitti  {0}': '완료  {0}',
   'Taramak için kamera izni gerekiyor': '스캔하려면 카메라 권한이 필요합니다',
   'Kamera açılamadı': '카메라를 열지 못했습니다',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': '찍은 사진은 이 휴대전화에만 남습니다. 권한 없이도 갤러리의 사진을 문서로 만들 수 있습니다.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': '다른 앱이 쓰고 있을 수 있습니다. 갤러리의 사진을 문서로 만들 수도 있습니다.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      '찍은 사진은 이 휴대전화에만 남습니다. 권한 없이도 갤러리의 사진을 문서로 만들 수 있습니다.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      '다른 앱이 쓰고 있을 수 있습니다. 갤러리의 사진을 문서로 만들 수도 있습니다.',
   'Ayarları aç': '설정 열기',
   'Yeniden dene': '다시 시도',
   'Tarama, {0}': '스캔, {0}',
   'Tarama yazılamadı': '스캔을 저장하지 못했습니다',
   'Notların açılamadı': '노트를 열지 못했습니다',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': '아무것도 삭제되지 않았습니다. 휴대전화 공간을 조금 비우고 다시 시도하세요.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      '아무것도 삭제되지 않았습니다. 휴대전화 공간을 조금 비우고 다시 시도하세요.',
   'Adsız çizim': '제목 없는 그림',
   'Adsız ses': '제목 없는 오디오',
   'Adsız resimler': '제목 없는 사진',
@@ -754,24 +788,31 @@ const koMetinler = <String, String>{
   'Geri yükle': '복원',
   'Geri yükleniyor…': '복원 중…',
   'Geri yüklendi: {0} sayfa': '페이지 {0}개를 복원했습니다',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': '자동 백업은 앱 안에 보관되며 앱을 삭제하면 함께 삭제됩니다. 휴대전화를 바꿀 때는 ‘지금 백업’으로 만든 파일을 새 휴대전화로 옮기세요.',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      '자동 백업은 앱 안에 보관되며 앱을 삭제하면 함께 삭제됩니다. 휴대전화를 바꿀 때는 ‘지금 백업’으로 만든 파일을 새 휴대전화로 옮기세요.',
   'Dosyadan seç': '파일에서 선택',
   'Belgeler › {uygulama} klasöründeki yedek': '문서 › {uygulama} 폴더의 백업',
   'Otomatik yedekler': '자동 백업',
   'Henüz yok': '아직 없음',
   'İlk yedek bu gece alınır': '첫 백업은 오늘 밤에 만들어집니다',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': '휴대전화 공간이 부족합니다. 조금 비우고 다시 시도하세요',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      '휴대전화 공간이 부족합니다. 조금 비우고 다시 시도하세요',
   'Dosya izni verilmedi': '파일 권한을 받지 못했습니다',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': '이 백업 파일은 손상되었거나 불완전합니다. 바뀐 것은 없습니다',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      '이 백업 파일은 손상되었거나 불완전합니다. 바뀐 것은 없습니다',
   'Bu dosya bir {uygulama} yedeği değil': '이 파일은 {uygulama} 백업이 아닙니다',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': '이 백업은 더 새로운 {uygulama}에서 만들었습니다. 먼저 앱을 업데이트하세요',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': '되지 않았습니다. 바뀐 것은 없으니 다시 시도할 수 있습니다',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      '이 백업은 더 새로운 {uygulama}에서 만들었습니다. 먼저 앱을 업데이트하세요',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      '되지 않았습니다. 바뀐 것은 없으니 다시 시도할 수 있습니다',
   'Örnek notları ekle': '예시 노트 추가',
   '“Örnekler” klasörüne beş dolu not koyar': '‘예시’ 폴더에 내용이 채워진 노트 다섯 개를 넣습니다',
   'Örnek notlar eklendi': '예시 노트를 추가했습니다',
   'Örnekler': '예시',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': '이 부분은 더 새로운 버전의 내용입니다. 여기서는 보이지 않지만 삭제되지 않습니다.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': '이 페이지는 더 새로운 {uygulama}에서 만들었습니다. 여기서는 열 수 없지만 삭제되지 않았습니다. 앱을 업데이트하면 열립니다.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      '이 부분은 더 새로운 버전의 내용입니다. 여기서는 보이지 않지만 삭제되지 않습니다.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      '이 페이지는 더 새로운 {uygulama}에서 만들었습니다. 여기서는 열 수 없지만 삭제되지 않았습니다. 앱을 업데이트하면 열립니다.',
   'Yazdır': '인쇄',
   'Kâğıt desenini de yazdır': '용지 무늬도 인쇄',
   'Yazdırma ekranı açılamadı': '인쇄 화면을 열지 못했습니다',
@@ -790,9 +831,13 @@ const koMetinler = <String, String>{
   'Geliştirici': '개발자',
   'Web sitesi': '웹사이트',
   'Notların yalnız bu telefonda durur': '노트는 이 휴대전화에만 저장됩니다',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': '계정이 필요 없으며 앱은 인터넷에 연결하지 않습니다.',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': '글, 그림, 사진, 녹음은 이 휴대전화에 저장됩니다. 개발자는 볼 수 없습니다.',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': '공유, 인쇄, 백업을 직접 할 때만 휴대전화 밖으로 나갑니다.',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': '카메라, 마이크, 알림 권한은 해당 기능을 쓸 때만 요청합니다.',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      '계정이 필요 없으며 앱은 인터넷에 연결하지 않습니다.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      '글, 그림, 사진, 녹음은 이 휴대전화에 저장됩니다. 개발자는 볼 수 없습니다.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      '공유, 인쇄, 백업을 직접 할 때만 휴대전화 밖으로 나갑니다.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      '카메라, 마이크, 알림 권한은 해당 기능을 쓸 때만 요청합니다.',
   'Reklam ve kullanım takibi yoktur.': '광고도 사용 추적도 없습니다.',
 };

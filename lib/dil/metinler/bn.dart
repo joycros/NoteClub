@@ -12,7 +12,8 @@ const bnMetinler = <String, String>{
   'Tamam': 'ঠিক আছে',
   'Son çalışma alanı silinemez': 'শেষ ওয়ার্কস্পেসটি মোছা যায় না',
   '“{0}” silinsin mi?': '“{0}” মুছবেন?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} পুরো ওয়ার্কস্পেসটি “মুছে ফেলা ওয়ার্কস্পেস”-এ যাবে, সেখান থেকে ফিরিয়ে আনা যায়।',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} পুরো ওয়ার্কস্পেসটি “মুছে ফেলা ওয়ার্কস্পেস”-এ যাবে, সেখান থেকে ফিরিয়ে আনা যায়।',
   'İçinde sayfa yok.': 'ভেতরে কোনো পাতা নেই।',
   'İçinde {0} sayfa var.': 'ভেতরে {0}টি পাতা আছে।|ভেতরে {0}টি পাতা আছে।',
   'Sil': 'মুছুন',
@@ -75,12 +76,15 @@ const bnMetinler = <String, String>{
   'Ayarlar': 'সেটিংস',
   'Geri': 'পেছনে',
   'Kilitli sayfaların da yedeğe girecek': 'লক করা পাতাও ব্যাকআপে যাবে',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'ব্যাকআপ ফাইলে পাসওয়ার্ড নেই। ফাইলটি যার কাছে থাকবে, সে লক করা পাতাও পড়তে পারবে। নিরাপদ জায়গায় রাখুন।',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'ব্যাকআপ ফাইলে পাসওয়ার্ড নেই। ফাইলটি যার কাছে থাকবে, সে লক করা পাতাও পড়তে পারবে। নিরাপদ জায়গায় রাখুন।',
   'Yedekle': 'ব্যাকআপ নিন',
   'Yedekleniyor…': 'ব্যাকআপ হচ্ছে…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'Documents › {uygulama} ফোল্ডারে ব্যাকআপ হয়েছে',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'Documents › {uygulama} ফোল্ডারে ব্যাকআপ হয়েছে',
   'Paylaş': 'শেয়ার করুন',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'ফাইলের অনুমতি ছাড়া ব্যাকআপ ফোনে সেভ করা যায় না',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'ফাইলের অনুমতি ছাড়া ব্যাকআপ ফোনে সেভ করা যায় না',
   'Gece yedeği için yer kalmadı': 'রাতের ব্যাকআপের জন্য জায়গা নেই',
   'Henüz yedek yok': 'এখনো কোনো ব্যাকআপ নেই',
   'Son yedek: {0}': 'শেষ ব্যাকআপ: {0}',
@@ -111,13 +115,17 @@ const bnMetinler = <String, String>{
   'Alt klasör': 'ভেতরের ফোল্ডার',
   'Üst klasörün rengi': 'ওপরের ফোল্ডারের রং',
   'Kendi rengi': 'নিজের রং',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'এটি শুধু এরপর তৈরি করা ফোল্ডারে খাটবে। একটি ফোল্ডারের রং বদলাতে সেটি চেপে ধরে “আরও”-তে ট্যাপ করুন।',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'এটি শুধু এরপর তৈরি করা ফোল্ডারে খাটবে। একটি ফোল্ডারের রং বদলাতে সেটি চেপে ধরে “আরও”-তে ট্যাপ করুন।',
   'KaTeX yazı tipleri': 'KaTeX ফন্ট',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX ও Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} এই প্যাকেজটি Mozilla Public License 2.0-এর অধীনে, কোনো বদল ছাড়া ব্যবহার করে।\nসোর্স কোড: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} এই প্যাকেজটি Mozilla Public License 2.0-এর অধীনে, কোনো বদল ছাড়া ব্যবহার করে।\nসোর্স কোড: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'ওপেন সোর্স',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. সর্বস্বত্ব সংরক্ষিত।',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} এই ওপেন সোর্স অংশগুলো দিয়ে তৈরি। এগুলো ইন্টারনেট ছাড়াও পড়া যায়।',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. সর্বস্বত্ব সংরক্ষিত।',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} এই ওপেন সোর্স অংশগুলো দিয়ে তৈরি। এগুলো ইন্টারনেট ছাড়াও পড়া যায়।',
   'Hazır kalemlerim': 'আমার কলম',
   'Hazır kalemlerden çıkar': 'আমার কলম থেকে সরান',
   'Hazır kalem olarak kaydet': 'আমার কলমে সেভ করুন',
@@ -127,7 +135,8 @@ const bnMetinler = <String, String>{
   'Koyuluk': 'গাঢ়ত্ব',
   'Çizgileri düzleştir': 'দাগ সোজা করুন',
   'Metin kalınlığını ayarla': 'অক্ষরের উচ্চতার সমান',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'যে কলম বেশি ব্যবহার করেন, তারা চিহ্ন দিয়ে এখানে যোগ করুন।',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'যে কলম বেশি ব্যবহার করেন, তারা চিহ্ন দিয়ে এখানে যোগ করুন।',
   '{0}, kalınlık {1}': '{0}, পুরুত্ব {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, তালিকা থেকে সরান',
   'Silgi': 'রাবার',
@@ -180,9 +189,11 @@ const bnMetinler = <String, String>{
   'Bu sayfa resim olarak': 'এই পাতা ছবি হিসেবে',
   'Resim olarak': 'ছবি হিসেবে',
   'Paylaşılamadı': 'শেয়ার করা গেল না',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'কিছু অংশ নতুন সংস্করণের; দেখা যায় না, তবে রাখা আছে',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'কিছু অংশ নতুন সংস্করণের; দেখা যায় না, তবে রাখা আছে',
   'Kaydedilmeden çıkılsın mı?': 'সেভ না করে বেরোবেন?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'ফোনে হয়তো জায়গা নেই। বেরোলে শেষ আঁকাগুলো হারাবে।',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'ফোনে হয়তো জায়গা নেই। বেরোলে শেষ আঁকাগুলো হারাবে।',
   'Yine de çık': 'তবু বেরোন',
   'Cetvelin kenarına yakın çiz': 'স্কেলের ধার ঘেঁষে আঁকুন',
   'Cetvel kapandı': 'স্কেল বন্ধ হয়েছে',
@@ -274,12 +285,14 @@ const bnMetinler = <String, String>{
   'Öne al': 'সামনে নিন',
   'Arkaya al': 'পেছনে নিন',
   '{0}. sayfa silinsin mi?': 'পাতা {0} মুছবেন?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'পাতার সবকিছুসহ পাতাটি মুছে যাবে। আঁকা থেকে বেরোনোর আগে পর্যন্ত ফেরত নেওয়া যায়।',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'পাতার সবকিছুসহ পাতাটি মুছে যাবে। আঁকা থেকে বেরোনোর আগে পর্যন্ত ফেরত নেওয়া যায়।',
   'Sayfa silindi, geri al ile döner': 'পাতা মোছা হয়েছে, ফেরত নেওয়া যায়',
   'Cetvel': 'স্কেল',
   'Sayfa kilidi': 'পাতার লক',
   'Araç şeridi': 'টুলবার',
-  'Sürükleyip sırala, istemediğini gizle': 'টেনে সাজান, যা দরকার নেই লুকিয়ে রাখুন',
+  'Sürükleyip sırala, istemediğini gizle':
+      'টেনে সাজান, যা দরকার নেই লুকিয়ে রাখুন',
   '{0}, sürükleyip taşı': '{0}, টেনে সরান',
   'İlk haline dön': 'আগের মতো করুন',
   'Yazı ekle': 'লেখা যোগ করুন',
@@ -301,7 +314,8 @@ const bnMetinler = <String, String>{
   'Saat, {0}': 'সময়, {0}',
   'Saat': 'সময়',
   'Bitenler silinsin mi?': 'শেষ হওয়া কাজ মুছবেন?',
-  '{0} biten görev kalıcı olarak silinir.': 'শেষ হওয়া {0}টি কাজ চিরতরে মুছে যাবে।|শেষ হওয়া {0}টি কাজ চিরতরে মুছে যাবে।',
+  '{0} biten görev kalıcı olarak silinir.':
+      'শেষ হওয়া {0}টি কাজ চিরতরে মুছে যাবে।|শেষ হওয়া {0}টি কাজ চিরতরে মুছে যাবে।',
   'Henüz görev yok': 'এখনো কোনো কাজ নেই',
   'Eklemek için + düğmesine dokun': 'যোগ করতে + ট্যাপ করুন',
   'Yaklaşan': 'সামনে আসছে',
@@ -315,7 +329,8 @@ const bnMetinler = <String, String>{
   'Bugün {0} görevin var': 'আজ {0}টি কাজ আছে|আজ {0}টি কাজ আছে',
   'Yaklaşanlar aşağıda': 'সামনের কাজগুলো নিচে',
   '{0} / {1} tamamlandı': '{0} / {1} শেষ',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'সেভ হয়েছে। নোটিফিকেশন বন্ধ, তাই মনে করানো হবে না।',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'সেভ হয়েছে। নোটিফিকেশন বন্ধ, তাই মনে করানো হবে না।',
   'Dakika': 'মিনিট',
   'Saatsiz': 'সময় ছাড়া',
   'Hemen': 'সঙ্গে সঙ্গে',
@@ -337,11 +352,14 @@ const bnMetinler = <String, String>{
   'Arka plana alınca kilitle': 'ব্যাকগ্রাউন্ডে গেলে লক করুন',
   'Gizlilik': 'গোপনীয়তা',
   'Önizlemeyi gizle': 'প্রিভিউ লুকান',
-  'Son uygulamalarda notların görünmez': 'সাম্প্রতিক অ্যাপে আপনার নোট দেখা যাবে না',
+  'Son uygulamalarda notların görünmez':
+      'সাম্প্রতিক অ্যাপে আপনার নোট দেখা যাবে না',
   '{uygulama} kilidini aç': '{uygulama}-এর লক খুলুন',
-  'Parmak izi çok denendi, şifreni gir': 'আঙুলের ছাপে অনেকবার চেষ্টা হয়েছে, পাসকোড দিন',
+  'Parmak izi çok denendi, şifreni gir':
+      'আঙুলের ছাপে অনেকবার চেষ্টা হয়েছে, পাসকোড দিন',
   'Şifre yanlış': 'পাসকোড ভুল',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'ফোনে স্ক্রিন লক নেই, তাই পাসকোড রিসেট করা যায় না',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'ফোনে স্ক্রিন লক নেই, তাই পাসকোড রিসেট করা যায় না',
   'Yeni şifre koymak için': 'নতুন পাসকোড দিতে',
   'Şifreni gir': 'পাসকোড দিন',
   'Şifremi unuttum': 'পাসকোড ভুলে গেছি',
@@ -353,14 +371,17 @@ const bnMetinler = <String, String>{
   '4 haneli yap': '4 সংখ্যার করুন',
   'Kilitli sayfayı kapat': 'লক করা পাতা বন্ধ করুন',
   'Telefonunda ekran kilidi yok': 'ফোনে স্ক্রিন লক নেই',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'পাসকোড ভুলে গেলে লক করা নোট খোলার কোনো উপায় থাকবে না। আগে ফোনের সেটিংসে স্ক্রিন লক দেওয়া বেশি নিরাপদ।',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'পাসকোড ভুলে গেলে লক করা নোট খোলার কোনো উপায় থাকবে না। আগে ফোনের সেটিংসে স্ক্রিন লক দেওয়া বেশি নিরাপদ।',
   'Yine de devam et': 'তবু এগোন',
   'Kilidi kaldır': 'লক সরান',
   'Kilitle': 'লক করুন',
   'Kilitlendi': 'লক হয়েছে',
   'Kilidi kaldırıldı': 'লক সরানো হয়েছে',
-  'Şifreye bakılamadı, yeniden dene': 'পাসকোড যাচাই করা গেল না, আবার চেষ্টা করুন',
-  'Çok yanlış denendi. {0} saniye bekle': 'অনেকবার ভুল হয়েছে। {0} সেকেন্ড অপেক্ষা করুন|অনেকবার ভুল হয়েছে। {0} সেকেন্ড অপেক্ষা করুন',
+  'Şifreye bakılamadı, yeniden dene':
+      'পাসকোড যাচাই করা গেল না, আবার চেষ্টা করুন',
+  'Çok yanlış denendi. {0} saniye bekle':
+      'অনেকবার ভুল হয়েছে। {0} সেকেন্ড অপেক্ষা করুন|অনেকবার ভুল হয়েছে। {0} সেকেন্ড অপেক্ষা করুন',
   '{0} hane girildi, {1} hanelik': '{1}টির মধ্যে {0}টি সংখ্যা দেওয়া হয়েছে',
   'Son haneyi sil': 'শেষ সংখ্যা মুছুন',
   '{0} içinde ara': '{0}-এ খুঁজুন',
@@ -368,14 +389,17 @@ const bnMetinler = <String, String>{
   '“{0}” bulunamadı': '“{0}” পাওয়া যায়নি',
   'Geri getir': 'ফিরিয়ে আনুন',
   'Kalıcı olarak silinsin mi?': 'চিরতরে মুছবেন?',
-  '{0} silinecek. Bu işlem geri alınamaz.': '{0} মুছে যাবে। এটি আর ফেরানো যাবে না।',
+  '{0} silinecek. Bu işlem geri alınamaz.':
+      '{0} মুছে যাবে। এটি আর ফেরানো যাবে না।',
   'Geri getirildi: {0}': 'ফেরানো হয়েছে: {0}',
   'Çöp kutusu boşaltılsın mı?': 'ট্র্যাশ খালি করবেন?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0}টি জিনিস চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।|{0}টি জিনিস চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0}টি জিনিস চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।|{0}টি জিনিস চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।',
   'Boşalt': 'খালি করুন',
   'Çöpte kilitli sayfa var': 'ট্র্যাশে লক করা পাতা আছে',
   'Çöp kutusunu boşalt': 'ট্র্যাশ খালি করুন',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'এখানে শুধু “{0}” থেকে মোছা জিনিস থাকে।',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'এখানে শুধু “{0}” থেকে মোছা জিনিস থাকে।',
   'Çöp kutusu boş': 'ট্র্যাশ খালি',
   '{0}, {1} silindi': '{0}, {1} মোছা হয়েছে',
   'Klasör': 'ফোল্ডার',
@@ -388,7 +412,8 @@ const bnMetinler = <String, String>{
   '{0} öğe': '{0}টি জিনিস|{0}টি জিনিস',
   '{0} çöpe atıldı': 'ট্র্যাশে গেছে: {0}',
   'Kopyalansın mı?': 'কপি বানাবেন?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'কপিটি ফোনে প্রায় {0} MB জায়গা নেবে।',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'কপিটি ফোনে প্রায় {0} MB জায়গা নেবে।',
   '{0} kopyalandı': 'কপি হয়েছে: {0}',
   '{0} taşındı: {1}': 'সরানো হয়েছে: {0} → {1}',
   'Nereye taşınsın?': 'কোথায় সরাবেন?',
@@ -414,7 +439,8 @@ const bnMetinler = <String, String>{
   'Üst klasöre dön': 'ওপরের ফোল্ডারে যান',
   'Klasörü düzenle': 'ফোল্ডার সম্পাদনা',
   'Klasör adı': 'ফোল্ডারের নাম',
-  'Bu klasör kilitli, içindekiler görünmez': 'এই ফোল্ডার লক করা, ভেতরের জিনিস দেখা যাবে না',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'এই ফোল্ডার লক করা, ভেতরের জিনিস দেখা যাবে না',
   'Henüz klasör yok': 'এখনো কোনো ফোল্ডার নেই',
   'Burada başka klasör yok': 'এখানে আর কোনো ফোল্ডার নেই',
   'Taşınacak klasör': 'যে ফোল্ডার সরবে',
@@ -434,19 +460,25 @@ const bnMetinler = <String, String>{
   '{0} seçili': '{0}টি বাছা হয়েছে',
   'Seçimi kapat, {0} seçili': 'নির্বাচন বন্ধ করুন, {0}টি বাছা হয়েছে',
   'Diğer': 'আরও',
-  'İstersen çöpten geri getirebilirsin.': 'চাইলে ট্র্যাশ থেকে ফিরিয়ে আনতে পারবেন।',
+  'İstersen çöpten geri getirebilirsin.':
+      'চাইলে ট্র্যাশ থেকে ফিরিয়ে আনতে পারবেন।',
   'Not çöpe atılacak.': 'নোটটি ট্র্যাশে যাবে।',
   'Çizim çöpe atılacak.': 'আঁকাটি ট্র্যাশে যাবে।',
   'PDF çöpe atılacak.': 'PDF ট্র্যাশে যাবে।',
   'Resim sayfası çöpe atılacak.': 'ছবির পাতা ট্র্যাশে যাবে।',
   'Ses kaydı çöpe atılacak.': 'রেকর্ডিং ট্র্যাশে যাবে।',
   'Klasör çöpe atılacak. {0}': 'ফোল্ডারটি ট্র্যাশে যাবে। {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'ফোল্ডারটি ভেতরের {0}টি পাতাসহ ট্র্যাশে যাবে। {1}|ফোল্ডারটি ভেতরের {0}টি পাতাসহ ট্র্যাশে যাবে। {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'ফোল্ডারটি ভেতরের {0}টি পাতাসহ ট্র্যাশে যাবে। {1}|ফোল্ডারটি ভেতরের {0}টি পাতাসহ ট্র্যাশে যাবে। {1}',
   '{0} öğe silinsin mi?': '{0}টি জিনিস মুছবেন?|{0}টি জিনিস মুছবেন?',
-  '{0} sayfa çöpe atılacak. {1}': '{0}টি পাতা ট্র্যাশে যাবে। {1}|{0}টি পাতা ট্র্যাশে যাবে। {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'ফোল্ডারের ভেতরেরগুলোসহ {0}টি পাতা ট্র্যাশে যাবে। {1}|ফোল্ডারের ভেতরেরগুলোসহ {0}টি পাতা ট্র্যাশে যাবে। {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'ইভেন্ট ট্র্যাশে যায় না। মোছার ঠিক পরে শুধু “ফেরত নিন” দিয়ে ফেরানো যায়।',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'কাজ ট্র্যাশে যায় না। মোছার ঠিক পরে শুধু “ফেরত নিন” দিয়ে ফেরানো যায়।',
+  '{0} sayfa çöpe atılacak. {1}':
+      '{0}টি পাতা ট্র্যাশে যাবে। {1}|{0}টি পাতা ট্র্যাশে যাবে। {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'ফোল্ডারের ভেতরেরগুলোসহ {0}টি পাতা ট্র্যাশে যাবে। {1}|ফোল্ডারের ভেতরেরগুলোসহ {0}টি পাতা ট্র্যাশে যাবে। {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'ইভেন্ট ট্র্যাশে যায় না। মোছার ঠিক পরে শুধু “ফেরত নিন” দিয়ে ফেরানো যায়।',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'কাজ ট্র্যাশে যায় না। মোছার ঠিক পরে শুধু “ফেরত নিন” দিয়ে ফেরানো যায়।',
   'Tam ekran': 'পুরো স্ক্রিন',
   'Yan yana aç': 'পাশাপাশি খুলুন',
   'Sayfaların genişliğini ayarla': 'পাতার চওড়া বদলান',
@@ -497,7 +529,8 @@ const bnMetinler = <String, String>{
   '{0}[Çizim]': '{0}[আঁকা]',
   'Yazı olarak': 'লেখা হিসেবে',
   'Not boş, paylaşılacak yazı yok': 'নোট খালি, শেয়ার করার লেখা নেই',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'ফোনে হয়তো জায়গা নেই। বেরোলে শেষ লেখাগুলো হারাবে।',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'ফোনে হয়তো জায়গা নেই। বেরোলে শেষ লেখাগুলো হারাবে।',
   'Not çöpe atıldı': 'নোট ট্র্যাশে গেছে',
   'Yazmaya başla': 'লেখা শুরু করুন',
   'Başlık@not': 'শিরোনাম',
@@ -566,13 +599,17 @@ const bnMetinler = <String, String>{
   'Sayfaya sığdır': 'পাতায় মানিয়ে নিন',
   'Tablo menüsü': 'টেবিল মেনু',
   'Geçmiş temizlensin mi?': 'ইতিহাস মুছবেন?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'এই নোটের আগের সব সংস্করণ চিরতরে মুছে যাবে। নোটটি ও অন্য নোটের ইতিহাস থাকবে। এটি আর ফেরানো যাবে না।',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'এই নোটের আগের সব সংস্করণ চিরতরে মুছে যাবে। নোটটি ও অন্য নোটের ইতিহাস থাকবে। এটি আর ফেরানো যাবে না।',
   'Bu eski hal silinsin mi?': 'আগের এই সংস্করণ মুছবেন?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': '{0}-এর সংস্করণ চিরতরে মুছে যাবে। নোট বদলাবে না। এটি আর ফেরানো যাবে না।',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      '{0}-এর সংস্করণ চিরতরে মুছে যাবে। নোট বদলাবে না। এটি আর ফেরানো যাবে না।',
   'Geçmişi temizle': 'ইতিহাস মুছুন',
   'Henüz eski hali yok': 'আগের কোনো সংস্করণ নেই',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'নোট বদলালে তার আগের রূপ এখানে জমা হয়',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'শেষ {0}টি আগের সংস্করণ রাখা হয়। একটি মুছতে সেটি চেপে ধরুন।',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'নোট বদলালে তার আগের রূপ এখানে জমা হয়',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'শেষ {0}টি আগের সংস্করণ রাখা হয়। একটি মুছতে সেটি চেপে ধরুন।',
   'Bu eski hal artık yok': 'আগের এই সংস্করণ আর নেই',
   '{0} haline dönüldü': '{0}-এর সংস্করণ ফিরে এসেছে',
   'Adsız not': 'নামহীন নোট',
@@ -587,7 +624,8 @@ const bnMetinler = <String, String>{
   'Ses kaydı durakladı': 'অডিও রেকর্ডিং থেমে আছে',
   'Bitir': 'শেষ করুন',
   'Şifreyle aç': 'পাসকোড দিয়ে খুলুন',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'সেভ করা গেল না। ফোনে হয়তো জায়গা নেই।',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'সেভ করা গেল না। ফোনে হয়তো জায়গা নেই।',
   'Vazgeç': 'বাতিল',
   'Pembe': 'গোলাপি',
   'Simge yok': 'আইকন নেই',
@@ -640,7 +678,8 @@ const bnMetinler = <String, String>{
   'Galeriden seç': 'গ্যালারি থেকে বাছুন',
   'Fotoğraf çek': 'ছবি তুলুন',
   'Resim silinsin mi?': 'ছবিটি মুছবেন?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'ছবি ট্র্যাশে যায় না। মোছার ঠিক পরে শুধু “ফেরত নিন” দিয়ে ফেরানো যায়।',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'ছবি ট্র্যাশে যায় না। মোছার ঠিক পরে শুধু “ফেরত নিন” দিয়ে ফেরানো যায়।',
   'Resim silindi': 'ছবি মোছা হয়েছে',
   'Açıklama yaz': 'বিবরণ লিখুন',
   'Açıklamayı değiştir': 'বিবরণ বদলান',
@@ -652,14 +691,16 @@ const bnMetinler = <String, String>{
   'Henüz resim yok': 'এখনো কোনো ছবি নেই',
   'Bir resim açılamadı': 'একটি ছবি খোলা গেল না',
   '{0} resim açılamadı': '{0}টি ছবি খোলা গেল না|{0}টি ছবি খোলা গেল না',
-  'Kamera izni olmadan fotoğraf çekilemez': 'ক্যামেরার অনুমতি ছাড়া ছবি তোলা যায় না',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'ক্যামেরার অনুমতি ছাড়া ছবি তোলা যায় না',
   'Resim alınamadı': 'ছবি নেওয়া গেল না',
   'Resimler, {0}': 'ছবি, {0}',
   'Açıklama': 'বিবরণ',
   'Bu resimde ne var?': 'এই ছবিতে কী আছে?',
   'Kurtarılan kayıt': 'উদ্ধার করা রেকর্ডিং',
   'Ses kaydı, {0} {1}': 'রেকর্ডিং, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'অডিও ফাইলের অনুমতি ছাড়া ফোনের অডিও দেখানো যায় না',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'অডিও ফাইলের অনুমতি ছাড়া ফোনের অডিও দেখানো যায় না',
   'Bu ses dosyası açılamadı': 'এই অডিও ফাইল খোলা গেল না',
   'Ses ekle': 'অডিও যোগ করুন',
   'Kayda başla': 'রেকর্ডিং শুরু করুন',
@@ -669,24 +710,30 @@ const bnMetinler = <String, String>{
   'Başka dosya seç': 'অন্য ফাইল বাছুন',
   '{0}, {1}, ekle': '{0}, {1}, যোগ করুন',
   'Bir ses kaydı zaten sürüyor': 'একটি রেকর্ডিং আগে থেকেই চলছে',
-  'Mikrofon izni olmadan ses kaydedilemez': 'মাইকের অনুমতি ছাড়া রেকর্ড করা যায় না',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'রেকর্ডিং শুরু করা গেল না। হয়তো অন্য অ্যাপ মাইক ব্যবহার করছে।',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'মাইকের অনুমতি ছাড়া রেকর্ড করা যায় না',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'রেকর্ডিং শুরু করা গেল না। হয়তো অন্য অ্যাপ মাইক ব্যবহার করছে।',
   'Sesin yeri': 'অডিওর অবস্থান',
   'Durdur': 'থামান',
   'Dinle': 'শুনুন',
   'İşaret {0}': 'চিহ্ন {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'রেকর্ডিং সেভ করা গেল না। অ্যাপ খুললে উদ্ধার হবে।',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'রেকর্ডিং সেভ করা গেল না। অ্যাপ খুললে উদ্ধার হবে।',
   'Düzenle': 'সম্পাদনা',
   'Not silinsin mi?': 'নোটটি মুছবেন?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'রেকর্ডিংয়ে লেখা এই নোট মুছে যাবে, রেকর্ডিং থাকবে। ঠিক পরে শুধু “ফেরত নিন” দিয়ে ফেরানো যায়।',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'রেকর্ডিংয়ে লেখা এই নোট মুছে যাবে, রেকর্ডিং থাকবে। ঠিক পরে শুধু “ফেরত নিন” দিয়ে ফেরানো যায়।',
   'Not silindi': 'নোট মোছা হয়েছে',
   'İşaret kaldırıldı': 'চিহ্ন সরানো হয়েছে',
   'Paylaşılacak ses yok': 'শেয়ার করার অডিও নেই',
   'Kayıt yazılıyor': 'রেকর্ডিং সেভ হচ্ছে',
   'Kayıt hazırlanıyor': 'রেকর্ডিং তৈরি হচ্ছে',
   'Bu sayfada ses yok': 'এই পাতায় অডিও নেই',
-  'Kaydederken yazdığın not o ana bağlanır.': 'রেকর্ডের সময় লেখা নোট সেই মুহূর্তের সঙ্গে জুড়ে যায়।',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'শোনার সময় লেখা নোট সেই মুহূর্তের সঙ্গে জুড়ে যায়, ট্যাপ করলে অডিও সেখানে যায়।',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'রেকর্ডের সময় লেখা নোট সেই মুহূর্তের সঙ্গে জুড়ে যায়।',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'শোনার সময় লেখা নোট সেই মুহূর্তের সঙ্গে জুড়ে যায়, ট্যাপ করলে অডিও সেখানে যায়।',
   'Kaydı bitir': 'রেকর্ডিং শেষ করুন',
   'Durakladı': 'থেমে আছে',
   'Kayda devam et': 'রেকর্ডিং চালিয়ে যান',
@@ -711,7 +758,8 @@ const bnMetinler = <String, String>{
   'Köşeleri düzelt': 'কোণ ঠিক করুন',
   'Belge bulunamadı': 'নথি পাওয়া যায়নি',
   'Başka bir fotoğrafla dene': 'অন্য ছবি দিয়ে দেখুন',
-  'Sarı noktaları belgenin köşelerine sürükle': 'হলুদ বিন্দুগুলো নথির কোণে টেনে নিন',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'হলুদ বিন্দুগুলো নথির কোণে টেনে নিন',
   'Hazırlanıyor': 'তৈরি হচ্ছে',
   'Kullan': 'ব্যবহার করুন',
   'Çekilen fotoğraf': 'তোলা ছবি',
@@ -720,7 +768,8 @@ const bnMetinler = <String, String>{
   'Fotoğraf çekilemedi, yeniden dene': 'ছবি তোলা গেল না, আবার চেষ্টা করুন',
   'Son sayfa çıkarıldı': 'শেষ পাতা বাদ গেছে',
   'Tarama silinsin mi?': 'স্ক্যান মুছবেন?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': 'তোলা {0}টি পাতা সেভ হবে না।|তোলা {0}টি পাতা সেভ হবে না।',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      'তোলা {0}টি পাতা সেভ হবে না।|তোলা {0}টি পাতা সেভ হবে না।',
   'Işığı kapat': 'আলো নেভান',
   'Işığı aç': 'আলো জ্বালান',
   'Belge bulundu': 'নথি পাওয়া গেছে',
@@ -733,14 +782,17 @@ const bnMetinler = <String, String>{
   'Bitti  {0}': 'হয়েছে  {0}',
   'Taramak için kamera izni gerekiyor': 'স্ক্যানের জন্য ক্যামেরার অনুমতি দরকার',
   'Kamera açılamadı': 'ক্যামেরা খোলা গেল না',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'তোলা ছবি শুধু এই ফোনেই থাকে। অনুমতি না দিয়েও গ্যালারির ছবি থেকে নথি বানাতে পারেন।',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'হয়তো অন্য অ্যাপ এটি ব্যবহার করছে। গ্যালারির ছবি থেকেও নথি বানাতে পারেন।',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'তোলা ছবি শুধু এই ফোনেই থাকে। অনুমতি না দিয়েও গ্যালারির ছবি থেকে নথি বানাতে পারেন।',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'হয়তো অন্য অ্যাপ এটি ব্যবহার করছে। গ্যালারির ছবি থেকেও নথি বানাতে পারেন।',
   'Ayarları aç': 'সেটিংস খুলুন',
   'Yeniden dene': 'আবার চেষ্টা করুন',
   'Tarama, {0}': 'স্ক্যান, {0}',
   'Tarama yazılamadı': 'স্ক্যান সেভ করা গেল না',
   'Notların açılamadı': 'নোট খোলা গেল না',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'কিছুই মোছা হয়নি। ফোনে একটু জায়গা খালি করে আবার চেষ্টা করুন।',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'কিছুই মোছা হয়নি। ফোনে একটু জায়গা খালি করে আবার চেষ্টা করুন।',
   'Adsız çizim': 'নামহীন আঁকা',
   'Adsız ses': 'নামহীন অডিও',
   'Adsız resimler': 'নামহীন ছবি',
@@ -754,24 +806,33 @@ const bnMetinler = <String, String>{
   'Geri yükle': 'ফিরিয়ে আনুন',
   'Geri yükleniyor…': 'ফিরিয়ে আনা হচ্ছে…',
   'Geri yüklendi: {0} sayfa': '{0}টি পাতা ফিরেছে|{0}টি পাতা ফিরেছে',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'নিজে থেকে নেওয়া ব্যাকআপ অ্যাপের ভেতরে থাকে, অ্যাপ মুছলে সেগুলোও যায়। ফোন বদলালে “এখনই ব্যাকআপ নিন” দিয়ে তৈরি ফাইল নতুন ফোনে নিন।',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'নিজে থেকে নেওয়া ব্যাকআপ অ্যাপের ভেতরে থাকে, অ্যাপ মুছলে সেগুলোও যায়। ফোন বদলালে “এখনই ব্যাকআপ নিন” দিয়ে তৈরি ফাইল নতুন ফোনে নিন।',
   'Dosyadan seç': 'ফাইল থেকে বাছুন',
-  'Belgeler › {uygulama} klasöründeki yedek': 'Documents › {uygulama} ফোল্ডারের ব্যাকআপ',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'Documents › {uygulama} ফোল্ডারের ব্যাকআপ',
   'Otomatik yedekler': 'নিজে থেকে নেওয়া ব্যাকআপ',
   'Henüz yok': 'এখনো নেই',
   'İlk yedek bu gece alınır': 'প্রথম ব্যাকআপ আজ রাতে নেওয়া হবে',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'ফোনে জায়গা কম। একটু খালি করে আবার চেষ্টা করুন',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'ফোনে জায়গা কম। একটু খালি করে আবার চেষ্টা করুন',
   'Dosya izni verilmedi': 'ফাইলের অনুমতি দেওয়া হয়নি',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'এই ব্যাকআপ ফাইল নষ্ট বা অসম্পূর্ণ। কিছুই বদলায়নি',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'এই ব্যাকআপ ফাইল নষ্ট বা অসম্পূর্ণ। কিছুই বদলায়নি',
   'Bu dosya bir {uygulama} yedeği değil': 'এই ফাইল {uygulama}-এর ব্যাকআপ নয়',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'এই ব্যাকআপ নতুন {uygulama}-এর। আগে অ্যাপ আপডেট করুন',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'হয়নি। কিছুই বদলায়নি, আবার চেষ্টা করতে পারেন',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'এই ব্যাকআপ নতুন {uygulama}-এর। আগে অ্যাপ আপডেট করুন',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'হয়নি। কিছুই বদলায়নি, আবার চেষ্টা করতে পারেন',
   'Örnek notları ekle': 'নমুনা নোট যোগ করুন',
-  '“Örnekler” klasörüne beş dolu not koyar': '“নমুনা” ফোল্ডারে পাঁচটি ভরা নোট রাখে',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      '“নমুনা” ফোল্ডারে পাঁচটি ভরা নোট রাখে',
   'Örnek notlar eklendi': 'নমুনা নোট যোগ হয়েছে',
   'Örnekler': 'নমুনা',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'এই অংশ নতুন সংস্করণের। এখানে দেখা যায় না, তবে মুছবে না।',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'এই পাতা নতুন {uygulama}-এ তৈরি। এখানে খোলে না, তবে মোছা হয়নি; অ্যাপ আপডেট করলে খুলবে।',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'এই অংশ নতুন সংস্করণের। এখানে দেখা যায় না, তবে মুছবে না।',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'এই পাতা নতুন {uygulama}-এ তৈরি। এখানে খোলে না, তবে মোছা হয়নি; অ্যাপ আপডেট করলে খুলবে।',
   'Yazdır': 'প্রিন্ট করুন',
   'Kâğıt desenini de yazdır': 'কাগজের নকশাও প্রিন্ট করুন',
   'Yazdırma ekranı açılamadı': 'প্রিন্ট স্ক্রিন খোলা গেল না',
@@ -790,9 +851,14 @@ const bnMetinler = <String, String>{
   'Geliştirici': 'ডেভেলপার',
   'Web sitesi': 'ওয়েবসাইট',
   'Notların yalnız bu telefonda durur': 'আপনার নোট শুধু এই ফোনেই থাকে',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'অ্যাকাউন্ট লাগে না, অ্যাপ ইন্টারনেটে যুক্ত হয় না।',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'আপনার লেখা, আঁকা, ছবি ও রেকর্ডিং এই ফোনে থাকে। ডেভেলপার এগুলো দেখতে পারে না।',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'আপনি নিজে চাইলেই শুধু কিছু ফোনের বাইরে যায়: শেয়ার, প্রিন্ট বা ব্যাকআপ করলে।',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'ক্যামেরা, মাইক ও নোটিফিকেশনের অনুমতি শুধু সেই সুবিধা ব্যবহারের সময় চাওয়া হয়।',
-  'Reklam ve kullanım takibi yoktur.': 'বিজ্ঞাপন নেই, ব্যবহারের ওপর নজরদারিও নেই।',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'অ্যাকাউন্ট লাগে না, অ্যাপ ইন্টারনেটে যুক্ত হয় না।',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'আপনার লেখা, আঁকা, ছবি ও রেকর্ডিং এই ফোনে থাকে। ডেভেলপার এগুলো দেখতে পারে না।',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'আপনি নিজে চাইলেই শুধু কিছু ফোনের বাইরে যায়: শেয়ার, প্রিন্ট বা ব্যাকআপ করলে।',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'ক্যামেরা, মাইক ও নোটিফিকেশনের অনুমতি শুধু সেই সুবিধা ব্যবহারের সময় চাওয়া হয়।',
+  'Reklam ve kullanım takibi yoktur.':
+      'বিজ্ঞাপন নেই, ব্যবহারের ওপর নজরদারিও নেই।',
 };

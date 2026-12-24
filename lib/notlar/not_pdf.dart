@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:appflowy_editor/appflowy_editor.dart' hide Document, Path;
@@ -9,8 +10,10 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../dil/dil.dart';
+import '../ortak/bicim.dart';
 import '../ortak/surum.dart';
 import '../ortak/renkler.dart';
+import '../ortak/tema.dart';
 import '../ortak/widget_resmi.dart';
 import '../veri/depo.dart';
 import 'not_gorunumu.dart';
@@ -79,6 +82,9 @@ class _PdfYazici {
   final Set<int> _harfler;
   final _harfResimleri = <String, pw.MemoryImage>{};
 
+  /// A4'te kenarlar çıkınca kalan genişlik.
+  static final _govde = PdfPageFormat.a4.width - 96;
+
   static const _yazi = PdfColor.fromInt(0xFF161616);
   static const _gri = PdfColor.fromInt(0xFF77777C);
   static const _cizgi = PdfColor.fromInt(0xFFC9C9CE);
@@ -87,7 +93,12 @@ class _PdfYazici {
     final parcalar = <pw.Widget>[
       pw.Padding(
         padding: const pw.EdgeInsets.only(bottom: 10),
-        child: await _satir(Delta()..insert(baslik), boyut: 24, font: baslikF),
+        child: await _satir(
+          Delta()..insert(baslik),
+          boyut: 24,
+          font: baslikF,
+          en: _govde,
+        ),
       ),
       ...await _parcalar(belge.root.children, 0),
     ];
@@ -123,7 +134,7 @@ class _PdfYazici {
     for (final n in l) {
       if (n.type != NumberedListBlockKeys.type) sira = 0;
       final d = n.delta ?? Delta();
-      final sol = derinlik * 20.0;
+      final sol = derinlik * 20.0, en = _govde - sol;
       switch (n.type) {
         case HeadingBlockKeys.type:
           final k = (n.attributes[HeadingBlockKeys.level] as num? ?? 1).toInt();
@@ -133,6 +144,7 @@ class _PdfYazici {
                 d,
                 boyut: const [18.0, 15.5, 13.5][(k - 1).clamp(0, 2)],
                 font: baslikF,
+                en: en,
               ),
               sol: sol,
               ust: 8,
@@ -140,9 +152,9 @@ class _PdfYazici {
           );
         case TodoListBlockKeys.type:
           final t = n.attributes[TodoListBlockKeys.checked] == true;
-          s.add(await _isaretli(d, _tik(t), sol, silik: t));
+          s.addAll(await _isaretli(d, _tik(t), sol, silik: t));
         case BulletedListBlockKeys.type:
-          s.add(
+          s.addAll(
             await _isaretli(
               d,
               pw.Container(
@@ -159,7 +171,7 @@ class _PdfYazici {
           );
         case NumberedListBlockKeys.type:
           sira++;
-          s.add(
+          s.addAll(
             await _isaretli(
               d,
               pw.Text(
@@ -170,7 +182,7 @@ class _PdfYazici {
             ),
           );
         case AcKapa.tur:
-          s.add(
+          s.addAll(
             await _isaretli(
               d,
               pw.Padding(
@@ -189,42 +201,48 @@ class _PdfYazici {
             ),
           );
         case QuoteBlockKeys.type:
-          s.add(
-            _kutu(
-              pw.Container(
-                padding: const pw.EdgeInsets.only(left: 12),
-                decoration: const pw.BoxDecoration(
-                  border: pw.Border(
-                    left: pw.BorderSide(color: _cizgi, width: 2.5),
+          for (final x in _bol(d, en - 15)) {
+            s.add(
+              _kutu(
+                pw.Container(
+                  padding: _sagdan(d)
+                      ? const pw.EdgeInsets.only(right: 12)
+                      : const pw.EdgeInsets.only(left: 12),
+                  decoration: pw.BoxDecoration(
+                    border: _sagdan(d)
+                        ? const pw.Border(right: _alintiCizgisi)
+                        : const pw.Border(left: _alintiCizgisi),
                   ),
+                  child: await _satir(x, renk: _gri, en: en - 15),
                 ),
-                child: await _satir(d, renk: _gri),
+                sol: sol,
               ),
-              sol: sol,
-            ),
-          );
+            );
+          }
         case BilgiKutusu.tur:
           final z = renkBul(n.attributes[BilgiKutusu.renk]);
-          s.add(
-            _kutu(
-              pw.Container(
-                width: double.infinity,
-                padding: const pw.EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 9,
+          for (final x in _bol(d, en - 24)) {
+            s.add(
+              _kutu(
+                pw.Container(
+                  width: double.infinity,
+                  padding: const pw.EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 9,
+                  ),
+                  decoration: pw.BoxDecoration(
+                    color: z == null
+                        ? const PdfColor.fromInt(0xFFF1F1F3)
+                        : _renk(m.Color.lerp(m.Colors.white, z.acikTon, .3)!),
+                    borderRadius: pw.BorderRadius.circular(8),
+                  ),
+                  child: await _satir(x, en: en - 24),
                 ),
-                decoration: pw.BoxDecoration(
-                  color: z == null
-                      ? const PdfColor.fromInt(0xFFF1F1F3)
-                      : _renk(m.Color.lerp(m.Colors.white, z.acikTon, .3)!),
-                  borderRadius: pw.BorderRadius.circular(8),
-                ),
-                child: await _satir(d),
+                sol: sol,
+                ust: 4,
               ),
-              sol: sol,
-              ust: 4,
-            ),
-          );
+            );
+          }
         case DividerBlockKeys.type:
           s.add(
             _kutu(
@@ -239,6 +257,7 @@ class _PdfYazici {
             _kutu(
               await _satir(
                 Delta()..insert('{0}[Ses: {1}]'.trp(['', sesYazisi(n)])),
+                en: en,
               ),
               sol: sol,
             ),
@@ -250,10 +269,10 @@ class _PdfYazici {
           final r = await _resim(n).onError((_, _) => null);
           if (r != null) s.add(_kutu(r, sol: sol, ust: 5));
         case TableBlockKeys.type:
-          s.add(_kutu(await _tablo(n), sol: sol, ust: 5));
+          s.add(_kutu(await _tablo(n, en), sol: sol, ust: 5));
           continue;
         default:
-          if (n.delta != null) s.add(_kutu(await _satir(d), sol: sol));
+          if (n.delta != null) s.add(_kutu(await _satir(d, en: en), sol: sol));
       }
       s.addAll(await _parcalar(n.children, derinlik + 1));
     }
@@ -265,24 +284,87 @@ class _PdfYazici {
     child: c,
   );
 
-  Future<pw.Widget> _isaretli(
+  Future<List<pw.Widget>> _isaretli(
     Delta d,
     pw.Widget isaret,
     double sol, {
     bool silik = false,
-  }) async => _kutu(
-    pw.Row(
-      crossAxisAlignment: pw.CrossAxisAlignment.start,
-      children: [
-        pw.SizedBox(
-          width: 20,
-          child: pw.Align(alignment: pw.Alignment.topLeft, child: isaret),
+  }) async {
+    final en = _govde - sol - 20, sagdan = _sagdan(d);
+    return [
+      for (final (i, x) in _bol(d, en).indexed)
+        _kutu(
+          pw.Row(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: _yonle(sagdan, [
+              pw.SizedBox(
+                width: 20,
+                child: i > 0
+                    ? null
+                    : pw.Align(
+                        alignment: sagdan
+                            ? pw.Alignment.topRight
+                            : pw.Alignment.topLeft,
+                        child: isaret,
+                      ),
+              ),
+              pw.Expanded(
+                child: await _satir(x, renk: silik ? _gri : null, en: en),
+              ),
+            ]),
+          ),
+          sol: sol,
         ),
-        pw.Expanded(child: await _satir(d, renk: silik ? _gri : null)),
-      ],
-    ),
-    sol: sol,
-  );
+    ];
+  }
+
+  /// Madde, kutu ve tablo satırı iki sayfaya bölünemez; bir sayfaya sığmayacak
+  /// kadar uzun yazı satır sonlarından parçalara ayrılır.
+  List<Delta> _bol(Delta d, double en, {double boyut = 11.5}) {
+    final s = d.toPlainText();
+    if (s.length < 400 && !s.contains('\n')) return [d];
+    final t = m.TextPainter(
+      textDirection: m.TextDirection.ltr,
+      text: m.TextSpan(
+        text: s,
+        style: m.TextStyle(fontFamily: arayuzYazi, fontSize: boyut),
+      ),
+    )..layout(maxWidth: en);
+    final l = <Delta>[];
+    var bas = 0, satir = 0;
+    final satirlar = t.computeLineMetrics().length;
+    if (satirlar > 24) {
+      for (var i = 0; i < s.length;) {
+        final son = t.getLineBoundary(m.TextPosition(offset: i)).end;
+        i = son <= i ? i + 1 : son;
+        // Satır sonu karakteri kendi satırında kalır.
+        if (i < s.length && s[i] == '\n') i++;
+        if (++satir >= 18 && i < s.length) {
+          l.add(d.slice(bas, i));
+          bas = i;
+          satir = 0;
+        }
+      }
+    }
+    t.dispose();
+    return [...l, d.slice(bas)];
+  }
+
+  static const _alintiCizgisi = pw.BorderSide(color: _cizgi, width: 2.5);
+
+  /// Satırın yönü kendi yazısından; boşsa ya da harfsizse dilden.
+  bool _sagdan(Delta d) {
+    final s = d.toPlainText();
+    return RegExp(r'\p{L}', unicode: true).hasMatch(s)
+        ? yaziYonu(s) == m.TextDirection.rtl
+        : Dil.simdi.sagdan;
+  }
+
+  List<pw.Widget> _yonle(bool sagdan, List<pw.Widget> l) =>
+      sagdan ? l.reversed.toList() : l;
+
+  bool _uzun(List<Delta> l) =>
+      l.length > 20 || l.fold(0, (a, d) => a + d.toPlainText().length) > 400;
 
   pw.Widget _tik(bool tamam) => pw.Container(
     width: 11,
@@ -310,32 +392,50 @@ class _PdfYazici {
         : null,
   );
 
-  Future<pw.Widget> _tablo(Node n) async {
+  Future<pw.Widget> _tablo(Node n, double en) async {
     final satirlar = <pw.TableRow>[];
     for (final satir in tabloHucreleri(n)) {
-      final h = <pw.Widget>[];
-      for (final x in satir) {
-        final baslik = x != null && baslikHucresi(x);
-        final z = renkBul(x?.attributes[Tablo.zemin]);
-        h.add(
-          pw.Container(
-            color: z != null
-                ? _renk(m.Color.lerp(m.Colors.white, z.acikTon, .38)!)
-                : baslik
-                ? const PdfColor.fromInt(0xFFF1F1F3)
-                : null,
-            padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-            child: pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                for (final c in x?.children ?? const <Node>[])
-                  await _satir(c.delta ?? Delta(), font: baslik ? kalin : null),
-              ],
+      final hucreEni = en / satir.length - 13;
+      // Her hücrenin yazısı, bir sayfaya sığan parçalar halinde.
+      final yazilar = [
+        for (final x in satir)
+          [
+            for (final c in x?.children ?? const <Node>[])
+              ..._bol(c.delta ?? Delta(), hucreEni),
+          ],
+      ];
+      final boy = yazilar.fold(1, (a, l) => math.max(a, l.length));
+      // Kısa satırlar tek parçadır; uzunu alt alta satırlara bölünür.
+      final uzun = yazilar.any((l) => l.length > 1 && _uzun(l));
+      for (var p = 0; p < (uzun ? boy : 1); p++) {
+        final h = <pw.Widget>[];
+        for (final (i, x) in satir.indexed) {
+          final baslik = x != null && baslikHucresi(x);
+          final z = renkBul(x?.attributes[Tablo.zemin]);
+          h.add(
+            pw.Container(
+              color: z != null
+                  ? _renk(m.Color.lerp(m.Colors.white, z.acikTon, .38)!)
+                  : baslik
+                  ? const PdfColor.fromInt(0xFFF1F1F3)
+                  : null,
+              padding: const pw.EdgeInsets.symmetric(
+                horizontal: 6,
+                vertical: 4,
+              ),
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  for (final c
+                      in uzun ? yazilar[i].skip(p).take(1) : yazilar[i])
+                    await _satir(c, font: baslik ? kalin : null, en: hucreEni),
+                ],
+              ),
             ),
-          ),
-        );
+          );
+        }
+        satirlar.add(pw.TableRow(children: _yonle(Dil.simdi.sagdan, h)));
       }
-      satirlar.add(pw.TableRow(children: h));
     }
     return pw.Table(
       border: pw.TableBorder.all(color: _cizgi, width: .8),
@@ -426,11 +526,15 @@ class _PdfYazici {
 
   Future<pw.Widget> _satir(
     Delta d, {
+    required double en,
     double boyut = 11.5,
     pw.Font? font,
     PdfColor? renk,
   }) async {
     if (d.isEmpty) return pw.SizedBox(height: boyut * 1.35);
+    if (_yabanciYazi(d.toPlainText())) {
+      return _resimSatirlari(d, en, boyut, font, renk ?? _yazi);
+    }
     final l = <pw.InlineSpan>[];
     for (final t in d.whereType<TextInsert>()) {
       final a = t.attributes ?? const {};
@@ -464,6 +568,99 @@ class _PdfYazici {
       l.addAll(await _parcala(t.text, stil, boyut, web));
     }
     return pw.RichText(text: pw.TextSpan(children: l));
+  }
+
+  /// Yazı tipimizde bulunmayan bir alfabeyle mi yazılmış?
+  bool _yabanciYazi(String s) => s.runes.any(
+    (r) =>
+        !_harfler.contains(r) &&
+        _harfYaDaIsaret.hasMatch(String.fromCharCode(r)),
+  );
+  static final _harfYaDaIsaret = RegExp(r'[\p{L}\p{M}]', unicode: true);
+
+  /// Arapça, Hintçe, Tayca gibi yazılarda harfler birbirine bağlanır ya da üst
+  /// üste biner; PDF bunu yapamaz. Satırları telefon kendi yazı tipiyle dizer,
+  /// her satır ayrı resim olur, böylece uzun paragraf sayfalara bölünür.
+  Future<pw.Widget> _resimSatirlari(
+    Delta d,
+    double en,
+    double boyut,
+    pw.Font? font,
+    PdfColor renk,
+  ) async {
+    const kat = 4.0;
+    final baslik = font == baslikF, sagdan = _sagdan(d);
+    m.TextStyle stil(Attributes a) {
+      final adres = a[AppFlowyRichTextKeys.href] as String?;
+      final web = adres != null && adres.startsWith('http');
+      final yaziRengi = renkBul(a[AppFlowyRichTextKeys.textColor]);
+      final vurgu = renkBul(a[AppFlowyRichTextKeys.backgroundColor]);
+      return m.TextStyle(
+        fontFamily: baslik ? baslikYazi : arayuzYazi,
+        fontSize: boyut,
+        height: 1.55,
+        fontWeight:
+            baslik || font == kalin || a[AppFlowyRichTextKeys.bold] == true
+            ? m.FontWeight.w700
+            : null,
+        fontStyle: a[AppFlowyRichTextKeys.italic] == true
+            ? m.FontStyle.italic
+            : null,
+        color:
+            yaziRengi?.koyuTon ??
+            (web ? VurguRenk.mavi.koyuTon : m.Color(renk.toInt())),
+        backgroundColor: vurgu == null
+            ? null
+            : m.Color.lerp(m.Colors.white, vurgu.acikTon, .5),
+        decoration: m.TextDecoration.combine([
+          if (a[AppFlowyRichTextKeys.underline] == true || web)
+            m.TextDecoration.underline,
+          if (a[AppFlowyRichTextKeys.strikethrough] == true)
+            m.TextDecoration.lineThrough,
+        ]),
+      );
+    }
+
+    final t = m.TextPainter(
+      textDirection: sagdan ? m.TextDirection.rtl : m.TextDirection.ltr,
+      locale: Dil.simdi.yer,
+      text: m.TextSpan(
+        children: [
+          for (final x in d.whereType<TextInsert>())
+            m.TextSpan(text: x.text, style: stil(x.attributes ?? const {})),
+        ],
+      ),
+    )..layout(minWidth: en, maxWidth: en);
+    final l = <pw.Widget>[];
+    var ust = 0.0;
+    for (final s in t.computeLineMetrics()) {
+      final k = ui.PictureRecorder();
+      final c = m.Canvas(k)
+        ..scale(kat)
+        ..clipRect(m.Rect.fromLTWH(0, 0, en, s.height))
+        ..translate(0, -ust);
+      t.paint(c, m.Offset.zero);
+      final r = await k.endRecording().toImage(
+        (en * kat).ceil(),
+        (s.height * kat).ceil(),
+      );
+      final b = await r.toByteData(format: ui.ImageByteFormat.png);
+      r.dispose();
+      l.add(
+        pw.Image(
+          pw.MemoryImage(b!.buffer.asUint8List()),
+          width: en,
+          height: s.height,
+          fit: pw.BoxFit.fill,
+        ),
+      );
+      ust += s.height;
+    }
+    t.dispose();
+    return pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: l,
+    );
   }
 
   Future<List<pw.InlineSpan>> _parcala(

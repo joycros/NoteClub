@@ -23,6 +23,7 @@ Future<void> bolumMenusu(
   final sutun = yon == TableDirection.col;
   final a = aralik;
   final cok = sutun ? a.x1 > a.x0 : a.y1 > a.y0;
+  final sagdan = Directionality.of(context) == TextDirection.rtl;
   final baslikAdi = sutun ? Tablo.baslikSutunu : Tablo.baslikSatiri;
   return _menu(
     context,
@@ -45,7 +46,9 @@ Future<void> bolumMenusu(
       ),
       TabloSatiri(
         sutun ? S.geri : S.yukariOk,
-        sutun ? 'Soluna ekle'.tr : 'Üstüne ekle'.tr,
+        sutun
+            ? (sagdan ? 'Sağına ekle'.tr : 'Soluna ekle'.tr)
+            : 'Üstüne ekle'.tr,
         () {
           kapat();
           editor.tabloyaAc(
@@ -59,7 +62,9 @@ Future<void> bolumMenusu(
       ),
       TabloSatiri(
         sutun ? S.sagaOk : S.asagiOk,
-        sutun ? 'Sağına ekle'.tr : 'Altına ekle'.tr,
+        sutun
+            ? (sagdan ? 'Soluna ekle'.tr : 'Sağına ekle'.tr)
+            : 'Altına ekle'.tr,
         () {
           kapat();
           editor.tabloyaAc(
@@ -293,7 +298,7 @@ class _RenkSatiriState extends State<_RenkSatiri> {
                     ),
                   ),
                   AnimatedRotation(
-                    turns: _acik ? .25 : 0,
+                    turns: _acik ? ceyrekDonus(context) : 0,
                     duration: const Duration(milliseconds: 150),
                     child: Simge(S.ileriOk, boyut: 19, renk: r.ikincil),
                   ),

@@ -12,7 +12,8 @@ const huMetinler = <String, String>{
   'Tamam': 'Kész',
   'Son çalışma alanı silinemez': 'Az utolsó munkaterület nem törölhető',
   '“{0}” silinsin mi?': 'Törlöd: „{0}”?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} Az egész munkaterület a „Törölt munkaterületek” közé kerül, onnan visszahozhatod.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} Az egész munkaterület a „Törölt munkaterületek” közé kerül, onnan visszahozhatod.',
   'İçinde sayfa yok.': 'Nincs benne oldal.',
   'İçinde {0} sayfa var.': '{0} oldal van benne.|{0} oldal van benne.',
   'Sil': 'Törlés',
@@ -63,7 +64,8 @@ const huMetinler = <String, String>{
   '“{0}” kilitli': '„{0}” zárolva van',
   'Açık sayfa yok': 'Nincs megnyitott oldal',
   'Soldan bir sayfa seç': 'Válassz egy oldalt balról',
-  'Açtığın son sayfalar burada görünür': 'Itt jelennek meg a legutóbb megnyitott oldalak',
+  'Açtığın son sayfalar burada görünür':
+      'Itt jelennek meg a legutóbb megnyitott oldalak',
   'Ana sayfayı özelleştir': 'Kezdőlap testreszabása',
   'Sıfırla': 'Visszaállítás',
   '{0} yukarı': '{0} feljebb',
@@ -74,13 +76,17 @@ const huMetinler = <String, String>{
   'Çöp kutusu': 'Kuka',
   'Ayarlar': 'Beállítások',
   'Geri': 'Vissza',
-  'Kilitli sayfaların da yedeğe girecek': 'A zárolt oldalaid is bekerülnek a mentésbe',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'A mentésfájlnak nincs jelszava. Akinél ott van, a zárolt oldalaidat is elolvashatja, ezért olyan helyen tartsd, amelyben megbízol.',
+  'Kilitli sayfaların da yedeğe girecek':
+      'A zárolt oldalaid is bekerülnek a mentésbe',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'A mentésfájlnak nincs jelszava. Akinél ott van, a zárolt oldalaidat is elolvashatja, ezért olyan helyen tartsd, amelyben megbízol.',
   'Yedekle': 'Biztonsági mentés',
   'Yedekleniyor…': 'Mentés folyamatban…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'Mentve: Dokumentumok › {uygulama}',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'Mentve: Dokumentumok › {uygulama}',
   'Paylaş': 'Megosztás',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'Fájlengedély nélkül a mentés nem kerülhet a telefonra',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'Fájlengedély nélkül a mentés nem kerülhet a telefonra',
   'Gece yedeği için yer kalmadı': 'Nem volt hely az éjszakai mentéshez',
   'Henüz yedek yok': 'Még nincs mentés',
   'Son yedek: {0}': 'Utolsó mentés: {0}',
@@ -111,13 +117,17 @@ const huMetinler = <String, String>{
   'Alt klasör': 'Almappák',
   'Üst klasörün rengi': 'A fölérendelt mappa színe',
   'Kendi rengi': 'Saját szín',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'Csak a mostantól létrehozott mappákra érvényes. Egy mappa színének módosításához tartsd rajta az ujjad, majd koppints a Továbbiakra.',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'Csak a mostantól létrehozott mappákra érvényes. Egy mappa színének módosításához tartsd rajta az ujjad, majd koppints a Továbbiakra.',
   'KaTeX yazı tipleri': 'KaTeX betűtípusok',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX és Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': 'A {uygulama} ezt a csomagot változtatás nélkül használja, a választott Mozilla Public License 2.0 szerint.\nForráskód: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      'A {uygulama} ezt a csomagot változtatás nélkül használja, a választott Mozilla Public License 2.0 szerint.\nForráskód: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'Nyílt forráskód',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. Minden jog fenntartva.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': 'A {uygulama} ezekből a nyílt forráskódú részekből készült. Internet nélkül is elolvasható.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. Minden jog fenntartva.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      'A {uygulama} ezekből a nyílt forráskódú részekből készült. Internet nélkül is elolvasható.',
   'Hazır kalemlerim': 'Mentett tollaim',
   'Hazır kalemlerden çıkar': 'Eltávolítás a mentett tollakból',
   'Hazır kalem olarak kaydet': 'Mentés tollként',
@@ -127,7 +137,8 @@ const huMetinler = <String, String>{
   'Koyuluk': 'Fedettség',
   'Çizgileri düzleştir': 'Vonal kiegyenesítése',
   'Metin kalınlığını ayarla': 'Igazítás a szöveg magasságához',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'Koppints a csillagra, hogy ide mentsd a gyakran használt tollakat.',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'Koppints a csillagra, hogy ide mentsd a gyakran használt tollakat.',
   '{0}, kalınlık {1}': '{0}, vastagság {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, eltávolítás a listából',
   'Silgi': 'Radír',
@@ -180,9 +191,11 @@ const huMetinler = <String, String>{
   'Bu sayfa resim olarak': 'Ez az oldal képként',
   'Resim olarak': 'Képként',
   'Paylaşılamadı': 'Nem sikerült megosztani',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'Egy része újabb verzióból való; nem látszik, de megmarad',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'Egy része újabb verzióból való; nem látszik, de megmarad',
   'Kaydedilmeden çıkılsın mı?': 'Kilépsz mentés nélkül?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'Lehet, hogy betelt a telefon. Ha kilépsz, az utolsó vonalaid elvesznek.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'Lehet, hogy betelt a telefon. Ha kilépsz, az utolsó vonalaid elvesznek.',
   'Yine de çık': 'Kilépés mindenképp',
   'Cetvelin kenarına yakın çiz': 'Rajzolj a vonalzó széléhez közel',
   'Cetvel kapandı': 'Vonalzó kikapcsolva',
@@ -200,7 +213,8 @@ const huMetinler = <String, String>{
   'Çizimin adı': 'Rajz neve',
   'Ad': 'Név',
   'Sayfa zaten boş': 'Az oldal már üres',
-  'Hepsi silindi, geri al ile dönebilirsin': 'Minden törölve, visszavonással visszahozhatod',
+  'Hepsi silindi, geri al ile dönebilirsin':
+      'Minden törölve, visszavonással visszahozhatod',
   'Notun içindeki çizim': 'Rajz a jegyzetben',
   'Ad: {0}': 'Név: {0}',
   'Yinele': 'Újra',
@@ -274,12 +288,15 @@ const huMetinler = <String, String>{
   'Öne al': 'Előrehozás',
   'Arkaya al': 'Hátraküldés',
   '{0}. sayfa silinsin mi?': 'Törlöd a(z) {0}. oldalt?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'Az oldal mindennel együtt törlődik. Amíg nem lépsz ki a rajzból, visszavonhatod.',
-  'Sayfa silindi, geri al ile döner': 'Oldal törölve, visszavonással visszahozhatod',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'Az oldal mindennel együtt törlődik. Amíg nem lépsz ki a rajzból, visszavonhatod.',
+  'Sayfa silindi, geri al ile döner':
+      'Oldal törölve, visszavonással visszahozhatod',
   'Cetvel': 'Vonalzó',
   'Sayfa kilidi': 'Oldal zárolása',
   'Araç şeridi': 'Eszköztár',
-  'Sürükleyip sırala, istemediğini gizle': 'Húzással rendezd, a feleslegeset rejtsd el',
+  'Sürükleyip sırala, istemediğini gizle':
+      'Húzással rendezd, a feleslegeset rejtsd el',
   '{0}, sürükleyip taşı': '{0}, húzással áthelyezhető',
   'İlk haline dön': 'Alaphelyzet',
   'Yazı ekle': 'Szöveg hozzáadása',
@@ -301,7 +318,8 @@ const huMetinler = <String, String>{
   'Saat, {0}': 'Időpont, {0}',
   'Saat': 'Időpont',
   'Bitenler silinsin mi?': 'Törlöd a készeket?',
-  '{0} biten görev kalıcı olarak silinir.': '{0} kész feladat véglegesen törlődik.|{0} kész feladat véglegesen törlődik.',
+  '{0} biten görev kalıcı olarak silinir.':
+      '{0} kész feladat véglegesen törlődik.|{0} kész feladat véglegesen törlődik.',
   'Henüz görev yok': 'Még nincs feladat',
   'Eklemek için + düğmesine dokun': 'Koppints a + jelre a hozzáadáshoz',
   'Yaklaşan': 'Közelgő',
@@ -315,7 +333,8 @@ const huMetinler = <String, String>{
   'Bugün {0} görevin var': 'Ma {0} feladatod van|Ma {0} feladatod van',
   'Yaklaşanlar aşağıda': 'A közelgők lent vannak',
   '{0} / {1} tamamlandı': '{0} / {1} kész',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'Mentve. Az értesítések ki vannak kapcsolva, nem jön emlékeztető.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'Mentve. Az értesítések ki vannak kapcsolva, nem jön emlékeztető.',
   'Dakika': 'Perc',
   'Saatsiz': 'Időpont nélkül',
   'Hemen': 'Azonnal',
@@ -337,11 +356,14 @@ const huMetinler = <String, String>{
   'Arka plana alınca kilitle': 'Zárolás a háttérben',
   'Gizlilik': 'Adatvédelem',
   'Önizlemeyi gizle': 'Előnézet elrejtése',
-  'Son uygulamalarda notların görünmez': 'A jegyzeteid nem látszanak a legutóbbi alkalmazások között',
+  'Son uygulamalarda notların görünmez':
+      'A jegyzeteid nem látszanak a legutóbbi alkalmazások között',
   '{uygulama} kilidini aç': '{uygulama} feloldása',
-  'Parmak izi çok denendi, şifreni gir': 'Túl sok ujjlenyomat-próbálkozás, add meg a kódodat',
+  'Parmak izi çok denendi, şifreni gir':
+      'Túl sok ujjlenyomat-próbálkozás, add meg a kódodat',
   'Şifre yanlış': 'Hibás kód',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'A telefonon nincs képernyőzár, ezért a kód nem állítható vissza',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'A telefonon nincs képernyőzár, ezért a kód nem állítható vissza',
   'Yeni şifre koymak için': 'Új kód beállításához',
   'Şifreni gir': 'Add meg a kódodat',
   'Şifremi unuttum': 'Elfelejtettem',
@@ -353,29 +375,36 @@ const huMetinler = <String, String>{
   '4 haneli yap': '4 számjegy használata',
   'Kilitli sayfayı kapat': 'Zárolt oldalak bezárása',
   'Telefonunda ekran kilidi yok': 'A telefonon nincs képernyőzár',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'Ha elfelejted a kódot, a zárolt jegyzeteid többé nem nyithatók meg. Biztonságosabb előbb képernyőzárat beállítani a telefonon.',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'Ha elfelejted a kódot, a zárolt jegyzeteid többé nem nyithatók meg. Biztonságosabb előbb képernyőzárat beállítani a telefonon.',
   'Yine de devam et': 'Folytatás mindenképp',
   'Kilidi kaldır': 'Zár eltávolítása',
   'Kilitle': 'Zárolás',
   'Kilitlendi': 'Zárolva',
   'Kilidi kaldırıldı': 'Zár eltávolítva',
-  'Şifreye bakılamadı, yeniden dene': 'A kódot nem sikerült ellenőrizni, próbáld újra',
-  'Çok yanlış denendi. {0} saniye bekle': 'Túl sok hiba. Várj {0} másodpercet|Túl sok hiba. Várj {0} másodpercet',
+  'Şifreye bakılamadı, yeniden dene':
+      'A kódot nem sikerült ellenőrizni, próbáld újra',
+  'Çok yanlış denendi. {0} saniye bekle':
+      'Túl sok hiba. Várj {0} másodpercet|Túl sok hiba. Várj {0} másodpercet',
   '{0} hane girildi, {1} hanelik': '{1} számjegyből {0} beírva',
   'Son haneyi sil': 'Utolsó számjegy törlése',
   '{0} içinde ara': 'Keresés itt: {0}',
-  'Not, çizim ve klasörlerinde ara': 'Keress jegyzetekben, rajzokban és mappákban',
+  'Not, çizim ve klasörlerinde ara':
+      'Keress jegyzetekben, rajzokban és mappákban',
   '“{0}” bulunamadı': '„{0}” nem található',
   'Geri getir': 'Visszaállítás',
   'Kalıcı olarak silinsin mi?': 'Véglegesen törlöd?',
-  '{0} silinecek. Bu işlem geri alınamaz.': 'Törlődik: {0}. Ez nem vonható vissza.',
+  '{0} silinecek. Bu işlem geri alınamaz.':
+      'Törlődik: {0}. Ez nem vonható vissza.',
   'Geri getirildi: {0}': 'Visszaállítva: {0}',
   'Çöp kutusu boşaltılsın mı?': 'Kiüríted a kukát?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} elem véglegesen törlődik. Ez nem vonható vissza.|{0} elem véglegesen törlődik. Ez nem vonható vissza.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} elem véglegesen törlődik. Ez nem vonható vissza.|{0} elem véglegesen törlődik. Ez nem vonható vissza.',
   'Boşalt': 'Kiürítés',
   'Çöpte kilitli sayfa var': 'Zárolt oldalak vannak a kukában',
   'Çöp kutusunu boşalt': 'Kuka kiürítése',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'Itt csak az van, amit innen töröltél: „{0}”.',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'Itt csak az van, amit innen töröltél: „{0}”.',
   'Çöp kutusu boş': 'A kuka üres',
   '{0}, {1} silindi': '{0}, törölve: {1}',
   'Klasör': 'Mappa',
@@ -388,7 +417,8 @@ const huMetinler = <String, String>{
   '{0} öğe': '{0} elem|{0} elem',
   '{0} çöpe atıldı': 'A kukába: {0}',
   'Kopyalansın mı?': 'Készüljön másolat?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'A másolat kb. {0} MB helyet foglal a telefonon.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'A másolat kb. {0} MB helyet foglal a telefonon.',
   '{0} kopyalandı': 'Másolva: {0}',
   '{0} taşındı: {1}': 'Áthelyezve: {0} → {1}',
   'Nereye taşınsın?': 'Hová kerüljön?',
@@ -414,7 +444,8 @@ const huMetinler = <String, String>{
   'Üst klasöre dön': 'Vissza a fölérendelt mappába',
   'Klasörü düzenle': 'Mappa szerkesztése',
   'Klasör adı': 'Mappa neve',
-  'Bu klasör kilitli, içindekiler görünmez': 'A mappa zárolt, a tartalma rejtve van',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'A mappa zárolt, a tartalma rejtve van',
   'Henüz klasör yok': 'Még nincs mappa',
   'Burada başka klasör yok': 'Itt nincs másik mappa',
   'Taşınacak klasör': 'Az áthelyezett mappa',
@@ -441,12 +472,17 @@ const huMetinler = <String, String>{
   'Resim sayfası çöpe atılacak.': 'A fotóoldal a kukába kerül.',
   'Ses kaydı çöpe atılacak.': 'A felvétel a kukába kerül.',
   'Klasör çöpe atılacak. {0}': 'A mappa a kukába kerül. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'A mappa a benne lévő {0} oldallal a kukába kerül. {1}|A mappa a benne lévő {0} oldallal a kukába kerül. {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'A mappa a benne lévő {0} oldallal a kukába kerül. {1}|A mappa a benne lévő {0} oldallal a kukába kerül. {1}',
   '{0} öğe silinsin mi?': 'Törölsz {0} elemet?|Törölsz {0} elemet?',
-  '{0} sayfa çöpe atılacak. {1}': '{0} oldal a kukába kerül. {1}|{0} oldal a kukába kerül. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'A mappák tartalmával együtt {0} oldal a kukába kerül. {1}|A mappák tartalmával együtt {0} oldal a kukába kerül. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Az események nem kerülnek a kukába. Csak a „Visszavonás” hozza vissza őket közvetlenül a törlés után.',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'A feladatok nem kerülnek a kukába. Csak a „Visszavonás” hozza vissza őket közvetlenül a törlés után.',
+  '{0} sayfa çöpe atılacak. {1}':
+      '{0} oldal a kukába kerül. {1}|{0} oldal a kukába kerül. {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'A mappák tartalmával együtt {0} oldal a kukába kerül. {1}|A mappák tartalmával együtt {0} oldal a kukába kerül. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Az események nem kerülnek a kukába. Csak a „Visszavonás” hozza vissza őket közvetlenül a törlés után.',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'A feladatok nem kerülnek a kukába. Csak a „Visszavonás” hozza vissza őket közvetlenül a törlés után.',
   'Tam ekran': 'Teljes képernyő',
   'Yan yana aç': 'Megnyitás egymás mellett',
   'Sayfaların genişliğini ayarla': 'Oldalak szélességének állítása',
@@ -497,7 +533,8 @@ const huMetinler = <String, String>{
   '{0}[Çizim]': '{0}[Rajz]',
   'Yazı olarak': 'Szövegként',
   'Not boş, paylaşılacak yazı yok': 'A jegyzet üres, nincs megosztható szöveg',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'Lehet, hogy betelt a telefon. Ha kilépsz, az utoljára írt szöveg elvész.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'Lehet, hogy betelt a telefon. Ha kilépsz, az utoljára írt szöveg elvész.',
   'Not çöpe atıldı': 'A jegyzet a kukába került',
   'Yazmaya başla': 'Kezdj el írni',
   'Başlık@not': 'Cím',
@@ -566,13 +603,17 @@ const huMetinler = <String, String>{
   'Sayfaya sığdır': 'Igazítás az oldalhoz',
   'Tablo menüsü': 'Táblázat menüje',
   'Geçmiş temizlensin mi?': 'Törlöd az előzményeket?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'A jegyzet minden régi verziója véglegesen törlődik. Maga a jegyzet és a többi jegyzet előzményei megmaradnak. Ez nem vonható vissza.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'A jegyzet minden régi verziója véglegesen törlődik. Maga a jegyzet és a többi jegyzet előzményei megmaradnak. Ez nem vonható vissza.',
   'Bu eski hal silinsin mi?': 'Törlöd ezt a régi verziót?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'A(z) „{0}” verzió véglegesen törlődik. A jegyzet nem változik. Ez nem vonható vissza.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      'A(z) „{0}” verzió véglegesen törlődik. A jegyzet nem változik. Ez nem vonható vissza.',
   'Geçmişi temizle': 'Előzmények törlése',
   'Henüz eski hali yok': 'Még nincs régi verzió',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'Ha a jegyzet változik, a korábbi verziók itt gyűlnek',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'Az utolsó {0} verzió marad meg. Törléshez tartsd az ujjad az egyiken.',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'Ha a jegyzet változik, a korábbi verziók itt gyűlnek',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'Az utolsó {0} verzió marad meg. Törléshez tartsd az ujjad az egyiken.',
   'Bu eski hal artık yok': 'Ez a régi verzió már nincs meg',
   '{0} haline dönüldü': 'Verzió visszaállítva: {0}',
   'Adsız not': 'Névtelen jegyzet',
@@ -587,7 +628,8 @@ const huMetinler = <String, String>{
   'Ses kaydı durakladı': 'Felvétel szüneteltetve',
   'Bitir': 'Befejezés',
   'Şifreyle aç': 'Kód használata',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'Nem sikerült menteni. Lehet, hogy betelt a telefon.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'Nem sikerült menteni. Lehet, hogy betelt a telefon.',
   'Vazgeç': 'Mégse',
   'Pembe': 'Rózsaszín',
   'Simge yok': 'Nincs ikon',
@@ -636,11 +678,13 @@ const huMetinler = <String, String>{
   'Dosya alınamadı': 'A fájlt nem sikerült beolvasni',
   '{0} PDF eklendi': '{0} PDF hozzáadva|{0} PDF hozzáadva',
   'Bu PDF parolalı, açılamadı': 'Ez a PDF jelszavas, nem nyitható meg',
-  'Bu dosya açılamadı, bozuk olabilir': 'Ez a fájl nem nyitható meg, lehet, hogy sérült',
+  'Bu dosya açılamadı, bozuk olabilir':
+      'Ez a fájl nem nyitható meg, lehet, hogy sérült',
   'Galeriden seç': 'Választás a galériából',
   'Fotoğraf çek': 'Fotó készítése',
   'Resim silinsin mi?': 'Törlöd a fotót?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'A fotó nem kerül a kukába. Csak a „Visszavonás” hozza vissza közvetlenül a törlés után.',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'A fotó nem kerül a kukába. Csak a „Visszavonás” hozza vissza közvetlenül a törlés után.',
   'Resim silindi': 'Fotó törölve',
   'Açıklama yaz': 'Képaláírás írása',
   'Açıklamayı değiştir': 'Képaláírás módosítása',
@@ -651,15 +695,18 @@ const huMetinler = <String, String>{
   'Resim ekle': 'Fotó hozzáadása',
   'Henüz resim yok': 'Még nincs fotó',
   'Bir resim açılamadı': 'Egy fotót nem sikerült megnyitni',
-  '{0} resim açılamadı': '{0} fotót nem sikerült megnyitni|{0} fotót nem sikerült megnyitni',
-  'Kamera izni olmadan fotoğraf çekilemez': 'Kameraengedély nélkül nem készíthető fotó',
+  '{0} resim açılamadı':
+      '{0} fotót nem sikerült megnyitni|{0} fotót nem sikerült megnyitni',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'Kameraengedély nélkül nem készíthető fotó',
   'Resim alınamadı': 'A fotót nem sikerült elkészíteni',
   'Resimler, {0}': 'Fotó, {0}',
   'Açıklama': 'Képaláírás',
   'Bu resimde ne var?': 'Mi van ezen a fotón?',
   'Kurtarılan kayıt': 'Megmentett felvétel',
   'Ses kaydı, {0} {1}': 'Felvétel, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'A hangfájlok engedélye nélkül a telefon hangjai nem listázhatók',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'A hangfájlok engedélye nélkül a telefon hangjai nem listázhatók',
   'Bu ses dosyası açılamadı': 'Ezt a hangfájlt nem sikerült megnyitni',
   'Ses ekle': 'Hang hozzáadása',
   'Kayda başla': 'Felvétel indítása',
@@ -669,24 +716,30 @@ const huMetinler = <String, String>{
   'Başka dosya seç': 'Másik fájl választása',
   '{0}, {1}, ekle': '{0}, {1}, hozzáadás',
   'Bir ses kaydı zaten sürüyor': 'Már folyik egy felvétel',
-  'Mikrofon izni olmadan ses kaydedilemez': 'Mikrofonengedély nélkül nem rögzíthető hang',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'A felvételt nem sikerült elindítani. Talán másik alkalmazás használja a mikrofont.',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'Mikrofonengedély nélkül nem rögzíthető hang',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'A felvételt nem sikerült elindítani. Talán másik alkalmazás használja a mikrofont.',
   'Sesin yeri': 'Hely a hangban',
   'Durdur': 'Leállítás',
   'Dinle': 'Meghallgatás',
   'İşaret {0}': '{0}. jelölő',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'A felvételt nem sikerült menteni. Az alkalmazás megnyitásakor visszakapod.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'A felvételt nem sikerült menteni. Az alkalmazás megnyitásakor visszakapod.',
   'Düzenle': 'Szerkesztés',
   'Not silinsin mi?': 'Törlöd a jegyzetet?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'A felvételhez írt jegyzet törlődik, a felvétel megmarad. Csak a „Visszavonás” hozza vissza közvetlenül utána.',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'A felvételhez írt jegyzet törlődik, a felvétel megmarad. Csak a „Visszavonás” hozza vissza közvetlenül utána.',
   'Not silindi': 'Jegyzet törölve',
   'İşaret kaldırıldı': 'Jelölő eltávolítva',
   'Paylaşılacak ses yok': 'Nincs megosztható hang',
   'Kayıt yazılıyor': 'Felvétel mentése',
   'Kayıt hazırlanıyor': 'Felvétel előkészítése',
   'Bu sayfada ses yok': 'Ezen az oldalon nincs hang',
-  'Kaydederken yazdığın not o ana bağlanır.': 'A felvétel közben írt jegyzet ahhoz a pillanathoz kapcsolódik.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'A hallgatás közben írt jegyzet ahhoz a pillanathoz kapcsolódik; koppints rá, és odaugrik.',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'A felvétel közben írt jegyzet ahhoz a pillanathoz kapcsolódik.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'A hallgatás közben írt jegyzet ahhoz a pillanathoz kapcsolódik; koppints rá, és odaugrik.',
   'Kaydı bitir': 'Felvétel befejezése',
   'Durakladı': 'Szüneteltetve',
   'Kayda devam et': 'Felvétel folytatása',
@@ -711,16 +764,19 @@ const huMetinler = <String, String>{
   'Köşeleri düzelt': 'Sarkok igazítása',
   'Belge bulunamadı': 'Nem található dokumentum',
   'Başka bir fotoğrafla dene': 'Próbálj másik fotót',
-  'Sarı noktaları belgenin köşelerine sürükle': 'Húzd a sárga pontokat a dokumentum sarkaira',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'Húzd a sárga pontokat a dokumentum sarkaira',
   'Hazırlanıyor': 'Előkészítés',
   'Kullan': 'Használat',
   'Çekilen fotoğraf': 'Elkészült fotó',
   'Belge': 'Dokumentum',
   'Özgün': 'Eredeti',
-  'Fotoğraf çekilemedi, yeniden dene': 'A fotót nem sikerült elkészíteni, próbáld újra',
+  'Fotoğraf çekilemedi, yeniden dene':
+      'A fotót nem sikerült elkészíteni, próbáld újra',
   'Son sayfa çıkarıldı': 'Utolsó oldal eltávolítva',
   'Tarama silinsin mi?': 'Elveted a szkennelést?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': 'A lefotózott {0} oldal nem lesz mentve.|A lefotózott {0} oldal nem lesz mentve.',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      'A lefotózott {0} oldal nem lesz mentve.|A lefotózott {0} oldal nem lesz mentve.',
   'Işığı kapat': 'Lámpa kikapcsolása',
   'Işığı aç': 'Lámpa bekapcsolása',
   'Belge bulundu': 'Dokumentum megtalálva',
@@ -733,14 +789,17 @@ const huMetinler = <String, String>{
   'Bitti  {0}': 'Kész  {0}',
   'Taramak için kamera izni gerekiyor': 'A szkenneléshez kameraengedély kell',
   'Kamera açılamadı': 'A kamerát nem sikerült megnyitni',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'Amit lefotózol, csak ezen a telefonon marad. Engedély nélkül is dokumentummá alakíthatsz egy galériában lévő fotót.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'Talán másik alkalmazás használja. Egy galériában lévő fotót is dokumentummá alakíthatsz.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'Amit lefotózol, csak ezen a telefonon marad. Engedély nélkül is dokumentummá alakíthatsz egy galériában lévő fotót.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'Talán másik alkalmazás használja. Egy galériában lévő fotót is dokumentummá alakíthatsz.',
   'Ayarları aç': 'Beállítások megnyitása',
   'Yeniden dene': 'Újrapróbálás',
   'Tarama, {0}': 'Szkennelés, {0}',
   'Tarama yazılamadı': 'A szkennelést nem sikerült menteni',
   'Notların açılamadı': 'A jegyzeteidet nem sikerült megnyitni',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'Semmi sem törlődött. Szabadíts fel egy kis helyet a telefonon, és próbáld újra.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'Semmi sem törlődött. Szabadíts fel egy kis helyet a telefonon, és próbáld újra.',
   'Adsız çizim': 'Névtelen rajz',
   'Adsız ses': 'Névtelen hang',
   'Adsız resimler': 'Névtelen fotók',
@@ -748,34 +807,46 @@ const huMetinler = <String, String>{
   'Kişisel@alan': 'Személyes',
   '{0} KB': '{0} KB',
   '{0} MB': '{0} MB',
-  'Önce süren ses kaydını bitir': 'Előbb fejezd be a folyamatban lévő felvételt',
+  'Önce süren ses kaydını bitir':
+      'Előbb fejezd be a folyamatban lévő felvételt',
   'Yedek okunuyor…': 'Mentés olvasása…',
   'Bu yedeğe dönülsün mü?': 'Visszatérsz ehhez a mentéshez?',
   'Geri yükle': 'Visszaállítás',
   'Geri yükleniyor…': 'Visszaállítás…',
-  'Geri yüklendi: {0} sayfa': 'Visszaállítva: {0} oldal|Visszaállítva: {0} oldal',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'Az automatikus mentések az alkalmazásban vannak; ha törlöd, ezek is elvesznek. Telefoncserekor vidd át a „Mentés most” fájlját.',
+  'Geri yüklendi: {0} sayfa':
+      'Visszaállítva: {0} oldal|Visszaállítva: {0} oldal',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'Az automatikus mentések az alkalmazásban vannak; ha törlöd, ezek is elvesznek. Telefoncserekor vidd át a „Mentés most” fájlját.',
   'Dosyadan seç': 'Fájl választása',
-  'Belgeler › {uygulama} klasöründeki yedek': 'Mentések itt: Dokumentumok › {uygulama}',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'Mentések itt: Dokumentumok › {uygulama}',
   'Otomatik yedekler': 'Automatikus mentések',
   'Henüz yok': 'Még nincs',
   'İlk yedek bu gece alınır': 'Az első ma éjjel készül',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'Nincs elég hely a telefonon. Szabadíts fel egy keveset, és próbáld újra',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'Nincs elég hely a telefonon. Szabadíts fel egy keveset, és próbáld újra',
   'Dosya izni verilmedi': 'Nem kaptam fájlengedélyt',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'Ez a mentésfájl sérült vagy hiányos. Semmi sem változott',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'Ez a mentésfájl sérült vagy hiányos. Semmi sem változott',
   'Bu dosya bir {uygulama} yedeği değil': 'Ez a fájl nem {uygulama}-mentés',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'Ez a mentés újabb {uygulama}bal készült. Előbb frissítsd az alkalmazást',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'Nem sikerült. Semmi sem változott, újra megpróbálhatod',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'Ez a mentés újabb {uygulama}bal készült. Előbb frissítsd az alkalmazást',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'Nem sikerült. Semmi sem változott, újra megpróbálhatod',
   'Örnek notları ekle': 'Mintajegyzetek hozzáadása',
-  '“Örnekler” klasörüne beş dolu not koyar': 'Öt kidolgozott jegyzetet tesz a „Minták” mappába',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      'Öt kidolgozott jegyzetet tesz a „Minták” mappába',
   'Örnek notlar eklendi': 'Mintajegyzetek hozzáadva',
   'Örnekler': 'Minták',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'Ez a rész újabb verzióból való. Itt nem látszik, de megmarad.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'Ez az oldal újabb {uygulama}bal készült. Itt nem nyitható meg, de nem törlődött; az alkalmazás frissítése után megnyílik.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'Ez a rész újabb verzióból való. Itt nem látszik, de megmarad.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'Ez az oldal újabb {uygulama}bal készült. Itt nem nyitható meg, de nem törlődött; az alkalmazás frissítése után megnyílik.',
   'Yazdır': 'Nyomtatás',
   'Kâğıt desenini de yazdır': 'A papírmintát is nyomtassa',
   'Yazdırma ekranı açılamadı': 'A nyomtatási képernyőt nem sikerült megnyitni',
-  'Telefonunda yazdırma hizmeti yok': 'A telefonon nincs nyomtatási szolgáltatás',
+  'Telefonunda yazdırma hizmeti yok':
+      'A telefonon nincs nyomtatási szolgáltatás',
   'PDF olarak paylaş': 'Megosztás PDF-ként',
   'Yazdırılacak bir şey yok': 'Nincs mit nyomtatni',
   '{0} sayfa': '{0} oldal|{0} oldal',
@@ -789,10 +860,16 @@ const huMetinler = <String, String>{
   'Uygulama adı': 'Az alkalmazás neve',
   'Geliştirici': 'Fejlesztő',
   'Web sitesi': 'Webhely',
-  'Notların yalnız bu telefonda durur': 'A jegyzeteid csak ezen a telefonon maradnak',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'Nem kell fiók, és az alkalmazás nem csatlakozik az internethez.',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'Az írásaid, rajzaid, képeid és felvételeid ezen a telefonon maradnak. A fejlesztő nem láthatja őket.',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'Bármi csak akkor hagyja el a telefont, ha te kéred: megosztáskor, nyomtatáskor vagy biztonsági mentéskor.',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'A kamera, a mikrofon és az értesítések engedélyét csak az adott funkció használatakor kéri.',
-  'Reklam ve kullanım takibi yoktur.': 'Nincsenek hirdetések, és nincs használatkövetés.',
+  'Notların yalnız bu telefonda durur':
+      'A jegyzeteid csak ezen a telefonon maradnak',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'Nem kell fiók, és az alkalmazás nem csatlakozik az internethez.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'Az írásaid, rajzaid, képeid és felvételeid ezen a telefonon maradnak. A fejlesztő nem láthatja őket.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'Bármi csak akkor hagyja el a telefont, ha te kéred: megosztáskor, nyomtatáskor vagy biztonsági mentéskor.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'A kamera, a mikrofon és az értesítések engedélyét csak az adott funkció használatakor kéri.',
+  'Reklam ve kullanım takibi yoktur.':
+      'Nincsenek hirdetések, és nincs használatkövetés.',
 };

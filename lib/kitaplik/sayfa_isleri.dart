@@ -59,7 +59,7 @@ class SayfaUstu extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(6, 0, 6, 4),
                     child: Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Simge(
                         simge,
                         boyut: 36,

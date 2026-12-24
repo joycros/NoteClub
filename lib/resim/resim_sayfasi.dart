@@ -228,15 +228,15 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
                 ],
               ),
             ),
-            Positioned(
-              left: 0,
-              right: 0,
+            PositionedDirectional(
+              start: 0,
+              end: 0,
               bottom: 0,
               child: AltGecis(yukseklik: alt + 90),
             ),
-            Positioned(
-              left: 0,
-              right: 0,
+            PositionedDirectional(
+              start: 0,
+              end: 0,
               bottom: alt + 20,
               child: Center(child: _ekleDugmesi(r)),
             ),
@@ -331,7 +331,7 @@ class _ResimSayfasiState extends State<ResimSayfasi> {
     onTap: _i == null || _ekliyor ? null : _ekle,
     child: Container(
       height: 58,
-      padding: const EdgeInsets.fromLTRB(20, 0, 26, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 26, 0),
       decoration: BoxDecoration(
         color: r.vurgu,
         borderRadius: BorderRadius.circular(29),

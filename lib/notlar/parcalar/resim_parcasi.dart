@@ -43,7 +43,7 @@ Widget resimYap(BuildContext context, Node n, EditorState e) {
     builder: (context, k) {
       final g = k.maxWidth * oran;
       return Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: Semantics(
           button: true,
           image: true,

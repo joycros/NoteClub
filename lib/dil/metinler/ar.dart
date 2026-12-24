@@ -12,9 +12,11 @@ const arMetinler = <String, String>{
   'Tamam': 'حسنًا',
   'Son çalışma alanı silinemez': 'لا يمكن حذف مساحة العمل الأخيرة',
   '“{0}” silinsin mi?': 'هل تريد حذف «{0}»؟',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': 'ستنتقل مساحة العمل {0} كاملة إلى «مساحات العمل المحذوفة»، ويمكن استعادتها من هناك.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      'ستنتقل مساحة العمل {0} كاملة إلى «مساحات العمل المحذوفة»، ويمكن استعادتها من هناك.',
   'İçinde sayfa yok.': 'لا توجد صفحات بالداخل.',
-  'İçinde {0} sayfa var.': 'لا توجد صفحات بالداخل.|توجد صفحة واحدة بالداخل.|توجد صفحتان بالداخل.|توجد {0} صفحات بالداخل.|توجد {0} صفحة بالداخل.|توجد {0} صفحة بالداخل.',
+  'İçinde {0} sayfa var.':
+      'لا توجد صفحات بالداخل.|توجد صفحة واحدة بالداخل.|توجد صفحتان بالداخل.|توجد {0} صفحات بالداخل.|توجد {0} صفحة بالداخل.|توجد {0} صفحة بالداخل.',
   'Sil': 'حذف',
   '“{0}” silindi': 'تم حذف «{0}»',
   'Geri al': 'تراجع',
@@ -25,7 +27,8 @@ const arMetinler = <String, String>{
   'Kaydet': 'حفظ',
   'Çalışma alanını sil': 'حذف مساحة العمل',
   'Çalışma alanları': 'مساحات العمل',
-  '{0}, {1} sayfa': '{0}، لا صفحات|{0}، صفحة واحدة|{0}، صفحتان|{0}، {1} صفحات|{0}، {1} صفحة|{0}، {1} صفحة',
+  '{0}, {1} sayfa':
+      '{0}، لا صفحات|{0}، صفحة واحدة|{0}، صفحتان|{0}، {1} صفحات|{0}، {1} صفحة|{0}، {1} صفحة',
   '{0} alanını düzenle': 'تعديل مساحة العمل {0}',
   'Ana sayfa': 'الرئيسية',
   'Kitaplık': 'المكتبة',
@@ -75,12 +78,15 @@ const arMetinler = <String, String>{
   'Ayarlar': 'الإعدادات',
   'Geri': 'رجوع',
   'Kilitli sayfaların da yedeğe girecek': 'ستُنسخ الصفحات المقفلة أيضًا',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'ملف النسخة الاحتياطية بلا كلمة مرور. من يملك الملف يستطيع قراءة الصفحات المقفلة أيضًا، فاحفظه في مكان تثق به.',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'ملف النسخة الاحتياطية بلا كلمة مرور. من يملك الملف يستطيع قراءة الصفحات المقفلة أيضًا، فاحفظه في مكان تثق به.',
   'Yedekle': 'إنشاء نسخة',
   'Yedekleniyor…': 'جارٍ إنشاء النسخة…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'حُفظت النسخة في مجلد Documents › {uygulama}',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'حُفظت النسخة في مجلد Documents › {uygulama}',
   'Paylaş': 'مشاركة',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'لا يمكن حفظ النسخة على الهاتف دون إذن الملفات',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'لا يمكن حفظ النسخة على الهاتف دون إذن الملفات',
   'Gece yedeği için yer kalmadı': 'لا توجد مساحة كافية للنسخ الليلي',
   'Henüz yedek yok': 'لا توجد نسخة احتياطية بعد',
   'Son yedek: {0}': 'آخر نسخة احتياطية: {0}',
@@ -111,13 +117,17 @@ const arMetinler = <String, String>{
   'Alt klasör': 'المجلدات الفرعية',
   'Üst klasörün rengi': 'لون المجلد الأعلى',
   'Kendi rengi': 'لونه الخاص',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'يسري هذا على المجلدات التي ستنشئها لاحقًا فقط. لتغيير لون مجلد واحد، اضغط عليه مطولًا ثم انقر على «المزيد».',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'يسري هذا على المجلدات التي ستنشئها لاحقًا فقط. لتغيير لون مجلد واحد، اضغط عليه مطولًا ثم انقر على «المزيد».',
   'KaTeX yazı tipleri': 'خطوط KaTeX',
   'AndroidX, CameraX ve Kotlin': 'AndroidX و CameraX و Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': 'يستخدم {uygulama} هذه الحزمة بموجب Mozilla Public License 2.0 دون تعديل.\nالشيفرة المصدرية: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      'يستخدم {uygulama} هذه الحزمة بموجب Mozilla Public License 2.0 دون تعديل.\nالشيفرة المصدرية: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'المصادر المفتوحة',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. جميع الحقوق محفوظة.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': 'بُني {uygulama} بهذه المكونات مفتوحة المصدر. يمكنك قراءتها دون إنترنت.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. جميع الحقوق محفوظة.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      'بُني {uygulama} بهذه المكونات مفتوحة المصدر. يمكنك قراءتها دون إنترنت.',
   'Hazır kalemlerim': 'أقلامي',
   'Hazır kalemlerden çıkar': 'إزالة من أقلامي',
   'Hazır kalem olarak kaydet': 'حفظ في أقلامي',
@@ -127,7 +137,8 @@ const arMetinler = <String, String>{
   'Koyuluk': 'الكثافة',
   'Çizgileri düzleştir': 'تقويم الخطوط',
   'Metin kalınlığını ayarla': 'مطابقة ارتفاع النص',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'أضف القلم الذي تستخدمه كثيرًا إلى هنا بالنجمة.',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'أضف القلم الذي تستخدمه كثيرًا إلى هنا بالنجمة.',
   '{0}, kalınlık {1}': '{0}، السُّمك {1}',
   '{0} {1}, listeden çıkar': '{0} {1}، إزالة من القائمة',
   'Silgi': 'ممحاة',
@@ -180,9 +191,11 @@ const arMetinler = <String, String>{
   'Bu sayfa resim olarak': 'هذه الصفحة كصورة',
   'Resim olarak': 'كصورة',
   'Paylaşılamadı': 'تعذرت المشاركة',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'جزء منه من إصدار أحدث؛ لا يظهر لكنه محفوظ',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'جزء منه من إصدار أحدث؛ لا يظهر لكنه محفوظ',
   'Kaydedilmeden çıkılsın mı?': 'هل تريد الخروج دون حفظ؟',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'قد لا تكون هناك مساحة على الهاتف. إذا خرجت فستفقد آخر ما رسمته.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'قد لا تكون هناك مساحة على الهاتف. إذا خرجت فستفقد آخر ما رسمته.',
   'Yine de çık': 'الخروج على أي حال',
   'Cetvelin kenarına yakın çiz': 'ارسم بمحاذاة حافة المسطرة',
   'Cetvel kapandı': 'أُغلقت المسطرة',
@@ -274,7 +287,8 @@ const arMetinler = <String, String>{
   'Öne al': 'تقديم',
   'Arkaya al': 'تأخير',
   '{0}. sayfa silinsin mi?': 'هل تريد حذف الصفحة {0}؟',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'ستُحذف الصفحة وكل ما عليها. يمكنك التراجع حتى تخرج من الرسم.',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'ستُحذف الصفحة وكل ما عليها. يمكنك التراجع حتى تخرج من الرسم.',
   'Sayfa silindi, geri al ile döner': 'حُذفت الصفحة، يمكنك التراجع',
   'Cetvel': 'مسطرة',
   'Sayfa kilidi': 'قفل الصفحة',
@@ -301,7 +315,8 @@ const arMetinler = <String, String>{
   'Saat, {0}': 'الوقت، {0}',
   'Saat': 'الوقت',
   'Bitenler silinsin mi?': 'هل تريد حذف المهام المكتملة؟',
-  '{0} biten görev kalıcı olarak silinir.': 'لن تُحذف أي مهمة.|ستُحذف مهمة مكتملة واحدة نهائيًا.|ستُحذف مهمتان مكتملتان نهائيًا.|ستُحذف {0} مهام مكتملة نهائيًا.|ستُحذف {0} مهمة مكتملة نهائيًا.|ستُحذف {0} مهمة مكتملة نهائيًا.',
+  '{0} biten görev kalıcı olarak silinir.':
+      'لن تُحذف أي مهمة.|ستُحذف مهمة مكتملة واحدة نهائيًا.|ستُحذف مهمتان مكتملتان نهائيًا.|ستُحذف {0} مهام مكتملة نهائيًا.|ستُحذف {0} مهمة مكتملة نهائيًا.|ستُحذف {0} مهمة مكتملة نهائيًا.',
   'Henüz görev yok': 'لا توجد مهام بعد',
   'Eklemek için + düğmesine dokun': 'انقر على + للإضافة',
   'Yaklaşan': 'القادمة',
@@ -312,10 +327,12 @@ const arMetinler = <String, String>{
   'Hepsini göster ({0})': 'عرض الكل ({0})',
   'Bugün görevin yok': 'لا توجد لديك مهام اليوم',
   'Bugünkü görevler bitti': 'انتهت مهام اليوم',
-  'Bugün {0} görevin var': 'لا توجد لديك مهام اليوم|لديك مهمة واحدة اليوم|لديك مهمتان اليوم|لديك {0} مهام اليوم|لديك {0} مهمة اليوم|لديك {0} مهمة اليوم',
+  'Bugün {0} görevin var':
+      'لا توجد لديك مهام اليوم|لديك مهمة واحدة اليوم|لديك مهمتان اليوم|لديك {0} مهام اليوم|لديك {0} مهمة اليوم|لديك {0} مهمة اليوم',
   'Yaklaşanlar aşağıda': 'المهام القادمة في الأسفل',
   '{0} / {1} tamamlandı': 'اكتمل {0} / {1}',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'تم الحفظ. الإشعارات متوقفة، لذلك لن يصل التذكير.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'تم الحفظ. الإشعارات متوقفة، لذلك لن يصل التذكير.',
   'Dakika': 'الدقيقة',
   'Saatsiz': 'بلا وقت',
   'Hemen': 'فورًا',
@@ -337,11 +354,13 @@ const arMetinler = <String, String>{
   'Arka plana alınca kilitle': 'القفل عند الانتقال إلى الخلفية',
   'Gizlilik': 'الخصوصية',
   'Önizlemeyi gizle': 'إخفاء المعاينة',
-  'Son uygulamalarda notların görünmez': 'لن تظهر ملاحظاتك في التطبيقات الأخيرة',
+  'Son uygulamalarda notların görünmez':
+      'لن تظهر ملاحظاتك في التطبيقات الأخيرة',
   '{uygulama} kilidini aç': 'فتح قفل {uygulama}',
   'Parmak izi çok denendi, şifreni gir': 'محاولات كثيرة بالبصمة، أدخل الرمز',
   'Şifre yanlış': 'الرمز غير صحيح',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'لا يوجد قفل شاشة على الهاتف، لذلك لا يمكن إعادة تعيين الرمز',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'لا يوجد قفل شاشة على الهاتف، لذلك لا يمكن إعادة تعيين الرمز',
   'Yeni şifre koymak için': 'لتعيين رمز جديد',
   'Şifreni gir': 'أدخل الرمز',
   'Şifremi unuttum': 'نسيت الرمز',
@@ -353,14 +372,16 @@ const arMetinler = <String, String>{
   '4 haneli yap': 'اجعله 4 أرقام',
   'Kilitli sayfayı kapat': 'إغلاق الصفحة المقفلة',
   'Telefonunda ekran kilidi yok': 'لا يوجد قفل شاشة على الهاتف',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'إذا نسيت الرمز فلن تكون هناك طريقة لفتح الملاحظات المقفلة. الأفضل أن تضبط قفل الشاشة أولًا من إعدادات الهاتف.',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'إذا نسيت الرمز فلن تكون هناك طريقة لفتح الملاحظات المقفلة. الأفضل أن تضبط قفل الشاشة أولًا من إعدادات الهاتف.',
   'Yine de devam et': 'المتابعة على أي حال',
   'Kilidi kaldır': 'إزالة القفل',
   'Kilitle': 'قفل',
   'Kilitlendi': 'تم القفل',
   'Kilidi kaldırıldı': 'أُزيل القفل',
   'Şifreye bakılamadı, yeniden dene': 'تعذر التحقق من الرمز، حاول مجددًا',
-  'Çok yanlış denendi. {0} saniye bekle': 'محاولات خاطئة كثيرة. انتظر قليلًا|محاولات خاطئة كثيرة. انتظر ثانية واحدة|محاولات خاطئة كثيرة. انتظر ثانيتين|محاولات خاطئة كثيرة. انتظر {0} ثوانٍ|محاولات خاطئة كثيرة. انتظر {0} ثانية|محاولات خاطئة كثيرة. انتظر {0} ثانية',
+  'Çok yanlış denendi. {0} saniye bekle':
+      'محاولات خاطئة كثيرة. انتظر قليلًا|محاولات خاطئة كثيرة. انتظر ثانية واحدة|محاولات خاطئة كثيرة. انتظر ثانيتين|محاولات خاطئة كثيرة. انتظر {0} ثوانٍ|محاولات خاطئة كثيرة. انتظر {0} ثانية|محاولات خاطئة كثيرة. انتظر {0} ثانية',
   '{0} hane girildi, {1} hanelik': 'أُدخل {0} من {1} أرقام',
   'Son haneyi sil': 'حذف الرقم الأخير',
   '{0} içinde ara': 'البحث في {0}',
@@ -368,14 +389,17 @@ const arMetinler = <String, String>{
   '“{0}” bulunamadı': 'لم يُعثر على «{0}»',
   'Geri getir': 'استعادة',
   'Kalıcı olarak silinsin mi?': 'هل تريد الحذف نهائيًا؟',
-  '{0} silinecek. Bu işlem geri alınamaz.': 'سيُحذف {0}. لا يمكن التراجع عن ذلك.',
+  '{0} silinecek. Bu işlem geri alınamaz.':
+      'سيُحذف {0}. لا يمكن التراجع عن ذلك.',
   'Geri getirildi: {0}': 'تمت الاستعادة: {0}',
   'Çöp kutusu boşaltılsın mı?': 'هل تريد إفراغ سلة المهملات؟',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': 'لن يُحذف شيء.|سيُحذف عنصر واحد نهائيًا. لا يمكن التراجع عن ذلك.|سيُحذف عنصران نهائيًا. لا يمكن التراجع عن ذلك.|ستُحذف {0} عناصر نهائيًا. لا يمكن التراجع عن ذلك.|سيُحذف {0} عنصرًا نهائيًا. لا يمكن التراجع عن ذلك.|سيُحذف {0} عنصر نهائيًا. لا يمكن التراجع عن ذلك.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      'لن يُحذف شيء.|سيُحذف عنصر واحد نهائيًا. لا يمكن التراجع عن ذلك.|سيُحذف عنصران نهائيًا. لا يمكن التراجع عن ذلك.|ستُحذف {0} عناصر نهائيًا. لا يمكن التراجع عن ذلك.|سيُحذف {0} عنصرًا نهائيًا. لا يمكن التراجع عن ذلك.|سيُحذف {0} عنصر نهائيًا. لا يمكن التراجع عن ذلك.',
   'Boşalt': 'إفراغ',
   'Çöpte kilitli sayfa var': 'توجد صفحات مقفلة في سلة المهملات',
   'Çöp kutusunu boşalt': 'إفراغ سلة المهملات',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'لا يوجد هنا إلا ما حُذف من «{0}».',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'لا يوجد هنا إلا ما حُذف من «{0}».',
   'Çöp kutusu boş': 'سلة المهملات فارغة',
   '{0}, {1} silindi': '{0}، حُذف {1}',
   'Klasör': 'مجلد',
@@ -388,7 +412,8 @@ const arMetinler = <String, String>{
   '{0} öğe': 'لا عناصر|عنصر واحد|عنصران|{0} عناصر|{0} عنصرًا|{0} عنصر',
   '{0} çöpe atıldı': 'نُقل إلى سلة المهملات: {0}',
   'Kopyalansın mı?': 'هل تريد إنشاء نسخة؟',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'ستشغل النسخة نحو {0} MB على الهاتف.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'ستشغل النسخة نحو {0} MB على الهاتف.',
   '{0} kopyalandı': 'تم النسخ: {0}',
   '{0} taşındı: {1}': 'تم النقل: {0} ← {1}',
   'Nereye taşınsın?': 'إلى أين تريد النقل؟',
@@ -441,12 +466,18 @@ const arMetinler = <String, String>{
   'Resim sayfası çöpe atılacak.': 'ستنتقل صفحة الصور إلى سلة المهملات.',
   'Ses kaydı çöpe atılacak.': 'سينتقل التسجيل إلى سلة المهملات.',
   'Klasör çöpe atılacak. {0}': 'سينتقل المجلد إلى سلة المهملات. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'سينتقل المجلد إلى سلة المهملات. {1}|سينتقل المجلد مع الصفحة التي بداخله إلى سلة المهملات. {1}|سينتقل المجلد مع الصفحتين اللتين بداخله إلى سلة المهملات. {1}|سينتقل المجلد مع {0} صفحات بداخله إلى سلة المهملات. {1}|سينتقل المجلد مع {0} صفحة بداخله إلى سلة المهملات. {1}|سينتقل المجلد مع {0} صفحة بداخله إلى سلة المهملات. {1}',
-  '{0} öğe silinsin mi?': 'لا شيء للحذف|هل تريد حذف عنصر واحد؟|هل تريد حذف عنصرين؟|هل تريد حذف {0} عناصر؟|هل تريد حذف {0} عنصرًا؟|هل تريد حذف {0} عنصر؟',
-  '{0} sayfa çöpe atılacak. {1}': 'لن تنتقل أي صفحة. {1}|ستنتقل صفحة واحدة إلى سلة المهملات. {1}|ستنتقل صفحتان إلى سلة المهملات. {1}|ستنتقل {0} صفحات إلى سلة المهملات. {1}|ستنتقل {0} صفحة إلى سلة المهملات. {1}|ستنتقل {0} صفحة إلى سلة المهملات. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'لن تنتقل أي صفحة. {1}|ستنتقل صفحة واحدة إلى سلة المهملات، مع ما في المجلدات. {1}|ستنتقل صفحتان إلى سلة المهملات، مع ما في المجلدات. {1}|ستنتقل {0} صفحات إلى سلة المهملات، مع ما في المجلدات. {1}|ستنتقل {0} صفحة إلى سلة المهملات، مع ما في المجلدات. {1}|ستنتقل {0} صفحة إلى سلة المهملات، مع ما في المجلدات. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'لا ينتقل الحدث إلى سلة المهملات. لا يعود إلا بزر «تراجع» بعد الحذف مباشرة.',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'لا تنتقل المهمة إلى سلة المهملات. لا تعود إلا بزر «تراجع» بعد الحذف مباشرة.',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'سينتقل المجلد إلى سلة المهملات. {1}|سينتقل المجلد مع الصفحة التي بداخله إلى سلة المهملات. {1}|سينتقل المجلد مع الصفحتين اللتين بداخله إلى سلة المهملات. {1}|سينتقل المجلد مع {0} صفحات بداخله إلى سلة المهملات. {1}|سينتقل المجلد مع {0} صفحة بداخله إلى سلة المهملات. {1}|سينتقل المجلد مع {0} صفحة بداخله إلى سلة المهملات. {1}',
+  '{0} öğe silinsin mi?':
+      'لا شيء للحذف|هل تريد حذف عنصر واحد؟|هل تريد حذف عنصرين؟|هل تريد حذف {0} عناصر؟|هل تريد حذف {0} عنصرًا؟|هل تريد حذف {0} عنصر؟',
+  '{0} sayfa çöpe atılacak. {1}':
+      'لن تنتقل أي صفحة. {1}|ستنتقل صفحة واحدة إلى سلة المهملات. {1}|ستنتقل صفحتان إلى سلة المهملات. {1}|ستنتقل {0} صفحات إلى سلة المهملات. {1}|ستنتقل {0} صفحة إلى سلة المهملات. {1}|ستنتقل {0} صفحة إلى سلة المهملات. {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'لن تنتقل أي صفحة. {1}|ستنتقل صفحة واحدة إلى سلة المهملات، مع ما في المجلدات. {1}|ستنتقل صفحتان إلى سلة المهملات، مع ما في المجلدات. {1}|ستنتقل {0} صفحات إلى سلة المهملات، مع ما في المجلدات. {1}|ستنتقل {0} صفحة إلى سلة المهملات، مع ما في المجلدات. {1}|ستنتقل {0} صفحة إلى سلة المهملات، مع ما في المجلدات. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'لا ينتقل الحدث إلى سلة المهملات. لا يعود إلا بزر «تراجع» بعد الحذف مباشرة.',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'لا تنتقل المهمة إلى سلة المهملات. لا تعود إلا بزر «تراجع» بعد الحذف مباشرة.',
   'Tam ekran': 'ملء الشاشة',
   'Yan yana aç': 'فتح جنبًا إلى جنب',
   'Sayfaların genişliğini ayarla': 'ضبط عرض الصفحتين',
@@ -497,7 +528,8 @@ const arMetinler = <String, String>{
   '{0}[Çizim]': '{0}[رسم]',
   'Yazı olarak': 'كنص',
   'Not boş, paylaşılacak yazı yok': 'الملاحظة فارغة، لا يوجد نص للمشاركة',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'قد لا تكون هناك مساحة على الهاتف. إذا خرجت فستفقد آخر ما كتبته.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'قد لا تكون هناك مساحة على الهاتف. إذا خرجت فستفقد آخر ما كتبته.',
   'Not çöpe atıldı': 'نُقلت الملاحظة إلى سلة المهملات',
   'Yazmaya başla': 'ابدأ الكتابة',
   'Başlık@not': 'العنوان',
@@ -566,13 +598,17 @@ const arMetinler = <String, String>{
   'Sayfaya sığdır': 'ملاءمة الصفحة',
   'Tablo menüsü': 'قائمة الجدول',
   'Geçmiş temizlensin mi?': 'هل تريد مسح السجل؟',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'ستُحذف كل الإصدارات السابقة لهذه الملاحظة نهائيًا. تبقى الملاحظة نفسها وسجل الملاحظات الأخرى. لا يمكن التراجع عن ذلك.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'ستُحذف كل الإصدارات السابقة لهذه الملاحظة نهائيًا. تبقى الملاحظة نفسها وسجل الملاحظات الأخرى. لا يمكن التراجع عن ذلك.',
   'Bu eski hal silinsin mi?': 'هل تريد حذف هذا الإصدار السابق؟',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'سيُحذف إصدار {0} نهائيًا. لن تتغير الملاحظة. لا يمكن التراجع عن ذلك.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      'سيُحذف إصدار {0} نهائيًا. لن تتغير الملاحظة. لا يمكن التراجع عن ذلك.',
   'Geçmişi temizle': 'مسح السجل',
   'Henüz eski hali yok': 'لا توجد إصدارات سابقة بعد',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'كلما غيّرت الملاحظة تجمّعت إصداراتها السابقة هنا',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'يُحتفظ بآخر {0} إصدارًا سابقًا. لحذف واحد منها اضغط عليه مطولًا.',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'كلما غيّرت الملاحظة تجمّعت إصداراتها السابقة هنا',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'يُحتفظ بآخر {0} إصدارًا سابقًا. لحذف واحد منها اضغط عليه مطولًا.',
   'Bu eski hal artık yok': 'لم يعد هذا الإصدار موجودًا',
   '{0} haline dönüldü': 'تمت العودة إلى إصدار {0}',
   'Adsız not': 'ملاحظة بلا اسم',
@@ -587,7 +623,8 @@ const arMetinler = <String, String>{
   'Ses kaydı durakladı': 'التسجيل الصوتي متوقف مؤقتًا',
   'Bitir': 'إنهاء',
   'Şifreyle aç': 'الفتح بالرمز',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'تعذر الحفظ. قد لا تكون هناك مساحة على الهاتف.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'تعذر الحفظ. قد لا تكون هناك مساحة على الهاتف.',
   'Vazgeç': 'إلغاء',
   'Pembe': 'وردي',
   'Simge yok': 'بلا أيقونة',
@@ -634,13 +671,15 @@ const arMetinler = <String, String>{
   'Sağlık': 'صحة',
   'Telefonla aynı': 'مثل الهاتف',
   'Dosya alınamadı': 'تعذر جلب الملف',
-  '{0} PDF eklendi': 'لم يُضف أي ملف PDF|أُضيف ملف PDF واحد|أُضيف ملفا PDF|أُضيفت {0} ملفات PDF|أُضيف {0} ملف PDF|أُضيف {0} ملف PDF',
+  '{0} PDF eklendi':
+      'لم يُضف أي ملف PDF|أُضيف ملف PDF واحد|أُضيف ملفا PDF|أُضيفت {0} ملفات PDF|أُضيف {0} ملف PDF|أُضيف {0} ملف PDF',
   'Bu PDF parolalı, açılamadı': 'ملف PDF هذا محمي بكلمة مرور، تعذر فتحه',
   'Bu dosya açılamadı, bozuk olabilir': 'تعذر فتح هذا الملف، قد يكون تالفًا',
   'Galeriden seç': 'اختيار من المعرض',
   'Fotoğraf çek': 'التقاط صورة',
   'Resim silinsin mi?': 'هل تريد حذف الصورة؟',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'لا تنتقل الصورة إلى سلة المهملات. لا تعود إلا بزر «تراجع» بعد الحذف مباشرة.',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'لا تنتقل الصورة إلى سلة المهملات. لا تعود إلا بزر «تراجع» بعد الحذف مباشرة.',
   'Resim silindi': 'حُذفت الصورة',
   'Açıklama yaz': 'كتابة وصف',
   'Açıklamayı değiştir': 'تغيير الوصف',
@@ -651,15 +690,18 @@ const arMetinler = <String, String>{
   'Resim ekle': 'إضافة صورة',
   'Henüz resim yok': 'لا توجد صور بعد',
   'Bir resim açılamadı': 'تعذر فتح صورة واحدة',
-  '{0} resim açılamadı': 'فُتحت كل الصور|تعذر فتح صورة واحدة|تعذر فتح صورتين|تعذر فتح {0} صور|تعذر فتح {0} صورة|تعذر فتح {0} صورة',
-  'Kamera izni olmadan fotoğraf çekilemez': 'لا يمكن التقاط صورة دون إذن الكاميرا',
+  '{0} resim açılamadı':
+      'فُتحت كل الصور|تعذر فتح صورة واحدة|تعذر فتح صورتين|تعذر فتح {0} صور|تعذر فتح {0} صورة|تعذر فتح {0} صورة',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'لا يمكن التقاط صورة دون إذن الكاميرا',
   'Resim alınamadı': 'تعذر جلب الصورة',
   'Resimler, {0}': 'صور، {0}',
   'Açıklama': 'الوصف',
   'Bu resimde ne var?': 'ماذا في هذه الصورة؟',
   'Kurtarılan kayıt': 'تسجيل مستعاد',
   'Ses kaydı, {0} {1}': 'تسجيل، {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'لا يمكن عرض الصوتيات على الهاتف دون إذن ملفات الصوت',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'لا يمكن عرض الصوتيات على الهاتف دون إذن ملفات الصوت',
   'Bu ses dosyası açılamadı': 'تعذر فتح ملف الصوت هذا',
   'Ses ekle': 'إضافة صوت',
   'Kayda başla': 'بدء التسجيل',
@@ -669,24 +711,30 @@ const arMetinler = <String, String>{
   'Başka dosya seç': 'اختيار ملف آخر',
   '{0}, {1}, ekle': '{0}، {1}، إضافة',
   'Bir ses kaydı zaten sürüyor': 'يوجد تسجيل جارٍ بالفعل',
-  'Mikrofon izni olmadan ses kaydedilemez': 'لا يمكن التسجيل دون إذن الميكروفون',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'تعذر بدء التسجيل. ربما يستخدم تطبيق آخر الميكروفون.',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'لا يمكن التسجيل دون إذن الميكروفون',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'تعذر بدء التسجيل. ربما يستخدم تطبيق آخر الميكروفون.',
   'Sesin yeri': 'الموضع في الصوت',
   'Durdur': 'إيقاف',
   'Dinle': 'استماع',
   'İşaret {0}': 'العلامة {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'تعذر حفظ التسجيل. سيُستعاد عند فتح التطبيق.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'تعذر حفظ التسجيل. سيُستعاد عند فتح التطبيق.',
   'Düzenle': 'تعديل',
   'Not silinsin mi?': 'هل تريد حذف الملاحظة؟',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'ستُحذف هذه الملاحظة المكتوبة على التسجيل ويبقى التسجيل. لا تعود إلا بزر «تراجع» بعد الحذف مباشرة.',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'ستُحذف هذه الملاحظة المكتوبة على التسجيل ويبقى التسجيل. لا تعود إلا بزر «تراجع» بعد الحذف مباشرة.',
   'Not silindi': 'حُذفت الملاحظة',
   'İşaret kaldırıldı': 'أُزيلت العلامة',
   'Paylaşılacak ses yok': 'لا يوجد صوت للمشاركة',
   'Kayıt yazılıyor': 'جارٍ حفظ التسجيل',
   'Kayıt hazırlanıyor': 'جارٍ تحضير التسجيل',
   'Bu sayfada ses yok': 'لا يوجد صوت في هذه الصفحة',
-  'Kaydederken yazdığın not o ana bağlanır.': 'الملاحظة التي تكتبها أثناء التسجيل ترتبط بتلك اللحظة.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'الملاحظة التي تكتبها أثناء الاستماع ترتبط بتلك اللحظة، وعند النقر عليها ينتقل الصوت إليها.',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'الملاحظة التي تكتبها أثناء التسجيل ترتبط بتلك اللحظة.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'الملاحظة التي تكتبها أثناء الاستماع ترتبط بتلك اللحظة، وعند النقر عليها ينتقل الصوت إليها.',
   'Kaydı bitir': 'إنهاء التسجيل',
   'Durakladı': 'متوقف مؤقتًا',
   'Kayda devam et': 'متابعة التسجيل',
@@ -711,7 +759,8 @@ const arMetinler = <String, String>{
   'Köşeleri düzelt': 'ضبط الزوايا',
   'Belge bulunamadı': 'لم يُعثر على مستند',
   'Başka bir fotoğrafla dene': 'جرّب صورة أخرى',
-  'Sarı noktaları belgenin köşelerine sürükle': 'اسحب النقاط الصفراء إلى زوايا المستند',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'اسحب النقاط الصفراء إلى زوايا المستند',
   'Hazırlanıyor': 'جارٍ التحضير',
   'Kullan': 'استخدام',
   'Çekilen fotoğraf': 'الصورة الملتقطة',
@@ -720,7 +769,8 @@ const arMetinler = <String, String>{
   'Fotoğraf çekilemedi, yeniden dene': 'تعذر التقاط الصورة، حاول مجددًا',
   'Son sayfa çıkarıldı': 'أُزيلت الصفحة الأخيرة',
   'Tarama silinsin mi?': 'هل تريد حذف المسح الضوئي؟',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': 'لا توجد صفحات.|لن تُحفظ الصفحة الملتقطة.|لن تُحفظ الصفحتان الملتقطتان.|لن تُحفظ {0} صفحات ملتقطة.|لن تُحفظ {0} صفحة ملتقطة.|لن تُحفظ {0} صفحة ملتقطة.',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      'لا توجد صفحات.|لن تُحفظ الصفحة الملتقطة.|لن تُحفظ الصفحتان الملتقطتان.|لن تُحفظ {0} صفحات ملتقطة.|لن تُحفظ {0} صفحة ملتقطة.|لن تُحفظ {0} صفحة ملتقطة.',
   'Işığı kapat': 'إطفاء الضوء',
   'Işığı aç': 'تشغيل الضوء',
   'Belge bulundu': 'عُثر على المستند',
@@ -729,18 +779,22 @@ const arMetinler = <String, String>{
   'Son sayfayı çıkar': 'إزالة الصفحة الأخيرة',
   'Çek': 'التقاط',
   'Bitti': 'تم',
-  'Bitti, {0} sayfa': 'تم|تم، صفحة واحدة|تم، صفحتان|تم، {0} صفحات|تم، {0} صفحة|تم، {0} صفحة',
+  'Bitti, {0} sayfa':
+      'تم|تم، صفحة واحدة|تم، صفحتان|تم، {0} صفحات|تم، {0} صفحة|تم، {0} صفحة',
   'Bitti  {0}': 'تم  {0}',
   'Taramak için kamera izni gerekiyor': 'المسح الضوئي يحتاج إلى إذن الكاميرا',
   'Kamera açılamadı': 'تعذر فتح الكاميرا',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'تبقى الصور الملتقطة على هذا الهاتف فقط. يمكنك تحويل صورة من المعرض إلى مستند حتى دون منح الإذن.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'ربما يستخدمها تطبيق آخر. يمكنك أيضًا تحويل صورة من المعرض إلى مستند.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'تبقى الصور الملتقطة على هذا الهاتف فقط. يمكنك تحويل صورة من المعرض إلى مستند حتى دون منح الإذن.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'ربما يستخدمها تطبيق آخر. يمكنك أيضًا تحويل صورة من المعرض إلى مستند.',
   'Ayarları aç': 'فتح الإعدادات',
   'Yeniden dene': 'إعادة المحاولة',
   'Tarama, {0}': 'مسح ضوئي، {0}',
   'Tarama yazılamadı': 'تعذر حفظ المسح الضوئي',
   'Notların açılamadı': 'تعذر فتح الملاحظات',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'لم يُحذف شيء. أفرغ بعض المساحة على الهاتف وحاول مجددًا.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'لم يُحذف شيء. أفرغ بعض المساحة على الهاتف وحاول مجددًا.',
   'Adsız çizim': 'رسم بلا اسم',
   'Adsız ses': 'صوت بلا اسم',
   'Adsız resimler': 'صور بلا اسم',
@@ -753,25 +807,36 @@ const arMetinler = <String, String>{
   'Bu yedeğe dönülsün mü?': 'هل تريد العودة إلى هذه النسخة؟',
   'Geri yükle': 'استعادة',
   'Geri yükleniyor…': 'جارٍ الاستعادة…',
-  'Geri yüklendi: {0} sayfa': 'لم تُستعد أي صفحة|استُعيدت صفحة واحدة|استُعيدت صفحتان|استُعيدت {0} صفحات|استُعيدت {0} صفحة|استُعيدت {0} صفحة',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'تبقى النسخ التلقائية داخل التطبيق وتُحذف عند حذفه. عند تغيير الهاتف انقل إليه الملف الذي أنشأته بخيار «إنشاء نسخة الآن».',
+  'Geri yüklendi: {0} sayfa':
+      'لم تُستعد أي صفحة|استُعيدت صفحة واحدة|استُعيدت صفحتان|استُعيدت {0} صفحات|استُعيدت {0} صفحة|استُعيدت {0} صفحة',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'تبقى النسخ التلقائية داخل التطبيق وتُحذف عند حذفه. عند تغيير الهاتف انقل إليه الملف الذي أنشأته بخيار «إنشاء نسخة الآن».',
   'Dosyadan seç': 'اختيار من ملف',
-  'Belgeler › {uygulama} klasöründeki yedek': 'نسخة في مجلد Documents › {uygulama}',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'نسخة في مجلد Documents › {uygulama}',
   'Otomatik yedekler': 'النسخ التلقائية',
   'Henüz yok': 'لا شيء بعد',
   'İlk yedek bu gece alınır': 'ستُنشأ أول نسخة الليلة',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'المساحة على الهاتف غير كافية. أفرغ بعضها وحاول مجددًا',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'المساحة على الهاتف غير كافية. أفرغ بعضها وحاول مجددًا',
   'Dosya izni verilmedi': 'لم يُمنح إذن الملفات',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'ملف النسخة تالف أو ناقص. لم يتغير شيء',
-  'Bu dosya bir {uygulama} yedeği değil': 'هذا الملف ليس نسخة احتياطية من {uygulama}',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'هذه النسخة من إصدار أحدث من {uygulama}. حدّث التطبيق أولًا',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'لم ينجح ذلك. لم يتغير شيء، ويمكنك المحاولة مجددًا',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'ملف النسخة تالف أو ناقص. لم يتغير شيء',
+  'Bu dosya bir {uygulama} yedeği değil':
+      'هذا الملف ليس نسخة احتياطية من {uygulama}',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'هذه النسخة من إصدار أحدث من {uygulama}. حدّث التطبيق أولًا',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'لم ينجح ذلك. لم يتغير شيء، ويمكنك المحاولة مجددًا',
   'Örnek notları ekle': 'إضافة ملاحظات نموذجية',
-  '“Örnekler” klasörüne beş dolu not koyar': 'يضع خمس ملاحظات مليئة بالمحتوى في مجلد «نماذج»',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      'يضع خمس ملاحظات مليئة بالمحتوى في مجلد «نماذج»',
   'Örnek notlar eklendi': 'أُضيفت الملاحظات النموذجية',
   'Örnekler': 'نماذج',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'هذا الجزء من إصدار أحدث. لا يظهر هنا لكنه لن يُحذف.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'أُنشئت هذه الصفحة في إصدار أحدث من {uygulama}. لا تُفتح هنا لكنها لم تُحذف؛ ستُفتح عند تحديث التطبيق.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'هذا الجزء من إصدار أحدث. لا يظهر هنا لكنه لن يُحذف.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'أُنشئت هذه الصفحة في إصدار أحدث من {uygulama}. لا تُفتح هنا لكنها لم تُحذف؛ ستُفتح عند تحديث التطبيق.',
   'Yazdır': 'طباعة',
   'Kâğıt desenini de yazdır': 'طباعة نقش الورق أيضًا',
   'Yazdırma ekranı açılamadı': 'تعذر فتح شاشة الطباعة',
@@ -790,9 +855,13 @@ const arMetinler = <String, String>{
   'Geliştirici': 'المطوّر',
   'Web sitesi': 'الموقع',
   'Notların yalnız bu telefonda durur': 'ملاحظاتك تبقى على هذا الهاتف فقط',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'لا تحتاج إلى حساب، والتطبيق لا يتصل بالإنترنت.',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'ما تكتبه ورسومك وصورك وتسجيلاتك تبقى على هذا الهاتف. لا يستطيع المطوّر رؤيتها.',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'لا يخرج شيء من الهاتف إلا بطلب منك: عند المشاركة أو الطباعة أو النسخ الاحتياطي.',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'تُطلب أذونات الكاميرا والميكروفون والإشعارات فقط عند استخدام الميزة نفسها.',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'لا تحتاج إلى حساب، والتطبيق لا يتصل بالإنترنت.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'ما تكتبه ورسومك وصورك وتسجيلاتك تبقى على هذا الهاتف. لا يستطيع المطوّر رؤيتها.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'لا يخرج شيء من الهاتف إلا بطلب منك: عند المشاركة أو الطباعة أو النسخ الاحتياطي.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'تُطلب أذونات الكاميرا والميكروفون والإشعارات فقط عند استخدام الميزة نفسها.',
   'Reklam ve kullanım takibi yoktur.': 'لا إعلانات ولا تتبّع للاستخدام.',
 };

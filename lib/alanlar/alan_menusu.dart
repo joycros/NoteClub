@@ -97,7 +97,7 @@ class _AlanMenusu extends StatelessWidget {
               onLongPress: () =>
                   _kapatVe(context, () => alanPenceresi(kok, alan: a)),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(10, 11, 4, 11),
+                padding: const EdgeInsetsDirectional.fromSTEB(10, 11, 4, 11),
                 child: Row(
                   children: [
                     AlanRozeti(
@@ -165,7 +165,12 @@ class _AlanMenusu extends StatelessWidget {
       onTap: onTap,
       etiket: bilgi == null ? ad : '$ad, $bilgi',
       child: Padding(
-        padding: EdgeInsets.fromLTRB(10, ikincil ? 4 : 11, 14, ikincil ? 6 : 7),
+        padding: EdgeInsetsDirectional.fromSTEB(
+          10,
+          ikincil ? 4 : 11,
+          14,
+          ikincil ? 6 : 7,
+        ),
         child: Row(
           children: [
             SizedBox(

@@ -202,9 +202,9 @@ class _AcKapaParcasiState extends State<AcKapaParcasi>
                   width: 30,
                   height: satir,
                   child: Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: AnimatedRotation(
-                      turns: _kapali ? 0 : .25,
+                      turns: _kapali ? 0 : ceyrekDonus(context),
                       duration: const Duration(milliseconds: 150),
                       child: Simge(S.ileriOk, boyut: 19, renk: r.ikincil),
                     ),

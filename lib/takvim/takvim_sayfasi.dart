@@ -70,7 +70,7 @@ class _TakvimSayfasiState extends State<TakvimSayfasi> {
                     kucul: .99,
                     onTap: _bugun,
                     child: Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: BuyukBaslik(ayYili(ay)),
                     ),
                   ),
@@ -157,7 +157,7 @@ class _TakvimSayfasiState extends State<TakvimSayfasi> {
               kucul: .99,
               onTap: _bugun,
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: BuyukBaslik(ayYili(ad)),
               ),
             ),
@@ -230,7 +230,7 @@ class _TakvimSayfasiState extends State<TakvimSayfasi> {
 
     if (yatay) {
       return Padding(
-        padding: EdgeInsets.fromLTRB(16, ust + 10, 24, 0),
+        padding: EdgeInsetsDirectional.fromSTEB(16, ust + 10, 24, 0),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -243,7 +243,7 @@ class _TakvimSayfasiState extends State<TakvimSayfasi> {
                 child: Column(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(left: 5),
+                      padding: const EdgeInsetsDirectional.only(start: 5),
                       child: baslik,
                     ),
                     const SizedBox(height: 14),
@@ -330,10 +330,10 @@ class _Is extends StatelessWidget {
             SizedBox(
               width: 84,
               child: Padding(
-                padding: const EdgeInsets.only(left: 18),
+                padding: const EdgeInsetsDirectional.only(start: 18),
                 child: g.saat == null
                     ? Align(
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: Container(
                           width: 7,
                           height: 7,
@@ -345,7 +345,7 @@ class _Is extends StatelessWidget {
                       )
                     : FittedBox(
                         fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: Text(
                           saatYazisi(g.saat!),
                           style: TextStyle(
@@ -359,7 +359,7 @@ class _Is extends StatelessWidget {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(0, 12, 18, 12),
+                padding: const EdgeInsetsDirectional.fromSTEB(0, 12, 18, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,

@@ -46,6 +46,8 @@ double notBoyutu(Depo d) => yaziBoyutlari[d.ayar('yazi_boyutu')] ?? 16;
 EditorStyle notStili(Renkler r, {double boyut = 16, double yan = 22}) =>
     EditorStyle.mobile(
       padding: EdgeInsets.symmetric(horizontal: yan),
+      // Yön satırın kendi yazısından anlaşılır: Arapça satır sağdan başlar.
+      defaultTextDirection: blockComponentTextDirectionAuto,
       cursorColor: VurguRenk.mavi.acikTon,
       dragHandleColor: VurguRenk.mavi.acikTon,
       selectionColor: r.yaziSecim,
@@ -93,7 +95,8 @@ Map<String, BlockComponentBuilder> notParcalari(
     padding: (_) => const EdgeInsets.symmetric(vertical: 4),
     placeholderText: (_) => '',
     placeholderTextStyle: (_, {textSpan}) => TextStyle(color: r.silik),
-    indentPadding: (_, _) => const EdgeInsets.only(left: 24),
+    indentPadding: (_, yon) =>
+        const EdgeInsetsDirectional.only(start: 24).resolve(yon),
   );
   final liste = duz.copyWith(
     padding: (_) => const EdgeInsets.symmetric(vertical: 3),
@@ -147,7 +150,7 @@ Map<String, BlockComponentBuilder> notParcalari(
       configuration: liste,
       iconBuilder: (_, node, _) => Container(
         constraints: BoxConstraints(minWidth: 26, minHeight: satir),
-        padding: const EdgeInsets.only(right: 8),
+        padding: const EdgeInsetsDirectional.only(end: 8),
         child: Text(
           '${_sira(node)}.',
           style: TextStyle(
@@ -165,7 +168,7 @@ Map<String, BlockComponentBuilder> notParcalari(
       ),
       iconBuilder: (_, _) => Container(
         width: 3,
-        margin: const EdgeInsets.only(right: 14),
+        margin: const EdgeInsetsDirectional.only(end: 14),
         decoration: BoxDecoration(
           color: r.silik,
           borderRadius: BorderRadius.circular(2),
@@ -191,7 +194,8 @@ Map<String, BlockComponentBuilder> notParcalari(
     AcKapa.tur: AcKapaBuilder(
       configuration: duz.copyWith(
         placeholderText: (_) => 'Başlık'.tr,
-        indentPadding: (_, _) => const EdgeInsets.only(left: 30),
+        indentPadding: (_, yon) =>
+            const EdgeInsetsDirectional.only(start: 30).resolve(yon),
       ),
     ),
     BilgiKutusu.tur: BilgiKutusuBuilder(
@@ -280,7 +284,7 @@ class _TikKutusu extends StatelessWidget {
           width: 32,
           height: satir,
           child: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 140),
               width: 20,

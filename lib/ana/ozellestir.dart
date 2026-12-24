@@ -69,7 +69,7 @@ class _Ozellestir extends StatelessWidget {
           for (final (i, b) in l.indexed)
             Container(
               margin: const EdgeInsets.only(bottom: 7),
-              padding: const EdgeInsets.fromLTRB(4, 3, 12, 3),
+              padding: const EdgeInsetsDirectional.fromSTEB(4, 3, 12, 3),
               decoration: BoxDecoration(
                 color: r.koyu
                     ? const Color(0x59000000)

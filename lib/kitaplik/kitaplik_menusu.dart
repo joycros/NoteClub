@@ -40,7 +40,12 @@ Future<void> kitaplikMenusuAc(
   return ustMenu<void>(
     context,
     ust: dugme.bottom + 8,
-    sag: math.min(en - dugme.right, en - genislik - 16),
+    sag: math.min(
+      Directionality.of(context) == TextDirection.rtl
+          ? dugme.left
+          : en - dugme.right,
+      en - genislik - 16,
+    ),
     genislik: genislik,
     icerik: (context) {
       final r = context.renk;

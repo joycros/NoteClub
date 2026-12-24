@@ -245,8 +245,8 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                   if (_hal == _Hal.izinYok || _hal == _Hal.kameraYok)
                     _aciklama(r),
                   if (_hal == _Hal.acik && (_g?.isik ?? false))
-                    Positioned(
-                      right: 14,
+                    PositionedDirectional(
+                      end: 14,
                       top: 72,
                       child: YuvarlakDugme(
                         simge: _isikSimgesi,
@@ -258,9 +258,9 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                         },
                       ),
                     ),
-                  Positioned(
-                    left: 14,
-                    right: 14,
+                  PositionedDirectional(
+                    start: 14,
+                    end: 14,
                     top: 14,
                     child: Row(
                       children: [
@@ -301,7 +301,7 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
               children: [
                 Expanded(
                   child: Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: Dokun(
                       etiket: 'Son sayfayı çıkar'.tr,
                       onTap: _sayfalar.isEmpty || _mesgul ? null : _geriAl,
@@ -346,7 +346,7 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
                 ),
                 Expanded(
                   child: Align(
-                    alignment: Alignment.centerRight,
+                    alignment: AlignmentDirectional.centerEnd,
                     child: Dokun(
                       etiket: _sayfalar.isEmpty
                           ? 'Bitti'.tr

@@ -155,8 +155,8 @@ class _CizimOnizlemeState extends State<CizimOnizleme> {
         return Stack(
           children: [
             w,
-            Positioned(
-              right: 10,
+            PositionedDirectional(
+              end: 10,
               bottom: 10,
               child: Container(
                 padding: const EdgeInsets.symmetric(

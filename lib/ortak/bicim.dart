@@ -1,8 +1,10 @@
 /// Seçili dile göre tarih, süre ve sıralama yazıları.
 library;
 
+import 'dart:ui' show TextDirection;
+
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import '../dil/dil.dart';
 
@@ -185,4 +187,15 @@ String isGunu(DateTime gun, {DateTime? simdi}) {
           ? uzunGun(gun)
           : gunAyYazisi(gun, yil: true),
   };
+}
+
+final _harf = RegExp(r'\p{L}', unicode: true);
+final _sagdanHarf = RegExp('[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]');
+
+/// Yazının yönü, içindeki ilk harften anlaşılır.
+TextDirection yaziYonu(String s) {
+  final ilk = _harf.firstMatch(s)?[0];
+  return ilk != null && _sagdanHarf.hasMatch(ilk)
+      ? TextDirection.rtl
+      : TextDirection.ltr;
 }

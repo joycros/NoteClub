@@ -12,7 +12,8 @@ const idMetinler = <String, String>{
   'Tamam': 'Selesai',
   'Son çalışma alanı silinemez': 'Ruang kerja terakhir tidak bisa dihapus',
   '“{0}” silinsin mi?': 'Hapus “{0}”?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} Seluruh ruang kerja dipindah ke “Ruang kerja terhapus” dan bisa dipulihkan dari sana.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} Seluruh ruang kerja dipindah ke “Ruang kerja terhapus” dan bisa dipulihkan dari sana.',
   'İçinde sayfa yok.': 'Tidak ada halaman di dalamnya.',
   'İçinde {0} sayfa var.': 'Ada {0} halaman di dalamnya.',
   'Sil': 'Hapus',
@@ -36,13 +37,15 @@ const idMetinler = <String, String>{
   'Kaldığın yer': 'Lanjutkan',
   'Sabitlenenler': 'Disematkan',
   'Bütün bölümler kapalı': 'Semua bagian dimatikan',
-  'Sol üstteki menüden açabilirsin': 'Kamu bisa menyalakannya dari menu kiri atas',
+  'Sol üstteki menüden açabilirsin':
+      'Kamu bisa menyalakannya dari menu kiri atas',
   'Çalışma alanı: {0}': 'Ruang kerja: {0}',
   'Ara': 'Cari',
   'Menü': 'Menu',
   'Hepsi': 'Semua',
   'Klasörlerin burada görünür': 'Foldermu muncul di sini',
-  'Sabitlediğin sayfalar burada durur': 'Halaman yang kamu sematkan ada di sini',
+  'Sabitlediğin sayfalar burada durur':
+      'Halaman yang kamu sematkan ada di sini',
   'Bu gün için görev yok': 'Tidak ada tugas untuk hari ini',
   'düzenle': 'edit',
   'Yeni not': 'Catatan baru',
@@ -63,7 +66,8 @@ const idMetinler = <String, String>{
   '“{0}” kilitli': '“{0}” terkunci',
   'Açık sayfa yok': 'Tidak ada halaman terbuka',
   'Soldan bir sayfa seç': 'Pilih halaman di sebelah kiri',
-  'Açtığın son sayfalar burada görünür': 'Halaman yang terakhir dibuka muncul di sini',
+  'Açtığın son sayfalar burada görünür':
+      'Halaman yang terakhir dibuka muncul di sini',
   'Ana sayfayı özelleştir': 'Atur beranda',
   'Sıfırla': 'Atur ulang',
   '{0} yukarı': 'Naikkan {0}',
@@ -74,13 +78,17 @@ const idMetinler = <String, String>{
   'Çöp kutusu': 'Tempat sampah',
   'Ayarlar': 'Setelan',
   'Geri': 'Kembali',
-  'Kilitli sayfaların da yedeğe girecek': 'Halaman terkuncimu juga masuk ke cadangan',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'File cadangan tidak punya sandi. Siapa pun yang memegangnya bisa membaca halaman terkuncimu, jadi simpan di tempat yang kamu percaya.',
+  'Kilitli sayfaların da yedeğe girecek':
+      'Halaman terkuncimu juga masuk ke cadangan',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'File cadangan tidak punya sandi. Siapa pun yang memegangnya bisa membaca halaman terkuncimu, jadi simpan di tempat yang kamu percaya.',
   'Yedekle': 'Cadangkan',
   'Yedekleniyor…': 'Mencadangkan…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'Tersimpan di Dokumen › {uygulama}',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'Tersimpan di Dokumen › {uygulama}',
   'Paylaş': 'Bagikan',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'Tanpa izin file, cadangan tidak bisa disimpan ke ponsel',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'Tanpa izin file, cadangan tidak bisa disimpan ke ponsel',
   'Gece yedeği için yer kalmadı': 'Tidak ada ruang untuk cadangan malam',
   'Henüz yedek yok': 'Belum ada cadangan',
   'Son yedek: {0}': 'Cadangan terakhir: {0}',
@@ -111,13 +119,17 @@ const idMetinler = <String, String>{
   'Alt klasör': 'Subfolder',
   'Üst klasörün rengi': 'Warna folder induk',
   'Kendi rengi': 'Warna sendiri',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'Hanya berlaku untuk folder yang kamu buat mulai sekarang. Untuk mengubah warna satu folder, tekan lama lalu ketuk Lainnya.',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'Hanya berlaku untuk folder yang kamu buat mulai sekarang. Untuk mengubah warna satu folder, tekan lama lalu ketuk Lainnya.',
   'KaTeX yazı tipleri': 'Font KaTeX',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX, dan Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} memakai paket ini tanpa perubahan, dengan pilihan Mozilla Public License 2.0.\nKode sumber: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} memakai paket ini tanpa perubahan, dengan pilihan Mozilla Public License 2.0.\nKode sumber: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'Sumber terbuka',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. Semua hak dilindungi.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} dibuat dengan bagian sumber terbuka ini. Bisa dibaca tanpa internet.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. Semua hak dilindungi.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} dibuat dengan bagian sumber terbuka ini. Bisa dibaca tanpa internet.',
   'Hazır kalemlerim': 'Pena tersimpan',
   'Hazır kalemlerden çıkar': 'Keluarkan dari pena tersimpan',
   'Hazır kalem olarak kaydet': 'Simpan sebagai pena',
@@ -127,7 +139,8 @@ const idMetinler = <String, String>{
   'Koyuluk': 'Opasitas',
   'Çizgileri düzleştir': 'Luruskan garis',
   'Metin kalınlığını ayarla': 'Sesuaikan dengan tinggi teks',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'Ketuk bintang untuk menyimpan pena yang sering kamu pakai di sini.',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'Ketuk bintang untuk menyimpan pena yang sering kamu pakai di sini.',
   '{0}, kalınlık {1}': '{0}, ketebalan {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, hapus dari daftar',
   'Silgi': 'Penghapus',
@@ -180,9 +193,11 @@ const idMetinler = <String, String>{
   'Bu sayfa resim olarak': 'Halaman ini sebagai foto',
   'Resim olarak': 'Sebagai foto',
   'Paylaşılamadı': 'Tidak bisa dibagikan',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'Sebagian berasal dari versi lebih baru; tidak terlihat tetapi tetap tersimpan',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'Sebagian berasal dari versi lebih baru; tidak terlihat tetapi tetap tersimpan',
   'Kaydedilmeden çıkılsın mı?': 'Keluar tanpa menyimpan?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'Ruang ponsel mungkin habis. Jika keluar, goresan terakhirmu hilang.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'Ruang ponsel mungkin habis. Jika keluar, goresan terakhirmu hilang.',
   'Yine de çık': 'Tetap keluar',
   'Cetvelin kenarına yakın çiz': 'Gambar di dekat tepi penggaris',
   'Cetvel kapandı': 'Penggaris dimatikan',
@@ -200,7 +215,8 @@ const idMetinler = <String, String>{
   'Çizimin adı': 'Nama gambar',
   'Ad': 'Nama',
   'Sayfa zaten boş': 'Halaman sudah kosong',
-  'Hepsi silindi, geri al ile dönebilirsin': 'Semua dihapus, urungkan untuk mengembalikan',
+  'Hepsi silindi, geri al ile dönebilirsin':
+      'Semua dihapus, urungkan untuk mengembalikan',
   'Notun içindeki çizim': 'Gambar di dalam catatan',
   'Ad: {0}': 'Nama: {0}',
   'Yinele': 'Ulangi',
@@ -274,12 +290,15 @@ const idMetinler = <String, String>{
   'Öne al': 'Majukan',
   'Arkaya al': 'Mundurkan',
   '{0}. sayfa silinsin mi?': 'Hapus halaman {0}?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'Halaman dihapus bersama semua isinya. Bisa diurungkan selama kamu belum keluar dari gambar.',
-  'Sayfa silindi, geri al ile döner': 'Halaman dihapus, urungkan untuk mengembalikan',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'Halaman dihapus bersama semua isinya. Bisa diurungkan selama kamu belum keluar dari gambar.',
+  'Sayfa silindi, geri al ile döner':
+      'Halaman dihapus, urungkan untuk mengembalikan',
   'Cetvel': 'Penggaris',
   'Sayfa kilidi': 'Kunci halaman',
   'Araç şeridi': 'Bilah alat',
-  'Sürükleyip sırala, istemediğini gizle': 'Seret untuk mengurutkan, sembunyikan yang tidak perlu',
+  'Sürükleyip sırala, istemediğini gizle':
+      'Seret untuk mengurutkan, sembunyikan yang tidak perlu',
   '{0}, sürükleyip taşı': '{0}, seret untuk memindah',
   'İlk haline dön': 'Kembalikan ke awal',
   'Yazı ekle': 'Tambah teks',
@@ -301,7 +320,8 @@ const idMetinler = <String, String>{
   'Saat, {0}': 'Jam, {0}',
   'Saat': 'Jam',
   'Bitenler silinsin mi?': 'Hapus yang sudah selesai?',
-  '{0} biten görev kalıcı olarak silinir.': '{0} tugas selesai akan dihapus selamanya.',
+  '{0} biten görev kalıcı olarak silinir.':
+      '{0} tugas selesai akan dihapus selamanya.',
   'Henüz görev yok': 'Belum ada tugas',
   'Eklemek için + düğmesine dokun': 'Ketuk + untuk menambah',
   'Yaklaşan': 'Mendatang',
@@ -315,7 +335,8 @@ const idMetinler = <String, String>{
   'Bugün {0} görevin var': 'Ada {0} tugas hari ini',
   'Yaklaşanlar aşağıda': 'Yang mendatang ada di bawah',
   '{0} / {1} tamamlandı': '{0} / {1} selesai',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'Tersimpan. Notifikasi mati, pengingat tidak akan muncul.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'Tersimpan. Notifikasi mati, pengingat tidak akan muncul.',
   'Dakika': 'Menit',
   'Saatsiz': 'Tanpa jam',
   'Hemen': 'Langsung',
@@ -337,30 +358,36 @@ const idMetinler = <String, String>{
   'Arka plana alınca kilitle': 'Kunci saat di latar belakang',
   'Gizlilik': 'Privasi',
   'Önizlemeyi gizle': 'Sembunyikan pratinjau',
-  'Son uygulamalarda notların görünmez': 'Catatanmu tidak terlihat di aplikasi terbaru',
+  'Son uygulamalarda notların görünmez':
+      'Catatanmu tidak terlihat di aplikasi terbaru',
   '{uygulama} kilidini aç': 'Buka kunci {uygulama}',
-  'Parmak izi çok denendi, şifreni gir': 'Terlalu banyak percobaan sidik jari, masukkan kodemu',
+  'Parmak izi çok denendi, şifreni gir':
+      'Terlalu banyak percobaan sidik jari, masukkan kodemu',
   'Şifre yanlış': 'Kode salah',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'Ponselmu tidak punya kunci layar, jadi kode tidak bisa diatur ulang',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'Ponselmu tidak punya kunci layar, jadi kode tidak bisa diatur ulang',
   'Yeni şifre koymak için': 'Untuk membuat kode baru',
   'Şifreni gir': 'Masukkan kodemu',
   'Şifremi unuttum': 'Lupa kode',
   'Yeni şifre': 'Kode baru',
   'Şifreyi yeniden gir': 'Masukkan lagi',
   '{0} haneli bir şifre seç': 'Pilih kode {0} angka',
-  'İki şifre aynı değildi, baştan gir': 'Kedua kode tidak sama, ulangi dari awal',
+  'İki şifre aynı değildi, baştan gir':
+      'Kedua kode tidak sama, ulangi dari awal',
   '6 haneli yap': 'Pakai 6 angka',
   '4 haneli yap': 'Pakai 4 angka',
   'Kilitli sayfayı kapat': 'Tutup halaman terkunci',
   'Telefonunda ekran kilidi yok': 'Ponselmu tidak punya kunci layar',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'Jika lupa kode, catatan terkuncimu tidak bisa dibuka lagi. Lebih aman memasang kunci layar dulu di setelan ponsel.',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'Jika lupa kode, catatan terkuncimu tidak bisa dibuka lagi. Lebih aman memasang kunci layar dulu di setelan ponsel.',
   'Yine de devam et': 'Tetap lanjutkan',
   'Kilidi kaldır': 'Lepas kunci',
   'Kilitle': 'Kunci',
   'Kilitlendi': 'Dikunci',
   'Kilidi kaldırıldı': 'Kunci dilepas',
   'Şifreye bakılamadı, yeniden dene': 'Kode tidak bisa diperiksa, coba lagi',
-  'Çok yanlış denendi. {0} saniye bekle': 'Terlalu banyak salah. Tunggu {0} detik',
+  'Çok yanlış denendi. {0} saniye bekle':
+      'Terlalu banyak salah. Tunggu {0} detik',
   '{0} hane girildi, {1} hanelik': '{0} dari {1} angka dimasukkan',
   'Son haneyi sil': 'Hapus angka terakhir',
   '{0} içinde ara': 'Cari di {0}',
@@ -368,14 +395,17 @@ const idMetinler = <String, String>{
   '“{0}” bulunamadı': '“{0}” tidak ditemukan',
   'Geri getir': 'Pulihkan',
   'Kalıcı olarak silinsin mi?': 'Hapus selamanya?',
-  '{0} silinecek. Bu işlem geri alınamaz.': 'Akan dihapus: {0}. Ini tidak bisa diurungkan.',
+  '{0} silinecek. Bu işlem geri alınamaz.':
+      'Akan dihapus: {0}. Ini tidak bisa diurungkan.',
   'Geri getirildi: {0}': 'Dipulihkan: {0}',
   'Çöp kutusu boşaltılsın mı?': 'Kosongkan tempat sampah?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} item akan dihapus selamanya. Ini tidak bisa diurungkan.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} item akan dihapus selamanya. Ini tidak bisa diurungkan.',
   'Boşalt': 'Kosongkan',
   'Çöpte kilitli sayfa var': 'Ada halaman terkunci di tempat sampah',
   'Çöp kutusunu boşalt': 'Kosongkan tempat sampah',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'Di sini hanya ada yang dihapus dari “{0}”.',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'Di sini hanya ada yang dihapus dari “{0}”.',
   'Çöp kutusu boş': 'Tempat sampah kosong',
   '{0}, {1} silindi': '{0}, dihapus {1}',
   'Klasör': 'Folder',
@@ -388,7 +418,8 @@ const idMetinler = <String, String>{
   '{0} öğe': '{0} item',
   '{0} çöpe atıldı': 'Ke tempat sampah: {0}',
   'Kopyalansın mı?': 'Buat salinan?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'Salinan memakai sekitar {0} MB di ponsel.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'Salinan memakai sekitar {0} MB di ponsel.',
   '{0} kopyalandı': 'Disalin: {0}',
   '{0} taşındı: {1}': 'Dipindah: {0} → {1}',
   'Nereye taşınsın?': 'Pindahkan ke mana?',
@@ -414,7 +445,8 @@ const idMetinler = <String, String>{
   'Üst klasöre dön': 'Kembali ke folder induk',
   'Klasörü düzenle': 'Edit folder',
   'Klasör adı': 'Nama folder',
-  'Bu klasör kilitli, içindekiler görünmez': 'Folder ini terkunci, isinya tersembunyi',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'Folder ini terkunci, isinya tersembunyi',
   'Henüz klasör yok': 'Belum ada folder',
   'Burada başka klasör yok': 'Tidak ada folder lain di sini',
   'Taşınacak klasör': 'Folder yang dipindah',
@@ -434,19 +466,26 @@ const idMetinler = <String, String>{
   '{0} seçili': '{0} dipilih',
   'Seçimi kapat, {0} seçili': 'Tutup pilihan, {0} dipilih',
   'Diğer': 'Lainnya',
-  'İstersen çöpten geri getirebilirsin.': 'Kamu bisa memulihkannya dari tempat sampah.',
+  'İstersen çöpten geri getirebilirsin.':
+      'Kamu bisa memulihkannya dari tempat sampah.',
   'Not çöpe atılacak.': 'Catatan akan dipindah ke tempat sampah.',
   'Çizim çöpe atılacak.': 'Gambar akan dipindah ke tempat sampah.',
   'PDF çöpe atılacak.': 'PDF akan dipindah ke tempat sampah.',
-  'Resim sayfası çöpe atılacak.': 'Halaman foto akan dipindah ke tempat sampah.',
+  'Resim sayfası çöpe atılacak.':
+      'Halaman foto akan dipindah ke tempat sampah.',
   'Ses kaydı çöpe atılacak.': 'Rekaman akan dipindah ke tempat sampah.',
   'Klasör çöpe atılacak. {0}': 'Folder akan dipindah ke tempat sampah. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'Folder beserta {0} halaman di dalamnya akan dipindah ke tempat sampah. {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'Folder beserta {0} halaman di dalamnya akan dipindah ke tempat sampah. {1}',
   '{0} öğe silinsin mi?': 'Hapus {0} item?',
-  '{0} sayfa çöpe atılacak. {1}': '{0} halaman akan dipindah ke tempat sampah. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'Termasuk isi folder, {0} halaman akan dipindah ke tempat sampah. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Acara tidak masuk tempat sampah. Hanya bisa kembali dengan “Urungkan” tepat setelah dihapus.',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Tugas tidak masuk tempat sampah. Hanya bisa kembali dengan “Urungkan” tepat setelah dihapus.',
+  '{0} sayfa çöpe atılacak. {1}':
+      '{0} halaman akan dipindah ke tempat sampah. {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'Termasuk isi folder, {0} halaman akan dipindah ke tempat sampah. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Acara tidak masuk tempat sampah. Hanya bisa kembali dengan “Urungkan” tepat setelah dihapus.',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Tugas tidak masuk tempat sampah. Hanya bisa kembali dengan “Urungkan” tepat setelah dihapus.',
   'Tam ekran': 'Layar penuh',
   'Yan yana aç': 'Buka berdampingan',
   'Sayfaların genişliğini ayarla': 'Atur lebar halaman',
@@ -496,8 +535,10 @@ const idMetinler = <String, String>{
   '{0}[Ses: {1}]': '{0}[Audio: {1}]',
   '{0}[Çizim]': '{0}[Gambar]',
   'Yazı olarak': 'Sebagai teks',
-  'Not boş, paylaşılacak yazı yok': 'Catatan kosong, tidak ada teks untuk dibagikan',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'Ruang ponsel mungkin habis. Jika keluar, tulisan terakhirmu hilang.',
+  'Not boş, paylaşılacak yazı yok':
+      'Catatan kosong, tidak ada teks untuk dibagikan',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'Ruang ponsel mungkin habis. Jika keluar, tulisan terakhirmu hilang.',
   'Not çöpe atıldı': 'Catatan dipindah ke tempat sampah',
   'Yazmaya başla': 'Mulai menulis',
   'Başlık@not': 'Judul',
@@ -566,13 +607,17 @@ const idMetinler = <String, String>{
   'Sayfaya sığdır': 'Paskan ke halaman',
   'Tablo menüsü': 'Menu tabel',
   'Geçmiş temizlensin mi?': 'Bersihkan riwayat?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'Semua versi lama catatan ini akan dihapus selamanya. Catatan ini dan riwayat catatan lain tetap ada. Ini tidak bisa diurungkan.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'Semua versi lama catatan ini akan dihapus selamanya. Catatan ini dan riwayat catatan lain tetap ada. Ini tidak bisa diurungkan.',
   'Bu eski hal silinsin mi?': 'Hapus versi lama ini?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'Versi “{0}” akan dihapus selamanya. Catatan tidak berubah. Ini tidak bisa diurungkan.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      'Versi “{0}” akan dihapus selamanya. Catatan tidak berubah. Ini tidak bisa diurungkan.',
   'Geçmişi temizle': 'Bersihkan riwayat',
   'Henüz eski hali yok': 'Belum ada versi lama',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'Saat catatan diubah, versi sebelumnya terkumpul di sini',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': '{0} versi terakhir disimpan. Tekan lama salah satu untuk menghapusnya.',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'Saat catatan diubah, versi sebelumnya terkumpul di sini',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      '{0} versi terakhir disimpan. Tekan lama salah satu untuk menghapusnya.',
   'Bu eski hal artık yok': 'Versi lama ini sudah tidak ada',
   '{0} haline dönüldü': 'Versi dipulihkan: {0}',
   'Adsız not': 'Catatan tanpa judul',
@@ -587,7 +632,8 @@ const idMetinler = <String, String>{
   'Ses kaydı durakladı': 'Rekaman dijeda',
   'Bitir': 'Selesai',
   'Şifreyle aç': 'Pakai kode',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'Tidak bisa disimpan. Ruang ponsel mungkin habis.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'Tidak bisa disimpan. Ruang ponsel mungkin habis.',
   'Vazgeç': 'Batal',
   'Pembe': 'Merah muda',
   'Simge yok': 'Tanpa ikon',
@@ -636,11 +682,13 @@ const idMetinler = <String, String>{
   'Dosya alınamadı': 'File tidak bisa diambil',
   '{0} PDF eklendi': '{0} PDF ditambahkan',
   'Bu PDF parolalı, açılamadı': 'PDF ini memakai sandi dan tidak bisa dibuka',
-  'Bu dosya açılamadı, bozuk olabilir': 'File ini tidak bisa dibuka, mungkin rusak',
+  'Bu dosya açılamadı, bozuk olabilir':
+      'File ini tidak bisa dibuka, mungkin rusak',
   'Galeriden seç': 'Pilih dari galeri',
   'Fotoğraf çek': 'Ambil foto',
   'Resim silinsin mi?': 'Hapus foto?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Foto tidak masuk tempat sampah. Hanya bisa kembali dengan “Urungkan” tepat setelah dihapus.',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Foto tidak masuk tempat sampah. Hanya bisa kembali dengan “Urungkan” tepat setelah dihapus.',
   'Resim silindi': 'Foto dihapus',
   'Açıklama yaz': 'Tulis keterangan',
   'Açıklamayı değiştir': 'Ubah keterangan',
@@ -652,14 +700,16 @@ const idMetinler = <String, String>{
   'Henüz resim yok': 'Belum ada foto',
   'Bir resim açılamadı': 'Satu foto tidak bisa dibuka',
   '{0} resim açılamadı': '{0} foto tidak bisa dibuka',
-  'Kamera izni olmadan fotoğraf çekilemez': 'Tanpa izin kamera, foto tidak bisa diambil',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'Tanpa izin kamera, foto tidak bisa diambil',
   'Resim alınamadı': 'Foto tidak bisa diambil',
   'Resimler, {0}': 'Foto, {0}',
   'Açıklama': 'Keterangan',
   'Bu resimde ne var?': 'Apa isi foto ini?',
   'Kurtarılan kayıt': 'Rekaman yang diselamatkan',
   'Ses kaydı, {0} {1}': 'Rekaman, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'Tanpa izin file audio, audio di ponsel tidak bisa ditampilkan',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'Tanpa izin file audio, audio di ponsel tidak bisa ditampilkan',
   'Bu ses dosyası açılamadı': 'File audio ini tidak bisa dibuka',
   'Ses ekle': 'Tambah audio',
   'Kayda başla': 'Mulai merekam',
@@ -669,24 +719,30 @@ const idMetinler = <String, String>{
   'Başka dosya seç': 'Pilih file lain',
   '{0}, {1}, ekle': '{0}, {1}, tambah',
   'Bir ses kaydı zaten sürüyor': 'Rekaman lain sedang berjalan',
-  'Mikrofon izni olmadan ses kaydedilemez': 'Tanpa izin mikrofon, suara tidak bisa direkam',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'Rekaman tidak bisa dimulai. Mungkin aplikasi lain sedang memakai mikrofon.',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'Tanpa izin mikrofon, suara tidak bisa direkam',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'Rekaman tidak bisa dimulai. Mungkin aplikasi lain sedang memakai mikrofon.',
   'Sesin yeri': 'Posisi audio',
   'Durdur': 'Hentikan',
   'Dinle': 'Dengarkan',
   'İşaret {0}': 'Tanda {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'Rekaman tidak bisa disimpan. Akan diselamatkan saat aplikasi dibuka.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'Rekaman tidak bisa disimpan. Akan diselamatkan saat aplikasi dibuka.',
   'Düzenle': 'Edit',
   'Not silinsin mi?': 'Hapus catatan?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'Catatan pada rekaman ini akan dihapus, rekamannya tetap ada. Hanya bisa kembali dengan “Urungkan” tepat setelahnya.',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'Catatan pada rekaman ini akan dihapus, rekamannya tetap ada. Hanya bisa kembali dengan “Urungkan” tepat setelahnya.',
   'Not silindi': 'Catatan dihapus',
   'İşaret kaldırıldı': 'Tanda dihapus',
   'Paylaşılacak ses yok': 'Tidak ada audio untuk dibagikan',
   'Kayıt yazılıyor': 'Menyimpan rekaman',
   'Kayıt hazırlanıyor': 'Menyiapkan rekaman',
   'Bu sayfada ses yok': 'Tidak ada audio di halaman ini',
-  'Kaydederken yazdığın not o ana bağlanır.': 'Catatan yang ditulis saat merekam terhubung ke momen itu.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'Catatan yang ditulis saat mendengarkan terhubung ke momen itu; ketuk untuk menuju ke sana.',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'Catatan yang ditulis saat merekam terhubung ke momen itu.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'Catatan yang ditulis saat mendengarkan terhubung ke momen itu; ketuk untuk menuju ke sana.',
   'Kaydı bitir': 'Selesaikan rekaman',
   'Durakladı': 'Dijeda',
   'Kayda devam et': 'Lanjut merekam',
@@ -711,7 +767,8 @@ const idMetinler = <String, String>{
   'Köşeleri düzelt': 'Atur sudut',
   'Belge bulunamadı': 'Dokumen tidak ditemukan',
   'Başka bir fotoğrafla dene': 'Coba foto lain',
-  'Sarı noktaları belgenin köşelerine sürükle': 'Seret titik kuning ke sudut dokumen',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'Seret titik kuning ke sudut dokumen',
   'Hazırlanıyor': 'Menyiapkan',
   'Kullan': 'Pakai',
   'Çekilen fotoğraf': 'Foto yang diambil',
@@ -720,7 +777,8 @@ const idMetinler = <String, String>{
   'Fotoğraf çekilemedi, yeniden dene': 'Foto tidak bisa diambil, coba lagi',
   'Son sayfa çıkarıldı': 'Halaman terakhir dihapus',
   'Tarama silinsin mi?': 'Hapus pindaian?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': '{0} halaman yang kamu ambil tidak akan disimpan.',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      '{0} halaman yang kamu ambil tidak akan disimpan.',
   'Işığı kapat': 'Matikan lampu',
   'Işığı aç': 'Nyalakan lampu',
   'Belge bulundu': 'Dokumen ditemukan',
@@ -733,14 +791,17 @@ const idMetinler = <String, String>{
   'Bitti  {0}': 'Selesai  {0}',
   'Taramak için kamera izni gerekiyor': 'Memindai perlu izin kamera',
   'Kamera açılamadı': 'Kamera tidak bisa dibuka',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'Yang kamu ambil hanya tersimpan di ponsel ini. Tanpa izin pun kamu bisa mengubah foto dari galeri menjadi dokumen.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'Mungkin aplikasi lain sedang memakainya. Kamu juga bisa mengubah foto dari galeri menjadi dokumen.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'Yang kamu ambil hanya tersimpan di ponsel ini. Tanpa izin pun kamu bisa mengubah foto dari galeri menjadi dokumen.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'Mungkin aplikasi lain sedang memakainya. Kamu juga bisa mengubah foto dari galeri menjadi dokumen.',
   'Ayarları aç': 'Buka setelan',
   'Yeniden dene': 'Coba lagi',
   'Tarama, {0}': 'Pindaian, {0}',
   'Tarama yazılamadı': 'Pindaian tidak bisa disimpan',
   'Notların açılamadı': 'Catatanmu tidak bisa dibuka',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'Tidak ada yang dihapus. Kosongkan sedikit ruang di ponsel lalu coba lagi.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'Tidak ada yang dihapus. Kosongkan sedikit ruang di ponsel lalu coba lagi.',
   'Adsız çizim': 'Gambar tanpa judul',
   'Adsız ses': 'Audio tanpa judul',
   'Adsız resimler': 'Foto tanpa judul',
@@ -754,24 +815,33 @@ const idMetinler = <String, String>{
   'Geri yükle': 'Pulihkan',
   'Geri yükleniyor…': 'Memulihkan…',
   'Geri yüklendi: {0} sayfa': 'Dipulihkan: {0} halaman',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'Cadangan otomatis tersimpan di dalam aplikasi; jika aplikasi dihapus, cadangan ikut hilang. Saat ganti ponsel, pindahkan file dari “Cadangkan sekarang” ke ponsel baru.',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'Cadangan otomatis tersimpan di dalam aplikasi; jika aplikasi dihapus, cadangan ikut hilang. Saat ganti ponsel, pindahkan file dari “Cadangkan sekarang” ke ponsel baru.',
   'Dosyadan seç': 'Pilih file',
-  'Belgeler › {uygulama} klasöründeki yedek': 'Cadangan di Dokumen › {uygulama}',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'Cadangan di Dokumen › {uygulama}',
   'Otomatik yedekler': 'Cadangan otomatis',
   'Henüz yok': 'Belum ada',
   'İlk yedek bu gece alınır': 'Cadangan pertama dibuat malam ini',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'Ruang ponsel tidak cukup. Kosongkan sedikit lalu coba lagi',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'Ruang ponsel tidak cukup. Kosongkan sedikit lalu coba lagi',
   'Dosya izni verilmedi': 'Izin file tidak diberikan',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'File cadangan ini rusak atau tidak lengkap. Tidak ada yang berubah',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'File cadangan ini rusak atau tidak lengkap. Tidak ada yang berubah',
   'Bu dosya bir {uygulama} yedeği değil': 'File ini bukan cadangan {uygulama}',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'Cadangan ini dibuat dengan {uygulama} yang lebih baru. Perbarui aplikasi dulu',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'Tidak berhasil. Tidak ada yang berubah, kamu bisa mencoba lagi',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'Cadangan ini dibuat dengan {uygulama} yang lebih baru. Perbarui aplikasi dulu',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'Tidak berhasil. Tidak ada yang berubah, kamu bisa mencoba lagi',
   'Örnek notları ekle': 'Tambah catatan contoh',
-  '“Örnekler” klasörüne beş dolu not koyar': 'Menaruh lima catatan lengkap di folder “Contoh”',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      'Menaruh lima catatan lengkap di folder “Contoh”',
   'Örnek notlar eklendi': 'Catatan contoh ditambahkan',
   'Örnekler': 'Contoh',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'Bagian ini dari versi lebih baru. Tidak terlihat di sini, tetapi tetap tersimpan.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'Halaman ini dibuat dengan {uygulama} yang lebih baru. Tidak bisa dibuka di sini, tetapi tidak dihapus; akan terbuka setelah aplikasi diperbarui.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'Bagian ini dari versi lebih baru. Tidak terlihat di sini, tetapi tetap tersimpan.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'Halaman ini dibuat dengan {uygulama} yang lebih baru. Tidak bisa dibuka di sini, tetapi tidak dihapus; akan terbuka setelah aplikasi diperbarui.',
   'Yazdır': 'Cetak',
   'Kâğıt desenini de yazdır': 'Cetak juga pola kertas',
   'Yazdırma ekranı açılamadı': 'Layar cetak tidak bisa dibuka',
@@ -789,10 +859,16 @@ const idMetinler = <String, String>{
   'Uygulama adı': 'Nama aplikasi',
   'Geliştirici': 'Pengembang',
   'Web sitesi': 'Situs web',
-  'Notların yalnız bu telefonda durur': 'Catatanmu hanya tersimpan di ponsel ini',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'Tidak perlu akun, dan aplikasi tidak terhubung ke internet.',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'Tulisan, gambar, foto, dan rekamanmu tersimpan di ponsel ini. Pengembang tidak dapat melihatnya.',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'Sesuatu keluar dari ponsel hanya jika kamu memintanya: saat berbagi, mencetak, atau mencadangkan.',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'Izin kamera, mikrofon, dan notifikasi hanya diminta saat fiturnya dipakai.',
-  'Reklam ve kullanım takibi yoktur.': 'Tidak ada iklan dan tidak ada pelacakan penggunaan.',
+  'Notların yalnız bu telefonda durur':
+      'Catatanmu hanya tersimpan di ponsel ini',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'Tidak perlu akun, dan aplikasi tidak terhubung ke internet.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'Tulisan, gambar, foto, dan rekamanmu tersimpan di ponsel ini. Pengembang tidak dapat melihatnya.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'Sesuatu keluar dari ponsel hanya jika kamu memintanya: saat berbagi, mencetak, atau mencadangkan.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'Izin kamera, mikrofon, dan notifikasi hanya diminta saat fiturnya dipakai.',
+  'Reklam ve kullanım takibi yoktur.':
+      'Tidak ada iklan dan tidak ada pelacakan penggunaan.',
 };

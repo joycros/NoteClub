@@ -12,7 +12,8 @@ const filMetinler = <String, String>{
   'Tamam': 'OK',
   'Son çalışma alanı silinemez': 'Hindi mabubura ang huling workspace',
   '“{0}” silinsin mi?': 'Burahin ang “{0}”?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': 'Mapupunta ang buong {0} sa Mga binurang workspace at maibabalik mula roon.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      'Mapupunta ang buong {0} sa Mga binurang workspace at maibabalik mula roon.',
   'İçinde sayfa yok.': 'Walang pahina sa loob.',
   'İçinde {0} sayfa var.': 'May {0} pahina sa loob.|May {0} pahina sa loob.',
   'Sil': 'Burahin',
@@ -36,13 +37,15 @@ const filMetinler = <String, String>{
   'Kaldığın yer': 'Ituloy',
   'Sabitlenenler': 'Naka-pin',
   'Bütün bölümler kapalı': 'Nakasara ang lahat ng bahagi',
-  'Sol üstteki menüden açabilirsin': 'Mabubuksan mo sila sa menu sa kaliwang itaas',
+  'Sol üstteki menüden açabilirsin':
+      'Mabubuksan mo sila sa menu sa kaliwang itaas',
   'Çalışma alanı: {0}': 'Workspace: {0}',
   'Ara': 'Maghanap',
   'Menü': 'Menu',
   'Hepsi': 'Lahat',
   'Klasörlerin burada görünür': 'Dito lalabas ang mga folder mo',
-  'Sabitlediğin sayfalar burada durur': 'Dito mananatili ang mga naka-pin na pahina',
+  'Sabitlediğin sayfalar burada durur':
+      'Dito mananatili ang mga naka-pin na pahina',
   'Bu gün için görev yok': 'Walang gawain sa araw na ito',
   'düzenle': 'I-edit',
   'Yeni not': 'Bagong tala',
@@ -63,7 +66,8 @@ const filMetinler = <String, String>{
   '“{0}” kilitli': 'Naka-lock ang “{0}”',
   'Açık sayfa yok': 'Walang bukas na pahina',
   'Soldan bir sayfa seç': 'Pumili ng pahina sa kaliwa',
-  'Açtığın son sayfalar burada görünür': 'Dito lalabas ang mga huli mong binuksan',
+  'Açtığın son sayfalar burada görünür':
+      'Dito lalabas ang mga huli mong binuksan',
   'Ana sayfayı özelleştir': 'Ayusin ang home',
   'Sıfırla': 'I-reset',
   '{0} yukarı': 'Itaas ang {0}',
@@ -74,13 +78,17 @@ const filMetinler = <String, String>{
   'Çöp kutusu': 'Basurahan',
   'Ayarlar': 'Mga setting',
   'Geri': 'Bumalik',
-  'Kilitli sayfaların da yedeğe girecek': 'Kasama sa backup ang mga naka-lock na pahina',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'Walang password ang backup file. Mababasa ng may hawak ng file ang mga naka-lock na pahina. Itago ito sa lugar na pinagkakatiwalaan mo.',
+  'Kilitli sayfaların da yedeğe girecek':
+      'Kasama sa backup ang mga naka-lock na pahina',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'Walang password ang backup file. Mababasa ng may hawak ng file ang mga naka-lock na pahina. Itago ito sa lugar na pinagkakatiwalaan mo.',
   'Yedekle': 'Mag-backup',
   'Yedekleniyor…': 'Nagba-backup…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'Na-backup sa folder na Documents › {uygulama}',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'Na-backup sa folder na Documents › {uygulama}',
   'Paylaş': 'Ibahagi',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'Hindi mase-save ang backup sa telepono kung walang pahintulot sa mga file',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'Hindi mase-save ang backup sa telepono kung walang pahintulot sa mga file',
   'Gece yedeği için yer kalmadı': 'Walang espasyo para sa gabi-gabing backup',
   'Henüz yedek yok': 'Wala pang backup',
   'Son yedek: {0}': 'Huling backup: {0}',
@@ -111,13 +119,17 @@ const filMetinler = <String, String>{
   'Alt klasör': 'Mga subfolder',
   'Üst klasörün rengi': 'Kulay ng folder sa itaas',
   'Kendi rengi': 'Sariling kulay',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'Para lang ito sa mga folder na bubuksan mo pa. Para baguhin ang kulay ng isang folder, pindutin ito nang matagal at i-tap ang Higit pa.',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'Para lang ito sa mga folder na bubuksan mo pa. Para baguhin ang kulay ng isang folder, pindutin ito nang matagal at i-tap ang Higit pa.',
   'KaTeX yazı tipleri': 'Mga KaTeX font',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX at Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': 'Ginagamit ng {uygulama} ang package na ito sa ilalim ng Mozilla Public License 2.0, nang walang binago.\nSource code: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      'Ginagamit ng {uygulama} ang package na ito sa ilalim ng Mozilla Public License 2.0, nang walang binago.\nSource code: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'Open source',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. Nakalaan ang lahat ng karapatan.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': 'Ginawa ang {uygulama} gamit ang mga open source na bahaging ito. Mababasa sila nang walang internet.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. Nakalaan ang lahat ng karapatan.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      'Ginawa ang {uygulama} gamit ang mga open source na bahaging ito. Mababasa sila nang walang internet.',
   'Hazır kalemlerim': 'Mga panulat ko',
   'Hazır kalemlerden çıkar': 'Alisin sa mga panulat ko',
   'Hazır kalem olarak kaydet': 'I-save sa mga panulat ko',
@@ -127,7 +139,8 @@ const filMetinler = <String, String>{
   'Koyuluk': 'Tindi',
   'Çizgileri düzleştir': 'Ituwid ang mga guhit',
   'Metin kalınlığını ayarla': 'Isunod sa taas ng teksto',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'Idagdag dito ang madalas mong gamiting panulat gamit ang bituin.',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'Idagdag dito ang madalas mong gamiting panulat gamit ang bituin.',
   '{0}, kalınlık {1}': '{0}, kapal {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, alisin sa listahan',
   'Silgi': 'Pambura',
@@ -180,9 +193,11 @@ const filMetinler = <String, String>{
   'Bu sayfa resim olarak': 'Pahinang ito bilang larawan',
   'Resim olarak': 'Bilang larawan',
   'Paylaşılamadı': 'Hindi naibahagi',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'May bahaging galing sa mas bagong bersyon; hindi ito nakikita pero nakatabi',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'May bahaging galing sa mas bagong bersyon; hindi ito nakikita pero nakatabi',
   'Kaydedilmeden çıkılsın mı?': 'Lumabas nang hindi nagse-save?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'Baka puno na ang telepono. Kapag lumabas ka, mawawala ang mga huli mong iginuhit.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'Baka puno na ang telepono. Kapag lumabas ka, mawawala ang mga huli mong iginuhit.',
   'Yine de çık': 'Lumabas pa rin',
   'Cetvelin kenarına yakın çiz': 'Gumuhit malapit sa gilid ng ruler',
   'Cetvel kapandı': 'Isinara ang ruler',
@@ -274,12 +289,14 @@ const filMetinler = <String, String>{
   'Öne al': 'Iusog pasulong',
   'Arkaya al': 'Iusog paatras',
   '{0}. sayfa silinsin mi?': 'Burahin ang pahina {0}?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'Mabubura ang pahina kasama ang lahat ng nakaguhit. Puwede itong i-undo hangga’t hindi ka lumalabas sa guhit.',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'Mabubura ang pahina kasama ang lahat ng nakaguhit. Puwede itong i-undo hangga’t hindi ka lumalabas sa guhit.',
   'Sayfa silindi, geri al ile döner': 'Nabura ang pahina, puwedeng i-undo',
   'Cetvel': 'Ruler',
   'Sayfa kilidi': 'Lock ng pahina',
   'Araç şeridi': 'Toolbar',
-  'Sürükleyip sırala, istemediğini gizle': 'I-drag para ayusin, itago ang hindi mo kailangan',
+  'Sürükleyip sırala, istemediğini gizle':
+      'I-drag para ayusin, itago ang hindi mo kailangan',
   '{0}, sürükleyip taşı': '{0}, i-drag para ilipat',
   'İlk haline dön': 'Ibalik sa dati',
   'Yazı ekle': 'Magdagdag ng teksto',
@@ -301,7 +318,8 @@ const filMetinler = <String, String>{
   'Saat, {0}': 'Oras, {0}',
   'Saat': 'Oras',
   'Bitenler silinsin mi?': 'Burahin ang mga natapos na gawain?',
-  '{0} biten görev kalıcı olarak silinir.': '{0} natapos na gawain ang permanenteng mabubura.|{0} natapos na gawain ang permanenteng mabubura.',
+  '{0} biten görev kalıcı olarak silinir.':
+      '{0} natapos na gawain ang permanenteng mabubura.|{0} natapos na gawain ang permanenteng mabubura.',
   'Henüz görev yok': 'Wala pang gawain',
   'Eklemek için + düğmesine dokun': 'I-tap ang + para magdagdag',
   'Yaklaşan': 'Paparating',
@@ -315,7 +333,8 @@ const filMetinler = <String, String>{
   'Bugün {0} görevin var': 'May {0} gawain ka ngayon|May {0} gawain ka ngayon',
   'Yaklaşanlar aşağıda': 'Nasa ibaba ang mga paparating',
   '{0} / {1} tamamlandı': '{0} / {1} tapos na',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'Na-save. Nakasara ang mga notification kaya hindi darating ang paalala.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'Na-save. Nakasara ang mga notification kaya hindi darating ang paalala.',
   'Dakika': 'Minuto',
   'Saatsiz': 'Walang oras',
   'Hemen': 'Agad',
@@ -337,30 +356,36 @@ const filMetinler = <String, String>{
   'Arka plana alınca kilitle': 'Mag-lock kapag nasa background',
   'Gizlilik': 'Privacy',
   'Önizlemeyi gizle': 'Itago ang preview',
-  'Son uygulamalarda notların görünmez': 'Hindi makikita ang mga tala mo sa mga huling app',
+  'Son uygulamalarda notların görünmez':
+      'Hindi makikita ang mga tala mo sa mga huling app',
   '{uygulama} kilidini aç': 'I-unlock ang {uygulama}',
-  'Parmak izi çok denendi, şifreni gir': 'Masyadong maraming subok sa fingerprint, ilagay ang passcode',
+  'Parmak izi çok denendi, şifreni gir':
+      'Masyadong maraming subok sa fingerprint, ilagay ang passcode',
   'Şifre yanlış': 'Mali ang passcode',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'Walang screen lock ang telepono kaya hindi mare-reset ang passcode',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'Walang screen lock ang telepono kaya hindi mare-reset ang passcode',
   'Yeni şifre koymak için': 'Para magtakda ng bagong passcode',
   'Şifreni gir': 'Ilagay ang passcode',
   'Şifremi unuttum': 'Nakalimutan ko ang passcode',
   'Yeni şifre': 'Bagong passcode',
   'Şifreyi yeniden gir': 'Ulitin ang passcode',
   '{0} haneli bir şifre seç': 'Magtakda ng {0} digit na passcode',
-  'İki şifre aynı değildi, baştan gir': 'Magkaiba ang dalawang passcode, ulitin mula sa simula',
+  'İki şifre aynı değildi, baştan gir':
+      'Magkaiba ang dalawang passcode, ulitin mula sa simula',
   '6 haneli yap': 'Gawing 6 na digit',
   '4 haneli yap': 'Gawing 4 na digit',
   'Kilitli sayfayı kapat': 'Isara ang naka-lock na pahina',
   'Telefonunda ekran kilidi yok': 'Walang screen lock ang telepono',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'Kapag nakalimutan mo ang passcode, wala nang paraan para buksan ang mga naka-lock na tala. Mas ligtas na magtakda muna ng screen lock sa settings ng telepono.',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'Kapag nakalimutan mo ang passcode, wala nang paraan para buksan ang mga naka-lock na tala. Mas ligtas na magtakda muna ng screen lock sa settings ng telepono.',
   'Yine de devam et': 'Magpatuloy pa rin',
   'Kilidi kaldır': 'Alisin ang lock',
   'Kilitle': 'I-lock',
   'Kilitlendi': 'Na-lock',
   'Kilidi kaldırıldı': 'Inalis ang lock',
   'Şifreye bakılamadı, yeniden dene': 'Hindi nasuri ang passcode, subukan muli',
-  'Çok yanlış denendi. {0} saniye bekle': 'Masyadong maraming mali. Maghintay ng {0} segundo|Masyadong maraming mali. Maghintay ng {0} segundo',
+  'Çok yanlış denendi. {0} saniye bekle':
+      'Masyadong maraming mali. Maghintay ng {0} segundo|Masyadong maraming mali. Maghintay ng {0} segundo',
   '{0} hane girildi, {1} hanelik': '{0} sa {1} digit ang nailagay',
   'Son haneyi sil': 'Burahin ang huling digit',
   '{0} içinde ara': 'Maghanap sa {0}',
@@ -368,14 +393,17 @@ const filMetinler = <String, String>{
   '“{0}” bulunamadı': 'Hindi nakita ang “{0}”',
   'Geri getir': 'Ibalik',
   'Kalıcı olarak silinsin mi?': 'Permanenteng burahin?',
-  '{0} silinecek. Bu işlem geri alınamaz.': 'Mabubura ang {0}. Hindi na ito maibabalik.',
+  '{0} silinecek. Bu işlem geri alınamaz.':
+      'Mabubura ang {0}. Hindi na ito maibabalik.',
   'Geri getirildi: {0}': 'Ibinalik: {0}',
   'Çöp kutusu boşaltılsın mı?': 'Alisin ang laman ng basurahan?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} item ang permanenteng mabubura. Hindi na ito maibabalik.|{0} item ang permanenteng mabubura. Hindi na ito maibabalik.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} item ang permanenteng mabubura. Hindi na ito maibabalik.|{0} item ang permanenteng mabubura. Hindi na ito maibabalik.',
   'Boşalt': 'Alisin ang laman',
   'Çöpte kilitli sayfa var': 'May mga naka-lock na pahina sa basurahan',
   'Çöp kutusunu boşalt': 'Alisin ang laman ng basurahan',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'Ang mga binura sa “{0}” lang ang nandito.',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'Ang mga binura sa “{0}” lang ang nandito.',
   'Çöp kutusu boş': 'Walang laman ang basurahan',
   '{0}, {1} silindi': '{0}, binura noong {1}',
   'Klasör': 'Folder',
@@ -388,7 +416,8 @@ const filMetinler = <String, String>{
   '{0} öğe': '{0} item|{0} item',
   '{0} çöpe atıldı': 'Inilipat sa basurahan: {0}',
   'Kopyalansın mı?': 'Gumawa ng kopya?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'Kukuha ang kopya ng mga {0} MB sa telepono.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'Kukuha ang kopya ng mga {0} MB sa telepono.',
   '{0} kopyalandı': 'Nakopya: {0}',
   '{0} taşındı: {1}': 'Inilipat: {0} → {1}',
   'Nereye taşınsın?': 'Saan ililipat?',
@@ -414,7 +443,8 @@ const filMetinler = <String, String>{
   'Üst klasöre dön': 'Pumunta sa folder sa itaas',
   'Klasörü düzenle': 'I-edit ang folder',
   'Klasör adı': 'Pangalan ng folder',
-  'Bu klasör kilitli, içindekiler görünmez': 'Naka-lock ang folder, hindi ipinapakita ang laman',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'Naka-lock ang folder, hindi ipinapakita ang laman',
   'Henüz klasör yok': 'Wala pang folder',
   'Burada başka klasör yok': 'Wala nang ibang folder dito',
   'Taşınacak klasör': 'Ililipat na folder',
@@ -434,19 +464,26 @@ const filMetinler = <String, String>{
   '{0} seçili': '{0} ang napili',
   'Seçimi kapat, {0} seçili': 'Isara ang pagpili, {0} ang napili',
   'Diğer': 'Higit pa',
-  'İstersen çöpten geri getirebilirsin.': 'Maibabalik mo ito mula sa basurahan.',
+  'İstersen çöpten geri getirebilirsin.':
+      'Maibabalik mo ito mula sa basurahan.',
   'Not çöpe atılacak.': 'Mapupunta ang tala sa basurahan.',
   'Çizim çöpe atılacak.': 'Mapupunta ang guhit sa basurahan.',
   'PDF çöpe atılacak.': 'Mapupunta ang PDF sa basurahan.',
-  'Resim sayfası çöpe atılacak.': 'Mapupunta ang pahina ng larawan sa basurahan.',
+  'Resim sayfası çöpe atılacak.':
+      'Mapupunta ang pahina ng larawan sa basurahan.',
   'Ses kaydı çöpe atılacak.': 'Mapupunta ang recording sa basurahan.',
   'Klasör çöpe atılacak. {0}': 'Mapupunta ang folder sa basurahan. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'Mapupunta ang folder sa basurahan kasama ang {0} pahina sa loob. {1}|Mapupunta ang folder sa basurahan kasama ang {0} pahina sa loob. {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'Mapupunta ang folder sa basurahan kasama ang {0} pahina sa loob. {1}|Mapupunta ang folder sa basurahan kasama ang {0} pahina sa loob. {1}',
   '{0} öğe silinsin mi?': 'Burahin ang {0} item?|Burahin ang {0} item?',
-  '{0} sayfa çöpe atılacak. {1}': '{0} pahina ang mapupunta sa basurahan. {1}|{0} pahina ang mapupunta sa basurahan. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'Kasama ang laman ng mga folder, {0} pahina ang mapupunta sa basurahan. {1}|Kasama ang laman ng mga folder, {0} pahina ang mapupunta sa basurahan. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Hindi napupunta sa basurahan ang event. Maibabalik lang ito sa “I-undo” pagkatapos burahin.',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Hindi napupunta sa basurahan ang gawain. Maibabalik lang ito sa “I-undo” pagkatapos burahin.',
+  '{0} sayfa çöpe atılacak. {1}':
+      '{0} pahina ang mapupunta sa basurahan. {1}|{0} pahina ang mapupunta sa basurahan. {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'Kasama ang laman ng mga folder, {0} pahina ang mapupunta sa basurahan. {1}|Kasama ang laman ng mga folder, {0} pahina ang mapupunta sa basurahan. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Hindi napupunta sa basurahan ang event. Maibabalik lang ito sa “I-undo” pagkatapos burahin.',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Hindi napupunta sa basurahan ang gawain. Maibabalik lang ito sa “I-undo” pagkatapos burahin.',
   'Tam ekran': 'Buong screen',
   'Yan yana aç': 'Buksan nang magkatabi',
   'Sayfaların genişliğini ayarla': 'Ayusin ang lapad ng mga pahina',
@@ -460,7 +497,8 @@ const filMetinler = <String, String>{
   'Bağlantı açılamadı': 'Hindi nabuksan ang link',
   'bağlantı': 'Link',
   'Bağlantı': 'Link',
-  'Web adresi yaz ya da sayfa ara': 'Mag-type ng web address o maghanap ng pahina',
+  'Web adresi yaz ya da sayfa ara':
+      'Mag-type ng web address o maghanap ng pahina',
   'Bağlantıyı kaldır': 'Alisin ang link',
   'Bu adrese bağla: {0}': 'I-link sa address na ito: {0}',
   'Başlık': 'Pamagat',
@@ -496,8 +534,10 @@ const filMetinler = <String, String>{
   '{0}[Ses: {1}]': '{0}[Audio: {1}]',
   '{0}[Çizim]': '{0}[Guhit]',
   'Yazı olarak': 'Bilang teksto',
-  'Not boş, paylaşılacak yazı yok': 'Walang laman ang tala, walang maibabahaging teksto',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'Baka puno na ang telepono. Kapag lumabas ka, mawawala ang mga huli mong isinulat.',
+  'Not boş, paylaşılacak yazı yok':
+      'Walang laman ang tala, walang maibabahaging teksto',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'Baka puno na ang telepono. Kapag lumabas ka, mawawala ang mga huli mong isinulat.',
   'Not çöpe atıldı': 'Inilipat ang tala sa basurahan',
   'Yazmaya başla': 'Magsimulang magsulat',
   'Başlık@not': 'Pamagat',
@@ -566,13 +606,17 @@ const filMetinler = <String, String>{
   'Sayfaya sığdır': 'Ikasya sa pahina',
   'Tablo menüsü': 'Menu ng talahanayan',
   'Geçmiş temizlensin mi?': 'I-clear ang kasaysayan?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'Permanenteng mabubura ang lahat ng dating bersyon ng talang ito. Mananatili ang tala at ang kasaysayan ng ibang tala. Hindi na ito maibabalik.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'Permanenteng mabubura ang lahat ng dating bersyon ng talang ito. Mananatili ang tala at ang kasaysayan ng ibang tala. Hindi na ito maibabalik.',
   'Bu eski hal silinsin mi?': 'Burahin ang dating bersyong ito?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'Permanenteng mabubura ang bersyong {0}. Hindi magbabago ang tala. Hindi na ito maibabalik.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      'Permanenteng mabubura ang bersyong {0}. Hindi magbabago ang tala. Hindi na ito maibabalik.',
   'Geçmişi temizle': 'I-clear ang kasaysayan',
   'Henüz eski hali yok': 'Wala pang dating bersyon',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'Dito naiipon ang mga dating anyo ng tala kapag binago mo ito',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'Itinatago ang huling {0} bersyon. Para burahin ang isa, pindutin ito nang matagal.',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'Dito naiipon ang mga dating anyo ng tala kapag binago mo ito',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'Itinatago ang huling {0} bersyon. Para burahin ang isa, pindutin ito nang matagal.',
   'Bu eski hal artık yok': 'Wala na ang dating bersyong ito',
   '{0} haline dönüldü': 'Ibinalik ang bersyong {0}',
   'Adsız not': 'Talang walang pangalan',
@@ -587,7 +631,8 @@ const filMetinler = <String, String>{
   'Ses kaydı durakladı': 'Naka-pause ang audio recording',
   'Bitir': 'Tapusin',
   'Şifreyle aç': 'Buksan gamit ang passcode',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'Hindi na-save. Baka puno na ang telepono.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'Hindi na-save. Baka puno na ang telepono.',
   'Vazgeç': 'Kanselahin',
   'Pembe': 'Rosas',
   'Simge yok': 'Walang icon',
@@ -636,11 +681,13 @@ const filMetinler = <String, String>{
   'Dosya alınamadı': 'Hindi nakuha ang file',
   '{0} PDF eklendi': 'Naidagdag ang {0} PDF|Naidagdag ang {0} PDF',
   'Bu PDF parolalı, açılamadı': 'May password ang PDF na ito, hindi nabuksan',
-  'Bu dosya açılamadı, bozuk olabilir': 'Hindi nabuksan ang file, baka sira ito',
+  'Bu dosya açılamadı, bozuk olabilir':
+      'Hindi nabuksan ang file, baka sira ito',
   'Galeriden seç': 'Pumili sa gallery',
   'Fotoğraf çek': 'Kumuha ng litrato',
   'Resim silinsin mi?': 'Burahin ang larawan?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Hindi napupunta sa basurahan ang larawan. Maibabalik lang ito sa “I-undo” pagkatapos burahin.',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Hindi napupunta sa basurahan ang larawan. Maibabalik lang ito sa “I-undo” pagkatapos burahin.',
   'Resim silindi': 'Binura ang larawan',
   'Açıklama yaz': 'Magsulat ng paglalarawan',
   'Açıklamayı değiştir': 'Baguhin ang paglalarawan',
@@ -651,15 +698,18 @@ const filMetinler = <String, String>{
   'Resim ekle': 'Magdagdag ng larawan',
   'Henüz resim yok': 'Wala pang larawan',
   'Bir resim açılamadı': 'Hindi nabuksan ang isang larawan',
-  '{0} resim açılamadı': '{0} larawan ang hindi nabuksan|{0} larawan ang hindi nabuksan',
-  'Kamera izni olmadan fotoğraf çekilemez': 'Hindi makakakuha ng litrato kung walang pahintulot sa camera',
+  '{0} resim açılamadı':
+      '{0} larawan ang hindi nabuksan|{0} larawan ang hindi nabuksan',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'Hindi makakakuha ng litrato kung walang pahintulot sa camera',
   'Resim alınamadı': 'Hindi nakuha ang larawan',
   'Resimler, {0}': 'Mga larawan, {0}',
   'Açıklama': 'Paglalarawan',
   'Bu resimde ne var?': 'Ano ang nasa larawang ito?',
   'Kurtarılan kayıt': 'Na-recover na recording',
   'Ses kaydı, {0} {1}': 'Recording, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'Hindi makikita ang mga audio sa telepono kung walang pahintulot sa mga audio file',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'Hindi makikita ang mga audio sa telepono kung walang pahintulot sa mga audio file',
   'Bu ses dosyası açılamadı': 'Hindi nabuksan ang audio file na ito',
   'Ses ekle': 'Magdagdag ng audio',
   'Kayda başla': 'Simulan ang recording',
@@ -669,24 +719,30 @@ const filMetinler = <String, String>{
   'Başka dosya seç': 'Pumili ng ibang file',
   '{0}, {1}, ekle': '{0}, {1}, idagdag',
   'Bir ses kaydı zaten sürüyor': 'May nagaganap nang recording',
-  'Mikrofon izni olmadan ses kaydedilemez': 'Hindi makapagre-record kung walang pahintulot sa mikropono',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'Hindi nasimulan ang recording. Baka ginagamit ng ibang app ang mikropono.',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'Hindi makapagre-record kung walang pahintulot sa mikropono',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'Hindi nasimulan ang recording. Baka ginagamit ng ibang app ang mikropono.',
   'Sesin yeri': 'Posisyon sa audio',
   'Durdur': 'Ihinto',
   'Dinle': 'Pakinggan',
   'İşaret {0}': 'Marka {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'Hindi na-save ang recording. Mare-recover ito pagbukas ng app.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'Hindi na-save ang recording. Mare-recover ito pagbukas ng app.',
   'Düzenle': 'I-edit',
   'Not silinsin mi?': 'Burahin ang tala?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'Mabubura ang talang ito sa recording, mananatili ang recording. Maibabalik lang ito sa “I-undo” pagkatapos.',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'Mabubura ang talang ito sa recording, mananatili ang recording. Maibabalik lang ito sa “I-undo” pagkatapos.',
   'Not silindi': 'Binura ang tala',
   'İşaret kaldırıldı': 'Inalis ang marka',
   'Paylaşılacak ses yok': 'Walang audio na maibabahagi',
   'Kayıt yazılıyor': 'Sine-save ang recording',
   'Kayıt hazırlanıyor': 'Inihahanda ang recording',
   'Bu sayfada ses yok': 'Walang audio sa pahinang ito',
-  'Kaydederken yazdığın not o ana bağlanır.': 'Ang talang isinulat habang nagre-record ay naka-link sa sandaling iyon.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'Ang talang isinulat habang nakikinig ay naka-link sa sandaling iyon; kapag tinap, pupunta roon ang audio.',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'Ang talang isinulat habang nagre-record ay naka-link sa sandaling iyon.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'Ang talang isinulat habang nakikinig ay naka-link sa sandaling iyon; kapag tinap, pupunta roon ang audio.',
   'Kaydı bitir': 'Tapusin ang recording',
   'Durakladı': 'Naka-pause',
   'Kayda devam et': 'Ituloy ang recording',
@@ -711,16 +767,19 @@ const filMetinler = <String, String>{
   'Köşeleri düzelt': 'Ayusin ang mga sulok',
   'Belge bulunamadı': 'Walang nakitang dokumento',
   'Başka bir fotoğrafla dene': 'Subukan ang ibang litrato',
-  'Sarı noktaları belgenin köşelerine sürükle': 'I-drag ang mga dilaw na tuldok sa mga sulok ng dokumento',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'I-drag ang mga dilaw na tuldok sa mga sulok ng dokumento',
   'Hazırlanıyor': 'Inihahanda',
   'Kullan': 'Gamitin',
   'Çekilen fotoğraf': 'Kinuhang litrato',
   'Belge': 'Dokumento',
   'Özgün': 'Orihinal',
-  'Fotoğraf çekilemedi, yeniden dene': 'Hindi nakunan ang litrato, subukan muli',
+  'Fotoğraf çekilemedi, yeniden dene':
+      'Hindi nakunan ang litrato, subukan muli',
   'Son sayfa çıkarıldı': 'Inalis ang huling pahina',
   'Tarama silinsin mi?': 'Burahin ang scan?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': 'Hindi mase-save ang {0} pahinang kinuha.|Hindi mase-save ang {0} pahinang kinuha.',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      'Hindi mase-save ang {0} pahinang kinuha.|Hindi mase-save ang {0} pahinang kinuha.',
   'Işığı kapat': 'Patayin ang ilaw',
   'Işığı aç': 'Buksan ang ilaw',
   'Belge bulundu': 'Nakita ang dokumento',
@@ -731,16 +790,20 @@ const filMetinler = <String, String>{
   'Bitti': 'Tapos',
   'Bitti, {0} sayfa': 'Tapos, {0} pahina|Tapos, {0} pahina',
   'Bitti  {0}': 'Tapos  {0}',
-  'Taramak için kamera izni gerekiyor': 'Kailangan ng pahintulot sa camera para mag-scan',
+  'Taramak için kamera izni gerekiyor':
+      'Kailangan ng pahintulot sa camera para mag-scan',
   'Kamera açılamadı': 'Hindi nabuksan ang camera',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'Dito lang sa telepono nananatili ang mga litrato. Kahit walang pahintulot, magagawa mong dokumento ang litrato sa gallery.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'Baka ginagamit ito ng ibang app. Magagawa mo ring dokumento ang litrato sa gallery.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'Dito lang sa telepono nananatili ang mga litrato. Kahit walang pahintulot, magagawa mong dokumento ang litrato sa gallery.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'Baka ginagamit ito ng ibang app. Magagawa mo ring dokumento ang litrato sa gallery.',
   'Ayarları aç': 'Buksan ang settings',
   'Yeniden dene': 'Subukan muli',
   'Tarama, {0}': 'Scan, {0}',
   'Tarama yazılamadı': 'Hindi na-save ang scan',
   'Notların açılamadı': 'Hindi nabuksan ang mga tala',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'Walang nabura. Magbakante ng kaunting espasyo sa telepono at subukan muli.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'Walang nabura. Magbakante ng kaunting espasyo sa telepono at subukan muli.',
   'Adsız çizim': 'Guhit na walang pangalan',
   'Adsız ses': 'Audio na walang pangalan',
   'Adsız resimler': 'Mga larawang walang pangalan',
@@ -754,28 +817,39 @@ const filMetinler = <String, String>{
   'Geri yükle': 'Ibalik',
   'Geri yükleniyor…': 'Ibinabalik…',
   'Geri yüklendi: {0} sayfa': '{0} pahina ang naibalik|{0} pahina ang naibalik',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'Nasa loob ng app ang mga awtomatikong backup at mabubura kapag binura ang app. Kapag nagpalit ng telepono, ilipat ang file na ginawa ng “Mag-backup ngayon”.',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'Nasa loob ng app ang mga awtomatikong backup at mabubura kapag binura ang app. Kapag nagpalit ng telepono, ilipat ang file na ginawa ng “Mag-backup ngayon”.',
   'Dosyadan seç': 'Pumili ng file',
-  'Belgeler › {uygulama} klasöründeki yedek': 'Backup sa folder na Documents › {uygulama}',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'Backup sa folder na Documents › {uygulama}',
   'Otomatik yedekler': 'Mga awtomatikong backup',
   'Henüz yok': 'Wala pa',
   'İlk yedek bu gece alınır': 'Gagawin ang unang backup ngayong gabi',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'Kulang ang espasyo sa telepono. Magbakante nang kaunti at subukan muli',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'Kulang ang espasyo sa telepono. Magbakante nang kaunti at subukan muli',
   'Dosya izni verilmedi': 'Hindi ibinigay ang pahintulot sa mga file',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'Sira o kulang ang backup file. Walang nabago',
-  'Bu dosya bir {uygulama} yedeği değil': 'Hindi {uygulama} backup ang file na ito',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'Galing sa mas bagong {uygulama} ang backup na ito. I-update muna ang app',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'Hindi nagtagumpay. Walang nabago, puwede mong subukan muli',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'Sira o kulang ang backup file. Walang nabago',
+  'Bu dosya bir {uygulama} yedeği değil':
+      'Hindi {uygulama} backup ang file na ito',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'Galing sa mas bagong {uygulama} ang backup na ito. I-update muna ang app',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'Hindi nagtagumpay. Walang nabago, puwede mong subukan muli',
   'Örnek notları ekle': 'Magdagdag ng mga halimbawang tala',
-  '“Örnekler” klasörüne beş dolu not koyar': 'Naglalagay ng limang talang may laman sa folder na “Mga halimbawa”',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      'Naglalagay ng limang talang may laman sa folder na “Mga halimbawa”',
   'Örnek notlar eklendi': 'Naidagdag ang mga halimbawang tala',
   'Örnekler': 'Mga halimbawa',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'Galing sa mas bagong bersyon ang bahaging ito. Hindi ito ipinapakita rito pero hindi mabubura.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'Ginawa ang pahinang ito sa mas bagong {uygulama}. Hindi ito mabubuksan dito pero hindi ito nabura; bubukas ito kapag na-update ang app.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'Galing sa mas bagong bersyon ang bahaging ito. Hindi ito ipinapakita rito pero hindi mabubura.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'Ginawa ang pahinang ito sa mas bagong {uygulama}. Hindi ito mabubuksan dito pero hindi ito nabura; bubukas ito kapag na-update ang app.',
   'Yazdır': 'I-print',
   'Kâğıt desenini de yazdır': 'I-print pati ang disenyo ng papel',
   'Yazdırma ekranı açılamadı': 'Hindi nabuksan ang screen ng pag-print',
-  'Telefonunda yazdırma hizmeti yok': 'Walang serbisyo sa pag-print ang telepono',
+  'Telefonunda yazdırma hizmeti yok':
+      'Walang serbisyo sa pag-print ang telepono',
   'PDF olarak paylaş': 'Ibahagi bilang PDF',
   'Yazdırılacak bir şey yok': 'Walang mapi-print',
   '{0} sayfa': '{0} pahina|{0} pahina',
@@ -789,10 +863,16 @@ const filMetinler = <String, String>{
   'Uygulama adı': 'Pangalan ng app',
   'Geliştirici': 'Developer',
   'Web sitesi': 'Website',
-  'Notların yalnız bu telefonda durur': 'Sa teleponong ito lang nananatili ang mga tala mo',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'Hindi kailangan ng account at hindi kumokonekta sa internet ang app.',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'Nasa teleponong ito ang mga isinulat, guhit, larawan at recording mo. Hindi ito makikita ng developer.',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'May lalabas lang sa telepono kapag ikaw ang gumawa: sa pagbabahagi, pag-print o pag-backup.',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'Hinihingi lang ang pahintulot sa camera, mikropono at notification kapag ginamit mo ang feature na iyon.',
-  'Reklam ve kullanım takibi yoktur.': 'Walang ad at walang pagsubaybay sa paggamit.',
+  'Notların yalnız bu telefonda durur':
+      'Sa teleponong ito lang nananatili ang mga tala mo',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'Hindi kailangan ng account at hindi kumokonekta sa internet ang app.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'Nasa teleponong ito ang mga isinulat, guhit, larawan at recording mo. Hindi ito makikita ng developer.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'May lalabas lang sa telepono kapag ikaw ang gumawa: sa pagbabahagi, pag-print o pag-backup.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'Hinihingi lang ang pahintulot sa camera, mikropono at notification kapag ginamit mo ang feature na iyon.',
+  'Reklam ve kullanım takibi yoktur.':
+      'Walang ad at walang pagsubaybay sa paggamit.',
 };

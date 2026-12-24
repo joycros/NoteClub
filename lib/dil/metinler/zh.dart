@@ -12,7 +12,8 @@ const zhMetinler = <String, String>{
   'Tamam': '完成',
   'Son çalışma alanı silinemez': '不能删除最后一个工作区',
   '“{0}” silinsin mi?': '要删除“{0}”吗？',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} 整个工作区会移到“已删除的工作区”，可以从那里恢复。',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} 整个工作区会移到“已删除的工作区”，可以从那里恢复。',
   'İçinde sayfa yok.': '里面没有页面。',
   'İçinde {0} sayfa var.': '里面有 {0} 个页面。',
   'Sil': '删除',
@@ -75,7 +76,8 @@ const zhMetinler = <String, String>{
   'Ayarlar': '设置',
   'Geri': '返回',
   'Kilitli sayfaların da yedeğe girecek': '已锁定的页面也会放进备份',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': '备份文件没有密码。拿到文件的人也能看到已锁定的页面，请保存在可信的地方。',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      '备份文件没有密码。拿到文件的人也能看到已锁定的页面，请保存在可信的地方。',
   'Yedekle': '备份',
   'Yedekleniyor…': '正在备份…',
   'Belgeler › {uygulama} klasörüne yedeklendi': '已备份到 文档 › {uygulama} 文件夹',
@@ -111,13 +113,16 @@ const zhMetinler = <String, String>{
   'Alt klasör': '子文件夹',
   'Üst klasörün rengi': '上级文件夹的颜色',
   'Kendi rengi': '单独的颜色',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': '只影响之后新建的文件夹。要更改某个文件夹的颜色，请长按它，再点“更多”。',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      '只影响之后新建的文件夹。要更改某个文件夹的颜色，请长按它，再点“更多”。',
   'KaTeX yazı tipleri': 'KaTeX 字体',
   'AndroidX, CameraX ve Kotlin': 'AndroidX、CameraX 和 Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} 按 Mozilla Public License 2.0 使用此软件包，未作修改。\n源代码：github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} 按 Mozilla Public License 2.0 使用此软件包，未作修改。\n源代码：github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': '开放源代码',
   '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}。保留所有权利。',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} 使用了这些开源组件。没有网络也能阅读。',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} 使用了这些开源组件。没有网络也能阅读。',
   'Hazır kalemlerim': '我的常用笔',
   'Hazır kalemlerden çıkar': '从常用笔中移除',
   'Hazır kalem olarak kaydet': '保存为常用笔',
@@ -180,9 +185,11 @@ const zhMetinler = <String, String>{
   'Bu sayfa resim olarak': '将此页作为图片',
   'Resim olarak': '作为图片',
   'Paylaşılamadı': '无法分享',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': '有一部分来自更新的版本：这里看不到，但仍然保留',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      '有一部分来自更新的版本：这里看不到，但仍然保留',
   'Kaydedilmeden çıkılsın mı?': '不保存就退出吗？',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': '手机可能没有空间了。退出后，最近画的内容会丢失。',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      '手机可能没有空间了。退出后，最近画的内容会丢失。',
   'Yine de çık': '仍然退出',
   'Cetvelin kenarına yakın çiz': '沿着直尺边缘绘制',
   'Cetvel kapandı': '直尺已关闭',
@@ -274,7 +281,8 @@ const zhMetinler = <String, String>{
   'Öne al': '前移',
   'Arkaya al': '后移',
   '{0}. sayfa silinsin mi?': '要删除第 {0} 页吗？',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': '页面和上面的所有内容都会删除。离开绘图之前可以撤销。',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      '页面和上面的所有内容都会删除。离开绘图之前可以撤销。',
   'Sayfa silindi, geri al ile döner': '页面已删除，可以撤销',
   'Cetvel': '直尺',
   'Sayfa kilidi': '页面锁',
@@ -341,7 +349,8 @@ const zhMetinler = <String, String>{
   '{uygulama} kilidini aç': '解锁 {uygulama}',
   'Parmak izi çok denendi, şifreni gir': '指纹尝试次数过多，请输入密码',
   'Şifre yanlış': '密码错误',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': '手机没有屏幕锁，因此无法重置密码',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      '手机没有屏幕锁，因此无法重置密码',
   'Yeni şifre koymak için': '要设置新密码',
   'Şifreni gir': '输入密码',
   'Şifremi unuttum': '忘记密码',
@@ -353,7 +362,8 @@ const zhMetinler = <String, String>{
   '4 haneli yap': '改为 4 位',
   'Kilitli sayfayı kapat': '关闭已锁定的页面',
   'Telefonunda ekran kilidi yok': '手机没有屏幕锁',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': '如果忘记密码，就无法打开已锁定的笔记。先在手机设置里开启屏幕锁会更安全。',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      '如果忘记密码，就无法打开已锁定的笔记。先在手机设置里开启屏幕锁会更安全。',
   'Yine de devam et': '仍然继续',
   'Kilidi kaldır': '取消锁定',
   'Kilitle': '锁定',
@@ -371,7 +381,8 @@ const zhMetinler = <String, String>{
   '{0} silinecek. Bu işlem geri alınamaz.': '将删除：{0}。此操作无法撤销。',
   'Geri getirildi: {0}': '已恢复：{0}',
   'Çöp kutusu boşaltılsın mı?': '要清空回收站吗？',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} 个项目会被永久删除。此操作无法撤销。',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} 个项目会被永久删除。此操作无法撤销。',
   'Boşalt': '清空',
   'Çöpte kilitli sayfa var': '回收站里有已锁定的页面',
   'Çöp kutusunu boşalt': '清空回收站',
@@ -441,12 +452,16 @@ const zhMetinler = <String, String>{
   'Resim sayfası çöpe atılacak.': '图片页面会移到回收站。',
   'Ses kaydı çöpe atılacak.': '录音会移到回收站。',
   'Klasör çöpe atılacak. {0}': '文件夹会移到回收站。{0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': '文件夹和里面的 {0} 个页面会一起移到回收站。{1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      '文件夹和里面的 {0} 个页面会一起移到回收站。{1}',
   '{0} öğe silinsin mi?': '要删除 {0} 个项目吗？',
   '{0} sayfa çöpe atılacak. {1}': '{0} 个页面会移到回收站。{1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': '连同文件夹里的内容，共 {0} 个页面会移到回收站。{1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': '日程不会进入回收站。只有刚删除后点“撤销”才能恢复。',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': '任务不会进入回收站。只有刚删除后点“撤销”才能恢复。',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      '连同文件夹里的内容，共 {0} 个页面会移到回收站。{1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      '日程不会进入回收站。只有刚删除后点“撤销”才能恢复。',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      '任务不会进入回收站。只有刚删除后点“撤销”才能恢复。',
   'Tam ekran': '全屏',
   'Yan yana aç': '并排打开',
   'Sayfaların genişliğini ayarla': '调整页面宽度',
@@ -497,7 +512,8 @@ const zhMetinler = <String, String>{
   '{0}[Çizim]': '{0}[绘图]',
   'Yazı olarak': '作为文字',
   'Not boş, paylaşılacak yazı yok': '笔记是空的，没有可分享的文字',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': '手机可能没有空间了。退出后，最近写的内容会丢失。',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      '手机可能没有空间了。退出后，最近写的内容会丢失。',
   'Not çöpe atıldı': '笔记已移到回收站',
   'Yazmaya başla': '开始书写',
   'Başlık@not': '标题',
@@ -566,13 +582,16 @@ const zhMetinler = <String, String>{
   'Sayfaya sığdır': '适应页面',
   'Tablo menüsü': '表格菜单',
   'Geçmiş temizlensin mi?': '要清除历史吗？',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': '这篇笔记的所有旧版本都会被永久删除。笔记本身和其他笔记的历史会保留。此操作无法撤销。',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      '这篇笔记的所有旧版本都会被永久删除。笔记本身和其他笔记的历史会保留。此操作无法撤销。',
   'Bu eski hal silinsin mi?': '要删除这个旧版本吗？',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': '版本“{0}”会被永久删除。笔记不会改变。此操作无法撤销。',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      '版本“{0}”会被永久删除。笔记不会改变。此操作无法撤销。',
   'Geçmişi temizle': '清除历史',
   'Henüz eski hali yok': '还没有旧版本',
   'Notu değiştirdikçe önceki halleri burada birikir': '修改笔记时，之前的版本会保存在这里',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': '保留最近 {0} 个旧版本。长按可以删除其中一个。',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      '保留最近 {0} 个旧版本。长按可以删除其中一个。',
   'Bu eski hal artık yok': '这个旧版本已不存在',
   '{0} haline dönüldü': '已恢复到：{0}',
   'Adsız not': '未命名笔记',
@@ -640,7 +659,8 @@ const zhMetinler = <String, String>{
   'Galeriden seç': '从相册选择',
   'Fotoğraf çek': '拍照',
   'Resim silinsin mi?': '要删除图片吗？',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': '图片不会进入回收站。只有刚删除后点“撤销”才能恢复。',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      '图片不会进入回收站。只有刚删除后点“撤销”才能恢复。',
   'Resim silindi': '图片已删除',
   'Açıklama yaz': '写说明',
   'Açıklamayı değiştir': '修改说明',
@@ -659,7 +679,8 @@ const zhMetinler = <String, String>{
   'Bu resimde ne var?': '这张图片里有什么？',
   'Kurtarılan kayıt': '恢复的录音',
   'Ses kaydı, {0} {1}': '录音，{0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': '没有音频文件权限，无法列出手机里的音频',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      '没有音频文件权限，无法列出手机里的音频',
   'Bu ses dosyası açılamadı': '无法打开这个音频文件',
   'Ses ekle': '添加音频',
   'Kayda başla': '开始录音',
@@ -670,7 +691,8 @@ const zhMetinler = <String, String>{
   '{0}, {1}, ekle': '{0}，{1}，添加',
   'Bir ses kaydı zaten sürüyor': '已经在录音了',
   'Mikrofon izni olmadan ses kaydedilemez': '没有麦克风权限，无法录音',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': '无法开始录音。麦克风可能正被其他应用使用。',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      '无法开始录音。麦克风可能正被其他应用使用。',
   'Sesin yeri': '播放位置',
   'Durdur': '停止',
   'Dinle': '播放',
@@ -678,7 +700,8 @@ const zhMetinler = <String, String>{
   'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': '无法保存录音。打开应用时会自动恢复。',
   'Düzenle': '编辑',
   'Not silinsin mi?': '要删除笔记吗？',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': '会删除这条录音笔记，录音会保留。只有刚删除后点“撤销”才能恢复。',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      '会删除这条录音笔记，录音会保留。只有刚删除后点“撤销”才能恢复。',
   'Not silindi': '笔记已删除',
   'İşaret kaldırıldı': '标记已移除',
   'Paylaşılacak ses yok': '没有可分享的音频',
@@ -686,7 +709,8 @@ const zhMetinler = <String, String>{
   'Kayıt hazırlanıyor': '正在准备录音',
   'Bu sayfada ses yok': '这个页面没有音频',
   'Kaydederken yazdığın not o ana bağlanır.': '录音时写的笔记会关联到那一刻。',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': '播放时写的笔记会关联到那一刻，点一下就能跳到那里。',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      '播放时写的笔记会关联到那一刻，点一下就能跳到那里。',
   'Kaydı bitir': '结束录音',
   'Durakladı': '已暂停',
   'Kayda devam et': '继续录音',
@@ -733,14 +757,17 @@ const zhMetinler = <String, String>{
   'Bitti  {0}': '完成  {0}',
   'Taramak için kamera izni gerekiyor': '扫描需要相机权限',
   'Kamera açılamadı': '无法打开相机',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': '拍摄的内容只留在这部手机里。不给权限也可以把相册里的照片变成文档。',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': '相机可能正被其他应用使用。也可以把相册里的照片变成文档。',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      '拍摄的内容只留在这部手机里。不给权限也可以把相册里的照片变成文档。',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      '相机可能正被其他应用使用。也可以把相册里的照片变成文档。',
   'Ayarları aç': '打开设置',
   'Yeniden dene': '重试',
   'Tarama, {0}': '扫描，{0}',
   'Tarama yazılamadı': '无法保存扫描',
   'Notların açılamadı': '无法打开你的笔记',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': '没有删除任何内容。请腾出一些手机空间后重试。',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      '没有删除任何内容。请腾出一些手机空间后重试。',
   'Adsız çizim': '未命名绘图',
   'Adsız ses': '未命名录音',
   'Adsız resimler': '未命名图片',
@@ -754,24 +781,30 @@ const zhMetinler = <String, String>{
   'Geri yükle': '恢复',
   'Geri yükleniyor…': '正在恢复…',
   'Geri yüklendi: {0} sayfa': '已恢复 {0} 个页面',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': '自动备份保存在应用内部；删除应用时也会一起删除。换手机时，请把“立即备份”生成的文件移到新手机。',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      '自动备份保存在应用内部；删除应用时也会一起删除。换手机时，请把“立即备份”生成的文件移到新手机。',
   'Dosyadan seç': '从文件选择',
   'Belgeler › {uygulama} klasöründeki yedek': '文档 › {uygulama} 文件夹里的备份',
   'Otomatik yedekler': '自动备份',
   'Henüz yok': '暂无',
   'İlk yedek bu gece alınır': '第一次备份会在今晚进行',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': '手机空间不足。请腾出一些空间后重试',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      '手机空间不足。请腾出一些空间后重试',
   'Dosya izni verilmedi': '没有授予文件权限',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': '这个备份文件已损坏或不完整。没有任何更改',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      '这个备份文件已损坏或不完整。没有任何更改',
   'Bu dosya bir {uygulama} yedeği değil': '这个文件不是 {uygulama} 备份',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': '这个备份来自更新版本的 {uygulama}。请先更新应用',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      '这个备份来自更新版本的 {uygulama}。请先更新应用',
   'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': '没有成功。没有任何更改，可以重试',
   'Örnek notları ekle': '添加示例笔记',
   '“Örnekler” klasörüne beş dolu not koyar': '在“示例”文件夹里放入五篇完整的笔记',
   'Örnek notlar eklendi': '已添加示例笔记',
   'Örnekler': '示例',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': '这一部分来自更新的版本。这里看不到，但不会被删除。',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': '这个页面由更新版本的 {uygulama} 创建。这里打不开，但没有被删除；更新应用后就能打开。',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      '这一部分来自更新的版本。这里看不到，但不会被删除。',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      '这个页面由更新版本的 {uygulama} 创建。这里打不开，但没有被删除；更新应用后就能打开。',
   'Yazdır': '打印',
   'Kâğıt desenini de yazdır': '同时打印纸张图案',
   'Yazdırma ekranı açılamadı': '无法打开打印界面',
@@ -791,8 +824,11 @@ const zhMetinler = <String, String>{
   'Web sitesi': '网站',
   'Notların yalnız bu telefonda durur': '笔记只保存在这部手机里',
   'Hesap açman gerekmez, uygulama internete bağlanmaz.': '不需要注册账号，应用也不连接网络。',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': '你的文字、绘图、图片和录音都保存在这部手机里。开发者看不到它们。',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': '只有你自己操作时，内容才会离开手机：分享、打印或备份。',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': '相机、麦克风和通知权限只在使用相应功能时才会请求。',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      '你的文字、绘图、图片和录音都保存在这部手机里。开发者看不到它们。',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      '只有你自己操作时，内容才会离开手机：分享、打印或备份。',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      '相机、麦克风和通知权限只在使用相应功能时才会请求。',
   'Reklam ve kullanım takibi yoktur.': '没有广告，也不跟踪使用情况。',
 };

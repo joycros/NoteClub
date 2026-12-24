@@ -114,7 +114,7 @@ class AyTablosu extends StatelessWidget {
                   SizedBox(
                     height: 24,
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 6),
+                      padding: const EdgeInsetsDirectional.only(start: 6),
                       child: Text(
                         '${g.day}',
                         style: TextStyle(
@@ -133,7 +133,7 @@ class AyTablosu extends StatelessWidget {
                   for (final x in goster) _is(x, bu || s),
                   if (kalan > 0 && sigan > 0)
                     Padding(
-                      padding: const EdgeInsets.only(left: 6),
+                      padding: const EdgeInsetsDirectional.only(start: 6),
                       child: Text(
                         '+$kalan',
                         style: TextStyle(
@@ -160,7 +160,7 @@ class AyTablosu extends StatelessWidget {
       height: 19,
       margin: const EdgeInsets.only(bottom: 3),
       padding: const EdgeInsets.symmetric(horizontal: 6),
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       decoration: BoxDecoration(
         color: x.renk.acikTon,
         borderRadius: BorderRadius.circular(7),

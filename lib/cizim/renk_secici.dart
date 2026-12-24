@@ -95,7 +95,12 @@ class _RenkSeciciState extends State<_RenkSecici> {
                     etiket: 'Son renk {0}'.trp([i + 1]),
                     onTap: () => Navigator.pop(context, s),
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(0, 8, 12, 8),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        0,
+                        8,
+                        12,
+                        8,
+                      ),
                       child: Container(
                         width: 28,
                         height: 28,

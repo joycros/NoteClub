@@ -162,8 +162,8 @@ class _Zemin extends StatelessWidget {
               ),
             ),
             if (kapat != null)
-              Positioned(
-                left: 16,
+              PositionedDirectional(
+                start: 16,
                 top: 10,
                 child: YuvarlakDugme(
                   simge: S.geri,

@@ -43,8 +43,8 @@ class _ResimEkrani extends StatelessWidget {
               ),
             ),
           ),
-          Positioned(
-            left: 12,
+          PositionedDirectional(
+            start: 12,
             top: MediaQuery.paddingOf(context).top + 12,
             child: YuvarlakDugme(
               simge: S.geri,

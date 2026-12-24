@@ -12,7 +12,8 @@ const jaMetinler = <String, String>{
   'Tamam': 'OK',
   'Son çalışma alanı silinemez': '最後のワークスペースは削除できません',
   '“{0}” silinsin mi?': '「{0}」を削除しますか？',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} ワークスペース全体が「削除したワークスペース」に移り、そこから元に戻せます。',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} ワークスペース全体が「削除したワークスペース」に移り、そこから元に戻せます。',
   'İçinde sayfa yok.': 'ページはありません。',
   'İçinde {0} sayfa var.': '{0} ページあります。',
   'Sil': '削除',
@@ -75,10 +76,12 @@ const jaMetinler = <String, String>{
   'Ayarlar': '設定',
   'Geri': '戻る',
   'Kilitli sayfaların da yedeğe girecek': 'ロックしたページもバックアップに入ります',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'バックアップファイルにはパスワードがありません。ファイルを手にした人はロックしたページも読めるので、信頼できる場所に保管してください。',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'バックアップファイルにはパスワードがありません。ファイルを手にした人はロックしたページも読めるので、信頼できる場所に保管してください。',
   'Yedekle': 'バックアップ',
   'Yedekleniyor…': 'バックアップ中…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'ドキュメント › {uygulama} フォルダに保存しました',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'ドキュメント › {uygulama} フォルダに保存しました',
   'Paylaş': '共有',
   'Dosya izni olmadan yedek telefona yazılamaz': 'ファイルの権限がないとバックアップを保存できません',
   'Gece yedeği için yer kalmadı': '夜間バックアップの空き容量がありません',
@@ -111,13 +114,17 @@ const jaMetinler = <String, String>{
   'Alt klasör': 'サブフォルダ',
   'Üst klasörün rengi': '親フォルダの色',
   'Kendi rengi': '独自の色',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'これから作るフォルダだけに反映されます。フォルダの色を個別に変えるには、長押しして「その他」をタップします。',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'これから作るフォルダだけに反映されます。フォルダの色を個別に変えるには、長押しして「その他」をタップします。',
   'KaTeX yazı tipleri': 'KaTeX フォント',
   'AndroidX, CameraX ve Kotlin': 'AndroidX、CameraX、Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} はこのパッケージを Mozilla Public License 2.0 のもとで変更せずに使用しています。\nソースコード: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} はこのパッケージを Mozilla Public License 2.0 のもとで変更せずに使用しています。\nソースコード: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'オープンソース',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. All rights reserved.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} はこれらのオープンソース部品で作られています。オフラインでも読めます。',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. All rights reserved.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} はこれらのオープンソース部品で作られています。オフラインでも読めます。',
   'Hazır kalemlerim': 'お気に入りのペン',
   'Hazır kalemlerden çıkar': 'お気に入りから外す',
   'Hazır kalem olarak kaydet': 'お気に入りに保存',
@@ -180,9 +187,11 @@ const jaMetinler = <String, String>{
   'Bu sayfa resim olarak': 'このページを画像で',
   'Resim olarak': '画像として',
   'Paylaşılamadı': '共有できませんでした',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': '新しいバージョンの内容があります。表示されませんが残っています',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      '新しいバージョンの内容があります。表示されませんが残っています',
   'Kaydedilmeden çıkılsın mı?': '保存せずに終了しますか？',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'スマホの空き容量がない可能性があります。終了すると最後に描いた内容が失われます。',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'スマホの空き容量がない可能性があります。終了すると最後に描いた内容が失われます。',
   'Yine de çık': 'それでも終了',
   'Cetvelin kenarına yakın çiz': '定規の端に沿って描いてください',
   'Cetvel kapandı': '定規をオフにしました',
@@ -274,7 +283,8 @@ const jaMetinler = <String, String>{
   'Öne al': '前へ移動',
   'Arkaya al': '後ろへ移動',
   '{0}. sayfa silinsin mi?': '{0} ページ目を削除しますか？',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'ページは描かれたものと一緒に削除されます。描画を閉じるまでは元に戻せます。',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'ページは描かれたものと一緒に削除されます。描画を閉じるまでは元に戻せます。',
   'Sayfa silindi, geri al ile döner': 'ページを削除しました。元に戻せます',
   'Cetvel': '定規',
   'Sayfa kilidi': 'ページロック',
@@ -315,7 +325,8 @@ const jaMetinler = <String, String>{
   'Bugün {0} görevin var': '今日のタスクは {0} 件です',
   'Yaklaşanlar aşağıda': '今後のタスクは下にあります',
   '{0} / {1} tamamlandı': '{0} / {1} 完了',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': '保存しました。通知がオフのため、リマインダーは届きません。',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      '保存しました。通知がオフのため、リマインダーは届きません。',
   'Dakika': '分',
   'Saatsiz': '時刻なし',
   'Hemen': 'すぐに',
@@ -341,7 +352,8 @@ const jaMetinler = <String, String>{
   '{uygulama} kilidini aç': '{uygulama} のロックを解除',
   'Parmak izi çok denendi, şifreni gir': '指紋の試行回数が多すぎます。パスコードを入力してください',
   'Şifre yanlış': 'パスコードが違います',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'スマホに画面ロックがないため、パスコードをリセットできません',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'スマホに画面ロックがないため、パスコードをリセットできません',
   'Yeni şifre koymak için': '新しいパスコードを設定するには',
   'Şifreni gir': 'パスコードを入力',
   'Şifremi unuttum': 'パスコードを忘れた',
@@ -353,7 +365,8 @@ const jaMetinler = <String, String>{
   '4 haneli yap': '4 桁にする',
   'Kilitli sayfayı kapat': 'ロックしたページを閉じる',
   'Telefonunda ekran kilidi yok': 'スマホに画面ロックがありません',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'パスコードを忘れると、ロックしたノートを開く方法がなくなります。先にスマホの設定で画面ロックを設定しておくと安全です。',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'パスコードを忘れると、ロックしたノートを開く方法がなくなります。先にスマホの設定で画面ロックを設定しておくと安全です。',
   'Yine de devam et': 'それでも続ける',
   'Kilidi kaldır': 'ロックを解除',
   'Kilitle': 'ロック',
@@ -371,11 +384,13 @@ const jaMetinler = <String, String>{
   '{0} silinecek. Bu işlem geri alınamaz.': '{0} を削除します。この操作は取り消せません。',
   'Geri getirildi: {0}': '元に戻しました: {0}',
   'Çöp kutusu boşaltılsın mı?': 'ゴミ箱を空にしますか？',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} 件が完全に削除されます。この操作は取り消せません。',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} 件が完全に削除されます。この操作は取り消せません。',
   'Boşalt': '空にする',
   'Çöpte kilitli sayfa var': 'ゴミ箱にロックされたページがあります',
   'Çöp kutusunu boşalt': 'ゴミ箱を空にする',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'ここには「{0}」から削除したものだけがあります。',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'ここには「{0}」から削除したものだけがあります。',
   'Çöp kutusu boş': 'ゴミ箱は空です',
   '{0}, {1} silindi': '{0}、{1} に削除',
   'Klasör': 'フォルダ',
@@ -388,7 +403,8 @@ const jaMetinler = <String, String>{
   '{0} öğe': '{0} 件',
   '{0} çöpe atıldı': 'ゴミ箱に移しました: {0}',
   'Kopyalansın mı?': 'コピーを作成しますか？',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'コピーはスマホの容量を約 {0} MB 使います。',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'コピーはスマホの容量を約 {0} MB 使います。',
   '{0} kopyalandı': 'コピーしました: {0}',
   '{0} taşındı: {1}': '移動しました: {0} → {1}',
   'Nereye taşınsın?': 'どこに移動しますか？',
@@ -441,12 +457,16 @@ const jaMetinler = <String, String>{
   'Resim sayfası çöpe atılacak.': '画像ページをゴミ箱に移します。',
   'Ses kaydı çöpe atılacak.': '録音をゴミ箱に移します。',
   'Klasör çöpe atılacak. {0}': 'フォルダをゴミ箱に移します。{0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'フォルダを中の {0} ページと一緒にゴミ箱に移します。{1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'フォルダを中の {0} ページと一緒にゴミ箱に移します。{1}',
   '{0} öğe silinsin mi?': '{0} 件を削除しますか？',
   '{0} sayfa çöpe atılacak. {1}': '{0} ページをゴミ箱に移します。{1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'フォルダの中身も含めて {0} ページをゴミ箱に移します。{1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': '予定はゴミ箱に入りません。削除直後の「元に戻す」でのみ戻せます。',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'タスクはゴミ箱に入りません。削除直後の「元に戻す」でのみ戻せます。',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'フォルダの中身も含めて {0} ページをゴミ箱に移します。{1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      '予定はゴミ箱に入りません。削除直後の「元に戻す」でのみ戻せます。',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'タスクはゴミ箱に入りません。削除直後の「元に戻す」でのみ戻せます。',
   'Tam ekran': '全画面',
   'Yan yana aç': '並べて開く',
   'Sayfaların genişliğini ayarla': 'ページの幅を調整',
@@ -497,7 +517,8 @@ const jaMetinler = <String, String>{
   '{0}[Çizim]': '{0}[描画]',
   'Yazı olarak': 'テキストとして',
   'Not boş, paylaşılacak yazı yok': 'ノートが空のため、共有するテキストがありません',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'スマホの空き容量がない可能性があります。終了すると最後に書いた内容が失われます。',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'スマホの空き容量がない可能性があります。終了すると最後に書いた内容が失われます。',
   'Not çöpe atıldı': 'ノートをゴミ箱に移しました',
   'Yazmaya başla': '書き始める',
   'Başlık@not': 'タイトル',
@@ -566,13 +587,17 @@ const jaMetinler = <String, String>{
   'Sayfaya sığdır': 'ページに合わせる',
   'Tablo menüsü': '表メニュー',
   'Geçmiş temizlensin mi?': '履歴を消去しますか？',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'このノートの以前のバージョンがすべて完全に削除されます。ノート自体とほかのノートの履歴は残ります。この操作は取り消せません。',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'このノートの以前のバージョンがすべて完全に削除されます。ノート自体とほかのノートの履歴は残ります。この操作は取り消せません。',
   'Bu eski hal silinsin mi?': 'この以前のバージョンを削除しますか？',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': '{0} のバージョンが完全に削除されます。ノートは変わりません。この操作は取り消せません。',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      '{0} のバージョンが完全に削除されます。ノートは変わりません。この操作は取り消せません。',
   'Geçmişi temizle': '履歴を消去',
   'Henüz eski hali yok': '以前のバージョンはまだありません',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'ノートを変更すると、以前の状態がここにたまります',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': '最新の {0} 個のバージョンが保存されます。削除するには長押しします。',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'ノートを変更すると、以前の状態がここにたまります',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      '最新の {0} 個のバージョンが保存されます。削除するには長押しします。',
   'Bu eski hal artık yok': 'このバージョンはもうありません',
   '{0} haline dönüldü': '{0} の状態に戻しました',
   'Adsız not': '無題のノート',
@@ -587,7 +612,8 @@ const jaMetinler = <String, String>{
   'Ses kaydı durakladı': '録音を一時停止しています',
   'Bitir': '終了',
   'Şifreyle aç': 'パスコードで開く',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': '保存できませんでした。スマホの空き容量がない可能性があります。',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      '保存できませんでした。スマホの空き容量がない可能性があります。',
   'Vazgeç': 'キャンセル',
   'Pembe': 'ピンク',
   'Simge yok': 'アイコンなし',
@@ -640,7 +666,8 @@ const jaMetinler = <String, String>{
   'Galeriden seç': 'ギャラリーから選ぶ',
   'Fotoğraf çek': '写真を撮る',
   'Resim silinsin mi?': '画像を削除しますか？',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': '画像はゴミ箱に入りません。削除直後の「元に戻す」でのみ戻せます。',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      '画像はゴミ箱に入りません。削除直後の「元に戻す」でのみ戻せます。',
   'Resim silindi': '画像を削除しました',
   'Açıklama yaz': '説明を書く',
   'Açıklamayı değiştir': '説明を変更',
@@ -659,7 +686,8 @@ const jaMetinler = <String, String>{
   'Bu resimde ne var?': 'この画像には何が写っていますか？',
   'Kurtarılan kayıt': '復元した録音',
   'Ses kaydı, {0} {1}': '録音、{0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': '音声ファイルの権限がないとスマホの音声を一覧表示できません',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      '音声ファイルの権限がないとスマホの音声を一覧表示できません',
   'Bu ses dosyası açılamadı': 'この音声ファイルを開けませんでした',
   'Ses ekle': '音声を追加',
   'Kayda başla': '録音を開始',
@@ -670,15 +698,18 @@ const jaMetinler = <String, String>{
   '{0}, {1}, ekle': '{0}、{1}、追加',
   'Bir ses kaydı zaten sürüyor': 'すでに録音中です',
   'Mikrofon izni olmadan ses kaydedilemez': 'マイクの権限がないと録音できません',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': '録音を開始できませんでした。ほかのアプリがマイクを使っている可能性があります。',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      '録音を開始できませんでした。ほかのアプリがマイクを使っている可能性があります。',
   'Sesin yeri': '再生位置',
   'Durdur': '停止',
   'Dinle': '再生',
   'İşaret {0}': 'マーク {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': '録音を保存できませんでした。アプリを開くと復元されます。',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      '録音を保存できませんでした。アプリを開くと復元されます。',
   'Düzenle': '編集',
   'Not silinsin mi?': 'メモを削除しますか？',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': '録音に付けたこのメモを削除します。録音は残ります。直後の「元に戻す」でのみ戻せます。',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      '録音に付けたこのメモを削除します。録音は残ります。直後の「元に戻す」でのみ戻せます。',
   'Not silindi': 'メモを削除しました',
   'İşaret kaldırıldı': 'マークを外しました',
   'Paylaşılacak ses yok': '共有する音声がありません',
@@ -686,7 +717,8 @@ const jaMetinler = <String, String>{
   'Kayıt hazırlanıyor': '録音を準備中',
   'Bu sayfada ses yok': 'このページに音声はありません',
   'Kaydederken yazdığın not o ana bağlanır.': '録音中に書いたメモは、その瞬間に結び付きます。',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': '再生中に書いたメモはその瞬間に結び付き、タップするとそこへ移動します。',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      '再生中に書いたメモはその瞬間に結び付き、タップするとそこへ移動します。',
   'Kaydı bitir': '録音を終了',
   'Durakladı': '一時停止中',
   'Kayda devam et': '録音を再開',
@@ -733,14 +765,17 @@ const jaMetinler = <String, String>{
   'Bitti  {0}': '完了  {0}',
   'Taramak için kamera izni gerekiyor': 'スキャンにはカメラの権限が必要です',
   'Kamera açılamadı': 'カメラを開けませんでした',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': '撮影したものはこのスマホにだけ残ります。権限がなくても、ギャラリーの写真を書類にできます。',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'ほかのアプリが使っている可能性があります。ギャラリーの写真を書類にすることもできます。',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      '撮影したものはこのスマホにだけ残ります。権限がなくても、ギャラリーの写真を書類にできます。',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'ほかのアプリが使っている可能性があります。ギャラリーの写真を書類にすることもできます。',
   'Ayarları aç': '設定を開く',
   'Yeniden dene': 'もう一度試す',
   'Tarama, {0}': 'スキャン、{0}',
   'Tarama yazılamadı': 'スキャンを保存できませんでした',
   'Notların açılamadı': 'ノートを開けませんでした',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': '何も削除されていません。スマホの空き容量を増やして、もう一度お試しください。',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      '何も削除されていません。スマホの空き容量を増やして、もう一度お試しください。',
   'Adsız çizim': '無題の描画',
   'Adsız ses': '無題の録音',
   'Adsız resimler': '無題の画像',
@@ -754,24 +789,31 @@ const jaMetinler = <String, String>{
   'Geri yükle': '復元',
   'Geri yükleniyor…': '復元中…',
   'Geri yüklendi: {0} sayfa': '{0} ページを復元しました',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': '自動バックアップはアプリの中に保存され、アプリを削除すると一緒に消えます。機種変更のときは「今すぐバックアップ」で作ったファイルを新しいスマホに移してください。',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      '自動バックアップはアプリの中に保存され、アプリを削除すると一緒に消えます。機種変更のときは「今すぐバックアップ」で作ったファイルを新しいスマホに移してください。',
   'Dosyadan seç': 'ファイルから選ぶ',
   'Belgeler › {uygulama} klasöründeki yedek': 'ドキュメント › {uygulama} フォルダのバックアップ',
   'Otomatik yedekler': '自動バックアップ',
   'Henüz yok': 'まだありません',
   'İlk yedek bu gece alınır': '最初のバックアップは今夜作成されます',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'スマホの空き容量が足りません。少し空けてもう一度お試しください',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'スマホの空き容量が足りません。少し空けてもう一度お試しください',
   'Dosya izni verilmedi': 'ファイルの権限が許可されませんでした',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'このバックアップファイルは壊れているか不完全です。何も変わっていません',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'このバックアップファイルは壊れているか不完全です。何も変わっていません',
   'Bu dosya bir {uygulama} yedeği değil': 'このファイルは {uygulama} のバックアップではありません',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'このバックアップは新しいバージョンの {uygulama} で作られています。先にアプリを更新してください',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'うまくいきませんでした。何も変わっていないので、もう一度試せます',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'このバックアップは新しいバージョンの {uygulama} で作られています。先にアプリを更新してください',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'うまくいきませんでした。何も変わっていないので、もう一度試せます',
   'Örnek notları ekle': 'サンプルノートを追加',
   '“Örnekler” klasörüne beş dolu not koyar': '「サンプル」フォルダに 5 つのノートを入れます',
   'Örnek notlar eklendi': 'サンプルノートを追加しました',
   'Örnekler': 'サンプル',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'この部分は新しいバージョンのものです。ここでは表示されませんが、削除されません。',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'このページは新しいバージョンの {uygulama} で作られています。ここでは開けませんが、削除されていません。アプリを更新すると開けます。',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'この部分は新しいバージョンのものです。ここでは表示されませんが、削除されません。',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'このページは新しいバージョンの {uygulama} で作られています。ここでは開けませんが、削除されていません。アプリを更新すると開けます。',
   'Yazdır': '印刷',
   'Kâğıt desenini de yazdır': '用紙の模様も印刷',
   'Yazdırma ekranı açılamadı': '印刷画面を開けませんでした',
@@ -790,9 +832,13 @@ const jaMetinler = <String, String>{
   'Geliştirici': '開発者',
   'Web sitesi': 'ウェブサイト',
   'Notların yalnız bu telefonda durur': 'ノートはこのスマホにだけ保存されます',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'アカウントは不要で、アプリはインターネットに接続しません。',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': '文章、描画、画像、録音はこのスマホに保存されます。開発者が見ることはできません。',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'スマホの外に出るのは、共有、印刷、バックアップを自分で行ったときだけです。',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'カメラ、マイク、通知の権限は、その機能を使うときにだけ確認します。',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'アカウントは不要で、アプリはインターネットに接続しません。',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      '文章、描画、画像、録音はこのスマホに保存されます。開発者が見ることはできません。',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'スマホの外に出るのは、共有、印刷、バックアップを自分で行ったときだけです。',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'カメラ、マイク、通知の権限は、その機能を使うときにだけ確認します。',
   'Reklam ve kullanım takibi yoktur.': '広告も利用状況の追跡もありません。',
 };

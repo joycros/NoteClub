@@ -103,7 +103,7 @@ class _GorevlerSayfasiState extends State<GorevlerSayfasi> {
           ),
         ),
     ];
-    final dolgu = EdgeInsets.fromLTRB(
+    final dolgu = EdgeInsetsDirectional.fromSTEB(
       16,
       MediaQuery.paddingOf(context).top + 18,
       yatay ? 24 : 16,
@@ -183,7 +183,7 @@ class _Halka extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = context.renk, toplam = kalan + tamam;
     return Container(
-      padding: const EdgeInsets.fromLTRB(21, 19, 18, 19),
+      padding: const EdgeInsetsDirectional.fromSTEB(21, 19, 18, 19),
       decoration: BoxDecoration(
         color: r.kart,
         borderRadius: BorderRadius.circular(28),

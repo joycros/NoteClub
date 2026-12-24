@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
+import '../dil/dil.dart';
 import 'renkler.dart';
 import 'simgeler.dart';
 import 'tema.dart';
@@ -341,7 +342,9 @@ class Anahtar extends StatelessWidget {
             width: 50,
             height: 30,
             padding: const EdgeInsets.all(3),
-            alignment: acik ? Alignment.centerRight : Alignment.centerLeft,
+            alignment: acik
+                ? AlignmentDirectional.centerEnd
+                : AlignmentDirectional.centerStart,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(15),
               color: acik ? r.vurgu : r.silik.withValues(alpha: .55),
@@ -442,9 +445,9 @@ class UstPerde extends StatelessWidget {
       fit: StackFit.passthrough,
       children: [
         child,
-        Positioned(
-          left: 0,
-          right: 0,
+        PositionedDirectional(
+          start: 0,
+          end: 0,
           top: 0,
           height: ust == 0 ? 0 : ust + gecis,
           child: IgnorePointer(
@@ -463,4 +466,27 @@ class UstPerde extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Çizim yüzeyi, saat, şifre tuşları ve kaydırma çubukları her dilde soldan
+/// sağa durur.
+class SoldanSaga extends StatelessWidget {
+  const SoldanSaga({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      Directionality(textDirection: TextDirection.ltr, child: child);
+}
+
+/// [SoldanSaga] içindeki bir kutuyu yeniden dilin yönüne çevirir.
+class DilinYonu extends StatelessWidget {
+  const DilinYonu({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Directionality(
+    textDirection: Dil.simdi.sagdan ? TextDirection.rtl : TextDirection.ltr,
+    child: child,
+  );
 }

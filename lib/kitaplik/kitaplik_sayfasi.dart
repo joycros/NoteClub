@@ -36,8 +36,8 @@ class KitaplikSayfasi extends StatelessWidget {
       builder: (context, _) => LayoutBuilder(
         builder: (context, k) => Padding(
           // Yatay tablette sağ taraf açık sayfanındır.
-          padding: EdgeInsets.only(
-            right: context.duzen == Duzen.yatay
+          padding: EdgeInsetsDirectional.only(
+            end: context.duzen == Duzen.yatay
                 ? k.maxWidth - (KabukState.listeSonu - KabukState.menuEni)
                 : 0,
           ),
@@ -133,7 +133,7 @@ class _IcerikState extends State<_Icerik> {
                   children: [
                     for (final MapEntry(:key, :value) in _suzgecler.entries)
                       Padding(
-                        padding: const EdgeInsets.only(right: 8),
+                        padding: const EdgeInsetsDirectional.only(end: 8),
                         child: Cip(
                           value,
                           secili: _suzgec == key,
@@ -256,12 +256,12 @@ class _UstSira extends StatelessWidget {
       ),
     );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 16, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(24, 0, 16, 0),
       child: Row(
         children: [
           Expanded(
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 reverse: yol.isNotEmpty,

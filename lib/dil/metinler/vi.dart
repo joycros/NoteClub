@@ -12,7 +12,8 @@ const viMetinler = <String, String>{
   'Tamam': 'Xong',
   'Son çalışma alanı silinemez': 'Không thể xóa không gian cuối cùng',
   '“{0}” silinsin mi?': 'Xóa “{0}”?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} Cả không gian sẽ chuyển vào “Không gian đã xóa”, bạn có thể khôi phục từ đó.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} Cả không gian sẽ chuyển vào “Không gian đã xóa”, bạn có thể khôi phục từ đó.',
   'İçinde sayfa yok.': 'Bên trong không có trang nào.',
   'İçinde {0} sayfa var.': 'Bên trong có {0} trang.',
   'Sil': 'Xóa',
@@ -36,7 +37,8 @@ const viMetinler = <String, String>{
   'Kaldığın yer': 'Tiếp tục',
   'Sabitlenenler': 'Đã ghim',
   'Bütün bölümler kapalı': 'Mọi phần đều đang tắt',
-  'Sol üstteki menüden açabilirsin': 'Bạn có thể bật lại từ menu góc trên bên trái',
+  'Sol üstteki menüden açabilirsin':
+      'Bạn có thể bật lại từ menu góc trên bên trái',
   'Çalışma alanı: {0}': 'Không gian: {0}',
   'Ara': 'Tìm kiếm',
   'Menü': 'Menu',
@@ -74,13 +76,17 @@ const viMetinler = <String, String>{
   'Çöp kutusu': 'Thùng rác',
   'Ayarlar': 'Cài đặt',
   'Geri': 'Quay lại',
-  'Kilitli sayfaların da yedeğe girecek': 'Trang đã khóa cũng nằm trong bản sao lưu',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'Tệp sao lưu không có mật khẩu. Ai có tệp cũng đọc được trang đã khóa của bạn, nên hãy giữ ở nơi bạn tin tưởng.',
+  'Kilitli sayfaların da yedeğe girecek':
+      'Trang đã khóa cũng nằm trong bản sao lưu',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'Tệp sao lưu không có mật khẩu. Ai có tệp cũng đọc được trang đã khóa của bạn, nên hãy giữ ở nơi bạn tin tưởng.',
   'Yedekle': 'Sao lưu',
   'Yedekleniyor…': 'Đang sao lưu…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'Đã lưu vào Tài liệu › {uygulama}',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'Đã lưu vào Tài liệu › {uygulama}',
   'Paylaş': 'Chia sẻ',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'Không có quyền tệp thì không lưu được bản sao vào điện thoại',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'Không có quyền tệp thì không lưu được bản sao vào điện thoại',
   'Gece yedeği için yer kalmadı': 'Không đủ chỗ cho bản sao lưu ban đêm',
   'Henüz yedek yok': 'Chưa có bản sao lưu',
   'Son yedek: {0}': 'Lần sao lưu cuối: {0}',
@@ -111,13 +117,17 @@ const viMetinler = <String, String>{
   'Alt klasör': 'Thư mục con',
   'Üst klasörün rengi': 'Màu của thư mục cha',
   'Kendi rengi': 'Màu riêng',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'Chỉ áp dụng cho thư mục bạn tạo từ bây giờ. Để đổi màu một thư mục, hãy nhấn giữ rồi chạm Thêm nữa.',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'Chỉ áp dụng cho thư mục bạn tạo từ bây giờ. Để đổi màu một thư mục, hãy nhấn giữ rồi chạm Thêm nữa.',
   'KaTeX yazı tipleri': 'Phông chữ KaTeX',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX và Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} dùng gói này không sửa đổi, theo lựa chọn Mozilla Public License 2.0.\nMã nguồn: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} dùng gói này không sửa đổi, theo lựa chọn Mozilla Public License 2.0.\nMã nguồn: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'Mã nguồn mở',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. Bảo lưu mọi quyền.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} được làm từ các thành phần mã nguồn mở này. Bạn có thể đọc khi không có internet.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. Bảo lưu mọi quyền.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} được làm từ các thành phần mã nguồn mở này. Bạn có thể đọc khi không có internet.',
   'Hazır kalemlerim': 'Bút đã lưu',
   'Hazır kalemlerden çıkar': 'Bỏ khỏi bút đã lưu',
   'Hazır kalem olarak kaydet': 'Lưu thành bút',
@@ -127,7 +137,8 @@ const viMetinler = <String, String>{
   'Koyuluk': 'Độ đậm',
   'Çizgileri düzleştir': 'Làm thẳng nét',
   'Metin kalınlığını ayarla': 'Khớp chiều cao chữ',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'Chạm ngôi sao để lưu bút hay dùng vào đây.',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'Chạm ngôi sao để lưu bút hay dùng vào đây.',
   '{0}, kalınlık {1}': '{0}, độ dày {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, bỏ khỏi danh sách',
   'Silgi': 'Tẩy',
@@ -180,9 +191,11 @@ const viMetinler = <String, String>{
   'Bu sayfa resim olarak': 'Trang này dạng ảnh',
   'Resim olarak': 'Dạng ảnh',
   'Paylaşılamadı': 'Không chia sẻ được',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'Một phần đến từ phiên bản mới hơn; không hiện ra nhưng vẫn được giữ',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'Một phần đến từ phiên bản mới hơn; không hiện ra nhưng vẫn được giữ',
   'Kaydedilmeden çıkılsın mı?': 'Thoát mà không lưu?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'Có thể điện thoại đã hết chỗ. Nếu thoát, các nét cuối sẽ mất.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'Có thể điện thoại đã hết chỗ. Nếu thoát, các nét cuối sẽ mất.',
   'Yine de çık': 'Vẫn thoát',
   'Cetvelin kenarına yakın çiz': 'Vẽ sát mép thước',
   'Cetvel kapandı': 'Đã tắt thước',
@@ -274,7 +287,8 @@ const viMetinler = <String, String>{
   'Öne al': 'Đưa lên trước',
   'Arkaya al': 'Đưa ra sau',
   '{0}. sayfa silinsin mi?': 'Xóa trang {0}?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'Trang bị xóa cùng mọi thứ trên đó. Bạn có thể hoàn tác khi chưa thoát bản vẽ.',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'Trang bị xóa cùng mọi thứ trên đó. Bạn có thể hoàn tác khi chưa thoát bản vẽ.',
   'Sayfa silindi, geri al ile döner': 'Đã xóa trang, hoàn tác để lấy lại',
   'Cetvel': 'Thước',
   'Sayfa kilidi': 'Khóa trang',
@@ -301,7 +315,8 @@ const viMetinler = <String, String>{
   'Saat, {0}': 'Giờ, {0}',
   'Saat': 'Giờ',
   'Bitenler silinsin mi?': 'Xóa việc đã xong?',
-  '{0} biten görev kalıcı olarak silinir.': '{0} việc đã xong sẽ bị xóa vĩnh viễn.',
+  '{0} biten görev kalıcı olarak silinir.':
+      '{0} việc đã xong sẽ bị xóa vĩnh viễn.',
   'Henüz görev yok': 'Chưa có việc nào',
   'Eklemek için + düğmesine dokun': 'Chạm + để thêm',
   'Yaklaşan': 'Sắp tới',
@@ -315,7 +330,8 @@ const viMetinler = <String, String>{
   'Bugün {0} görevin var': 'Hôm nay bạn có {0} việc',
   'Yaklaşanlar aşağıda': 'Việc sắp tới ở bên dưới',
   '{0} / {1} tamamlandı': '{0} / {1} đã xong',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'Đã lưu. Thông báo đang tắt nên sẽ không nhắc.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'Đã lưu. Thông báo đang tắt nên sẽ không nhắc.',
   'Dakika': 'Phút',
   'Saatsiz': 'Không giờ',
   'Hemen': 'Ngay lập tức',
@@ -337,11 +353,14 @@ const viMetinler = <String, String>{
   'Arka plana alınca kilitle': 'Khóa khi chạy nền',
   'Gizlilik': 'Riêng tư',
   'Önizlemeyi gizle': 'Ẩn xem trước',
-  'Son uygulamalarda notların görünmez': 'Ghi chú không hiện trong ứng dụng gần đây',
+  'Son uygulamalarda notların görünmez':
+      'Ghi chú không hiện trong ứng dụng gần đây',
   '{uygulama} kilidini aç': 'Mở khóa {uygulama}',
-  'Parmak izi çok denendi, şifreni gir': 'Thử vân tay quá nhiều lần, hãy nhập mã',
+  'Parmak izi çok denendi, şifreni gir':
+      'Thử vân tay quá nhiều lần, hãy nhập mã',
   'Şifre yanlış': 'Sai mã',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'Điện thoại không có khóa màn hình nên không đặt lại mã được',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'Điện thoại không có khóa màn hình nên không đặt lại mã được',
   'Yeni şifre koymak için': 'Để đặt mã mới',
   'Şifreni gir': 'Nhập mã của bạn',
   'Şifremi unuttum': 'Quên mã',
@@ -353,7 +372,8 @@ const viMetinler = <String, String>{
   '4 haneli yap': 'Dùng 4 chữ số',
   'Kilitli sayfayı kapat': 'Đóng các trang đã khóa',
   'Telefonunda ekran kilidi yok': 'Điện thoại không có khóa màn hình',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'Nếu quên mã, ghi chú đã khóa sẽ không mở lại được. Nên đặt khóa màn hình trong cài đặt điện thoại trước.',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'Nếu quên mã, ghi chú đã khóa sẽ không mở lại được. Nên đặt khóa màn hình trong cài đặt điện thoại trước.',
   'Yine de devam et': 'Vẫn tiếp tục',
   'Kilidi kaldır': 'Bỏ khóa',
   'Kilitle': 'Khóa',
@@ -371,11 +391,13 @@ const viMetinler = <String, String>{
   '{0} silinecek. Bu işlem geri alınamaz.': 'Sẽ xóa: {0}. Không thể hoàn tác.',
   'Geri getirildi: {0}': 'Đã khôi phục: {0}',
   'Çöp kutusu boşaltılsın mı?': 'Dọn sạch thùng rác?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} mục sẽ bị xóa vĩnh viễn. Không thể hoàn tác.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} mục sẽ bị xóa vĩnh viễn. Không thể hoàn tác.',
   'Boşalt': 'Dọn sạch',
   'Çöpte kilitli sayfa var': 'Trong thùng rác có trang đã khóa',
   'Çöp kutusunu boşalt': 'Dọn sạch thùng rác',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'Ở đây chỉ có những gì xóa từ “{0}”.',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'Ở đây chỉ có những gì xóa từ “{0}”.',
   'Çöp kutusu boş': 'Thùng rác trống',
   '{0}, {1} silindi': '{0}, đã xóa {1}',
   'Klasör': 'Thư mục',
@@ -388,7 +410,8 @@ const viMetinler = <String, String>{
   '{0} öğe': '{0} mục',
   '{0} çöpe atıldı': 'Vào thùng rác: {0}',
   'Kopyalansın mı?': 'Tạo bản sao?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'Bản sao chiếm khoảng {0} MB trên điện thoại.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'Bản sao chiếm khoảng {0} MB trên điện thoại.',
   '{0} kopyalandı': 'Đã sao chép: {0}',
   '{0} taşındı: {1}': 'Đã chuyển: {0} → {1}',
   'Nereye taşınsın?': 'Chuyển đến đâu?',
@@ -414,7 +437,8 @@ const viMetinler = <String, String>{
   'Üst klasöre dön': 'Về thư mục cha',
   'Klasörü düzenle': 'Sửa thư mục',
   'Klasör adı': 'Tên thư mục',
-  'Bu klasör kilitli, içindekiler görünmez': 'Thư mục đã khóa, nội dung được ẩn',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'Thư mục đã khóa, nội dung được ẩn',
   'Henüz klasör yok': 'Chưa có thư mục',
   'Burada başka klasör yok': 'Ở đây không có thư mục khác',
   'Taşınacak klasör': 'Thư mục đang chuyển',
@@ -441,12 +465,16 @@ const viMetinler = <String, String>{
   'Resim sayfası çöpe atılacak.': 'Trang ảnh sẽ chuyển vào thùng rác.',
   'Ses kaydı çöpe atılacak.': 'Bản ghi âm sẽ chuyển vào thùng rác.',
   'Klasör çöpe atılacak. {0}': 'Thư mục sẽ chuyển vào thùng rác. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'Thư mục cùng {0} trang bên trong sẽ chuyển vào thùng rác. {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'Thư mục cùng {0} trang bên trong sẽ chuyển vào thùng rác. {1}',
   '{0} öğe silinsin mi?': 'Xóa {0} mục?',
   '{0} sayfa çöpe atılacak. {1}': '{0} trang sẽ chuyển vào thùng rác. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'Tính cả trong thư mục, {0} trang sẽ chuyển vào thùng rác. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Sự kiện không vào thùng rác. Chỉ “Hoàn tác” ngay sau khi xóa mới lấy lại được.',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Việc không vào thùng rác. Chỉ “Hoàn tác” ngay sau khi xóa mới lấy lại được.',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'Tính cả trong thư mục, {0} trang sẽ chuyển vào thùng rác. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Sự kiện không vào thùng rác. Chỉ “Hoàn tác” ngay sau khi xóa mới lấy lại được.',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Việc không vào thùng rác. Chỉ “Hoàn tác” ngay sau khi xóa mới lấy lại được.',
   'Tam ekran': 'Toàn màn hình',
   'Yan yana aç': 'Mở cạnh nhau',
   'Sayfaların genişliğini ayarla': 'Chỉnh độ rộng trang',
@@ -497,7 +525,8 @@ const viMetinler = <String, String>{
   '{0}[Çizim]': '{0}[Bản vẽ]',
   'Yazı olarak': 'Dạng văn bản',
   'Not boş, paylaşılacak yazı yok': 'Ghi chú trống, không có chữ để chia sẻ',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'Có thể điện thoại đã hết chỗ. Nếu thoát, phần vừa viết sẽ mất.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'Có thể điện thoại đã hết chỗ. Nếu thoát, phần vừa viết sẽ mất.',
   'Not çöpe atıldı': 'Đã chuyển ghi chú vào thùng rác',
   'Yazmaya başla': 'Bắt đầu viết',
   'Başlık@not': 'Tiêu đề',
@@ -566,13 +595,17 @@ const viMetinler = <String, String>{
   'Sayfaya sığdır': 'Vừa với trang',
   'Tablo menüsü': 'Menu bảng',
   'Geçmiş temizlensin mi?': 'Xóa lịch sử?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'Mọi phiên bản cũ của ghi chú này sẽ bị xóa vĩnh viễn. Ghi chú và lịch sử của ghi chú khác vẫn còn. Không thể hoàn tác.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'Mọi phiên bản cũ của ghi chú này sẽ bị xóa vĩnh viễn. Ghi chú và lịch sử của ghi chú khác vẫn còn. Không thể hoàn tác.',
   'Bu eski hal silinsin mi?': 'Xóa phiên bản cũ này?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'Phiên bản “{0}” sẽ bị xóa vĩnh viễn. Ghi chú không thay đổi. Không thể hoàn tác.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      'Phiên bản “{0}” sẽ bị xóa vĩnh viễn. Ghi chú không thay đổi. Không thể hoàn tác.',
   'Geçmişi temizle': 'Xóa lịch sử',
   'Henüz eski hali yok': 'Chưa có phiên bản cũ',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'Khi ghi chú thay đổi, các phiên bản trước nằm ở đây',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'Giữ {0} phiên bản gần nhất. Nhấn giữ một phiên bản để xóa.',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'Khi ghi chú thay đổi, các phiên bản trước nằm ở đây',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'Giữ {0} phiên bản gần nhất. Nhấn giữ một phiên bản để xóa.',
   'Bu eski hal artık yok': 'Phiên bản cũ này không còn nữa',
   '{0} haline dönüldü': 'Đã khôi phục phiên bản: {0}',
   'Adsız not': 'Ghi chú chưa đặt tên',
@@ -587,7 +620,8 @@ const viMetinler = <String, String>{
   'Ses kaydı durakladı': 'Đã tạm dừng ghi',
   'Bitir': 'Kết thúc',
   'Şifreyle aç': 'Dùng mã',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'Không lưu được. Có thể điện thoại đã hết chỗ.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'Không lưu được. Có thể điện thoại đã hết chỗ.',
   'Vazgeç': 'Hủy',
   'Pembe': 'Hồng',
   'Simge yok': 'Không biểu tượng',
@@ -640,7 +674,8 @@ const viMetinler = <String, String>{
   'Galeriden seç': 'Chọn từ thư viện ảnh',
   'Fotoğraf çek': 'Chụp ảnh',
   'Resim silinsin mi?': 'Xóa ảnh?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Ảnh không vào thùng rác. Chỉ “Hoàn tác” ngay sau khi xóa mới lấy lại được.',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Ảnh không vào thùng rác. Chỉ “Hoàn tác” ngay sau khi xóa mới lấy lại được.',
   'Resim silindi': 'Đã xóa ảnh',
   'Açıklama yaz': 'Viết chú thích',
   'Açıklamayı değiştir': 'Sửa chú thích',
@@ -652,14 +687,16 @@ const viMetinler = <String, String>{
   'Henüz resim yok': 'Chưa có ảnh',
   'Bir resim açılamadı': 'Có một ảnh không mở được',
   '{0} resim açılamadı': '{0} ảnh không mở được',
-  'Kamera izni olmadan fotoğraf çekilemez': 'Không có quyền máy ảnh thì không chụp được',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'Không có quyền máy ảnh thì không chụp được',
   'Resim alınamadı': 'Không chụp được ảnh',
   'Resimler, {0}': 'Ảnh, {0}',
   'Açıklama': 'Chú thích',
   'Bu resimde ne var?': 'Trong ảnh này có gì?',
   'Kurtarılan kayıt': 'Bản ghi âm được cứu',
   'Ses kaydı, {0} {1}': 'Ghi âm, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'Không có quyền tệp âm thanh thì không liệt kê được âm thanh trên điện thoại',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'Không có quyền tệp âm thanh thì không liệt kê được âm thanh trên điện thoại',
   'Bu ses dosyası açılamadı': 'Không mở được tệp âm thanh này',
   'Ses ekle': 'Thêm âm thanh',
   'Kayda başla': 'Bắt đầu ghi âm',
@@ -669,24 +706,30 @@ const viMetinler = <String, String>{
   'Başka dosya seç': 'Chọn tệp khác',
   '{0}, {1}, ekle': '{0}, {1}, thêm',
   'Bir ses kaydı zaten sürüyor': 'Đang có một bản ghi âm khác',
-  'Mikrofon izni olmadan ses kaydedilemez': 'Không có quyền micro thì không ghi âm được',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'Không bắt đầu ghi âm được. Có thể ứng dụng khác đang dùng micro.',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'Không có quyền micro thì không ghi âm được',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'Không bắt đầu ghi âm được. Có thể ứng dụng khác đang dùng micro.',
   'Sesin yeri': 'Vị trí trong âm thanh',
   'Durdur': 'Dừng',
   'Dinle': 'Nghe',
   'İşaret {0}': 'Dấu {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'Không lưu được bản ghi âm. Nó sẽ được cứu khi mở ứng dụng.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'Không lưu được bản ghi âm. Nó sẽ được cứu khi mở ứng dụng.',
   'Düzenle': 'Sửa',
   'Not silinsin mi?': 'Xóa ghi chú?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'Ghi chú trên bản ghi âm sẽ bị xóa, bản ghi âm vẫn còn. Chỉ “Hoàn tác” ngay sau đó mới lấy lại được.',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'Ghi chú trên bản ghi âm sẽ bị xóa, bản ghi âm vẫn còn. Chỉ “Hoàn tác” ngay sau đó mới lấy lại được.',
   'Not silindi': 'Đã xóa ghi chú',
   'İşaret kaldırıldı': 'Đã bỏ dấu',
   'Paylaşılacak ses yok': 'Không có âm thanh để chia sẻ',
   'Kayıt yazılıyor': 'Đang lưu bản ghi âm',
   'Kayıt hazırlanıyor': 'Đang chuẩn bị ghi âm',
   'Bu sayfada ses yok': 'Trang này không có âm thanh',
-  'Kaydederken yazdığın not o ana bağlanır.': 'Ghi chú viết khi ghi âm sẽ gắn với đúng lúc đó.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'Ghi chú viết khi nghe sẽ gắn với đúng lúc đó; chạm vào để đến chỗ ấy.',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'Ghi chú viết khi ghi âm sẽ gắn với đúng lúc đó.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'Ghi chú viết khi nghe sẽ gắn với đúng lúc đó; chạm vào để đến chỗ ấy.',
   'Kaydı bitir': 'Kết thúc ghi âm',
   'Durakladı': 'Đã tạm dừng',
   'Kayda devam et': 'Tiếp tục ghi âm',
@@ -711,7 +754,8 @@ const viMetinler = <String, String>{
   'Köşeleri düzelt': 'Chỉnh góc',
   'Belge bulunamadı': 'Không tìm thấy tài liệu',
   'Başka bir fotoğrafla dene': 'Thử ảnh khác',
-  'Sarı noktaları belgenin köşelerine sürükle': 'Kéo các chấm vàng vào góc tài liệu',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'Kéo các chấm vàng vào góc tài liệu',
   'Hazırlanıyor': 'Đang chuẩn bị',
   'Kullan': 'Dùng',
   'Çekilen fotoğraf': 'Ảnh vừa chụp',
@@ -720,7 +764,8 @@ const viMetinler = <String, String>{
   'Fotoğraf çekilemedi, yeniden dene': 'Không chụp được ảnh, hãy thử lại',
   'Son sayfa çıkarıldı': 'Đã bỏ trang cuối',
   'Tarama silinsin mi?': 'Bỏ bản quét?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': '{0} trang bạn chụp sẽ không được lưu.',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      '{0} trang bạn chụp sẽ không được lưu.',
   'Işığı kapat': 'Tắt đèn',
   'Işığı aç': 'Bật đèn',
   'Belge bulundu': 'Đã thấy tài liệu',
@@ -733,14 +778,17 @@ const viMetinler = <String, String>{
   'Bitti  {0}': 'Xong  {0}',
   'Taramak için kamera izni gerekiyor': 'Cần quyền máy ảnh để quét',
   'Kamera açılamadı': 'Không mở được máy ảnh',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'Ảnh bạn chụp chỉ ở trên điện thoại này. Không cấp quyền bạn vẫn có thể biến ảnh trong thư viện thành tài liệu.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'Có thể ứng dụng khác đang dùng. Bạn cũng có thể biến ảnh trong thư viện thành tài liệu.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'Ảnh bạn chụp chỉ ở trên điện thoại này. Không cấp quyền bạn vẫn có thể biến ảnh trong thư viện thành tài liệu.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'Có thể ứng dụng khác đang dùng. Bạn cũng có thể biến ảnh trong thư viện thành tài liệu.',
   'Ayarları aç': 'Mở cài đặt',
   'Yeniden dene': 'Thử lại',
   'Tarama, {0}': 'Bản quét, {0}',
   'Tarama yazılamadı': 'Không lưu được bản quét',
   'Notların açılamadı': 'Không mở được ghi chú của bạn',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'Không có gì bị xóa. Hãy dọn bớt chỗ trên điện thoại rồi thử lại.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'Không có gì bị xóa. Hãy dọn bớt chỗ trên điện thoại rồi thử lại.',
   'Adsız çizim': 'Bản vẽ chưa đặt tên',
   'Adsız ses': 'Âm thanh chưa đặt tên',
   'Adsız resimler': 'Ảnh chưa đặt tên',
@@ -754,24 +802,34 @@ const viMetinler = <String, String>{
   'Geri yükle': 'Khôi phục',
   'Geri yükleniyor…': 'Đang khôi phục…',
   'Geri yüklendi: {0} sayfa': 'Đã khôi phục: {0} trang',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'Bản sao lưu tự động nằm trong ứng dụng; xóa ứng dụng thì chúng cũng mất. Khi đổi điện thoại, hãy chuyển tệp từ “Sao lưu ngay” sang máy mới.',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'Bản sao lưu tự động nằm trong ứng dụng; xóa ứng dụng thì chúng cũng mất. Khi đổi điện thoại, hãy chuyển tệp từ “Sao lưu ngay” sang máy mới.',
   'Dosyadan seç': 'Chọn tệp',
-  'Belgeler › {uygulama} klasöründeki yedek': 'Bản sao lưu trong Tài liệu › {uygulama}',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'Bản sao lưu trong Tài liệu › {uygulama}',
   'Otomatik yedekler': 'Bản sao lưu tự động',
   'Henüz yok': 'Chưa có',
   'İlk yedek bu gece alınır': 'Bản đầu tiên sẽ tạo đêm nay',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'Điện thoại không đủ chỗ. Hãy dọn bớt rồi thử lại',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'Điện thoại không đủ chỗ. Hãy dọn bớt rồi thử lại',
   'Dosya izni verilmedi': 'Chưa được cấp quyền tệp',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'Tệp sao lưu này hỏng hoặc thiếu. Không có gì thay đổi',
-  'Bu dosya bir {uygulama} yedeği değil': 'Tệp này không phải bản sao lưu {uygulama}',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'Bản sao lưu này tạo bằng {uygulama} mới hơn. Hãy cập nhật ứng dụng trước',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'Không thành công. Không có gì thay đổi, bạn có thể thử lại',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'Tệp sao lưu này hỏng hoặc thiếu. Không có gì thay đổi',
+  'Bu dosya bir {uygulama} yedeği değil':
+      'Tệp này không phải bản sao lưu {uygulama}',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'Bản sao lưu này tạo bằng {uygulama} mới hơn. Hãy cập nhật ứng dụng trước',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'Không thành công. Không có gì thay đổi, bạn có thể thử lại',
   'Örnek notları ekle': 'Thêm ghi chú mẫu',
-  '“Örnekler” klasörüne beş dolu not koyar': 'Đặt năm ghi chú đầy đủ vào thư mục “Ví dụ”',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      'Đặt năm ghi chú đầy đủ vào thư mục “Ví dụ”',
   'Örnek notlar eklendi': 'Đã thêm ghi chú mẫu',
   'Örnekler': 'Ví dụ',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'Phần này đến từ phiên bản mới hơn. Không hiện ở đây nhưng vẫn được giữ.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'Trang này tạo bằng {uygulama} mới hơn. Không mở được ở đây nhưng không bị xóa; cập nhật ứng dụng rồi sẽ mở được.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'Phần này đến từ phiên bản mới hơn. Không hiện ở đây nhưng vẫn được giữ.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'Trang này tạo bằng {uygulama} mới hơn. Không mở được ở đây nhưng không bị xóa; cập nhật ứng dụng rồi sẽ mở được.',
   'Yazdır': 'In',
   'Kâğıt desenini de yazdır': 'In cả họa tiết giấy',
   'Yazdırma ekranı açılamadı': 'Không mở được màn hình in',
@@ -789,10 +847,16 @@ const viMetinler = <String, String>{
   'Uygulama adı': 'Tên ứng dụng',
   'Geliştirici': 'Nhà phát triển',
   'Web sitesi': 'Trang web',
-  'Notların yalnız bu telefonda durur': 'Ghi chú của bạn chỉ nằm trên điện thoại này',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'Bạn không cần tài khoản và ứng dụng không kết nối internet.',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'Nội dung bạn viết, bản vẽ, hình ảnh và bản ghi âm nằm trên điện thoại này. Nhà phát triển không thể xem chúng.',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'Dữ liệu chỉ rời điện thoại khi bạn yêu cầu: khi chia sẻ, in hoặc sao lưu.',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'Quyền dùng máy ảnh, micrô và thông báo chỉ được hỏi khi bạn dùng tính năng đó.',
-  'Reklam ve kullanım takibi yoktur.': 'Không có quảng cáo và không theo dõi việc sử dụng.',
+  'Notların yalnız bu telefonda durur':
+      'Ghi chú của bạn chỉ nằm trên điện thoại này',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'Bạn không cần tài khoản và ứng dụng không kết nối internet.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'Nội dung bạn viết, bản vẽ, hình ảnh và bản ghi âm nằm trên điện thoại này. Nhà phát triển không thể xem chúng.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'Dữ liệu chỉ rời điện thoại khi bạn yêu cầu: khi chia sẻ, in hoặc sao lưu.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'Quyền dùng máy ảnh, micrô và thông báo chỉ được hỏi khi bạn dùng tính năng đó.',
+  'Reklam ve kullanım takibi yoktur.':
+      'Không có quảng cáo và không theo dõi việc sử dụng.',
 };

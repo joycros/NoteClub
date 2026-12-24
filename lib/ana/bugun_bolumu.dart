@@ -209,7 +209,7 @@ class _Isler extends StatelessWidget {
     child: ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(0, 6, 16, 6),
+        padding: const EdgeInsetsDirectional.fromSTEB(0, 6, 16, 6),
         child: Row(
           children: [
             Expanded(

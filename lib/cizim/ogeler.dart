@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import '../dil/dil.dart';
+import '../ortak/bicim.dart';
 import 'cizgi_yolu.dart';
 
 /// Düzlemde taşıma, döndürme ve büyütme.
@@ -396,12 +397,23 @@ class YaziOge extends KutuOge {
 
   static Paragraph _yerlestir(String metin, Color c, double en) {
     final b =
-        ParagraphBuilder(ParagraphStyle(fontFamily: 'Inter', fontSize: 20))
+        ParagraphBuilder(
+            ParagraphStyle(
+              fontFamily: 'Inter',
+              fontSize: 20,
+              textDirection: yaziYonu(metin),
+            ),
+          )
           ..pushStyle(
             TextStyle(color: c, fontFamily: 'Inter', fontSize: 20, height: 1.3),
           )
           ..addText(metin);
-    return b.build()..layout(ParagraphConstraints(width: en));
+    final p = b.build()..layout(ParagraphConstraints(width: en));
+    // Sağdan başlayan yazı kutunun sağına değil, kendi genişliğine dayanır.
+    if (yaziYonu(metin) == TextDirection.rtl) {
+      p.layout(ParagraphConstraints(width: p.longestLine.ceilToDouble() + 1));
+    }
+    return p;
   }
 
   final _bellek = <int, Paragraph>{};

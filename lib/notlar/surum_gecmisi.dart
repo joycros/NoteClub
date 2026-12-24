@@ -233,7 +233,7 @@ class _OnizlemeState extends State<_Onizleme> {
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.fromLTRB(12, m.top + 14, 16, 8),
+                padding: EdgeInsetsDirectional.fromSTEB(12, m.top + 14, 16, 8),
                 child: Row(
                   children: [
                     YuvarlakDugme(

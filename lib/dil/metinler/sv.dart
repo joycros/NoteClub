@@ -12,7 +12,8 @@ const svMetinler = <String, String>{
   'Tamam': 'Klar',
   'Son çalışma alanı silinemez': 'Den sista arbetsytan kan inte tas bort',
   '“{0}” silinsin mi?': 'Ta bort “{0}”?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} Hela arbetsytan flyttas till “Borttagna arbetsytor”, därifrån kan du få tillbaka den.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} Hela arbetsytan flyttas till “Borttagna arbetsytor”, därifrån kan du få tillbaka den.',
   'İçinde sayfa yok.': 'Den innehåller inga sidor.',
   'İçinde {0} sayfa var.': 'Den innehåller {0} sida.|Den innehåller {0} sidor.',
   'Sil': 'Ta bort',
@@ -36,7 +37,8 @@ const svMetinler = <String, String>{
   'Kaldığın yer': 'Fortsätt där du var',
   'Sabitlenenler': 'Fästa',
   'Bütün bölümler kapalı': 'Alla delar är avstängda',
-  'Sol üstteki menüden açabilirsin': 'Du kan slå på dem i menyn uppe till vänster',
+  'Sol üstteki menüden açabilirsin':
+      'Du kan slå på dem i menyn uppe till vänster',
   'Çalışma alanı: {0}': 'Arbetsyta: {0}',
   'Ara': 'Sök',
   'Menü': 'Meny',
@@ -74,14 +76,19 @@ const svMetinler = <String, String>{
   'Çöp kutusu': 'Papperskorg',
   'Ayarlar': 'Inställningar',
   'Geri': 'Tillbaka',
-  'Kilitli sayfaların da yedeğe girecek': 'Dina låsta sidor följer också med i säkerhetskopian',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'Säkerhetskopian har inget lösenord. Den som har filen kan även läsa dina låsta sidor. Förvara den på ett ställe du litar på.',
+  'Kilitli sayfaların da yedeğe girecek':
+      'Dina låsta sidor följer också med i säkerhetskopian',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'Säkerhetskopian har inget lösenord. Den som har filen kan även läsa dina låsta sidor. Förvara den på ett ställe du litar på.',
   'Yedekle': 'Säkerhetskopiera',
   'Yedekleniyor…': 'Säkerhetskopierar…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'Sparat i Dokument › {uygulama}',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'Sparat i Dokument › {uygulama}',
   'Paylaş': 'Dela',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'Utan filbehörighet kan säkerhetskopian inte sparas på telefonen',
-  'Gece yedeği için yer kalmadı': 'Det fanns inte plats för nattens säkerhetskopia',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'Utan filbehörighet kan säkerhetskopian inte sparas på telefonen',
+  'Gece yedeği için yer kalmadı':
+      'Det fanns inte plats för nattens säkerhetskopia',
   'Henüz yedek yok': 'Ingen säkerhetskopia än',
   'Son yedek: {0}': 'Senaste säkerhetskopia: {0}',
   'Görünüm': 'Utseende',
@@ -111,13 +118,17 @@ const svMetinler = <String, String>{
   'Alt klasör': 'Undermappar',
   'Üst klasörün rengi': 'Den överordnade mappens färg',
   'Kendi rengi': 'Egen färg',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'Gäller bara mappar du skapar från och med nu. Vill du ändra en mapps färg, håll på den och tryck på Mer.',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'Gäller bara mappar du skapar från och med nu. Vill du ändra en mapps färg, håll på den och tryck på Mer.',
   'KaTeX yazı tipleri': 'KaTeX-typsnitt',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX och Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} använder paketet oförändrat, enligt valet Mozilla Public License 2.0.\nKällkod: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} använder paketet oförändrat, enligt valet Mozilla Public License 2.0.\nKällkod: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'Öppen källkod',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. Alla rättigheter förbehållna.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} är byggd med dessa delar med öppen källkod. Du kan läsa detta utan internet.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. Alla rättigheter förbehållna.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} är byggd med dessa delar med öppen källkod. Du kan läsa detta utan internet.',
   'Hazır kalemlerim': 'Mina sparade pennor',
   'Hazır kalemlerden çıkar': 'Ta bort från sparade pennor',
   'Hazır kalem olarak kaydet': 'Spara som penna',
@@ -127,7 +138,8 @@ const svMetinler = <String, String>{
   'Koyuluk': 'Opacitet',
   'Çizgileri düzleştir': 'Räta ut linjen',
   'Metin kalınlığını ayarla': 'Anpassa till texthöjden',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'Tryck på stjärnan för att spara pennor du ofta använder här.',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'Tryck på stjärnan för att spara pennor du ofta använder här.',
   '{0}, kalınlık {1}': '{0}, tjocklek {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, ta bort från listan',
   'Silgi': 'Suddgummi',
@@ -180,9 +192,11 @@ const svMetinler = <String, String>{
   'Bu sayfa resim olarak': 'Den här sidan som bild',
   'Resim olarak': 'Som bild',
   'Paylaşılamadı': 'Det gick inte att dela',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'En del kommer från en nyare version; den syns inte men sparas',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'En del kommer från en nyare version; den syns inte men sparas',
   'Kaydedilmeden çıkılsın mı?': 'Avsluta utan att spara?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'Telefonen kan vara full. Om du avslutar försvinner dina senaste streck.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'Telefonen kan vara full. Om du avslutar försvinner dina senaste streck.',
   'Yine de çık': 'Avsluta ändå',
   'Cetvelin kenarına yakın çiz': 'Rita nära linjalens kant',
   'Cetvel kapandı': 'Linjalen är av',
@@ -200,7 +214,8 @@ const svMetinler = <String, String>{
   'Çizimin adı': 'Teckningens namn',
   'Ad': 'Namn',
   'Sayfa zaten boş': 'Sidan är redan tom',
-  'Hepsi silindi, geri al ile dönebilirsin': 'Allt är suddat, ångra för att få tillbaka det',
+  'Hepsi silindi, geri al ile dönebilirsin':
+      'Allt är suddat, ångra för att få tillbaka det',
   'Notun içindeki çizim': 'Teckning i anteckningen',
   'Ad: {0}': 'Namn: {0}',
   'Yinele': 'Gör om',
@@ -274,12 +289,15 @@ const svMetinler = <String, String>{
   'Öne al': 'Flytta framåt',
   'Arkaya al': 'Flytta bakåt',
   '{0}. sayfa silinsin mi?': 'Ta bort sida {0}?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'Sidan tas bort med allt på den. Du kan ångra så länge du har teckningen öppen.',
-  'Sayfa silindi, geri al ile döner': 'Sidan togs bort, ångra för att få tillbaka den',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'Sidan tas bort med allt på den. Du kan ångra så länge du har teckningen öppen.',
+  'Sayfa silindi, geri al ile döner':
+      'Sidan togs bort, ångra för att få tillbaka den',
   'Cetvel': 'Linjal',
   'Sayfa kilidi': 'Lås sidan',
   'Araç şeridi': 'Verktygsfält',
-  'Sürükleyip sırala, istemediğini gizle': 'Dra för att ordna, dölj det du inte behöver',
+  'Sürükleyip sırala, istemediğini gizle':
+      'Dra för att ordna, dölj det du inte behöver',
   '{0}, sürükleyip taşı': '{0}, dra för att flytta',
   'İlk haline dön': 'Återställ standard',
   'Yazı ekle': 'Lägg till text',
@@ -301,7 +319,8 @@ const svMetinler = <String, String>{
   'Saat, {0}': 'Tid, {0}',
   'Saat': 'Tid',
   'Bitenler silinsin mi?': 'Ta bort klara uppgifter?',
-  '{0} biten görev kalıcı olarak silinir.': '{0} klar uppgift tas bort permanent.|{0} klara uppgifter tas bort permanent.',
+  '{0} biten görev kalıcı olarak silinir.':
+      '{0} klar uppgift tas bort permanent.|{0} klara uppgifter tas bort permanent.',
   'Henüz görev yok': 'Inga uppgifter än',
   'Eklemek için + düğmesine dokun': 'Tryck på + för att lägga till',
   'Yaklaşan': 'Kommande',
@@ -312,10 +331,12 @@ const svMetinler = <String, String>{
   'Hepsini göster ({0})': 'Visa alla ({0})',
   'Bugün görevin yok': 'Inga uppgifter i dag',
   'Bugünkü görevler bitti': 'Dagens uppgifter är klara',
-  'Bugün {0} görevin var': 'Du har {0} uppgift i dag|Du har {0} uppgifter i dag',
+  'Bugün {0} görevin var':
+      'Du har {0} uppgift i dag|Du har {0} uppgifter i dag',
   'Yaklaşanlar aşağıda': 'Kommande finns nedanför',
   '{0} / {1} tamamlandı': '{0} / {1} klara',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'Sparat. Aviseringar är av, så ingen påminnelse visas.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'Sparat. Aviseringar är av, så ingen påminnelse visas.',
   'Dakika': 'Minut',
   'Saatsiz': 'Utan tid',
   'Hemen': 'Direkt',
@@ -337,11 +358,14 @@ const svMetinler = <String, String>{
   'Arka plana alınca kilitle': 'Lås i bakgrunden',
   'Gizlilik': 'Integritet',
   'Önizlemeyi gizle': 'Dölj förhandsvisning',
-  'Son uygulamalarda notların görünmez': 'Dina anteckningar syns inte bland senaste appar',
+  'Son uygulamalarda notların görünmez':
+      'Dina anteckningar syns inte bland senaste appar',
   '{uygulama} kilidini aç': 'Lås upp {uygulama}',
-  'Parmak izi çok denendi, şifreni gir': 'För många försök med fingeravtryck, ange din kod',
+  'Parmak izi çok denendi, şifreni gir':
+      'För många försök med fingeravtryck, ange din kod',
   'Şifre yanlış': 'Fel kod',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'Telefonen har inget skärmlås, så koden kan inte återställas',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'Telefonen har inget skärmlås, så koden kan inte återställas',
   'Yeni şifre koymak için': 'För att välja en ny kod',
   'Şifreni gir': 'Ange din kod',
   'Şifremi unuttum': 'Glömt koden',
@@ -353,29 +377,36 @@ const svMetinler = <String, String>{
   '4 haneli yap': 'Använd 4 siffror',
   'Kilitli sayfayı kapat': 'Stäng låsta sidor',
   'Telefonunda ekran kilidi yok': 'Telefonen har inget skärmlås',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'Om du glömmer koden går dina låsta anteckningar inte att öppna igen. Ställ helst in ett skärmlås i telefonens inställningar först.',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'Om du glömmer koden går dina låsta anteckningar inte att öppna igen. Ställ helst in ett skärmlås i telefonens inställningar först.',
   'Yine de devam et': 'Fortsätt ändå',
   'Kilidi kaldır': 'Ta bort låset',
   'Kilitle': 'Lås',
   'Kilitlendi': 'Låst',
   'Kilidi kaldırıldı': 'Låset togs bort',
-  'Şifreye bakılamadı, yeniden dene': 'Koden kunde inte kontrolleras, försök igen',
-  'Çok yanlış denendi. {0} saniye bekle': 'För många fel. Vänta {0} sekund|För många fel. Vänta {0} sekunder',
+  'Şifreye bakılamadı, yeniden dene':
+      'Koden kunde inte kontrolleras, försök igen',
+  'Çok yanlış denendi. {0} saniye bekle':
+      'För många fel. Vänta {0} sekund|För många fel. Vänta {0} sekunder',
   '{0} hane girildi, {1} hanelik': '{0} av {1} siffror angivna',
   'Son haneyi sil': 'Ta bort sista siffran',
   '{0} içinde ara': 'Sök i {0}',
-  'Not, çizim ve klasörlerinde ara': 'Sök i anteckningar, teckningar och mappar',
+  'Not, çizim ve klasörlerinde ara':
+      'Sök i anteckningar, teckningar och mappar',
   '“{0}” bulunamadı': '“{0}” hittades inte',
   'Geri getir': 'Återställ',
   'Kalıcı olarak silinsin mi?': 'Ta bort permanent?',
-  '{0} silinecek. Bu işlem geri alınamaz.': 'Tas bort: {0}. Det går inte att ångra.',
+  '{0} silinecek. Bu işlem geri alınamaz.':
+      'Tas bort: {0}. Det går inte att ångra.',
   'Geri getirildi: {0}': 'Återställt: {0}',
   'Çöp kutusu boşaltılsın mı?': 'Töm papperskorgen?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} objekt tas bort permanent. Det går inte att ångra.|{0} objekt tas bort permanent. Det går inte att ångra.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} objekt tas bort permanent. Det går inte att ångra.|{0} objekt tas bort permanent. Det går inte att ångra.',
   'Boşalt': 'Töm',
   'Çöpte kilitli sayfa var': 'Det finns låsta sidor i papperskorgen',
   'Çöp kutusunu boşalt': 'Töm papperskorgen',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'Här visas bara det som tagits bort från “{0}”.',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'Här visas bara det som tagits bort från “{0}”.',
   'Çöp kutusu boş': 'Papperskorgen är tom',
   '{0}, {1} silindi': '{0}, borttagen {1}',
   'Klasör': 'Mapp',
@@ -388,7 +419,8 @@ const svMetinler = <String, String>{
   '{0} öğe': '{0} objekt|{0} objekt',
   '{0} çöpe atıldı': 'Till papperskorgen: {0}',
   'Kopyalansın mı?': 'Skapa kopia?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'Kopian tar ungefär {0} MB på telefonen.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'Kopian tar ungefär {0} MB på telefonen.',
   '{0} kopyalandı': 'Kopierat: {0}',
   '{0} taşındı: {1}': 'Flyttat: {0} → {1}',
   'Nereye taşınsın?': 'Flytta vart?',
@@ -414,7 +446,8 @@ const svMetinler = <String, String>{
   'Üst klasöre dön': 'Tillbaka till överordnad mapp',
   'Klasörü düzenle': 'Redigera mapp',
   'Klasör adı': 'Mappens namn',
-  'Bu klasör kilitli, içindekiler görünmez': 'Mappen är låst, innehållet är dolt',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'Mappen är låst, innehållet är dolt',
   'Henüz klasör yok': 'Inga mappar än',
   'Burada başka klasör yok': 'Det finns ingen annan mapp här',
   'Taşınacak klasör': 'Mappen som flyttas',
@@ -434,19 +467,25 @@ const svMetinler = <String, String>{
   '{0} seçili': '{0} markerade',
   'Seçimi kapat, {0} seçili': 'Avsluta markering, {0} markerade',
   'Diğer': 'Mer',
-  'İstersen çöpten geri getirebilirsin.': 'Du kan återställa från papperskorgen.',
+  'İstersen çöpten geri getirebilirsin.':
+      'Du kan återställa från papperskorgen.',
   'Not çöpe atılacak.': 'Anteckningen flyttas till papperskorgen.',
   'Çizim çöpe atılacak.': 'Teckningen flyttas till papperskorgen.',
   'PDF çöpe atılacak.': 'PDF:en flyttas till papperskorgen.',
   'Resim sayfası çöpe atılacak.': 'Fotosidan flyttas till papperskorgen.',
   'Ses kaydı çöpe atılacak.': 'Inspelningen flyttas till papperskorgen.',
   'Klasör çöpe atılacak. {0}': 'Mappen flyttas till papperskorgen. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'Mappen flyttas till papperskorgen med {0} sida i. {1}|Mappen flyttas till papperskorgen med {0} sidor i. {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'Mappen flyttas till papperskorgen med {0} sida i. {1}|Mappen flyttas till papperskorgen med {0} sidor i. {1}',
   '{0} öğe silinsin mi?': 'Ta bort {0} objekt?|Ta bort {0} objekt?',
-  '{0} sayfa çöpe atılacak. {1}': '{0} sida flyttas till papperskorgen. {1}|{0} sidor flyttas till papperskorgen. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'Med mapparnas innehåll flyttas {0} sida till papperskorgen. {1}|Med mapparnas innehåll flyttas {0} sidor till papperskorgen. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Händelser hamnar inte i papperskorgen. Bara “Ångra” direkt efteråt ger dem tillbaka.',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Uppgifter hamnar inte i papperskorgen. Bara “Ångra” direkt efteråt ger dem tillbaka.',
+  '{0} sayfa çöpe atılacak. {1}':
+      '{0} sida flyttas till papperskorgen. {1}|{0} sidor flyttas till papperskorgen. {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'Med mapparnas innehåll flyttas {0} sida till papperskorgen. {1}|Med mapparnas innehåll flyttas {0} sidor till papperskorgen. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Händelser hamnar inte i papperskorgen. Bara “Ångra” direkt efteråt ger dem tillbaka.',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Uppgifter hamnar inte i papperskorgen. Bara “Ångra” direkt efteråt ger dem tillbaka.',
   'Tam ekran': 'Helskärm',
   'Yan yana aç': 'Öppna sida vid sida',
   'Sayfaların genişliğini ayarla': 'Justera sidornas bredd',
@@ -460,7 +499,8 @@ const svMetinler = <String, String>{
   'Bağlantı açılamadı': 'Länken kunde inte öppnas',
   'bağlantı': 'länk',
   'Bağlantı': 'Länk',
-  'Web adresi yaz ya da sayfa ara': 'Skriv en webbadress eller sök efter en sida',
+  'Web adresi yaz ya da sayfa ara':
+      'Skriv en webbadress eller sök efter en sida',
   'Bağlantıyı kaldır': 'Ta bort länk',
   'Bu adrese bağla: {0}': 'Länka till adressen: {0}',
   'Başlık': 'Rubrik',
@@ -496,8 +536,10 @@ const svMetinler = <String, String>{
   '{0}[Ses: {1}]': '{0}[Ljud: {1}]',
   '{0}[Çizim]': '{0}[Teckning]',
   'Yazı olarak': 'Som text',
-  'Not boş, paylaşılacak yazı yok': 'Anteckningen är tom, det finns ingen text att dela',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'Telefonen kan vara full. Om du avslutar försvinner det du skrev sist.',
+  'Not boş, paylaşılacak yazı yok':
+      'Anteckningen är tom, det finns ingen text att dela',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'Telefonen kan vara full. Om du avslutar försvinner det du skrev sist.',
   'Not çöpe atıldı': 'Anteckningen flyttades till papperskorgen',
   'Yazmaya başla': 'Börja skriva',
   'Başlık@not': 'Rubrik',
@@ -566,13 +608,17 @@ const svMetinler = <String, String>{
   'Sayfaya sığdır': 'Anpassa till sidan',
   'Tablo menüsü': 'Tabellmeny',
   'Geçmiş temizlensin mi?': 'Rensa historiken?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'Alla gamla versioner av anteckningen tas bort permanent. Anteckningen och andra anteckningars historik finns kvar. Det går inte att ångra.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'Alla gamla versioner av anteckningen tas bort permanent. Anteckningen och andra anteckningars historik finns kvar. Det går inte att ångra.',
   'Bu eski hal silinsin mi?': 'Ta bort den här gamla versionen?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'Versionen “{0}” tas bort permanent. Anteckningen ändras inte. Det går inte att ångra.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      'Versionen “{0}” tas bort permanent. Anteckningen ändras inte. Det går inte att ångra.',
   'Geçmişi temizle': 'Rensa historiken',
   'Henüz eski hali yok': 'Inga gamla versioner än',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'När anteckningen ändras samlas tidigare versioner här',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'De {0} senaste versionerna sparas. Håll på en för att ta bort den.',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'När anteckningen ändras samlas tidigare versioner här',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'De {0} senaste versionerna sparas. Håll på en för att ta bort den.',
   'Bu eski hal artık yok': 'Den här gamla versionen finns inte längre',
   '{0} haline dönüldü': 'Versionen återställdes: {0}',
   'Adsız not': 'Namnlös anteckning',
@@ -587,7 +633,8 @@ const svMetinler = <String, String>{
   'Ses kaydı durakladı': 'Inspelningen är pausad',
   'Bitir': 'Avsluta',
   'Şifreyle aç': 'Använd kod',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'Det gick inte att spara. Telefonen kan vara full.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'Det gick inte att spara. Telefonen kan vara full.',
   'Vazgeç': 'Avbryt',
   'Pembe': 'Rosa',
   'Simge yok': 'Ingen ikon',
@@ -636,11 +683,13 @@ const svMetinler = <String, String>{
   'Dosya alınamadı': 'Filen kunde inte hämtas',
   '{0} PDF eklendi': '{0} PDF tillagd|{0} PDF:er tillagda',
   'Bu PDF parolalı, açılamadı': 'PDF:en har lösenord och går inte att öppna',
-  'Bu dosya açılamadı, bozuk olabilir': 'Filen går inte att öppna, den kan vara skadad',
+  'Bu dosya açılamadı, bozuk olabilir':
+      'Filen går inte att öppna, den kan vara skadad',
   'Galeriden seç': 'Välj från galleriet',
   'Fotoğraf çek': 'Ta foto',
   'Resim silinsin mi?': 'Ta bort fotot?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Fotot hamnar inte i papperskorgen. Bara “Ångra” direkt efteråt ger det tillbaka.',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Fotot hamnar inte i papperskorgen. Bara “Ångra” direkt efteråt ger det tillbaka.',
   'Resim silindi': 'Fotot togs bort',
   'Açıklama yaz': 'Skriv bildtext',
   'Açıklamayı değiştir': 'Ändra bildtext',
@@ -651,15 +700,18 @@ const svMetinler = <String, String>{
   'Resim ekle': 'Lägg till foto',
   'Henüz resim yok': 'Inga foton än',
   'Bir resim açılamadı': 'Ett foto kunde inte öppnas',
-  '{0} resim açılamadı': '{0} foto kunde inte öppnas|{0} foton kunde inte öppnas',
-  'Kamera izni olmadan fotoğraf çekilemez': 'Utan kamerabehörighet går det inte att ta foto',
+  '{0} resim açılamadı':
+      '{0} foto kunde inte öppnas|{0} foton kunde inte öppnas',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'Utan kamerabehörighet går det inte att ta foto',
   'Resim alınamadı': 'Fotot kunde inte tas',
   'Resimler, {0}': 'Foto, {0}',
   'Açıklama': 'Bildtext',
   'Bu resimde ne var?': 'Vad visar fotot?',
   'Kurtarılan kayıt': 'Räddad inspelning',
   'Ses kaydı, {0} {1}': 'Inspelning, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'Utan behörighet till ljudfiler kan telefonens ljud inte visas',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'Utan behörighet till ljudfiler kan telefonens ljud inte visas',
   'Bu ses dosyası açılamadı': 'Ljudfilen kunde inte öppnas',
   'Ses ekle': 'Lägg till ljud',
   'Kayda başla': 'Starta inspelning',
@@ -669,24 +721,30 @@ const svMetinler = <String, String>{
   'Başka dosya seç': 'Välj en annan fil',
   '{0}, {1}, ekle': '{0}, {1}, lägg till',
   'Bir ses kaydı zaten sürüyor': 'En annan inspelning pågår',
-  'Mikrofon izni olmadan ses kaydedilemez': 'Utan mikrofonbehörighet går det inte att spela in',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'Inspelningen kunde inte starta. En annan app kanske använder mikrofonen.',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'Utan mikrofonbehörighet går det inte att spela in',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'Inspelningen kunde inte starta. En annan app kanske använder mikrofonen.',
   'Sesin yeri': 'Plats i ljudet',
   'Durdur': 'Stoppa',
   'Dinle': 'Lyssna',
   'İşaret {0}': 'Märke {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'Inspelningen kunde inte sparas. Den räddas när appen öppnas.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'Inspelningen kunde inte sparas. Den räddas när appen öppnas.',
   'Düzenle': 'Redigera',
   'Not silinsin mi?': 'Ta bort anteckningen?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'Anteckningen på inspelningen tas bort, inspelningen finns kvar. Bara “Ångra” direkt efteråt ger den tillbaka.',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'Anteckningen på inspelningen tas bort, inspelningen finns kvar. Bara “Ångra” direkt efteråt ger den tillbaka.',
   'Not silindi': 'Anteckningen togs bort',
   'İşaret kaldırıldı': 'Märket togs bort',
   'Paylaşılacak ses yok': 'Det finns inget ljud att dela',
   'Kayıt yazılıyor': 'Sparar inspelningen',
   'Kayıt hazırlanıyor': 'Förbereder inspelningen',
   'Bu sayfada ses yok': 'Sidan har inget ljud',
-  'Kaydederken yazdığın not o ana bağlanır.': 'En anteckning du skriver under inspelningen kopplas till det ögonblicket.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'En anteckning du skriver medan du lyssnar kopplas till det ögonblicket; tryck på den för att gå dit.',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'En anteckning du skriver under inspelningen kopplas till det ögonblicket.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'En anteckning du skriver medan du lyssnar kopplas till det ögonblicket; tryck på den för att gå dit.',
   'Kaydı bitir': 'Avsluta inspelningen',
   'Durakladı': 'Pausad',
   'Kayda devam et': 'Fortsätt spela in',
@@ -711,7 +769,8 @@ const svMetinler = <String, String>{
   'Köşeleri düzelt': 'Justera hörnen',
   'Belge bulunamadı': 'Inget dokument hittades',
   'Başka bir fotoğrafla dene': 'Prova ett annat foto',
-  'Sarı noktaları belgenin köşelerine sürükle': 'Dra de gula punkterna till dokumentets hörn',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'Dra de gula punkterna till dokumentets hörn',
   'Hazırlanıyor': 'Förbereder',
   'Kullan': 'Använd',
   'Çekilen fotoğraf': 'Taget foto',
@@ -720,7 +779,8 @@ const svMetinler = <String, String>{
   'Fotoğraf çekilemedi, yeniden dene': 'Fotot kunde inte tas, försök igen',
   'Son sayfa çıkarıldı': 'Sista sidan togs bort',
   'Tarama silinsin mi?': 'Ta bort skanningen?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': 'Den {0} sida du fotat sparas inte.|De {0} sidor du fotat sparas inte.',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      'Den {0} sida du fotat sparas inte.|De {0} sidor du fotat sparas inte.',
   'Işığı kapat': 'Släck lampan',
   'Işığı aç': 'Tänd lampan',
   'Belge bulundu': 'Dokument hittat',
@@ -733,14 +793,17 @@ const svMetinler = <String, String>{
   'Bitti  {0}': 'Klar  {0}',
   'Taramak için kamera izni gerekiyor': 'Skanning kräver kamerabehörighet',
   'Kamera açılamadı': 'Kameran kunde inte öppnas',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'Det du fotar stannar på den här telefonen. Även utan behörighet kan du göra ett dokument av ett foto i galleriet.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'En annan app kanske använder den. Du kan också göra ett dokument av ett foto i galleriet.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'Det du fotar stannar på den här telefonen. Även utan behörighet kan du göra ett dokument av ett foto i galleriet.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'En annan app kanske använder den. Du kan också göra ett dokument av ett foto i galleriet.',
   'Ayarları aç': 'Öppna inställningar',
   'Yeniden dene': 'Försök igen',
   'Tarama, {0}': 'Skanning, {0}',
   'Tarama yazılamadı': 'Skanningen kunde inte sparas',
   'Notların açılamadı': 'Dina anteckningar kunde inte öppnas',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'Inget har tagits bort. Frigör lite plats på telefonen och försök igen.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'Inget har tagits bort. Frigör lite plats på telefonen och försök igen.',
   'Adsız çizim': 'Namnlös teckning',
   'Adsız ses': 'Namnlöst ljud',
   'Adsız resimler': 'Namnlösa foton',
@@ -754,24 +817,34 @@ const svMetinler = <String, String>{
   'Geri yükle': 'Återställ',
   'Geri yükleniyor…': 'Återställer…',
   'Geri yüklendi: {0} sayfa': 'Återställt: {0} sida|Återställt: {0} sidor',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'Automatiska säkerhetskopior ligger i appen; tas appen bort försvinner de. När du byter telefon, ta med filen från “Säkerhetskopiera nu” till den nya.',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'Automatiska säkerhetskopior ligger i appen; tas appen bort försvinner de. När du byter telefon, ta med filen från “Säkerhetskopiera nu” till den nya.',
   'Dosyadan seç': 'Välj fil',
-  'Belgeler › {uygulama} klasöründeki yedek': 'Säkerhetskopior i Dokument › {uygulama}',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'Säkerhetskopior i Dokument › {uygulama}',
   'Otomatik yedekler': 'Automatiska säkerhetskopior',
   'Henüz yok': 'Ingen än',
   'İlk yedek bu gece alınır': 'Den första görs i natt',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'Det finns inte tillräckligt med plats på telefonen. Frigör lite och försök igen',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'Det finns inte tillräckligt med plats på telefonen. Frigör lite och försök igen',
   'Dosya izni verilmedi': 'Filbehörighet gavs inte',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'Säkerhetskopian är skadad eller ofullständig. Inget har ändrats',
-  'Bu dosya bir {uygulama} yedeği değil': 'Filen är inte en säkerhetskopia från {uygulama}',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'Säkerhetskopian gjordes med en nyare {uygulama}. Uppdatera appen först',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'Det gick inte. Inget har ändrats, du kan försöka igen',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'Säkerhetskopian är skadad eller ofullständig. Inget har ändrats',
+  'Bu dosya bir {uygulama} yedeği değil':
+      'Filen är inte en säkerhetskopia från {uygulama}',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'Säkerhetskopian gjordes med en nyare {uygulama}. Uppdatera appen först',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'Det gick inte. Inget har ändrats, du kan försöka igen',
   'Örnek notları ekle': 'Lägg till exempelanteckningar',
-  '“Örnekler” klasörüne beş dolu not koyar': 'Lägger fem fyllda anteckningar i mappen “Exempel”',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      'Lägger fem fyllda anteckningar i mappen “Exempel”',
   'Örnek notlar eklendi': 'Exempelanteckningar tillagda',
   'Örnekler': 'Exempel',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'Den här delen kommer från en nyare version. Den syns inte här men sparas.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'Sidan gjordes med en nyare {uygulama}. Den går inte att öppna här men är inte borttagen; den öppnas när appen uppdaterats.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'Den här delen kommer från en nyare version. Den syns inte här men sparas.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'Sidan gjordes med en nyare {uygulama}. Den går inte att öppna här men är inte borttagen; den öppnas när appen uppdaterats.',
   'Yazdır': 'Skriv ut',
   'Kâğıt desenini de yazdır': 'Skriv även ut pappersmönstret',
   'Yazdırma ekranı açılamadı': 'Utskriftsskärmen kunde inte öppnas',
@@ -789,10 +862,16 @@ const svMetinler = <String, String>{
   'Uygulama adı': 'Appens namn',
   'Geliştirici': 'Utvecklare',
   'Web sitesi': 'Webbplats',
-  'Notların yalnız bu telefonda durur': 'Dina anteckningar stannar bara på den här telefonen',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'Du behöver inget konto och appen ansluter inte till internet.',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'Det du skriver, dina teckningar, bilder och inspelningar stannar på den här telefonen. Utvecklaren kan inte se dem.',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'Något lämnar telefonen bara när du ber om det: när du delar, skriver ut eller säkerhetskopierar.',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'Behörighet till kamera, mikrofon och aviseringar efterfrågas först när du använder funktionen.',
-  'Reklam ve kullanım takibi yoktur.': 'Det finns inga annonser och ingen spårning av användningen.',
+  'Notların yalnız bu telefonda durur':
+      'Dina anteckningar stannar bara på den här telefonen',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'Du behöver inget konto och appen ansluter inte till internet.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'Det du skriver, dina teckningar, bilder och inspelningar stannar på den här telefonen. Utvecklaren kan inte se dem.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'Något lämnar telefonen bara när du ber om det: när du delar, skriver ut eller säkerhetskopierar.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'Behörighet till kamera, mikrofon och aviseringar efterfrågas först när du använder funktionen.',
+  'Reklam ve kullanım takibi yoktur.':
+      'Det finns inga annonser och ingen spårning av användningen.',
 };

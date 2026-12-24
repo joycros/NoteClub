@@ -202,7 +202,7 @@ class _FormulPenceresiState extends State<_FormulPenceresi> {
               children: [
                 for (final (ad, ek) in _tuslar)
                   Padding(
-                    padding: const EdgeInsets.only(right: 6),
+                    padding: const EdgeInsetsDirectional.only(end: 6),
                     child: Dokun(
                       etiket: 'Ekle: {0}'.trp([ad]),
                       onTap: () => _ekle(ek),

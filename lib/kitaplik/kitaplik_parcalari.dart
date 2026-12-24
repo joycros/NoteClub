@@ -46,8 +46,8 @@ class SayfaIsareti extends StatelessWidget {
           clipBehavior: Clip.none,
           children: [
             Center(child: Simge(v, boyut: 24, renk: c)),
-            Positioned(
-              right: -7,
+            PositionedDirectional(
+              end: -7,
               bottom: -5,
               child: Simge(turSimgesi(sayfa.tur), boyut: 18, renk: r.yazi),
             ),
@@ -179,12 +179,12 @@ class SayfaSatiri extends StatelessWidget {
               ),
               if (context.depo.sayfaKilitli(sayfa))
                 Padding(
-                  padding: const EdgeInsets.only(left: 10),
+                  padding: const EdgeInsetsDirectional.only(start: 10),
                   child: KilitIsareti(boyut: 18),
                 ),
               if (secimde)
                 Padding(
-                  padding: const EdgeInsets.only(left: 10),
+                  padding: const EdgeInsetsDirectional.only(start: 10),
                   child: SecimYuvarlagi(secili),
                 ),
             ],
@@ -264,12 +264,12 @@ class KlasorKarti extends StatelessWidget {
             ),
             if (klasor.kilitli)
               const Padding(
-                padding: EdgeInsets.only(left: 6),
+                padding: EdgeInsetsDirectional.only(start: 6),
                 child: KilitIsareti(),
               ),
             if (secimde)
               Padding(
-                padding: const EdgeInsets.only(left: 6),
+                padding: const EdgeInsetsDirectional.only(start: 6),
                 child: SecimYuvarlagi(secili, boyut: 22),
               ),
           ],

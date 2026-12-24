@@ -100,7 +100,7 @@ class _AracKutusuState extends State<AracKutusu> {
   Widget _bas(String metin, {List<Widget> sol = const [], Widget? sag}) {
     final r = context.renk;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(22, 0, 20, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(22, 0, 20, 0),
       child: SizedBox(
         height: 42,
         child: Row(
@@ -195,7 +195,7 @@ class _AracKutusuState extends State<AracKutusu> {
           ),
           Transform.scale(
             scale: .8,
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: Anahtar(
               acik: acik,
               etiket: metin,
@@ -456,7 +456,9 @@ class _AracKutusuState extends State<AracKutusu> {
                           child: SizedBox(
                             height: 52,
                             child: Padding(
-                              padding: const EdgeInsets.only(left: 24),
+                              padding: const EdgeInsetsDirectional.only(
+                                start: 24,
+                              ),
                               child: Row(
                                 children: [
                                   SizedBox(
@@ -483,7 +485,7 @@ class _AracKutusuState extends State<AracKutusu> {
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(right: 16),
+                        padding: const EdgeInsetsDirectional.only(end: 16),
                         child: Dokun(
                           etiket: '{0} {1}, listeden çıkar'.trp([
                             k.tur.ad,
@@ -703,46 +705,49 @@ class NumaraliKaydirac extends StatelessWidget {
       child: OverflowBox(
         maxWidth: 276,
         minWidth: 276,
-        child: Row(
-          children: [
-            dugme(S.ayrac, '{0} azalt'.trp([ad]), -5),
-            Expanded(
-              child: LayoutBuilder(
-                builder: (_, k) {
-                  final en = k.maxWidth;
-                  void surukle(Offset p) => _yaz((p.dx - 14) / (en - 28) * 100);
-                  return Semantics(
-                    slider: true,
-                    label: ad,
-                    value: '$deger',
-                    increasedValue: '${(deger + 5).clamp(1, 100)}',
-                    decreasedValue: '${(deger - 5).clamp(1, 100)}',
-                    onIncrease: () => _yaz(deger + 5),
-                    onDecrease: () => _yaz(deger - 5),
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTapDown: (d) => surukle(d.localPosition),
-                      onHorizontalDragUpdate: (d) => surukle(d.localPosition),
-                      child: CustomPaint(
-                        size: Size(en, 48),
-                        painter: _KaydiracBoyaci(
-                          deger,
-                          r.koyu
-                              ? const Color(0xFF48484B)
-                              : const Color(0xFFD6D6DB),
-                          r.koyu
-                              ? const Color(0xFF949497)
-                              : const Color(0xFF9B9BA0),
-                          opaklikRengi,
+        child: SoldanSaga(
+          child: Row(
+            children: [
+              dugme(S.ayrac, '{0} azalt'.trp([ad]), -5),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (_, k) {
+                    final en = k.maxWidth;
+                    void surukle(Offset p) =>
+                        _yaz((p.dx - 14) / (en - 28) * 100);
+                    return Semantics(
+                      slider: true,
+                      label: ad,
+                      value: '$deger',
+                      increasedValue: '${(deger + 5).clamp(1, 100)}',
+                      decreasedValue: '${(deger - 5).clamp(1, 100)}',
+                      onIncrease: () => _yaz(deger + 5),
+                      onDecrease: () => _yaz(deger - 5),
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTapDown: (d) => surukle(d.localPosition),
+                        onHorizontalDragUpdate: (d) => surukle(d.localPosition),
+                        child: CustomPaint(
+                          size: Size(en, 48),
+                          painter: _KaydiracBoyaci(
+                            deger,
+                            r.koyu
+                                ? const Color(0xFF48484B)
+                                : const Color(0xFFD6D6DB),
+                            r.koyu
+                                ? const Color(0xFF949497)
+                                : const Color(0xFF9B9BA0),
+                            opaklikRengi,
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
-            ),
-            dugme(S.arti, '{0} artır'.trp([ad]), 5),
-          ],
+              dugme(S.arti, '{0} artır'.trp([ad]), 5),
+            ],
+          ),
         ),
       ),
     );

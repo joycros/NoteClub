@@ -575,59 +575,61 @@ class _CizimSayfasiState extends State<CizimSayfasi>
           if (_panelKapat()) return;
           _cik();
         },
-        child: Scaffold(
-          resizeToAvoidBottomInset: false,
-          body: Column(
-            children: [
-              if (y == _HapYeri.cubuk && d != null)
-                Stack(
-                  alignment: Alignment.bottomCenter,
-                  children: [
-                    _ustCubuk(r, d, ortaBos: true),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: SizedBox(
-                        width: CizimSeridi.hapEni,
-                        child: _serit(d, hap: true),
+        child: SoldanSaga(
+          child: Scaffold(
+            resizeToAvoidBottomInset: false,
+            body: Column(
+              children: [
+                if (y == _HapYeri.cubuk && d != null)
+                  Stack(
+                    alignment: Alignment.bottomCenter,
+                    children: [
+                      _ustCubuk(r, d, ortaBos: true),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: SizedBox(
+                          width: CizimSeridi.hapEni,
+                          child: _serit(d, hap: true),
+                        ),
                       ),
-                    ),
-                  ],
-                )
-              else
-                _ustCubuk(r, d),
-              Expanded(
-                child: d == null
-                    ? const SizedBox.expand()
-                    : Stack(
-                        children: [
-                          Positioned.fill(
-                            child: CizimAlani(
-                              denetim: d,
-                              resimler: _resimler,
-                              kilitli: _kilitli,
-                              cetvel: _cetvel,
-                              bildir: _bilgi,
-                              dokunuldu: _panelKapat,
-                              sayfaEkle: () => _sayfaEkle(sonda: true),
-                              yaziDuzenle: _yaziDuzenle,
-                              ayarYaz: _aracYaz,
-                              renkAlma: _renkAlma,
+                    ],
+                  )
+                else
+                  _ustCubuk(r, d),
+                Expanded(
+                  child: d == null
+                      ? const SizedBox.expand()
+                      : Stack(
+                          children: [
+                            Positioned.fill(
+                              child: CizimAlani(
+                                denetim: d,
+                                resimler: _resimler,
+                                kilitli: _kilitli,
+                                cetvel: _cetvel,
+                                bildir: _bilgi,
+                                dokunuldu: _panelKapat,
+                                sayfaEkle: () => _sayfaEkle(sonda: true),
+                                yaziDuzenle: _yaziDuzenle,
+                                ayarYaz: _aracYaz,
+                                renkAlma: _renkAlma,
+                              ),
                             ),
-                          ),
-                          _balonCiz(r, y),
-                          if (y != null && y != _HapYeri.cubuk) _hapCiz(d, y),
-                          _panelCiz(d, y),
-                        ],
-                      ),
-              ),
-              if (y == null) ...[
-                if (d != null) _serit(d),
-                Container(
-                  height: MediaQuery.paddingOf(context).bottom,
-                  color: r.panel,
+                            _balonCiz(r, y),
+                            if (y != null && y != _HapYeri.cubuk) _hapCiz(d, y),
+                            _panelCiz(d, y),
+                          ],
+                        ),
                 ),
+                if (y == null) ...[
+                  if (d != null) _serit(d),
+                  Container(
+                    height: MediaQuery.paddingOf(context).bottom,
+                    color: r.panel,
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -761,53 +763,55 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     top: ust,
     child: Align(
       alignment: yer,
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 240),
-        reverseDuration: const Duration(milliseconds: 140),
-        switchInCurve: const Cubic(.16, 1, .3, 1),
-        transitionBuilder: (w, a) => CamGecisi(
-          gecis: a,
-          child: SlideTransition(
-            position: Tween(
-              begin: const Offset(0, .05),
-              end: Offset.zero,
-            ).animate(a),
-            child: w,
-          ),
-        ),
-        child: switch (_panel) {
-          null => const SizedBox.shrink(),
-          _Panel.arac => SingleChildScrollView(
-            key: ValueKey(d.araclar.arac),
-            child: AracKutusu(
-              araclar: d.araclar,
-              degisti: () {
-                d.ayarDegisti();
-                _aracYaz();
-              },
-              kapat: _panelKapat,
-              hepsiniSil: () {
-                final i = d.gorunum.ortadaki;
-                final bos = d.belge.sayfalar[i].bos;
-                d.sayfayiBosalt(i);
-                _panelKapat();
-                _bilgi(
-                  bos
-                      ? 'Sayfa zaten boş'.tr
-                      : 'Hepsi silindi, geri al ile dönebilirsin'.tr,
-                );
-              },
-              bildir: _bilgi,
-              damlalik: _renkAl,
+      child: DilinYonu(
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 240),
+          reverseDuration: const Duration(milliseconds: 140),
+          switchInCurve: const Cubic(.16, 1, .3, 1),
+          transitionBuilder: (w, a) => CamGecisi(
+            gecis: a,
+            child: SlideTransition(
+              position: Tween(
+                begin: const Offset(0, .05),
+                end: Offset.zero,
+              ).animate(a),
+              child: w,
             ),
           ),
-          _Panel.ekle => CizimEkleKutusu(
-            key: const ValueKey('ekle'),
-            resim: _resimEkle,
-            yazi: _yaziEkle,
-            sayfa: _sayfaEkle,
-          ),
-        },
+          child: switch (_panel) {
+            null => const SizedBox.shrink(),
+            _Panel.arac => SingleChildScrollView(
+              key: ValueKey(d.araclar.arac),
+              child: AracKutusu(
+                araclar: d.araclar,
+                degisti: () {
+                  d.ayarDegisti();
+                  _aracYaz();
+                },
+                kapat: _panelKapat,
+                hepsiniSil: () {
+                  final i = d.gorunum.ortadaki;
+                  final bos = d.belge.sayfalar[i].bos;
+                  d.sayfayiBosalt(i);
+                  _panelKapat();
+                  _bilgi(
+                    bos
+                        ? 'Sayfa zaten boş'.tr
+                        : 'Hepsi silindi, geri al ile dönebilirsin'.tr,
+                  );
+                },
+                bildir: _bilgi,
+                damlalik: _renkAl,
+              ),
+            ),
+            _Panel.ekle => CizimEkleKutusu(
+              key: const ValueKey('ekle'),
+              resim: _resimEkle,
+              yazi: _yaziEkle,
+              sayfa: _sayfaEkle,
+            ),
+          },
+        ),
       ),
     ),
   );

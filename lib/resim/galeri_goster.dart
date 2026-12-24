@@ -65,8 +65,8 @@ class _GaleriGosterState extends State<GaleriGoster> {
                   (y) => setState(() => _yakin = y),
                 ),
               ),
-              Positioned(
-                left: 16,
+              PositionedDirectional(
+                start: 16,
                 top: m.top + 10,
                 child: YuvarlakDugme(
                   simge: S.carpi,
@@ -75,10 +75,10 @@ class _GaleriGosterState extends State<GaleriGoster> {
                 ),
               ),
               if (widget.resimler.length > 1)
-                Positioned(
+                PositionedDirectional(
                   top: m.top + 20,
-                  left: 0,
-                  right: 0,
+                  start: 0,
+                  end: 0,
                   child: IgnorePointer(
                     child: Text(
                       '${_i + 1} / ${widget.resimler.length}',
@@ -88,9 +88,9 @@ class _GaleriGosterState extends State<GaleriGoster> {
                   ),
                 ),
               if (x.aciklama.isNotEmpty)
-                Positioned(
-                  left: 0,
-                  right: 0,
+                PositionedDirectional(
+                  start: 0,
+                  end: 0,
                   bottom: 0,
                   child: IgnorePointer(
                     child: Container(

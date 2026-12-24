@@ -180,7 +180,13 @@ class _YanYanaState extends State<YanYana> {
       onDecrease: () => tasi(-boy * .1),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onHorizontalDragUpdate: yatay ? (d) => tasi(d.delta.dx) : null,
+        onHorizontalDragUpdate: yatay
+            ? (d) => tasi(
+                Directionality.of(context) == TextDirection.rtl
+                    ? -d.delta.dx
+                    : d.delta.dx,
+              )
+            : null,
         onVerticalDragUpdate: yatay ? null : (d) => tasi(d.delta.dy),
         onDoubleTap: () => setState(() => _oran = .5),
         child: SizedBox(

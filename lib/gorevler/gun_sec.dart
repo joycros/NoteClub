@@ -26,7 +26,7 @@ class _GunSecState extends State<_GunSec> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: 10),
+          padding: const EdgeInsetsDirectional.only(start: 10),
           child: PencereBasligi(
             ayYili(_ay),
             sag: AyOklari(

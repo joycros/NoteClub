@@ -12,7 +12,8 @@ const esMetinler = <String, String>{
   'Tamam': 'Listo',
   'Son çalışma alanı silinemez': 'No se puede eliminar el último espacio',
   '“{0}” silinsin mi?': '¿Eliminar “{0}”?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} El espacio completo pasa a “Espacios eliminados” y puedes restaurarlo desde ahí.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} El espacio completo pasa a “Espacios eliminados” y puedes restaurarlo desde ahí.',
   'İçinde sayfa yok.': 'No hay páginas dentro.',
   'İçinde {0} sayfa var.': 'Hay {0} página dentro.|Hay {0} páginas dentro.',
   'Sil': 'Eliminar',
@@ -36,7 +37,8 @@ const esMetinler = <String, String>{
   'Kaldığın yer': 'Donde lo dejaste',
   'Sabitlenenler': 'Fijadas',
   'Bütün bölümler kapalı': 'Todas las secciones están ocultas',
-  'Sol üstteki menüden açabilirsin': 'Puedes activarlas en el menú de arriba a la izquierda',
+  'Sol üstteki menüden açabilirsin':
+      'Puedes activarlas en el menú de arriba a la izquierda',
   'Çalışma alanı: {0}': 'Espacio de trabajo: {0}',
   'Ara': 'Buscar',
   'Menü': 'Menú',
@@ -63,7 +65,8 @@ const esMetinler = <String, String>{
   '“{0}” kilitli': '“{0}” tiene bloqueo',
   'Açık sayfa yok': 'No hay ninguna página abierta',
   'Soldan bir sayfa seç': 'Elige una página a la izquierda',
-  'Açtığın son sayfalar burada görünür': 'Las últimas páginas que abras aparecen aquí',
+  'Açtığın son sayfalar burada görünür':
+      'Las últimas páginas que abras aparecen aquí',
   'Ana sayfayı özelleştir': 'Personalizar inicio',
   'Sıfırla': 'Restablecer',
   '{0} yukarı': 'Subir {0}',
@@ -74,13 +77,17 @@ const esMetinler = <String, String>{
   'Çöp kutusu': 'Papelera',
   'Ayarlar': 'Ajustes',
   'Geri': 'Atrás',
-  'Kilitli sayfaların da yedeğe girecek': 'Tus páginas bloqueadas también irán en la copia',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'El archivo de la copia no tiene contraseña. Quien lo tenga podrá leer tus páginas bloqueadas, así que guárdalo en un lugar de confianza.',
+  'Kilitli sayfaların da yedeğe girecek':
+      'Tus páginas bloqueadas también irán en la copia',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'El archivo de la copia no tiene contraseña. Quien lo tenga podrá leer tus páginas bloqueadas, así que guárdalo en un lugar de confianza.',
   'Yedekle': 'Hacer copia',
   'Yedekleniyor…': 'Haciendo la copia…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'Copia guardada en Documentos › {uygulama}',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'Copia guardada en Documentos › {uygulama}',
   'Paylaş': 'Compartir',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'Sin permiso de archivos no se puede guardar la copia en el teléfono',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'Sin permiso de archivos no se puede guardar la copia en el teléfono',
   'Gece yedeği için yer kalmadı': 'No hay espacio para la copia nocturna',
   'Henüz yedek yok': 'Aún no hay copias',
   'Son yedek: {0}': 'Última copia: {0}',
@@ -111,13 +118,17 @@ const esMetinler = <String, String>{
   'Alt klasör': 'Subcarpeta',
   'Üst klasörün rengi': 'Color de la carpeta superior',
   'Kendi rengi': 'Su propio color',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'Solo afecta a las carpetas que crees a partir de ahora. Para cambiar el color de una carpeta, mantenla pulsada y toca Más.',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'Solo afecta a las carpetas que crees a partir de ahora. Para cambiar el color de una carpeta, mantenla pulsada y toca Más.',
   'KaTeX yazı tipleri': 'Fuentes KaTeX',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX y Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} usa este paquete sin cambios, con la opción Mozilla Public License 2.0.\nCódigo fuente: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} usa este paquete sin cambios, con la opción Mozilla Public License 2.0.\nCódigo fuente: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'Código abierto',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. Todos los derechos reservados.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} se ha hecho con estas piezas de código abierto. También se pueden leer sin internet.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. Todos los derechos reservados.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} se ha hecho con estas piezas de código abierto. También se pueden leer sin internet.',
   'Hazır kalemlerim': 'Mis lápices guardados',
   'Hazır kalemlerden çıkar': 'Quitar de los guardados',
   'Hazır kalem olarak kaydet': 'Guardar como lápiz',
@@ -127,7 +138,8 @@ const esMetinler = <String, String>{
   'Koyuluk': 'Opacidad',
   'Çizgileri düzleştir': 'Enderezar líneas',
   'Metin kalınlığını ayarla': 'Ajustar al alto del texto',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'Toca la estrella para tener aquí los lápices que más usas.',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'Toca la estrella para tener aquí los lápices que más usas.',
   '{0}, kalınlık {1}': '{0}, grosor {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, quitar de la lista',
   'Silgi': 'Borrador',
@@ -149,7 +161,8 @@ const esMetinler = <String, String>{
   'Stili değiştir': 'Cambiar estilo',
   'Şekil': 'Forma',
   '{0} artır': 'Aumentar {0}',
-  'Sayfa kilitli, çizim yapılmıyor': 'La página está bloqueada, no se puede dibujar',
+  'Sayfa kilitli, çizim yapılmıyor':
+      'La página está bloqueada, no se puede dibujar',
   'Değiştirmek istediğin çizgiye dokun': 'Toca el trazo que quieres cambiar',
   'Çizim kâğıdı': 'Papel de dibujo',
   '{0} sayfadan {1}.': 'Página {1} de {0}',
@@ -180,9 +193,11 @@ const esMetinler = <String, String>{
   'Bu sayfa resim olarak': 'Esta página como imagen',
   'Resim olarak': 'Como imagen',
   'Paylaşılamadı': 'No se pudo compartir',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'Una parte es de una versión más nueva; no se ve, pero se conserva',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'Una parte es de una versión más nueva; no se ve, pero se conserva',
   'Kaydedilmeden çıkılsın mı?': '¿Salir sin guardar?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'Puede que el teléfono no tenga espacio. Si sales, perderás tus últimos trazos.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'Puede que el teléfono no tenga espacio. Si sales, perderás tus últimos trazos.',
   'Yine de çık': 'Salir de todos modos',
   'Cetvelin kenarına yakın çiz': 'Dibuja cerca del borde de la regla',
   'Cetvel kapandı': 'Regla desactivada',
@@ -200,7 +215,8 @@ const esMetinler = <String, String>{
   'Çizimin adı': 'Nombre del dibujo',
   'Ad': 'Nombre',
   'Sayfa zaten boş': 'La página ya está vacía',
-  'Hepsi silindi, geri al ile dönebilirsin': 'Todo borrado; puedes recuperarlo con deshacer',
+  'Hepsi silindi, geri al ile dönebilirsin':
+      'Todo borrado; puedes recuperarlo con deshacer',
   'Notun içindeki çizim': 'Dibujo dentro de la nota',
   'Ad: {0}': 'Nombre: {0}',
   'Yinele': 'Rehacer',
@@ -274,12 +290,14 @@ const esMetinler = <String, String>{
   'Öne al': 'Mover adelante',
   'Arkaya al': 'Mover atrás',
   '{0}. sayfa silinsin mi?': '¿Eliminar la página {0}?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'La página se eliminará con todo lo que contiene. Puedes recuperarla con deshacer mientras no salgas del dibujo.',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'La página se eliminará con todo lo que contiene. Puedes recuperarla con deshacer mientras no salgas del dibujo.',
   'Sayfa silindi, geri al ile döner': 'Página eliminada; vuelve con deshacer',
   'Cetvel': 'Regla',
   'Sayfa kilidi': 'Bloqueo de página',
   'Araç şeridi': 'Barra de herramientas',
-  'Sürükleyip sırala, istemediğini gizle': 'Arrastra para ordenar y oculta lo que no uses',
+  'Sürükleyip sırala, istemediğini gizle':
+      'Arrastra para ordenar y oculta lo que no uses',
   '{0}, sürükleyip taşı': '{0}, arrastra para mover',
   'İlk haline dön': 'Restablecer',
   'Yazı ekle': 'Añadir texto',
@@ -301,7 +319,8 @@ const esMetinler = <String, String>{
   'Saat, {0}': 'Hora, {0}',
   'Saat': 'Hora',
   'Bitenler silinsin mi?': '¿Eliminar las completadas?',
-  '{0} biten görev kalıcı olarak silinir.': 'Se eliminará para siempre {0} tarea completada.|Se eliminarán para siempre {0} tareas completadas.',
+  '{0} biten görev kalıcı olarak silinir.':
+      'Se eliminará para siempre {0} tarea completada.|Se eliminarán para siempre {0} tareas completadas.',
   'Henüz görev yok': 'Aún no hay tareas',
   'Eklemek için + düğmesine dokun': 'Toca + para añadir',
   'Yaklaşan': 'Próximas',
@@ -315,7 +334,8 @@ const esMetinler = <String, String>{
   'Bugün {0} görevin var': 'Hoy tienes {0} tarea|Hoy tienes {0} tareas',
   'Yaklaşanlar aşağıda': 'Las próximas están abajo',
   '{0} / {1} tamamlandı': '{0} / {1} completadas',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'Guardado. Las notificaciones están desactivadas, no recibirás el recordatorio.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'Guardado. Las notificaciones están desactivadas, no recibirás el recordatorio.',
   'Dakika': 'Minuto',
   'Saatsiz': 'Sin hora',
   'Hemen': 'Al momento',
@@ -337,30 +357,37 @@ const esMetinler = <String, String>{
   'Arka plana alınca kilitle': 'Bloquear en segundo plano',
   'Gizlilik': 'Privacidad',
   'Önizlemeyi gizle': 'Ocultar vista previa',
-  'Son uygulamalarda notların görünmez': 'Tus notas no se ven en las apps recientes',
+  'Son uygulamalarda notların görünmez':
+      'Tus notas no se ven en las apps recientes',
   '{uygulama} kilidini aç': 'Desbloquear {uygulama}',
-  'Parmak izi çok denendi, şifreni gir': 'Demasiados intentos con la huella, escribe tu código',
+  'Parmak izi çok denendi, şifreni gir':
+      'Demasiados intentos con la huella, escribe tu código',
   'Şifre yanlış': 'Código incorrecto',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'Tu teléfono no tiene bloqueo de pantalla, por eso no se puede restablecer el código',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'Tu teléfono no tiene bloqueo de pantalla, por eso no se puede restablecer el código',
   'Yeni şifre koymak için': 'Para poner un código nuevo',
   'Şifreni gir': 'Escribe tu código',
   'Şifremi unuttum': 'Olvidé mi código',
   'Yeni şifre': 'Código nuevo',
   'Şifreyi yeniden gir': 'Escríbelo otra vez',
   '{0} haneli bir şifre seç': 'Elige un código de {0} cifras',
-  'İki şifre aynı değildi, baştan gir': 'Los códigos no coinciden, empieza de nuevo',
+  'İki şifre aynı değildi, baştan gir':
+      'Los códigos no coinciden, empieza de nuevo',
   '6 haneli yap': 'Usar 6 cifras',
   '4 haneli yap': 'Usar 4 cifras',
   'Kilitli sayfayı kapat': 'Cerrar página bloqueada',
   'Telefonunda ekran kilidi yok': 'Tu teléfono no tiene bloqueo de pantalla',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'Si olvidas el código, no habrá forma de abrir tus notas bloqueadas. Es más seguro poner antes un bloqueo de pantalla en los ajustes del teléfono.',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'Si olvidas el código, no habrá forma de abrir tus notas bloqueadas. Es más seguro poner antes un bloqueo de pantalla en los ajustes del teléfono.',
   'Yine de devam et': 'Continuar de todos modos',
   'Kilidi kaldır': 'Quitar bloqueo',
   'Kilitle': 'Bloquear',
   'Kilitlendi': 'Bloqueo puesto',
   'Kilidi kaldırıldı': 'Bloqueo quitado',
-  'Şifreye bakılamadı, yeniden dene': 'No se pudo comprobar el código, inténtalo de nuevo',
-  'Çok yanlış denendi. {0} saniye bekle': 'Demasiados intentos. Espera {0} segundo|Demasiados intentos. Espera {0} segundos',
+  'Şifreye bakılamadı, yeniden dene':
+      'No se pudo comprobar el código, inténtalo de nuevo',
+  'Çok yanlış denendi. {0} saniye bekle':
+      'Demasiados intentos. Espera {0} segundo|Demasiados intentos. Espera {0} segundos',
   '{0} hane girildi, {1} hanelik': '{0} de {1} cifras escritas',
   'Son haneyi sil': 'Borrar la última cifra',
   '{0} içinde ara': 'Buscar en {0}',
@@ -368,14 +395,17 @@ const esMetinler = <String, String>{
   '“{0}” bulunamadı': 'No se encontró “{0}”',
   'Geri getir': 'Restaurar',
   'Kalıcı olarak silinsin mi?': '¿Eliminar para siempre?',
-  '{0} silinecek. Bu işlem geri alınamaz.': 'Se eliminará: {0}. No se puede deshacer.',
+  '{0} silinecek. Bu işlem geri alınamaz.':
+      'Se eliminará: {0}. No se puede deshacer.',
   'Geri getirildi: {0}': 'Restaurado: {0}',
   'Çöp kutusu boşaltılsın mı?': '¿Vaciar la papelera?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': 'Se eliminará para siempre {0} elemento. No se puede deshacer.|Se eliminarán para siempre {0} elementos. No se puede deshacer.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      'Se eliminará para siempre {0} elemento. No se puede deshacer.|Se eliminarán para siempre {0} elementos. No se puede deshacer.',
   'Boşalt': 'Vaciar',
   'Çöpte kilitli sayfa var': 'Hay páginas bloqueadas en la papelera',
   'Çöp kutusunu boşalt': 'Vaciar papelera',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'Aquí solo está lo eliminado de “{0}”.',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'Aquí solo está lo eliminado de “{0}”.',
   'Çöp kutusu boş': 'La papelera está vacía',
   '{0}, {1} silindi': '{0}, eliminado: {1}',
   'Klasör': 'Carpeta',
@@ -388,7 +418,8 @@ const esMetinler = <String, String>{
   '{0} öğe': '{0} elemento|{0} elementos',
   '{0} çöpe atıldı': 'En la papelera: {0}',
   'Kopyalansın mı?': '¿Hacer una copia?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'La copia ocupará unos {0} MB en el teléfono.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'La copia ocupará unos {0} MB en el teléfono.',
   '{0} kopyalandı': 'Copiado: {0}',
   '{0} taşındı: {1}': 'Movido: {0} → {1}',
   'Nereye taşınsın?': '¿Adónde lo muevo?',
@@ -414,7 +445,8 @@ const esMetinler = <String, String>{
   'Üst klasöre dön': 'Volver a la carpeta superior',
   'Klasörü düzenle': 'Editar carpeta',
   'Klasör adı': 'Nombre de la carpeta',
-  'Bu klasör kilitli, içindekiler görünmez': 'Esta carpeta está bloqueada, su contenido no se ve',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'Esta carpeta está bloqueada, su contenido no se ve',
   'Henüz klasör yok': 'Aún no hay carpetas',
   'Burada başka klasör yok': 'No hay más carpetas aquí',
   'Taşınacak klasör': 'Carpeta que se mueve',
@@ -434,19 +466,25 @@ const esMetinler = <String, String>{
   '{0} seçili': '{0} en la selección',
   'Seçimi kapat, {0} seçili': 'Cerrar la selección, {0}',
   'Diğer': 'Más',
-  'İstersen çöpten geri getirebilirsin.': 'Podrás restaurarlo desde la papelera.',
+  'İstersen çöpten geri getirebilirsin.':
+      'Podrás restaurarlo desde la papelera.',
   'Not çöpe atılacak.': 'La nota irá a la papelera.',
   'Çizim çöpe atılacak.': 'El dibujo irá a la papelera.',
   'PDF çöpe atılacak.': 'El PDF irá a la papelera.',
   'Resim sayfası çöpe atılacak.': 'La página de imágenes irá a la papelera.',
   'Ses kaydı çöpe atılacak.': 'La grabación irá a la papelera.',
   'Klasör çöpe atılacak. {0}': 'La carpeta irá a la papelera. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'La carpeta irá a la papelera con {0} página dentro. {1}|La carpeta irá a la papelera con {0} páginas dentro. {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'La carpeta irá a la papelera con {0} página dentro. {1}|La carpeta irá a la papelera con {0} páginas dentro. {1}',
   '{0} öğe silinsin mi?': '¿Eliminar {0} elemento?|¿Eliminar {0} elementos?',
-  '{0} sayfa çöpe atılacak. {1}': '{0} página irá a la papelera. {1}|{0} páginas irán a la papelera. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'Contando lo que hay en las carpetas, {0} página irá a la papelera. {1}|Contando lo que hay en las carpetas, {0} páginas irán a la papelera. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Los eventos no van a la papelera. Solo se recuperan con “Deshacer” justo después de eliminarlos.',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Las tareas no van a la papelera. Solo se recuperan con “Deshacer” justo después de eliminarlas.',
+  '{0} sayfa çöpe atılacak. {1}':
+      '{0} página irá a la papelera. {1}|{0} páginas irán a la papelera. {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'Contando lo que hay en las carpetas, {0} página irá a la papelera. {1}|Contando lo que hay en las carpetas, {0} páginas irán a la papelera. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Los eventos no van a la papelera. Solo se recuperan con “Deshacer” justo después de eliminarlos.',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Las tareas no van a la papelera. Solo se recuperan con “Deshacer” justo después de eliminarlas.',
   'Tam ekran': 'Pantalla completa',
   'Yan yana aç': 'Abrir al lado',
   'Sayfaların genişliğini ayarla': 'Ajustar el ancho de las páginas',
@@ -496,8 +534,10 @@ const esMetinler = <String, String>{
   '{0}[Ses: {1}]': '{0}[Audio: {1}]',
   '{0}[Çizim]': '{0}[Dibujo]',
   'Yazı olarak': 'Como texto',
-  'Not boş, paylaşılacak yazı yok': 'La nota está vacía, no hay texto para compartir',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'Puede que el teléfono no tenga espacio. Si sales, perderás lo último que escribiste.',
+  'Not boş, paylaşılacak yazı yok':
+      'La nota está vacía, no hay texto para compartir',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'Puede que el teléfono no tenga espacio. Si sales, perderás lo último que escribiste.',
   'Not çöpe atıldı': 'Nota en la papelera',
   'Yazmaya başla': 'Empieza a escribir',
   'Başlık@not': 'Título',
@@ -566,13 +606,17 @@ const esMetinler = <String, String>{
   'Sayfaya sığdır': 'Ajustar a la página',
   'Tablo menüsü': 'Menú de la tabla',
   'Geçmiş temizlensin mi?': '¿Borrar el historial?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'Se eliminarán para siempre todas las versiones antiguas de esta nota. La nota y el historial de las demás se conservan. No se puede deshacer.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'Se eliminarán para siempre todas las versiones antiguas de esta nota. La nota y el historial de las demás se conservan. No se puede deshacer.',
   'Bu eski hal silinsin mi?': '¿Eliminar esta versión antigua?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'La versión “{0}” se eliminará para siempre. La nota no cambia. No se puede deshacer.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      'La versión “{0}” se eliminará para siempre. La nota no cambia. No se puede deshacer.',
   'Geçmişi temizle': 'Borrar historial',
   'Henüz eski hali yok': 'Aún no hay versiones antiguas',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'Al cambiar la nota, sus versiones anteriores se guardan aquí',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'Se conservan las últimas {0} versiones. Mantén pulsada una para eliminarla.',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'Al cambiar la nota, sus versiones anteriores se guardan aquí',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'Se conservan las últimas {0} versiones. Mantén pulsada una para eliminarla.',
   'Bu eski hal artık yok': 'Esta versión antigua ya no existe',
   '{0} haline dönüldü': 'Versión recuperada: {0}',
   'Adsız not': 'Nota sin título',
@@ -587,7 +631,8 @@ const esMetinler = <String, String>{
   'Ses kaydı durakladı': 'Grabación en pausa',
   'Bitir': 'Terminar',
   'Şifreyle aç': 'Usar el código',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'No se pudo guardar. Puede que el teléfono no tenga espacio.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'No se pudo guardar. Puede que el teléfono no tenga espacio.',
   'Vazgeç': 'Cancelar',
   'Pembe': 'Rosa',
   'Simge yok': 'Sin icono',
@@ -636,11 +681,13 @@ const esMetinler = <String, String>{
   'Dosya alınamadı': 'No se pudo obtener el archivo',
   '{0} PDF eklendi': '{0} PDF añadido|{0} PDF añadidos',
   'Bu PDF parolalı, açılamadı': 'Este PDF tiene contraseña y no se pudo abrir',
-  'Bu dosya açılamadı, bozuk olabilir': 'No se pudo abrir el archivo, puede estar dañado',
+  'Bu dosya açılamadı, bozuk olabilir':
+      'No se pudo abrir el archivo, puede estar dañado',
   'Galeriden seç': 'Elegir de la galería',
   'Fotoğraf çek': 'Hacer una foto',
   'Resim silinsin mi?': '¿Eliminar la imagen?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Las imágenes no van a la papelera. Solo se recuperan con “Deshacer” justo después de eliminarlas.',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Las imágenes no van a la papelera. Solo se recuperan con “Deshacer” justo después de eliminarlas.',
   'Resim silindi': 'Imagen eliminada',
   'Açıklama yaz': 'Escribir descripción',
   'Açıklamayı değiştir': 'Cambiar descripción',
@@ -651,15 +698,18 @@ const esMetinler = <String, String>{
   'Resim ekle': 'Añadir imagen',
   'Henüz resim yok': 'Aún no hay imágenes',
   'Bir resim açılamadı': 'No se pudo abrir una imagen',
-  '{0} resim açılamadı': 'No se pudo abrir {0} imagen|No se pudieron abrir {0} imágenes',
-  'Kamera izni olmadan fotoğraf çekilemez': 'Sin permiso de cámara no se pueden hacer fotos',
+  '{0} resim açılamadı':
+      'No se pudo abrir {0} imagen|No se pudieron abrir {0} imágenes',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'Sin permiso de cámara no se pueden hacer fotos',
   'Resim alınamadı': 'No se pudo obtener la imagen',
   'Resimler, {0}': 'Imágenes, {0}',
   'Açıklama': 'Descripción',
   'Bu resimde ne var?': '¿Qué hay en esta imagen?',
   'Kurtarılan kayıt': 'Grabación recuperada',
   'Ses kaydı, {0} {1}': 'Grabación, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'Sin permiso de archivos de audio no se pueden mostrar los audios del teléfono',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'Sin permiso de archivos de audio no se pueden mostrar los audios del teléfono',
   'Bu ses dosyası açılamadı': 'No se pudo abrir este archivo de audio',
   'Ses ekle': 'Añadir audio',
   'Kayda başla': 'Empezar a grabar',
@@ -669,24 +719,30 @@ const esMetinler = <String, String>{
   'Başka dosya seç': 'Elegir otro archivo',
   '{0}, {1}, ekle': '{0}, {1}, añadir',
   'Bir ses kaydı zaten sürüyor': 'Ya hay una grabación en curso',
-  'Mikrofon izni olmadan ses kaydedilemez': 'Sin permiso de micrófono no se puede grabar',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'No se pudo empezar a grabar. Puede que otra app esté usando el micrófono.',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'Sin permiso de micrófono no se puede grabar',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'No se pudo empezar a grabar. Puede que otra app esté usando el micrófono.',
   'Sesin yeri': 'Posición del audio',
   'Durdur': 'Detener',
   'Dinle': 'Escuchar',
   'İşaret {0}': 'Marca {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'No se pudo guardar la grabación. Se recuperará al abrir la app.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'No se pudo guardar la grabación. Se recuperará al abrir la app.',
   'Düzenle': 'Editar',
   'Not silinsin mi?': '¿Eliminar la nota?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'Se eliminará esta nota de la grabación; el audio se conserva. Solo se recupera con “Deshacer” justo después.',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'Se eliminará esta nota de la grabación; el audio se conserva. Solo se recupera con “Deshacer” justo después.',
   'Not silindi': 'Nota eliminada',
   'İşaret kaldırıldı': 'Marca quitada',
   'Paylaşılacak ses yok': 'No hay audio para compartir',
   'Kayıt yazılıyor': 'Guardando la grabación',
   'Kayıt hazırlanıyor': 'Preparando la grabación',
   'Bu sayfada ses yok': 'No hay audio en esta página',
-  'Kaydederken yazdığın not o ana bağlanır.': 'La nota que escribes mientras grabas queda unida a ese momento.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'La nota que escribes mientras escuchas queda unida a ese momento; al tocarla, el audio va ahí.',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'La nota que escribes mientras grabas queda unida a ese momento.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'La nota que escribes mientras escuchas queda unida a ese momento; al tocarla, el audio va ahí.',
   'Kaydı bitir': 'Terminar grabación',
   'Durakladı': 'En pausa',
   'Kayda devam et': 'Seguir grabando',
@@ -711,16 +767,19 @@ const esMetinler = <String, String>{
   'Köşeleri düzelt': 'Ajustar esquinas',
   'Belge bulunamadı': 'No se encontró el documento',
   'Başka bir fotoğrafla dene': 'Prueba con otra foto',
-  'Sarı noktaları belgenin köşelerine sürükle': 'Arrastra los puntos amarillos a las esquinas del documento',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'Arrastra los puntos amarillos a las esquinas del documento',
   'Hazırlanıyor': 'Preparando',
   'Kullan': 'Usar',
   'Çekilen fotoğraf': 'Foto tomada',
   'Belge': 'Documento',
   'Özgün': 'Original',
-  'Fotoğraf çekilemedi, yeniden dene': 'No se pudo hacer la foto, inténtalo de nuevo',
+  'Fotoğraf çekilemedi, yeniden dene':
+      'No se pudo hacer la foto, inténtalo de nuevo',
   'Son sayfa çıkarıldı': 'Última página quitada',
   'Tarama silinsin mi?': '¿Eliminar el escaneo?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': 'No se guardará la {0} página que has tomado.|No se guardarán las {0} páginas que has tomado.',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      'No se guardará la {0} página que has tomado.|No se guardarán las {0} páginas que has tomado.',
   'Işığı kapat': 'Apagar la luz',
   'Işığı aç': 'Encender la luz',
   'Belge bulundu': 'Documento encontrado',
@@ -731,16 +790,20 @@ const esMetinler = <String, String>{
   'Bitti': 'Listo',
   'Bitti, {0} sayfa': 'Listo, {0} página|Listo, {0} páginas',
   'Bitti  {0}': 'Listo  {0}',
-  'Taramak için kamera izni gerekiyor': 'Para escanear hace falta el permiso de cámara',
+  'Taramak için kamera izni gerekiyor':
+      'Para escanear hace falta el permiso de cámara',
   'Kamera açılamadı': 'No se pudo abrir la cámara',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'Lo que captures se queda en este teléfono. Sin dar permiso también puedes convertir una foto de tu galería en documento.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'Puede que otra app la esté usando. También puedes convertir una foto de tu galería en documento.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'Lo que captures se queda en este teléfono. Sin dar permiso también puedes convertir una foto de tu galería en documento.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'Puede que otra app la esté usando. También puedes convertir una foto de tu galería en documento.',
   'Ayarları aç': 'Abrir ajustes',
   'Yeniden dene': 'Reintentar',
   'Tarama, {0}': 'Escaneo, {0}',
   'Tarama yazılamadı': 'No se pudo guardar el escaneo',
   'Notların açılamadı': 'No se pudieron abrir tus notas',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'No se ha eliminado nada. Libera espacio en el teléfono e inténtalo de nuevo.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'No se ha eliminado nada. Libera espacio en el teléfono e inténtalo de nuevo.',
   'Adsız çizim': 'Dibujo sin título',
   'Adsız ses': 'Audio sin título',
   'Adsız resimler': 'Imágenes sin título',
@@ -754,28 +817,39 @@ const esMetinler = <String, String>{
   'Geri yükle': 'Restaurar',
   'Geri yükleniyor…': 'Restaurando…',
   'Geri yüklendi: {0} sayfa': 'Restaurado: {0} página|Restaurado: {0} páginas',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'Las copias automáticas están dentro de la app; si la eliminas, se pierden también. Al cambiar de teléfono, pasa al nuevo el archivo que crea “Hacer copia ahora”.',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'Las copias automáticas están dentro de la app; si la eliminas, se pierden también. Al cambiar de teléfono, pasa al nuevo el archivo que crea “Hacer copia ahora”.',
   'Dosyadan seç': 'Elegir un archivo',
-  'Belgeler › {uygulama} klasöründeki yedek': 'Una copia en Documentos › {uygulama}',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'Una copia en Documentos › {uygulama}',
   'Otomatik yedekler': 'Copias automáticas',
   'Henüz yok': 'Aún no hay',
   'İlk yedek bu gece alınır': 'La primera copia se hace esta noche',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'No hay bastante espacio en el teléfono. Libera un poco e inténtalo de nuevo',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'No hay bastante espacio en el teléfono. Libera un poco e inténtalo de nuevo',
   'Dosya izni verilmedi': 'No se dio el permiso de archivos',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'Esta copia está dañada o incompleta. No se ha cambiado nada',
-  'Bu dosya bir {uygulama} yedeği değil': 'Este archivo no es una copia de {uygulama}',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'Esta copia se hizo con un {uygulama} más nuevo. Actualiza primero la app',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'No ha funcionado. No se ha cambiado nada, puedes intentarlo de nuevo',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'Esta copia está dañada o incompleta. No se ha cambiado nada',
+  'Bu dosya bir {uygulama} yedeği değil':
+      'Este archivo no es una copia de {uygulama}',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'Esta copia se hizo con un {uygulama} más nuevo. Actualiza primero la app',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'No ha funcionado. No se ha cambiado nada, puedes intentarlo de nuevo',
   'Örnek notları ekle': 'Añadir notas de ejemplo',
-  '“Örnekler” klasörüne beş dolu not koyar': 'Pone cinco notas completas en la carpeta “Ejemplos”',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      'Pone cinco notas completas en la carpeta “Ejemplos”',
   'Örnek notlar eklendi': 'Notas de ejemplo añadidas',
   'Örnekler': 'Ejemplos',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'Esta parte es de una versión más nueva. Aquí no se ve, pero se conserva.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'Esta página se hizo con un {uygulama} más nuevo. Aquí no se puede abrir, pero no se ha eliminado; se abrirá al actualizar la app.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'Esta parte es de una versión más nueva. Aquí no se ve, pero se conserva.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'Esta página se hizo con un {uygulama} más nuevo. Aquí no se puede abrir, pero no se ha eliminado; se abrirá al actualizar la app.',
   'Yazdır': 'Imprimir',
   'Kâğıt desenini de yazdır': 'Imprimir también el dibujo del papel',
   'Yazdırma ekranı açılamadı': 'No se pudo abrir la pantalla de impresión',
-  'Telefonunda yazdırma hizmeti yok': 'Tu teléfono no tiene servicio de impresión',
+  'Telefonunda yazdırma hizmeti yok':
+      'Tu teléfono no tiene servicio de impresión',
   'PDF olarak paylaş': 'Compartir como PDF',
   'Yazdırılacak bir şey yok': 'No hay nada que imprimir',
   '{0} sayfa': '{0} página|{0} páginas',
@@ -789,10 +863,16 @@ const esMetinler = <String, String>{
   'Uygulama adı': 'Nombre de la app',
   'Geliştirici': 'Desarrollador',
   'Web sitesi': 'Sitio web',
-  'Notların yalnız bu telefonda durur': 'Tus notas se quedan solo en este teléfono',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'No necesitas una cuenta y la app no se conecta a internet.',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'Lo que escribes, tus dibujos, imágenes y grabaciones se quedan en este teléfono. El desarrollador no puede verlos.',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'Algo sale del teléfono solo cuando tú lo pides: al compartir, imprimir o hacer una copia de seguridad.',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'Los permisos de cámara, micrófono y notificaciones se piden solo al usar esa función.',
-  'Reklam ve kullanım takibi yoktur.': 'No hay anuncios ni seguimiento del uso.',
+  'Notların yalnız bu telefonda durur':
+      'Tus notas se quedan solo en este teléfono',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'No necesitas una cuenta y la app no se conecta a internet.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'Lo que escribes, tus dibujos, imágenes y grabaciones se quedan en este teléfono. El desarrollador no puede verlos.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'Algo sale del teléfono solo cuando tú lo pides: al compartir, imprimir o hacer una copia de seguridad.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'Los permisos de cámara, micrófono y notificaciones se piden solo al usar esa función.',
+  'Reklam ve kullanım takibi yoktur.':
+      'No hay anuncios ni seguimiento del uso.',
 };

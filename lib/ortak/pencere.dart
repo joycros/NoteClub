@@ -63,7 +63,8 @@ Future<T?> altPencere<T>(
   ),
 );
 
-/// Dokunulan düğmenin yanından açılan buzlu cam menü.
+/// Dokunulan düğmenin yanından açılan buzlu cam menü. [sol] ile [sag],
+/// sağdan sola yazılan dillerde yer değiştirir.
 Future<T?> ustMenu<T>(
   BuildContext context, {
   required WidgetBuilder icerik,
@@ -78,8 +79,11 @@ Future<T?> ustMenu<T>(
     final en = MediaQuery.sizeOf(
       Navigator.of(context, rootNavigator: true).context,
     ).width;
-    if (sol != null) sol += yer.left;
-    if (sag != null) sag += en - yer.right;
+    final sagdan = Directionality.of(context) == TextDirection.rtl;
+    final bas = sagdan ? en - yer.right : yer.left;
+    final son = sagdan ? yer.left : en - yer.right;
+    if (sol != null) sol += bas;
+    if (sag != null) sag += son;
   }
   return _ustMenuAc(context, icerik, ust, sol, sag, genislik);
 }
@@ -96,18 +100,22 @@ Future<T?> _ustMenuAc<T>(
     karartma: context.renk.karartma,
     icerik: (context, a) => Stack(
       children: [
-        Positioned(
+        PositionedDirectional(
           top: ust,
-          left: sol,
-          right: sag,
+          start: sol,
+          end: sag,
           width: genislik,
           bottom: MediaQuery.paddingOf(context).bottom + 12,
           child: Align(
             alignment: Alignment.topCenter,
             child: ScaleTransition(
-              alignment: sol == null
-                  ? Alignment.topRight
-                  : (sag == null ? Alignment.topLeft : Alignment.topCenter),
+              alignment:
+                  (sol == null
+                          ? AlignmentDirectional.topEnd
+                          : (sag == null
+                                ? AlignmentDirectional.topStart
+                                : AlignmentDirectional.topCenter))
+                      .resolve(Directionality.of(context)),
               scale: Tween(begin: .86, end: 1.0).animate(a),
               child: Cam(
                 kose: 28,

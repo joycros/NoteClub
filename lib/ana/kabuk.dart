@@ -218,8 +218,11 @@ class KabukState extends State<Kabuk> {
     );
     return Stack(
       children: [
-        Positioned.fill(
-          left: yatay ? menuEni : 0,
+        PositionedDirectional(
+          start: yatay ? menuEni : 0,
+          end: 0,
+          top: 0,
+          bottom: 0,
           // Bölme bütün ekranı kaplıyorsa altındaki liste okunmaz.
           child: ExcludeSemantics(
             excluding: !yatay && kitaplikta && dolu,
@@ -238,15 +241,15 @@ class KabukState extends State<Kabuk> {
           ),
         ),
         if (!yatay)
-          Positioned(
-            left: 0,
-            right: 0,
+          PositionedDirectional(
+            start: 0,
+            end: 0,
             bottom: 0,
             child: AltGecis(yukseklik: altBosluk + 84),
           ),
         if (yatay && kitaplikta)
-          Positioned(
-            left: listeSonu - 1,
+          PositionedDirectional(
+            start: listeSonu - 1,
             top: 0,
             bottom: 0,
             width: 1,
@@ -255,9 +258,12 @@ class KabukState extends State<Kabuk> {
         // Tablet döndürülünce açık sayfa kaybolmaz: dikeyde bütün ekranı
         // kaplar, yatayda listenin yanına geçer.
         if (context.duzen.tablet || dolu)
-          Positioned.fill(
+          PositionedDirectional(
             key: const ValueKey('bolme'),
-            left: yatay ? listeSonu : 0,
+            start: yatay ? listeSonu : 0,
+            end: 0,
+            top: 0,
+            bottom: 0,
             child: Offstage(
               offstage: !kitaplikta || (!yatay && !dolu),
               child: TickerMode(
@@ -275,8 +281,8 @@ class KabukState extends State<Kabuk> {
             ),
           ),
         if (yatay) ...[
-          Positioned(
-            left: 25,
+          PositionedDirectional(
+            start: 25,
             top: m.padding.top + 10,
             child: Builder(
               builder: (context) => YuvarlakDugme(
@@ -289,8 +295,8 @@ class KabukState extends State<Kabuk> {
             ),
           ),
           _karartma(r),
-          Positioned(
-            left: 18,
+          PositionedDirectional(
+            start: 18,
             top: m.padding.top + 72,
             bottom: m.padding.bottom + 12,
             width: 66,
@@ -300,15 +306,15 @@ class KabukState extends State<Kabuk> {
           ),
         ] else if (!(kitaplikta && dolu))
           _karartma(r),
-        Positioned(
-          left: yatay ? menuEni : 16,
-          right: 16 + listeSagi,
+        PositionedDirectional(
+          start: yatay ? menuEni : 16,
+          end: 16 + listeSagi,
           bottom: yatay ? altBosluk : altBosluk + 66 + 12,
           child: const Center(child: KayitHapi()),
         ),
-        Positioned(
-          left: yatay ? 98 : 12,
-          right: 12,
+        PositionedDirectional(
+          start: yatay ? 98 : 12,
+          end: 12,
           top: m.padding.top + 8,
           bottom: klavye > 0
               ? klavye + 8
@@ -318,18 +324,18 @@ class KabukState extends State<Kabuk> {
           child: _pencereYeri(yatay),
         ),
         if (yatay)
-          Positioned(
-            left: menuEni + 16,
-            right: 16 + listeSagi,
+          PositionedDirectional(
+            start: menuEni + 16,
+            end: 16 + listeSagi,
             bottom: altBosluk,
             child: secim.acik
                 ? SecimCubugu(secim, tumunuSec: _tumunuSec)
                 : const SizedBox.shrink(),
           )
         else if (!(kitaplikta && dolu))
-          Positioned(
-            left: 16,
-            right: 16,
+          PositionedDirectional(
+            start: 16,
+            end: 16,
             bottom: altBosluk,
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 200),

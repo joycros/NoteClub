@@ -52,7 +52,7 @@ class AltSayfa extends StatelessWidget {
                         // Büyük yazıda da ekrana sığsın.
                         Expanded(
                           child: Align(
-                            alignment: Alignment.centerRight,
+                            alignment: AlignmentDirectional.centerEnd,
                             child: sag,
                           ),
                         ),
@@ -173,7 +173,10 @@ class AyarKarti extends StatelessWidget {
                 if (i > 0)
                   Container(
                     height: 1,
-                    margin: EdgeInsets.only(left: cizgiBasi, right: 16),
+                    margin: EdgeInsetsDirectional.only(
+                      start: cizgiBasi,
+                      end: 16,
+                    ),
                     color: r.cizgi.withValues(alpha: .8),
                   ),
                 c,
@@ -215,7 +218,7 @@ class AyarSatiri extends StatelessWidget {
     final satir = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 52),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 7, 14, 7),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 7, 14, 7),
         child: Row(
           children: [
             if (simge != null) ...[
@@ -256,7 +259,7 @@ class AyarSatiri extends StatelessWidget {
                 constraints: BoxConstraints(
                   maxWidth: MediaQuery.sizeOf(context).width * .42,
                 ),
-                padding: const EdgeInsets.only(left: 10),
+                padding: const EdgeInsetsDirectional.only(start: 10),
                 child: Text(
                   deger!,
                   textAlign: TextAlign.end,
@@ -266,7 +269,7 @@ class AyarSatiri extends StatelessWidget {
             if (sag != null) ...[const SizedBox(width: 10), sag!],
             if (ok)
               Padding(
-                padding: const EdgeInsets.only(left: 5),
+                padding: const EdgeInsetsDirectional.only(start: 5),
                 child: Simge(S.ileriOk, boyut: 18, renk: r.ikincil),
               ),
           ],

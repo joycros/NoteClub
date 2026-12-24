@@ -12,9 +12,11 @@ const csMetinler = <String, String>{
   'Tamam': 'Hotovo',
   'Son çalışma alanı silinemez': 'Poslední pracovní prostor nelze smazat',
   '“{0}” silinsin mi?': 'Smazat „{0}“?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} Celý prostor se přesune do „Smazané pracovní prostory“, odtud ho můžeš obnovit.',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} Celý prostor se přesune do „Smazané pracovní prostory“, odtud ho můžeš obnovit.',
   'İçinde sayfa yok.': 'Nejsou v něm žádné stránky.',
-  'İçinde {0} sayfa var.': 'Je v něm {0} stránka.|Jsou v něm {0} stránky.|Je v něm {0} stránek.',
+  'İçinde {0} sayfa var.':
+      'Je v něm {0} stránka.|Jsou v něm {0} stránky.|Je v něm {0} stránek.',
   'Sil': 'Smazat',
   '“{0}” silindi': '„{0}“ smazáno',
   'Geri al': 'Zpět',
@@ -63,7 +65,8 @@ const csMetinler = <String, String>{
   '“{0}” kilitli': '„{0}“ je zamčeno',
   'Açık sayfa yok': 'Není otevřená žádná stránka',
   'Soldan bir sayfa seç': 'Vyber stránku vlevo',
-  'Açtığın son sayfalar burada görünür': 'Tady se zobrazí naposledy otevřené stránky',
+  'Açtığın son sayfalar burada görünür':
+      'Tady se zobrazí naposledy otevřené stránky',
   'Ana sayfayı özelleştir': 'Upravit domovskou obrazovku',
   'Sıfırla': 'Obnovit',
   '{0} yukarı': 'Posunout nahoru: {0}',
@@ -75,12 +78,15 @@ const csMetinler = <String, String>{
   'Ayarlar': 'Nastavení',
   'Geri': 'Zpět',
   'Kilitli sayfaların da yedeğe girecek': 'Zamčené stránky budou v záloze také',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'Soubor zálohy nemá heslo. Kdo ho má, přečte i tvoje zamčené stránky, proto ho ulož tam, kde mu věříš.',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'Soubor zálohy nemá heslo. Kdo ho má, přečte i tvoje zamčené stránky, proto ho ulož tam, kde mu věříš.',
   'Yedekle': 'Zálohovat',
   'Yedekleniyor…': 'Zálohuje se…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'Uloženo do Dokumenty › {uygulama}',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'Uloženo do Dokumenty › {uygulama}',
   'Paylaş': 'Sdílet',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'Bez přístupu k souborům nelze zálohu uložit do telefonu',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'Bez přístupu k souborům nelze zálohu uložit do telefonu',
   'Gece yedeği için yer kalmadı': 'Na noční zálohu nezbylo místo',
   'Henüz yedek yok': 'Zatím žádná záloha',
   'Son yedek: {0}': 'Poslední záloha: {0}',
@@ -111,13 +117,17 @@ const csMetinler = <String, String>{
   'Alt klasör': 'Podsložky',
   'Üst klasörün rengi': 'Barva nadřazené složky',
   'Kendi rengi': 'Vlastní barva',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'Platí jen pro složky, které vytvoříš od teď. Barvu jedné složky změníš tak, že ji podržíš a klepneš na Více.',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'Platí jen pro složky, které vytvoříš od teď. Barvu jedné složky změníš tak, že ji podržíš a klepneš na Více.',
   'KaTeX yazı tipleri': 'Písma KaTeX',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX a Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} používá tento balíček beze změn, pod zvolenou licencí Mozilla Public License 2.0.\nZdrojový kód: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} používá tento balíček beze změn, pod zvolenou licencí Mozilla Public License 2.0.\nZdrojový kód: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'Otevřený kód',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. Všechna práva vyhrazena.',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} vznikl z těchto součástí s otevřeným kódem. Přečteš si to i bez internetu.',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. Všechna práva vyhrazena.',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} vznikl z těchto součástí s otevřeným kódem. Přečteš si to i bez internetu.',
   'Hazır kalemlerim': 'Moje uložená pera',
   'Hazır kalemlerden çıkar': 'Odebrat z uložených per',
   'Hazır kalem olarak kaydet': 'Uložit jako pero',
@@ -127,7 +137,8 @@ const csMetinler = <String, String>{
   'Koyuluk': 'Krytí',
   'Çizgileri düzleştir': 'Narovnat čáru',
   'Metin kalınlığını ayarla': 'Přizpůsobit výšce textu',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'Klepnutím na hvězdičku si sem uložíš často používaná pera.',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'Klepnutím na hvězdičku si sem uložíš často používaná pera.',
   '{0}, kalınlık {1}': '{0}, tloušťka {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, odebrat ze seznamu',
   'Silgi': 'Guma',
@@ -180,9 +191,11 @@ const csMetinler = <String, String>{
   'Bu sayfa resim olarak': 'Tato stránka jako obrázek',
   'Resim olarak': 'Jako obrázek',
   'Paylaşılamadı': 'Sdílení se nepodařilo',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'Část je z novější verze; není vidět, ale zůstává uložená',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'Část je z novější verze; není vidět, ale zůstává uložená',
   'Kaydedilmeden çıkılsın mı?': 'Odejít bez uložení?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'V telefonu možná došlo místo. Když odejdeš, poslední tahy se ztratí.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'V telefonu možná došlo místo. Když odejdeš, poslední tahy se ztratí.',
   'Yine de çık': 'Přesto odejít',
   'Cetvelin kenarına yakın çiz': 'Kresli podél hrany pravítka',
   'Cetvel kapandı': 'Pravítko vypnuto',
@@ -200,7 +213,8 @@ const csMetinler = <String, String>{
   'Çizimin adı': 'Název kresby',
   'Ad': 'Název',
   'Sayfa zaten boş': 'Stránka už je prázdná',
-  'Hepsi silindi, geri al ile dönebilirsin': 'Vše smazáno, krokem zpět to vrátíš',
+  'Hepsi silindi, geri al ile dönebilirsin':
+      'Vše smazáno, krokem zpět to vrátíš',
   'Notun içindeki çizim': 'Kresba v poznámce',
   'Ad: {0}': 'Název: {0}',
   'Yinele': 'Znovu',
@@ -274,7 +288,8 @@ const csMetinler = <String, String>{
   'Öne al': 'Posunout dopředu',
   'Arkaya al': 'Posunout dozadu',
   '{0}. sayfa silinsin mi?': 'Smazat stránku {0}?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'Stránka se smaže i se vším, co na ní je. Dokud kresbu nezavřeš, můžeš to vrátit.',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'Stránka se smaže i se vším, co na ní je. Dokud kresbu nezavřeš, můžeš to vrátit.',
   'Sayfa silindi, geri al ile döner': 'Stránka smazána, krokem zpět ji vrátíš',
   'Cetvel': 'Pravítko',
   'Sayfa kilidi': 'Zamknout stránku',
@@ -301,7 +316,8 @@ const csMetinler = <String, String>{
   'Saat, {0}': 'Čas, {0}',
   'Saat': 'Čas',
   'Bitenler silinsin mi?': 'Smazat dokončené?',
-  '{0} biten görev kalıcı olarak silinir.': '{0} dokončený úkol bude trvale smazán.|{0} dokončené úkoly budou trvale smazány.|{0} dokončených úkolů bude trvale smazáno.',
+  '{0} biten görev kalıcı olarak silinir.':
+      '{0} dokončený úkol bude trvale smazán.|{0} dokončené úkoly budou trvale smazány.|{0} dokončených úkolů bude trvale smazáno.',
   'Henüz görev yok': 'Zatím žádné úkoly',
   'Eklemek için + düğmesine dokun': 'Úkol přidáš klepnutím na +',
   'Yaklaşan': 'Nadcházející',
@@ -312,10 +328,12 @@ const csMetinler = <String, String>{
   'Hepsini göster ({0})': 'Zobrazit vše ({0})',
   'Bugün görevin yok': 'Dnes nejsou úkoly',
   'Bugünkü görevler bitti': 'Dnešní úkoly jsou hotové',
-  'Bugün {0} görevin var': 'Dnes máš {0} úkol|Dnes máš {0} úkoly|Dnes máš {0} úkolů',
+  'Bugün {0} görevin var':
+      'Dnes máš {0} úkol|Dnes máš {0} úkoly|Dnes máš {0} úkolů',
   'Yaklaşanlar aşağıda': 'Nadcházející jsou níže',
   '{0} / {1} tamamlandı': '{0} / {1} hotovo',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'Uloženo. Oznámení jsou vypnutá, připomenutí se nezobrazí.',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'Uloženo. Oznámení jsou vypnutá, připomenutí se nezobrazí.',
   'Dakika': 'Minuta',
   'Saatsiz': 'Bez času',
   'Hemen': 'Hned',
@@ -337,11 +355,14 @@ const csMetinler = <String, String>{
   'Arka plana alınca kilitle': 'Zamknout na pozadí',
   'Gizlilik': 'Soukromí',
   'Önizlemeyi gizle': 'Skrýt náhled',
-  'Son uygulamalarda notların görünmez': 'Poznámky nejsou vidět v posledních aplikacích',
+  'Son uygulamalarda notların görünmez':
+      'Poznámky nejsou vidět v posledních aplikacích',
   '{uygulama} kilidini aç': 'Odemkni {uygulama}',
-  'Parmak izi çok denendi, şifreni gir': 'Příliš mnoho pokusů s otiskem, zadej kód',
+  'Parmak izi çok denendi, şifreni gir':
+      'Příliš mnoho pokusů s otiskem, zadej kód',
   'Şifre yanlış': 'Špatný kód',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'Telefon nemá zámek obrazovky, takže kód nelze obnovit',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'Telefon nemá zámek obrazovky, takže kód nelze obnovit',
   'Yeni şifre koymak için': 'Pro nastavení nového kódu',
   'Şifreni gir': 'Zadej kód',
   'Şifremi unuttum': 'Zapomenutý kód',
@@ -353,14 +374,16 @@ const csMetinler = <String, String>{
   '4 haneli yap': 'Použít 4 číslice',
   'Kilitli sayfayı kapat': 'Zavřít zamčené stránky',
   'Telefonunda ekran kilidi yok': 'Telefon nemá zámek obrazovky',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'Když kód zapomeneš, zamčené poznámky už neotevřeš. Lepší je nejdřív nastavit zámek obrazovky v nastavení telefonu.',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'Když kód zapomeneš, zamčené poznámky už neotevřeš. Lepší je nejdřív nastavit zámek obrazovky v nastavení telefonu.',
   'Yine de devam et': 'Přesto pokračovat',
   'Kilidi kaldır': 'Odebrat zámek',
   'Kilitle': 'Zamknout',
   'Kilitlendi': 'Zamčeno',
   'Kilidi kaldırıldı': 'Zámek odebrán',
   'Şifreye bakılamadı, yeniden dene': 'Kód se nepodařilo ověřit, zkus to znovu',
-  'Çok yanlış denendi. {0} saniye bekle': 'Příliš mnoho chyb. Počkej {0} sekundu|Příliš mnoho chyb. Počkej {0} sekundy|Příliš mnoho chyb. Počkej {0} sekund',
+  'Çok yanlış denendi. {0} saniye bekle':
+      'Příliš mnoho chyb. Počkej {0} sekundu|Příliš mnoho chyb. Počkej {0} sekundy|Příliš mnoho chyb. Počkej {0} sekund',
   '{0} hane girildi, {1} hanelik': 'Zadáno {0} z {1} číslic',
   'Son haneyi sil': 'Smazat poslední číslici',
   '{0} içinde ara': 'Hledat v: {0}',
@@ -368,14 +391,17 @@ const csMetinler = <String, String>{
   '“{0}” bulunamadı': '„{0}“ nenalezeno',
   'Geri getir': 'Obnovit',
   'Kalıcı olarak silinsin mi?': 'Trvale smazat?',
-  '{0} silinecek. Bu işlem geri alınamaz.': 'Smaže se: {0}. Tohle nelze vrátit.',
+  '{0} silinecek. Bu işlem geri alınamaz.':
+      'Smaže se: {0}. Tohle nelze vrátit.',
   'Geri getirildi: {0}': 'Obnoveno: {0}',
   'Çöp kutusu boşaltılsın mı?': 'Vysypat koš?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} položka bude trvale smazána. Tohle nelze vrátit.|{0} položky budou trvale smazány. Tohle nelze vrátit.|{0} položek bude trvale smazáno. Tohle nelze vrátit.',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} položka bude trvale smazána. Tohle nelze vrátit.|{0} položky budou trvale smazány. Tohle nelze vrátit.|{0} položek bude trvale smazáno. Tohle nelze vrátit.',
   'Boşalt': 'Vysypat',
   'Çöpte kilitli sayfa var': 'V koši jsou zamčené stránky',
   'Çöp kutusunu boşalt': 'Vysypat koš',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'Tady je jen to, co bylo smazáno z „{0}“.',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'Tady je jen to, co bylo smazáno z „{0}“.',
   'Çöp kutusu boş': 'Koš je prázdný',
   '{0}, {1} silindi': '{0}, smazáno {1}',
   'Klasör': 'Složka',
@@ -388,7 +414,8 @@ const csMetinler = <String, String>{
   '{0} öğe': '{0} položka|{0} položky|{0} položek',
   '{0} çöpe atıldı': 'Do koše: {0}',
   'Kopyalansın mı?': 'Vytvořit kopii?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'Kopie zabere v telefonu asi {0} MB.',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'Kopie zabere v telefonu asi {0} MB.',
   '{0} kopyalandı': 'Zkopírováno: {0}',
   '{0} taşındı: {1}': 'Přesunuto: {0} → {1}',
   'Nereye taşınsın?': 'Kam přesunout?',
@@ -414,7 +441,8 @@ const csMetinler = <String, String>{
   'Üst klasöre dön': 'Zpět do nadřazené složky',
   'Klasörü düzenle': 'Upravit složku',
   'Klasör adı': 'Název složky',
-  'Bu klasör kilitli, içindekiler görünmez': 'Složka je zamčená, obsah je skrytý',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'Složka je zamčená, obsah je skrytý',
   'Henüz klasör yok': 'Zatím žádné složky',
   'Burada başka klasör yok': 'Není tu jiná složka',
   'Taşınacak klasör': 'Přesouvaná složka',
@@ -441,12 +469,18 @@ const csMetinler = <String, String>{
   'Resim sayfası çöpe atılacak.': 'Stránka s fotkami se přesune do koše.',
   'Ses kaydı çöpe atılacak.': 'Nahrávka se přesune do koše.',
   'Klasör çöpe atılacak. {0}': 'Složka se přesune do koše. {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'Složka a v ní {0} stránka se přesunou do koše. {1}|Složka a v ní {0} stránky se přesunou do koše. {1}|Složka a v ní {0} stránek se přesune do koše. {1}',
-  '{0} öğe silinsin mi?': 'Smazat {0} položku?|Smazat {0} položky?|Smazat {0} položek?',
-  '{0} sayfa çöpe atılacak. {1}': '{0} stránka se přesune do koše. {1}|{0} stránky se přesunou do koše. {1}|{0} stránek se přesune do koše. {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'I s obsahem složek se {0} stránka přesune do koše. {1}|I s obsahem složek se {0} stránky přesunou do koše. {1}|I s obsahem složek se {0} stránek přesune do koše. {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Události nejdou do koše. Vrátí je jen „Zpět“ hned po smazání.',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Úkoly nejdou do koše. Vrátí je jen „Zpět“ hned po smazání.',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'Složka a v ní {0} stránka se přesunou do koše. {1}|Složka a v ní {0} stránky se přesunou do koše. {1}|Složka a v ní {0} stránek se přesune do koše. {1}',
+  '{0} öğe silinsin mi?':
+      'Smazat {0} položku?|Smazat {0} položky?|Smazat {0} položek?',
+  '{0} sayfa çöpe atılacak. {1}':
+      '{0} stránka se přesune do koše. {1}|{0} stránky se přesunou do koše. {1}|{0} stránek se přesune do koše. {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'I s obsahem složek se {0} stránka přesune do koše. {1}|I s obsahem složek se {0} stránky přesunou do koše. {1}|I s obsahem složek se {0} stránek přesune do koše. {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Události nejdou do koše. Vrátí je jen „Zpět“ hned po smazání.',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Úkoly nejdou do koše. Vrátí je jen „Zpět“ hned po smazání.',
   'Tam ekran': 'Celá obrazovka',
   'Yan yana aç': 'Otevřít vedle sebe',
   'Sayfaların genişliğini ayarla': 'Upravit šířku stránek',
@@ -460,7 +494,8 @@ const csMetinler = <String, String>{
   'Bağlantı açılamadı': 'Odkaz se nepodařilo otevřít',
   'bağlantı': 'odkaz',
   'Bağlantı': 'Odkaz',
-  'Web adresi yaz ya da sayfa ara': 'Napiš webovou adresu nebo vyhledej stránku',
+  'Web adresi yaz ya da sayfa ara':
+      'Napiš webovou adresu nebo vyhledej stránku',
   'Bağlantıyı kaldır': 'Odebrat odkaz',
   'Bu adrese bağla: {0}': 'Odkaz na adresu: {0}',
   'Başlık': 'Nadpis',
@@ -497,7 +532,8 @@ const csMetinler = <String, String>{
   '{0}[Çizim]': '{0}[Kresba]',
   'Yazı olarak': 'Jako text',
   'Not boş, paylaşılacak yazı yok': 'Poznámka je prázdná, není co sdílet',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'V telefonu možná došlo místo. Když odejdeš, poslední text se ztratí.',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'V telefonu možná došlo místo. Když odejdeš, poslední text se ztratí.',
   'Not çöpe atıldı': 'Poznámka přesunuta do koše',
   'Yazmaya başla': 'Začni psát',
   'Başlık@not': 'Název',
@@ -566,13 +602,17 @@ const csMetinler = <String, String>{
   'Sayfaya sığdır': 'Přizpůsobit stránce',
   'Tablo menüsü': 'Nabídka tabulky',
   'Geçmiş temizlensin mi?': 'Vymazat historii?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'Všechny staré verze této poznámky budou trvale smazány. Poznámka i historie ostatních poznámek zůstanou. Tohle nelze vrátit.',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'Všechny staré verze této poznámky budou trvale smazány. Poznámka i historie ostatních poznámek zůstanou. Tohle nelze vrátit.',
   'Bu eski hal silinsin mi?': 'Smazat tuto starou verzi?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': 'Verze „{0}“ bude trvale smazána. Poznámka se nezmění. Tohle nelze vrátit.',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      'Verze „{0}“ bude trvale smazána. Poznámka se nezmění. Tohle nelze vrátit.',
   'Geçmişi temizle': 'Vymazat historii',
   'Henüz eski hali yok': 'Zatím žádné staré verze',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'Když se poznámka mění, dřívější verze se sbírají tady',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'Počet uchovaných posledních verzí: {0}. Podržením verzi smažeš.',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'Když se poznámka mění, dřívější verze se sbírají tady',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'Počet uchovaných posledních verzí: {0}. Podržením verzi smažeš.',
   'Bu eski hal artık yok': 'Tato stará verze už neexistuje',
   '{0} haline dönüldü': 'Verze obnovena: {0}',
   'Adsız not': 'Poznámka bez názvu',
@@ -587,7 +627,8 @@ const csMetinler = <String, String>{
   'Ses kaydı durakladı': 'Nahrávání pozastaveno',
   'Bitir': 'Dokončit',
   'Şifreyle aç': 'Použít kód',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'Nepodařilo se uložit. V telefonu možná došlo místo.',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'Nepodařilo se uložit. V telefonu možná došlo místo.',
   'Vazgeç': 'Zrušit',
   'Pembe': 'Růžová',
   'Simge yok': 'Bez ikony',
@@ -636,11 +677,13 @@ const csMetinler = <String, String>{
   'Dosya alınamadı': 'Soubor se nepodařilo načíst',
   '{0} PDF eklendi': 'Přidáno {0} PDF|Přidána {0} PDF|Přidáno {0} PDF',
   'Bu PDF parolalı, açılamadı': 'Toto PDF má heslo a nejde otevřít',
-  'Bu dosya açılamadı, bozuk olabilir': 'Tento soubor nejde otevřít, možná je poškozený',
+  'Bu dosya açılamadı, bozuk olabilir':
+      'Tento soubor nejde otevřít, možná je poškozený',
   'Galeriden seç': 'Vybrat z galerie',
   'Fotoğraf çek': 'Vyfotit',
   'Resim silinsin mi?': 'Smazat fotku?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'Fotka nejde do koše. Vrátí ji jen „Zpět“ hned po smazání.',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'Fotka nejde do koše. Vrátí ji jen „Zpět“ hned po smazání.',
   'Resim silindi': 'Fotka smazána',
   'Açıklama yaz': 'Napsat popisek',
   'Açıklamayı değiştir': 'Změnit popisek',
@@ -651,15 +694,18 @@ const csMetinler = <String, String>{
   'Resim ekle': 'Přidat fotku',
   'Henüz resim yok': 'Zatím žádné fotky',
   'Bir resim açılamadı': 'Jednu fotku se nepodařilo otevřít',
-  '{0} resim açılamadı': '{0} fotku se nepodařilo otevřít|{0} fotky se nepodařilo otevřít|{0} fotek se nepodařilo otevřít',
-  'Kamera izni olmadan fotoğraf çekilemez': 'Bez přístupu k fotoaparátu nelze fotit',
+  '{0} resim açılamadı':
+      '{0} fotku se nepodařilo otevřít|{0} fotky se nepodařilo otevřít|{0} fotek se nepodařilo otevřít',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'Bez přístupu k fotoaparátu nelze fotit',
   'Resim alınamadı': 'Fotku se nepodařilo pořídit',
   'Resimler, {0}': 'Fotka, {0}',
   'Açıklama': 'Popisek',
   'Bu resimde ne var?': 'Co je na této fotce?',
   'Kurtarılan kayıt': 'Zachráněná nahrávka',
   'Ses kaydı, {0} {1}': 'Nahrávka, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'Bez přístupu ke zvukovým souborům nelze zvuky v telefonu zobrazit',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'Bez přístupu ke zvukovým souborům nelze zvuky v telefonu zobrazit',
   'Bu ses dosyası açılamadı': 'Zvukový soubor se nepodařilo otevřít',
   'Ses ekle': 'Přidat zvuk',
   'Kayda başla': 'Začít nahrávat',
@@ -669,24 +715,30 @@ const csMetinler = <String, String>{
   'Başka dosya seç': 'Vybrat jiný soubor',
   '{0}, {1}, ekle': '{0}, {1}, přidat',
   'Bir ses kaydı zaten sürüyor': 'Probíhá jiné nahrávání',
-  'Mikrofon izni olmadan ses kaydedilemez': 'Bez přístupu k mikrofonu nelze nahrávat',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'Nahrávání se nepodařilo spustit. Mikrofon možná používá jiná aplikace.',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'Bez přístupu k mikrofonu nelze nahrávat',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'Nahrávání se nepodařilo spustit. Mikrofon možná používá jiná aplikace.',
   'Sesin yeri': 'Místo ve zvuku',
   'Durdur': 'Zastavit',
   'Dinle': 'Poslechnout',
   'İşaret {0}': 'Značka {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'Nahrávku se nepodařilo uložit. Zachrání se při otevření aplikace.',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'Nahrávku se nepodařilo uložit. Zachrání se při otevření aplikace.',
   'Düzenle': 'Upravit',
   'Not silinsin mi?': 'Smazat poznámku?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'Poznámka u nahrávky se smaže, nahrávka zůstane. Vrátí ji jen „Zpět“ hned po smazání.',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'Poznámka u nahrávky se smaže, nahrávka zůstane. Vrátí ji jen „Zpět“ hned po smazání.',
   'Not silindi': 'Poznámka smazána',
   'İşaret kaldırıldı': 'Značka odebrána',
   'Paylaşılacak ses yok': 'Není žádný zvuk ke sdílení',
   'Kayıt yazılıyor': 'Ukládání nahrávky',
   'Kayıt hazırlanıyor': 'Příprava nahrávky',
   'Bu sayfada ses yok': 'Na této stránce není zvuk',
-  'Kaydederken yazdığın not o ana bağlanır.': 'Poznámka napsaná při nahrávání se spojí s daným okamžikem.',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'Poznámka napsaná při poslechu se spojí s daným okamžikem; klepnutím se tam vrátíš.',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'Poznámka napsaná při nahrávání se spojí s daným okamžikem.',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'Poznámka napsaná při poslechu se spojí s daným okamžikem; klepnutím se tam vrátíš.',
   'Kaydı bitir': 'Dokončit nahrávání',
   'Durakladı': 'Pozastaveno',
   'Kayda devam et': 'Pokračovat v nahrávání',
@@ -711,16 +763,19 @@ const csMetinler = <String, String>{
   'Köşeleri düzelt': 'Upravit rohy',
   'Belge bulunamadı': 'Dokument nenalezen',
   'Başka bir fotoğrafla dene': 'Zkus jinou fotku',
-  'Sarı noktaları belgenin köşelerine sürükle': 'Přetáhni žluté body na rohy dokumentu',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'Přetáhni žluté body na rohy dokumentu',
   'Hazırlanıyor': 'Připravuje se',
   'Kullan': 'Použít',
   'Çekilen fotoğraf': 'Pořízená fotka',
   'Belge': 'Dokument',
   'Özgün': 'Originál',
-  'Fotoğraf çekilemedi, yeniden dene': 'Fotku se nepodařilo pořídit, zkus to znovu',
+  'Fotoğraf çekilemedi, yeniden dene':
+      'Fotku se nepodařilo pořídit, zkus to znovu',
   'Son sayfa çıkarıldı': 'Poslední stránka odebrána',
   'Tarama silinsin mi?': 'Zahodit sken?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': '{0} vyfocená stránka se neuloží.|{0} vyfocené stránky se neuloží.|{0} vyfocených stránek se neuloží.',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      '{0} vyfocená stránka se neuloží.|{0} vyfocené stránky se neuloží.|{0} vyfocených stránek se neuloží.',
   'Işığı kapat': 'Zhasnout světlo',
   'Işığı aç': 'Rozsvítit světlo',
   'Belge bulundu': 'Dokument nalezen',
@@ -729,18 +784,23 @@ const csMetinler = <String, String>{
   'Son sayfayı çıkar': 'Odebrat poslední stránku',
   'Çek': 'Vyfotit',
   'Bitti': 'Hotovo',
-  'Bitti, {0} sayfa': 'Hotovo, {0} stránka|Hotovo, {0} stránky|Hotovo, {0} stránek',
+  'Bitti, {0} sayfa':
+      'Hotovo, {0} stránka|Hotovo, {0} stránky|Hotovo, {0} stránek',
   'Bitti  {0}': 'Hotovo  {0}',
-  'Taramak için kamera izni gerekiyor': 'Skenování potřebuje přístup k fotoaparátu',
+  'Taramak için kamera izni gerekiyor':
+      'Skenování potřebuje přístup k fotoaparátu',
   'Kamera açılamadı': 'Fotoaparát se nepodařilo otevřít',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'Co vyfotíš, zůstane jen v tomto telefonu. I bez přístupu můžeš z fotky v galerii udělat dokument.',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'Možná ho používá jiná aplikace. Můžeš také udělat dokument z fotky v galerii.',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'Co vyfotíš, zůstane jen v tomto telefonu. I bez přístupu můžeš z fotky v galerii udělat dokument.',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'Možná ho používá jiná aplikace. Můžeš také udělat dokument z fotky v galerii.',
   'Ayarları aç': 'Otevřít nastavení',
   'Yeniden dene': 'Zkusit znovu',
   'Tarama, {0}': 'Sken, {0}',
   'Tarama yazılamadı': 'Sken se nepodařilo uložit',
   'Notların açılamadı': 'Poznámky se nepodařilo otevřít',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'Nic se nesmazalo. Uvolni v telefonu trochu místa a zkus to znovu.',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'Nic se nesmazalo. Uvolni v telefonu trochu místa a zkus to znovu.',
   'Adsız çizim': 'Kresba bez názvu',
   'Adsız ses': 'Zvuk bez názvu',
   'Adsız resimler': 'Fotky bez názvu',
@@ -753,25 +813,35 @@ const csMetinler = <String, String>{
   'Bu yedeğe dönülsün mü?': 'Vrátit se k této záloze?',
   'Geri yükle': 'Obnovit',
   'Geri yükleniyor…': 'Obnovuje se…',
-  'Geri yüklendi: {0} sayfa': 'Obnoveno: {0} stránka|Obnoveno: {0} stránky|Obnoveno: {0} stránek',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'Automatické zálohy jsou uvnitř aplikace; když ji smažeš, zmizí. Při změně telefonu si přenes soubor z „Zálohovat teď“.',
+  'Geri yüklendi: {0} sayfa':
+      'Obnoveno: {0} stránka|Obnoveno: {0} stránky|Obnoveno: {0} stránek',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'Automatické zálohy jsou uvnitř aplikace; když ji smažeš, zmizí. Při změně telefonu si přenes soubor z „Zálohovat teď“.',
   'Dosyadan seç': 'Vybrat soubor',
   'Belgeler › {uygulama} klasöründeki yedek': 'Zálohy v Dokumenty › {uygulama}',
   'Otomatik yedekler': 'Automatické zálohy',
   'Henüz yok': 'Zatím žádné',
   'İlk yedek bu gece alınır': 'První vznikne dnes v noci',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'V telefonu není dost místa. Trochu uvolni a zkus to znovu',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'V telefonu není dost místa. Trochu uvolni a zkus to znovu',
   'Dosya izni verilmedi': 'Přístup k souborům nebyl udělen',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'Soubor zálohy je poškozený nebo neúplný. Nic se nezměnilo',
-  'Bu dosya bir {uygulama} yedeği değil': 'Tento soubor není záloha z {uygulama}',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'Tato záloha vznikla v novější verzi {uygulama}. Nejdřív aktualizuj aplikaci',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'Nepovedlo se. Nic se nezměnilo, můžeš to zkusit znovu',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'Soubor zálohy je poškozený nebo neúplný. Nic se nezměnilo',
+  'Bu dosya bir {uygulama} yedeği değil':
+      'Tento soubor není záloha z {uygulama}',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'Tato záloha vznikla v novější verzi {uygulama}. Nejdřív aktualizuj aplikaci',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'Nepovedlo se. Nic se nezměnilo, můžeš to zkusit znovu',
   'Örnek notları ekle': 'Přidat ukázkové poznámky',
-  '“Örnekler” klasörüne beş dolu not koyar': 'Vloží pět hotových poznámek do složky „Ukázky“',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      'Vloží pět hotových poznámek do složky „Ukázky“',
   'Örnek notlar eklendi': 'Ukázkové poznámky přidány',
   'Örnekler': 'Ukázky',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'Tato část je z novější verze. Tady není vidět, ale zůstává uložená.',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'Tato stránka vznikla v novější verzi {uygulama}. Tady nejde otevřít, ale není smazaná; otevře se po aktualizaci aplikace.',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'Tato část je z novější verze. Tady není vidět, ale zůstává uložená.',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'Tato stránka vznikla v novější verzi {uygulama}. Tady nejde otevřít, ale není smazaná; otevře se po aktualizaci aplikace.',
   'Yazdır': 'Tisk',
   'Kâğıt desenini de yazdır': 'Vytisknout i vzor papíru',
   'Yazdırma ekranı açılamadı': 'Obrazovku tisku se nepodařilo otevřít',
@@ -789,10 +859,16 @@ const csMetinler = <String, String>{
   'Uygulama adı': 'Název aplikace',
   'Geliştirici': 'Vývojář',
   'Web sitesi': 'Web',
-  'Notların yalnız bu telefonda durur': 'Tvoje poznámky zůstávají jen v tomto telefonu',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'Nepotřebuješ účet a aplikace se nepřipojuje k internetu.',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'Tvoje texty, kresby, obrázky a nahrávky zůstávají v tomto telefonu. Vývojář je nevidí.',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'Něco opustí telefon jen tehdy, když to chceš: při sdílení, tisku nebo zálohování.',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'O přístup k fotoaparátu, mikrofonu a oznámením aplikace žádá až při použití dané funkce.',
-  'Reklam ve kullanım takibi yoktur.': 'Nejsou tu reklamy ani sledování používání.',
+  'Notların yalnız bu telefonda durur':
+      'Tvoje poznámky zůstávají jen v tomto telefonu',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'Nepotřebuješ účet a aplikace se nepřipojuje k internetu.',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'Tvoje texty, kresby, obrázky a nahrávky zůstávají v tomto telefonu. Vývojář je nevidí.',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'Něco opustí telefon jen tehdy, když to chceš: při sdílení, tisku nebo zálohování.',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'O přístup k fotoaparátu, mikrofonu a oznámením aplikace žádá až při použití dané funkce.',
+  'Reklam ve kullanım takibi yoktur.':
+      'Nejsou tu reklamy ani sledování používání.',
 };

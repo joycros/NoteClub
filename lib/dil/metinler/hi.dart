@@ -12,7 +12,8 @@ const hiMetinler = <String, String>{
   'Tamam': 'ठीक है',
   'Son çalışma alanı silinemez': 'आखिरी वर्कस्पेस नहीं हटाया जा सकता',
   '“{0}” silinsin mi?': '“{0}” हटाएँ?',
-  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.': '{0} पूरा वर्कस्पेस “हटाए गए वर्कस्पेस” में चला जाएगा, वहाँ से वापस लाया जा सकता है।',
+  '{0} Çalışma alanı bütün olarak “Silinen çalışma alanları” bölümüne gider, oradan geri getirebilirsin.':
+      '{0} पूरा वर्कस्पेस “हटाए गए वर्कस्पेस” में चला जाएगा, वहाँ से वापस लाया जा सकता है।',
   'İçinde sayfa yok.': 'अंदर कोई पेज नहीं है।',
   'İçinde {0} sayfa var.': 'अंदर {0} पेज है।|अंदर {0} पेज हैं।',
   'Sil': 'हटाएँ',
@@ -36,7 +37,8 @@ const hiMetinler = <String, String>{
   'Kaldığın yer': 'जहाँ छोड़ा था',
   'Sabitlenenler': 'पिन किए हुए',
   'Bütün bölümler kapalı': 'सभी हिस्से बंद हैं',
-  'Sol üstteki menüden açabilirsin': 'ऊपर बाईं ओर के मेन्यू से चालू कर सकते हैं',
+  'Sol üstteki menüden açabilirsin':
+      'ऊपर बाईं ओर के मेन्यू से चालू कर सकते हैं',
   'Çalışma alanı: {0}': 'वर्कस्पेस: {0}',
   'Ara': 'खोजें',
   'Menü': 'मेन्यू',
@@ -75,12 +77,15 @@ const hiMetinler = <String, String>{
   'Ayarlar': 'सेटिंग',
   'Geri': 'वापस',
   'Kilitli sayfaların da yedeğe girecek': 'लॉक किए हुए पेज भी बैकअप में जाएँगे',
-  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.': 'बैकअप फ़ाइल पर पासवर्ड नहीं होता। जिसके पास फ़ाइल होगी, वह लॉक किए हुए पेज भी पढ़ सकेगा। इसे भरोसे की जगह रखें।',
+  'Yedek dosyasının şifresi yoktur. Dosyayı eline alan biri kilitli sayfalarını da okuyabilir, güvendiğin bir yerde sakla.':
+      'बैकअप फ़ाइल पर पासवर्ड नहीं होता। जिसके पास फ़ाइल होगी, वह लॉक किए हुए पेज भी पढ़ सकेगा। इसे भरोसे की जगह रखें।',
   'Yedekle': 'बैकअप लें',
   'Yedekleniyor…': 'बैकअप लिया जा रहा है…',
-  'Belgeler › {uygulama} klasörüne yedeklendi': 'Documents › {uygulama} फ़ोल्डर में बैकअप हो गया',
+  'Belgeler › {uygulama} klasörüne yedeklendi':
+      'Documents › {uygulama} फ़ोल्डर में बैकअप हो गया',
   'Paylaş': 'शेयर करें',
-  'Dosya izni olmadan yedek telefona yazılamaz': 'फ़ाइल की अनुमति के बिना बैकअप फ़ोन में सेव नहीं हो सकता',
+  'Dosya izni olmadan yedek telefona yazılamaz':
+      'फ़ाइल की अनुमति के बिना बैकअप फ़ोन में सेव नहीं हो सकता',
   'Gece yedeği için yer kalmadı': 'रात के बैकअप के लिए जगह नहीं बची',
   'Henüz yedek yok': 'अभी कोई बैकअप नहीं है',
   'Son yedek: {0}': 'आखिरी बैकअप: {0}',
@@ -111,13 +116,17 @@ const hiMetinler = <String, String>{
   'Alt klasör': 'अंदर का फ़ोल्डर',
   'Üst klasörün rengi': 'ऊपर वाले फ़ोल्डर का रंग',
   'Kendi rengi': 'अपना रंग',
-  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.': 'यह सिर्फ़ आगे बनाए जाने वाले फ़ोल्डर पर लागू होगा। किसी एक फ़ोल्डर का रंग बदलने के लिए उसे दबाकर रखें और “और” पर टैप करें।',
+  'Yalnız bundan sonra açtığın klasörleri etkiler. Bir klasörün rengini tek tek değiştirmek için üstüne basılı tut, Diğer’e dokun.':
+      'यह सिर्फ़ आगे बनाए जाने वाले फ़ोल्डर पर लागू होगा। किसी एक फ़ोल्डर का रंग बदलने के लिए उसे दबाकर रखें और “और” पर टैप करें।',
   'KaTeX yazı tipleri': 'KaTeX फ़ॉन्ट',
   'AndroidX, CameraX ve Kotlin': 'AndroidX, CameraX और Kotlin',
-  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor': '{uygulama} यह पैकेज Mozilla Public License 2.0 के तहत, बिना बदले इस्तेमाल करता है।\nसोर्स कोड: github.com/AppFlowy-IO/appflowy-editor',
+  '{uygulama} bu paketi Mozilla Public License 2.0 seçeneğiyle, değiştirmeden kullanır.\nKaynak kodu: github.com/AppFlowy-IO/appflowy-editor':
+      '{uygulama} यह पैकेज Mozilla Public License 2.0 के तहत, बिना बदले इस्तेमाल करता है।\nसोर्स कोड: github.com/AppFlowy-IO/appflowy-editor',
   'Açık kaynak': 'ओपन सोर्स',
-  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.': '{uygulama} {0}\n{1}. सर्वाधिकार सुरक्षित।',
-  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.': '{uygulama} इन ओपन सोर्स हिस्सों से बना है। इन्हें बिना इंटरनेट भी पढ़ सकते हैं।',
+  '{uygulama} {0}\n{1}. Tüm hakları saklıdır.':
+      '{uygulama} {0}\n{1}. सर्वाधिकार सुरक्षित।',
+  '{uygulama} bu açık kaynak parçalarla yapıldı. İnternet olmadan da okunur.':
+      '{uygulama} इन ओपन सोर्स हिस्सों से बना है। इन्हें बिना इंटरनेट भी पढ़ सकते हैं।',
   'Hazır kalemlerim': 'मेरे पेन',
   'Hazır kalemlerden çıkar': 'मेरे पेन से हटाएँ',
   'Hazır kalem olarak kaydet': 'मेरे पेन में सेव करें',
@@ -127,7 +136,8 @@ const hiMetinler = <String, String>{
   'Koyuluk': 'गहराई',
   'Çizgileri düzleştir': 'लकीरें सीधी करें',
   'Metin kalınlığını ayarla': 'अक्षरों की ऊँचाई के बराबर',
-  'Sık kullandığın kalemi yıldızla buraya ekle.': 'जो पेन अक्सर इस्तेमाल करते हैं, उसे तारे से यहाँ जोड़ें।',
+  'Sık kullandığın kalemi yıldızla buraya ekle.':
+      'जो पेन अक्सर इस्तेमाल करते हैं, उसे तारे से यहाँ जोड़ें।',
   '{0}, kalınlık {1}': '{0}, मोटाई {1}',
   '{0} {1}, listeden çıkar': '{0} {1}, सूची से हटाएँ',
   'Silgi': 'रबर',
@@ -180,9 +190,11 @@ const hiMetinler = <String, String>{
   'Bu sayfa resim olarak': 'यह पेज तस्वीर के रूप में',
   'Resim olarak': 'तस्वीर के रूप में',
   'Paylaşılamadı': 'शेयर नहीं हो सका',
-  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor': 'इसका कुछ हिस्सा नए वर्शन का है; दिखता नहीं, पर सुरक्षित है',
+  'Bir kısmı daha yeni sürümden; görünmüyor ama duruyor':
+      'इसका कुछ हिस्सा नए वर्शन का है; दिखता नहीं, पर सुरक्षित है',
   'Kaydedilmeden çıkılsın mı?': 'बिना सेव किए बाहर जाएँ?',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.': 'शायद फ़ोन में जगह नहीं बची। बाहर जाने पर आखिरी ड्रॉइंग मिट जाएगी।',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son çizdiklerin kaybolur.':
+      'शायद फ़ोन में जगह नहीं बची। बाहर जाने पर आखिरी ड्रॉइंग मिट जाएगी।',
   'Yine de çık': 'फिर भी बाहर जाएँ',
   'Cetvelin kenarına yakın çiz': 'स्केल के किनारे के पास बनाएँ',
   'Cetvel kapandı': 'स्केल बंद हो गई',
@@ -274,12 +286,14 @@ const hiMetinler = <String, String>{
   'Öne al': 'आगे करें',
   'Arkaya al': 'पीछे करें',
   '{0}. sayfa silinsin mi?': 'पेज {0} हटाएँ?',
-  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.': 'पेज अपनी हर चीज़ के साथ हट जाएगा। ड्रॉइंग से बाहर जाने तक इसे वापस ले सकते हैं।',
+  'Sayfa, üstündeki her şeyle birlikte silinecek. Çizimden çıkmadan geri al ile dönebilir.':
+      'पेज अपनी हर चीज़ के साथ हट जाएगा। ड्रॉइंग से बाहर जाने तक इसे वापस ले सकते हैं।',
   'Sayfa silindi, geri al ile döner': 'पेज हटाया गया, वापस ले सकते हैं',
   'Cetvel': 'स्केल',
   'Sayfa kilidi': 'पेज लॉक',
   'Araç şeridi': 'टूलबार',
-  'Sürükleyip sırala, istemediğini gizle': 'खींचकर क्रम बदलें, जो नहीं चाहिए उसे छिपाएँ',
+  'Sürükleyip sırala, istemediğini gizle':
+      'खींचकर क्रम बदलें, जो नहीं चाहिए उसे छिपाएँ',
   '{0}, sürükleyip taşı': '{0}, खींचकर ले जाएँ',
   'İlk haline dön': 'पहले जैसा करें',
   'Yazı ekle': 'टेक्स्ट जोड़ें',
@@ -301,7 +315,8 @@ const hiMetinler = <String, String>{
   'Saat, {0}': 'समय, {0}',
   'Saat': 'समय',
   'Bitenler silinsin mi?': 'पूरे हुए काम हटाएँ?',
-  '{0} biten görev kalıcı olarak silinir.': '{0} पूरा हुआ काम हमेशा के लिए हट जाएगा।|{0} पूरे हुए काम हमेशा के लिए हट जाएँगे।',
+  '{0} biten görev kalıcı olarak silinir.':
+      '{0} पूरा हुआ काम हमेशा के लिए हट जाएगा।|{0} पूरे हुए काम हमेशा के लिए हट जाएँगे।',
   'Henüz görev yok': 'अभी कोई काम नहीं है',
   'Eklemek için + düğmesine dokun': 'जोड़ने के लिए + पर टैप करें',
   'Yaklaşan': 'आने वाले',
@@ -315,7 +330,8 @@ const hiMetinler = <String, String>{
   'Bugün {0} görevin var': 'आज {0} काम है|आज {0} काम हैं',
   'Yaklaşanlar aşağıda': 'आने वाले काम नीचे हैं',
   '{0} / {1} tamamlandı': '{0} / {1} पूरे हुए',
-  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.': 'सेव हो गया। नोटिफ़िकेशन बंद हैं, इसलिए रिमाइंडर नहीं आएगा।',
+  'Kaydedildi. Bildirim izni kapalı, hatırlatma gelmez.':
+      'सेव हो गया। नोटिफ़िकेशन बंद हैं, इसलिए रिमाइंडर नहीं आएगा।',
   'Dakika': 'मिनट',
   'Saatsiz': 'बिना समय',
   'Hemen': 'तुरंत',
@@ -337,30 +353,37 @@ const hiMetinler = <String, String>{
   'Arka plana alınca kilitle': 'बैकग्राउंड में जाने पर लॉक करें',
   'Gizlilik': 'निजता',
   'Önizlemeyi gizle': 'झलक छिपाएँ',
-  'Son uygulamalarda notların görünmez': 'हाल के ऐप्स में आपके नोट नहीं दिखेंगे',
+  'Son uygulamalarda notların görünmez':
+      'हाल के ऐप्स में आपके नोट नहीं दिखेंगे',
   '{uygulama} kilidini aç': '{uygulama} का लॉक खोलें',
-  'Parmak izi çok denendi, şifreni gir': 'फ़िंगरप्रिंट की बहुत कोशिशें हुईं, पासकोड डालें',
+  'Parmak izi çok denendi, şifreni gir':
+      'फ़िंगरप्रिंट की बहुत कोशिशें हुईं, पासकोड डालें',
   'Şifre yanlış': 'पासकोड गलत है',
-  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor': 'फ़ोन में स्क्रीन लॉक नहीं है, इसलिए पासकोड रीसेट नहीं हो सकता',
+  'Telefonunda ekran kilidi yok, bu yüzden şifre sıfırlanamıyor':
+      'फ़ोन में स्क्रीन लॉक नहीं है, इसलिए पासकोड रीसेट नहीं हो सकता',
   'Yeni şifre koymak için': 'नया पासकोड रखने के लिए',
   'Şifreni gir': 'पासकोड डालें',
   'Şifremi unuttum': 'पासकोड भूल गए',
   'Yeni şifre': 'नया पासकोड',
   'Şifreyi yeniden gir': 'पासकोड फिर से डालें',
   '{0} haneli bir şifre seç': '{0} अंकों का पासकोड चुनें',
-  'İki şifre aynı değildi, baştan gir': 'दोनों पासकोड एक जैसे नहीं थे, फिर से शुरू करें',
+  'İki şifre aynı değildi, baştan gir':
+      'दोनों पासकोड एक जैसे नहीं थे, फिर से शुरू करें',
   '6 haneli yap': '6 अंकों का करें',
   '4 haneli yap': '4 अंकों का करें',
   'Kilitli sayfayı kapat': 'लॉक किया हुआ पेज बंद करें',
   'Telefonunda ekran kilidi yok': 'फ़ोन में स्क्रीन लॉक नहीं है',
-  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.': 'पासकोड भूलने पर लॉक किए हुए नोट खोलने का कोई तरीका नहीं होगा। पहले फ़ोन की सेटिंग में स्क्रीन लॉक लगाना ज़्यादा सुरक्षित है।',
+  'Şifreni unutursan kilitli notlarını açmanın yolu olmaz. Önce telefonun ayarlarından ekran kilidi koyman daha güvenli.':
+      'पासकोड भूलने पर लॉक किए हुए नोट खोलने का कोई तरीका नहीं होगा। पहले फ़ोन की सेटिंग में स्क्रीन लॉक लगाना ज़्यादा सुरक्षित है।',
   'Yine de devam et': 'फिर भी आगे बढ़ें',
   'Kilidi kaldır': 'लॉक हटाएँ',
   'Kilitle': 'लॉक करें',
   'Kilitlendi': 'लॉक हो गया',
   'Kilidi kaldırıldı': 'लॉक हटाया गया',
-  'Şifreye bakılamadı, yeniden dene': 'पासकोड जाँचा नहीं जा सका, फिर कोशिश करें',
-  'Çok yanlış denendi. {0} saniye bekle': 'बहुत बार गलत डाला। {0} सेकंड रुकें|बहुत बार गलत डाला। {0} सेकंड रुकें',
+  'Şifreye bakılamadı, yeniden dene':
+      'पासकोड जाँचा नहीं जा सका, फिर कोशिश करें',
+  'Çok yanlış denendi. {0} saniye bekle':
+      'बहुत बार गलत डाला। {0} सेकंड रुकें|बहुत बार गलत डाला। {0} सेकंड रुकें',
   '{0} hane girildi, {1} hanelik': '{1} में से {0} अंक डाले गए',
   'Son haneyi sil': 'आखिरी अंक मिटाएँ',
   '{0} içinde ara': '{0} में खोजें',
@@ -368,14 +391,17 @@ const hiMetinler = <String, String>{
   '“{0}” bulunamadı': '“{0}” नहीं मिला',
   'Geri getir': 'वापस लाएँ',
   'Kalıcı olarak silinsin mi?': 'हमेशा के लिए हटाएँ?',
-  '{0} silinecek. Bu işlem geri alınamaz.': '{0} हट जाएगा। इसे वापस नहीं लिया जा सकता।',
+  '{0} silinecek. Bu işlem geri alınamaz.':
+      '{0} हट जाएगा। इसे वापस नहीं लिया जा सकता।',
   'Geri getirildi: {0}': 'वापस लाया गया: {0}',
   'Çöp kutusu boşaltılsın mı?': 'ट्रैश खाली करें?',
-  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.': '{0} चीज़ हमेशा के लिए हट जाएगी। इसे वापस नहीं लिया जा सकता।|{0} चीज़ें हमेशा के लिए हट जाएँगी। इसे वापस नहीं लिया जा सकता।',
+  '{0} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.':
+      '{0} चीज़ हमेशा के लिए हट जाएगी। इसे वापस नहीं लिया जा सकता।|{0} चीज़ें हमेशा के लिए हट जाएँगी। इसे वापस नहीं लिया जा सकता।',
   'Boşalt': 'खाली करें',
   'Çöpte kilitli sayfa var': 'ट्रैश में लॉक किए हुए पेज हैं',
   'Çöp kutusunu boşalt': 'ट्रैश खाली करें',
-  'Yalnız “{0}” alanından silinenler burada durur.': 'यहाँ सिर्फ़ “{0}” से हटाई गई चीज़ें रहती हैं।',
+  'Yalnız “{0}” alanından silinenler burada durur.':
+      'यहाँ सिर्फ़ “{0}” से हटाई गई चीज़ें रहती हैं।',
   'Çöp kutusu boş': 'ट्रैश खाली है',
   '{0}, {1} silindi': '{0}, {1} हटाया गया',
   'Klasör': 'फ़ोल्डर',
@@ -388,7 +414,8 @@ const hiMetinler = <String, String>{
   '{0} öğe': '{0} चीज़|{0} चीज़ें',
   '{0} çöpe atıldı': 'ट्रैश में डाला गया: {0}',
   'Kopyalansın mı?': 'कॉपी बनाएँ?',
-  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.': 'कॉपी फ़ोन में करीब {0} MB जगह लेगी।',
+  'Kopya telefonda yaklaşık {0} MB yer kaplayacak.':
+      'कॉपी फ़ोन में करीब {0} MB जगह लेगी।',
   '{0} kopyalandı': 'कॉपी हुआ: {0}',
   '{0} taşındı: {1}': 'ले जाया गया: {0} → {1}',
   'Nereye taşınsın?': 'कहाँ ले जाएँ?',
@@ -414,7 +441,8 @@ const hiMetinler = <String, String>{
   'Üst klasöre dön': 'ऊपर वाले फ़ोल्डर पर जाएँ',
   'Klasörü düzenle': 'फ़ोल्डर बदलें',
   'Klasör adı': 'फ़ोल्डर का नाम',
-  'Bu klasör kilitli, içindekiler görünmez': 'यह फ़ोल्डर लॉक है, अंदर की चीज़ें नहीं दिखेंगी',
+  'Bu klasör kilitli, içindekiler görünmez':
+      'यह फ़ोल्डर लॉक है, अंदर की चीज़ें नहीं दिखेंगी',
   'Henüz klasör yok': 'अभी कोई फ़ोल्डर नहीं है',
   'Burada başka klasör yok': 'यहाँ कोई और फ़ोल्डर नहीं है',
   'Taşınacak klasör': 'ले जाया जाने वाला फ़ोल्डर',
@@ -441,12 +469,17 @@ const hiMetinler = <String, String>{
   'Resim sayfası çöpe atılacak.': 'तस्वीरों का पेज ट्रैश में चला जाएगा।',
   'Ses kaydı çöpe atılacak.': 'रिकॉर्डिंग ट्रैश में चली जाएगी।',
   'Klasör çöpe atılacak. {0}': 'फ़ोल्डर ट्रैश में चला जाएगा। {0}',
-  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}': 'फ़ोल्डर अंदर के {0} पेज के साथ ट्रैश में चला जाएगा। {1}|फ़ोल्डर अंदर के {0} पेजों के साथ ट्रैश में चला जाएगा। {1}',
+  'Klasör, içindeki {0} sayfayla birlikte çöpe atılacak. {1}':
+      'फ़ोल्डर अंदर के {0} पेज के साथ ट्रैश में चला जाएगा। {1}|फ़ोल्डर अंदर के {0} पेजों के साथ ट्रैश में चला जाएगा। {1}',
   '{0} öğe silinsin mi?': '{0} चीज़ हटाएँ?|{0} चीज़ें हटाएँ?',
-  '{0} sayfa çöpe atılacak. {1}': '{0} पेज ट्रैश में चला जाएगा। {1}|{0} पेज ट्रैश में चले जाएँगे। {1}',
-  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}': 'फ़ोल्डर के अंदर की चीज़ों समेत {0} पेज ट्रैश में चला जाएगा। {1}|फ़ोल्डर के अंदर की चीज़ों समेत {0} पेज ट्रैश में चले जाएँगे। {1}',
-  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'इवेंट ट्रैश में नहीं जाता। हटाने के तुरंत बाद “वापस लें” से ही लौट सकता है।',
-  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'काम ट्रैश में नहीं जाता। हटाने के तुरंत बाद “वापस लें” से ही लौट सकता है।',
+  '{0} sayfa çöpe atılacak. {1}':
+      '{0} पेज ट्रैश में चला जाएगा। {1}|{0} पेज ट्रैश में चले जाएँगे। {1}',
+  'Klasörlerin içindekilerle birlikte {0} sayfa çöpe atılacak. {1}':
+      'फ़ोल्डर के अंदर की चीज़ों समेत {0} पेज ट्रैश में चला जाएगा। {1}|फ़ोल्डर के अंदर की चीज़ों समेत {0} पेज ट्रैश में चले जाएँगे। {1}',
+  'Etkinlik çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'इवेंट ट्रैश में नहीं जाता। हटाने के तुरंत बाद “वापस लें” से ही लौट सकता है।',
+  'Görev çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'काम ट्रैश में नहीं जाता। हटाने के तुरंत बाद “वापस लें” से ही लौट सकता है।',
   'Tam ekran': 'पूरी स्क्रीन',
   'Yan yana aç': 'साथ-साथ खोलें',
   'Sayfaların genişliğini ayarla': 'पेजों की चौड़ाई बदलें',
@@ -496,8 +529,10 @@ const hiMetinler = <String, String>{
   '{0}[Ses: {1}]': '{0}[ऑडियो: {1}]',
   '{0}[Çizim]': '{0}[ड्रॉइंग]',
   'Yazı olarak': 'टेक्स्ट के रूप में',
-  'Not boş, paylaşılacak yazı yok': 'नोट खाली है, शेयर करने के लिए टेक्स्ट नहीं है',
-  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.': 'शायद फ़ोन में जगह नहीं बची। बाहर जाने पर आखिरी लिखा हुआ मिट जाएगा।',
+  'Not boş, paylaşılacak yazı yok':
+      'नोट खाली है, शेयर करने के लिए टेक्स्ट नहीं है',
+  'Telefonda yer kalmamış olabilir. Çıkarsan son yazdıkların kaybolur.':
+      'शायद फ़ोन में जगह नहीं बची। बाहर जाने पर आखिरी लिखा हुआ मिट जाएगा।',
   'Not çöpe atıldı': 'नोट ट्रैश में डाला गया',
   'Yazmaya başla': 'लिखना शुरू करें',
   'Başlık@not': 'शीर्षक',
@@ -566,13 +601,17 @@ const hiMetinler = <String, String>{
   'Sayfaya sığdır': 'पेज में फ़िट करें',
   'Tablo menüsü': 'टेबल मेन्यू',
   'Geçmiş temizlensin mi?': 'इतिहास साफ़ करें?',
-  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.': 'इस नोट के सभी पुराने वर्शन हमेशा के लिए हट जाएँगे। नोट और बाकी नोटों का इतिहास बना रहेगा। इसे वापस नहीं लिया जा सकता।',
+  'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi ve diğer notların geçmişi durur. Bu işlem geri alınamaz.':
+      'इस नोट के सभी पुराने वर्शन हमेशा के लिए हट जाएँगे। नोट और बाकी नोटों का इतिहास बना रहेगा। इसे वापस नहीं लिया जा सकता।',
   'Bu eski hal silinsin mi?': 'यह पुराना वर्शन हटाएँ?',
-  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.': '{0} वाला वर्शन हमेशा के लिए हट जाएगा। नोट नहीं बदलेगा। इसे वापस नहीं लिया जा सकता।',
+  '{0} hali kalıcı olarak silinecek. Not değişmez. Bu işlem geri alınamaz.':
+      '{0} वाला वर्शन हमेशा के लिए हट जाएगा। नोट नहीं बदलेगा। इसे वापस नहीं लिया जा सकता।',
   'Geçmişi temizle': 'इतिहास साफ़ करें',
   'Henüz eski hali yok': 'अभी कोई पुराना वर्शन नहीं है',
-  'Notu değiştirdikçe önceki halleri burada birikir': 'नोट बदलने पर उसके पुराने रूप यहाँ जमा होते हैं',
-  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.': 'पिछले {0} पुराने वर्शन रखे जाते हैं। किसी एक को हटाने के लिए उसे दबाकर रखें।',
+  'Notu değiştirdikçe önceki halleri burada birikir':
+      'नोट बदलने पर उसके पुराने रूप यहाँ जमा होते हैं',
+  'Son {0} eski hal saklanır. Birini silmek için üstüne basılı tut.':
+      'पिछले {0} पुराने वर्शन रखे जाते हैं। किसी एक को हटाने के लिए उसे दबाकर रखें।',
   'Bu eski hal artık yok': 'यह पुराना वर्शन अब नहीं है',
   '{0} haline dönüldü': '{0} वाला वर्शन वापस आ गया',
   'Adsız not': 'बिना नाम का नोट',
@@ -587,7 +626,8 @@ const hiMetinler = <String, String>{
   'Ses kaydı durakladı': 'ऑडियो रिकॉर्डिंग रुकी है',
   'Bitir': 'पूरा करें',
   'Şifreyle aç': 'पासकोड से खोलें',
-  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.': 'सेव नहीं हो सका। शायद फ़ोन में जगह नहीं बची।',
+  'Kaydedilemedi. Telefonda boş yer kalmamış olabilir.':
+      'सेव नहीं हो सका। शायद फ़ोन में जगह नहीं बची।',
   'Vazgeç': 'रद्द करें',
   'Pembe': 'गुलाबी',
   'Simge yok': 'कोई आइकॉन नहीं',
@@ -640,7 +680,8 @@ const hiMetinler = <String, String>{
   'Galeriden seç': 'गैलरी से चुनें',
   'Fotoğraf çek': 'फ़ोटो लें',
   'Resim silinsin mi?': 'तस्वीर हटाएँ?',
-  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.': 'तस्वीर ट्रैश में नहीं जाती। हटाने के तुरंत बाद “वापस लें” से ही लौट सकती है।',
+  'Resim çöpe gitmez. Yalnız silindikten hemen sonra “Geri al” ile dönebilir.':
+      'तस्वीर ट्रैश में नहीं जाती। हटाने के तुरंत बाद “वापस लें” से ही लौट सकती है।',
   'Resim silindi': 'तस्वीर हटाई गई',
   'Açıklama yaz': 'विवरण लिखें',
   'Açıklamayı değiştir': 'विवरण बदलें',
@@ -652,14 +693,16 @@ const hiMetinler = <String, String>{
   'Henüz resim yok': 'अभी कोई तस्वीर नहीं है',
   'Bir resim açılamadı': 'एक तस्वीर नहीं खुल सकी',
   '{0} resim açılamadı': '{0} तस्वीर नहीं खुल सकी|{0} तस्वीरें नहीं खुल सकीं',
-  'Kamera izni olmadan fotoğraf çekilemez': 'कैमरे की अनुमति के बिना फ़ोटो नहीं ले सकते',
+  'Kamera izni olmadan fotoğraf çekilemez':
+      'कैमरे की अनुमति के बिना फ़ोटो नहीं ले सकते',
   'Resim alınamadı': 'तस्वीर नहीं मिल सकी',
   'Resimler, {0}': 'तस्वीरें, {0}',
   'Açıklama': 'विवरण',
   'Bu resimde ne var?': 'इस तस्वीर में क्या है?',
   'Kurtarılan kayıt': 'बचाई गई रिकॉर्डिंग',
   'Ses kaydı, {0} {1}': 'रिकॉर्डिंग, {0} {1}',
-  'Ses dosyaları izni olmadan telefondaki sesler listelenemez': 'ऑडियो फ़ाइलों की अनुमति के बिना फ़ोन के ऑडियो नहीं दिख सकते',
+  'Ses dosyaları izni olmadan telefondaki sesler listelenemez':
+      'ऑडियो फ़ाइलों की अनुमति के बिना फ़ोन के ऑडियो नहीं दिख सकते',
   'Bu ses dosyası açılamadı': 'यह ऑडियो फ़ाइल नहीं खुल सकी',
   'Ses ekle': 'ऑडियो जोड़ें',
   'Kayda başla': 'रिकॉर्डिंग शुरू करें',
@@ -669,24 +712,30 @@ const hiMetinler = <String, String>{
   'Başka dosya seç': 'दूसरी फ़ाइल चुनें',
   '{0}, {1}, ekle': '{0}, {1}, जोड़ें',
   'Bir ses kaydı zaten sürüyor': 'एक रिकॉर्डिंग पहले से चल रही है',
-  'Mikrofon izni olmadan ses kaydedilemez': 'माइक की अनुमति के बिना रिकॉर्डिंग नहीं हो सकती',
-  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.': 'रिकॉर्डिंग शुरू नहीं हो सकी। शायद कोई दूसरा ऐप माइक इस्तेमाल कर रहा है।',
+  'Mikrofon izni olmadan ses kaydedilemez':
+      'माइक की अनुमति के बिना रिकॉर्डिंग नहीं हो सकती',
+  'Kayıt başlatılamadı. Mikrofonu başka bir uygulama kullanıyor olabilir.':
+      'रिकॉर्डिंग शुरू नहीं हो सकी। शायद कोई दूसरा ऐप माइक इस्तेमाल कर रहा है।',
   'Sesin yeri': 'ऑडियो में जगह',
   'Durdur': 'रोकें',
   'Dinle': 'सुनें',
   'İşaret {0}': 'निशान {0}',
-  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.': 'रिकॉर्डिंग सेव नहीं हो सकी। ऐप खुलने पर बचा ली जाएगी।',
+  'Kayıt yazılamadı. Uygulama açılınca kurtarılacak.':
+      'रिकॉर्डिंग सेव नहीं हो सकी। ऐप खुलने पर बचा ली जाएगी।',
   'Düzenle': 'बदलें',
   'Not silinsin mi?': 'नोट हटाएँ?',
-  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.': 'रिकॉर्डिंग पर लिखा यह नोट हट जाएगा, रिकॉर्डिंग रहेगी। तुरंत बाद “वापस लें” से ही लौट सकता है।',
+  'Kayda eklediğin bu not silinecek, ses kaydı durur. Yalnız hemen sonra “Geri al” ile dönebilir.':
+      'रिकॉर्डिंग पर लिखा यह नोट हट जाएगा, रिकॉर्डिंग रहेगी। तुरंत बाद “वापस लें” से ही लौट सकता है।',
   'Not silindi': 'नोट हटाया गया',
   'İşaret kaldırıldı': 'निशान हटाया गया',
   'Paylaşılacak ses yok': 'शेयर करने के लिए ऑडियो नहीं है',
   'Kayıt yazılıyor': 'रिकॉर्डिंग सेव हो रही है',
   'Kayıt hazırlanıyor': 'रिकॉर्डिंग तैयार हो रही है',
   'Bu sayfada ses yok': 'इस पेज पर ऑडियो नहीं है',
-  'Kaydederken yazdığın not o ana bağlanır.': 'रिकॉर्डिंग के दौरान लिखा नोट उसी पल से जुड़ जाता है।',
-  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.': 'सुनते समय लिखा नोट उसी पल से जुड़ जाता है, टैप करने पर ऑडियो वहीं पहुँचता है।',
+  'Kaydederken yazdığın not o ana bağlanır.':
+      'रिकॉर्डिंग के दौरान लिखा नोट उसी पल से जुड़ जाता है।',
+  'Dinlerken yazdığın not o ana bağlanır, dokununca ses oraya gider.':
+      'सुनते समय लिखा नोट उसी पल से जुड़ जाता है, टैप करने पर ऑडियो वहीं पहुँचता है।',
   'Kaydı bitir': 'रिकॉर्डिंग पूरी करें',
   'Durakladı': 'रुका हुआ',
   'Kayda devam et': 'रिकॉर्डिंग जारी रखें',
@@ -711,7 +760,8 @@ const hiMetinler = <String, String>{
   'Köşeleri düzelt': 'कोने ठीक करें',
   'Belge bulunamadı': 'दस्तावेज़ नहीं मिला',
   'Başka bir fotoğrafla dene': 'दूसरी फ़ोटो आज़माएँ',
-  'Sarı noktaları belgenin köşelerine sürükle': 'पीले बिंदु दस्तावेज़ के कोनों तक खींचें',
+  'Sarı noktaları belgenin köşelerine sürükle':
+      'पीले बिंदु दस्तावेज़ के कोनों तक खींचें',
   'Hazırlanıyor': 'तैयार हो रहा है',
   'Kullan': 'इस्तेमाल करें',
   'Çekilen fotoğraf': 'ली गई फ़ोटो',
@@ -720,7 +770,8 @@ const hiMetinler = <String, String>{
   'Fotoğraf çekilemedi, yeniden dene': 'फ़ोटो नहीं ली जा सकी, फिर कोशिश करें',
   'Son sayfa çıkarıldı': 'आखिरी पेज निकाला गया',
   'Tarama silinsin mi?': 'स्कैन हटाएँ?',
-  'Çektiğin {0} sayfa kaydedilmeyecek.': 'लिया गया {0} पेज सेव नहीं होगा।|लिए गए {0} पेज सेव नहीं होंगे।',
+  'Çektiğin {0} sayfa kaydedilmeyecek.':
+      'लिया गया {0} पेज सेव नहीं होगा।|लिए गए {0} पेज सेव नहीं होंगे।',
   'Işığı kapat': 'लाइट बंद करें',
   'Işığı aç': 'लाइट जलाएँ',
   'Belge bulundu': 'दस्तावेज़ मिल गया',
@@ -733,14 +784,17 @@ const hiMetinler = <String, String>{
   'Bitti  {0}': 'हो गया  {0}',
   'Taramak için kamera izni gerekiyor': 'स्कैन के लिए कैमरे की अनुमति चाहिए',
   'Kamera açılamadı': 'कैमरा नहीं खुल सका',
-  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.': 'ली गई फ़ोटो सिर्फ़ इसी फ़ोन में रहती हैं। अनुमति दिए बिना भी गैलरी की फ़ोटो को दस्तावेज़ बना सकते हैं।',
-  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.': 'शायद कोई दूसरा ऐप इसे इस्तेमाल कर रहा है। गैलरी की फ़ोटो को भी दस्तावेज़ बना सकते हैं।',
+  'Çektiklerin yalnız bu telefonda kalır. İzin vermeden de galerindeki bir fotoğrafı belgeye çevirebilirsin.':
+      'ली गई फ़ोटो सिर्फ़ इसी फ़ोन में रहती हैं। अनुमति दिए बिना भी गैलरी की फ़ोटो को दस्तावेज़ बना सकते हैं।',
+  'Başka bir uygulama kullanıyor olabilir. Galerindeki bir fotoğrafı da belgeye çevirebilirsin.':
+      'शायद कोई दूसरा ऐप इसे इस्तेमाल कर रहा है। गैलरी की फ़ोटो को भी दस्तावेज़ बना सकते हैं।',
   'Ayarları aç': 'सेटिंग खोलें',
   'Yeniden dene': 'फिर कोशिश करें',
   'Tarama, {0}': 'स्कैन, {0}',
   'Tarama yazılamadı': 'स्कैन सेव नहीं हो सका',
   'Notların açılamadı': 'नोट नहीं खुल सके',
-  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.': 'कुछ भी नहीं हटा है। फ़ोन में थोड़ी जगह बनाकर फिर कोशिश करें।',
+  'Hiçbir şey silinmedi. Telefonda biraz yer açıp yeniden dene.':
+      'कुछ भी नहीं हटा है। फ़ोन में थोड़ी जगह बनाकर फिर कोशिश करें।',
   'Adsız çizim': 'बिना नाम की ड्रॉइंग',
   'Adsız ses': 'बिना नाम का ऑडियो',
   'Adsız resimler': 'बिना नाम की तस्वीरें',
@@ -754,24 +808,34 @@ const hiMetinler = <String, String>{
   'Geri yükle': 'वापस लाएँ',
   'Geri yükleniyor…': 'वापस लाया जा रहा है…',
   'Geri yüklendi: {0} sayfa': '{0} पेज वापस आया|{0} पेज वापस आए',
-  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.': 'अपने आप बने बैकअप ऐप के अंदर रहते हैं; ऐप हटाने पर वे भी हट जाते हैं। फ़ोन बदलते समय “अभी बैकअप लें” से बनी फ़ाइल नए फ़ोन में ले जाएँ।',
+  'Otomatik yedekler uygulamanın içinde durur; uygulama silinirse onlar da silinir. Telefon değiştirirken "Şimdi yedekle" ile çıkan dosyayı yeni telefona taşı.':
+      'अपने आप बने बैकअप ऐप के अंदर रहते हैं; ऐप हटाने पर वे भी हट जाते हैं। फ़ोन बदलते समय “अभी बैकअप लें” से बनी फ़ाइल नए फ़ोन में ले जाएँ।',
   'Dosyadan seç': 'फ़ाइल से चुनें',
-  'Belgeler › {uygulama} klasöründeki yedek': 'Documents › {uygulama} फ़ोल्डर का बैकअप',
+  'Belgeler › {uygulama} klasöründeki yedek':
+      'Documents › {uygulama} फ़ोल्डर का बैकअप',
   'Otomatik yedekler': 'अपने आप बने बैकअप',
   'Henüz yok': 'अभी नहीं',
   'İlk yedek bu gece alınır': 'पहला बैकअप आज रात लिया जाएगा',
-  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene': 'फ़ोन में जगह कम है। थोड़ी जगह बनाकर फिर कोशिश करें',
+  'Telefonda yeterince boş yer yok. Biraz yer açıp yeniden dene':
+      'फ़ोन में जगह कम है। थोड़ी जगह बनाकर फिर कोशिश करें',
   'Dosya izni verilmedi': 'फ़ाइल की अनुमति नहीं दी गई',
-  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi': 'यह बैकअप फ़ाइल खराब या अधूरी है। कुछ नहीं बदला',
-  'Bu dosya bir {uygulama} yedeği değil': 'यह फ़ाइल {uygulama} का बैकअप नहीं है',
-  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle': 'यह बैकअप नए {uygulama} में बना है। पहले ऐप अपडेट करें',
-  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin': 'नहीं हो सका। कुछ नहीं बदला, फिर कोशिश कर सकते हैं',
+  'Bu yedek dosyası bozuk ya da yarım. Hiçbir şey değişmedi':
+      'यह बैकअप फ़ाइल खराब या अधूरी है। कुछ नहीं बदला',
+  'Bu dosya bir {uygulama} yedeği değil':
+      'यह फ़ाइल {uygulama} का बैकअप नहीं है',
+  'Bu yedek daha yeni bir {uygulama} ile yapılmış. Önce uygulamayı güncelle':
+      'यह बैकअप नए {uygulama} में बना है। पहले ऐप अपडेट करें',
+  'Olmadı. Hiçbir şey değişmedi, yeniden deneyebilirsin':
+      'नहीं हो सका। कुछ नहीं बदला, फिर कोशिश कर सकते हैं',
   'Örnek notları ekle': 'नमूना नोट जोड़ें',
-  '“Örnekler” klasörüne beş dolu not koyar': '“नमूने” फ़ोल्डर में पाँच भरे हुए नोट रखता है',
+  '“Örnekler” klasörüne beş dolu not koyar':
+      '“नमूने” फ़ोल्डर में पाँच भरे हुए नोट रखता है',
   'Örnek notlar eklendi': 'नमूना नोट जुड़ गए',
   'Örnekler': 'नमूने',
-  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.': 'यह हिस्सा नए वर्शन का है। यहाँ नहीं दिखेगा, पर हटेगा नहीं।',
-  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.': 'यह पेज नए {uygulama} में बना है। यहाँ नहीं खुलता, पर हटाया नहीं गया; ऐप अपडेट करने पर खुलेगा।',
+  'Bu parça daha yeni bir sürümden. Burada görünmez ama silinmez.':
+      'यह हिस्सा नए वर्शन का है। यहाँ नहीं दिखेगा, पर हटेगा नहीं।',
+  'Bu sayfa daha yeni bir {uygulama} ile yapılmış. Burada açılamıyor ama silinmedi; uygulamayı güncelleyince açılır.':
+      'यह पेज नए {uygulama} में बना है। यहाँ नहीं खुलता, पर हटाया नहीं गया; ऐप अपडेट करने पर खुलेगा।',
   'Yazdır': 'प्रिंट करें',
   'Kâğıt desenini de yazdır': 'कागज़ का डिज़ाइन भी प्रिंट करें',
   'Yazdırma ekranı açılamadı': 'प्रिंट स्क्रीन नहीं खुल सकी',
@@ -790,9 +854,13 @@ const hiMetinler = <String, String>{
   'Geliştirici': 'डेवलपर',
   'Web sitesi': 'वेबसाइट',
   'Notların yalnız bu telefonda durur': 'आपके नोट सिर्फ़ इसी फ़ोन में रहते हैं',
-  'Hesap açman gerekmez, uygulama internete bağlanmaz.': 'खाता बनाने की ज़रूरत नहीं है, ऐप इंटरनेट से नहीं जुड़ता।',
-  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.': 'आपका लिखा हुआ, ड्रॉइंग, तस्वीरें और रिकॉर्डिंग इसी फ़ोन में रहती हैं। डेवलपर इन्हें नहीं देख सकता।',
-  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.': 'फ़ोन से कुछ तभी बाहर जाता है जब आप खुद चाहें: शेयर, प्रिंट या बैकअप करने पर।',
-  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.': 'कैमरा, माइक और नोटिफ़िकेशन की अनुमति सिर्फ़ उस सुविधा के इस्तेमाल पर माँगी जाती है।',
+  'Hesap açman gerekmez, uygulama internete bağlanmaz.':
+      'खाता बनाने की ज़रूरत नहीं है, ऐप इंटरनेट से नहीं जुड़ता।',
+  'Yazdıkların, çizimlerin, resimlerin ve ses kayıtların bu telefonda durur. Geliştirici bunları göremez.':
+      'आपका लिखा हुआ, ड्रॉइंग, तस्वीरें और रिकॉर्डिंग इसी फ़ोन में रहती हैं। डेवलपर इन्हें नहीं देख सकता।',
+  'Bir şey telefondan yalnız sen isteyince çıkar: paylaşınca, yazdırınca ya da yedek alınca.':
+      'फ़ोन से कुछ तभी बाहर जाता है जब आप खुद चाहें: शेयर, प्रिंट या बैकअप करने पर।',
+  'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
+      'कैमरा, माइक और नोटिफ़िकेशन की अनुमति सिर्फ़ उस सुविधा के इस्तेमाल पर माँगी जाती है।',
   'Reklam ve kullanım takibi yoktur.': 'न विज्ञापन हैं, न इस्तेमाल पर नज़र।',
 };

@@ -103,8 +103,8 @@ class SayfaKutusu extends StatelessWidget {
               ],
             ),
             if (secimde)
-              Positioned(
-                right: 10,
+              PositionedDirectional(
+                end: 10,
                 top: 10,
                 child: SecimYuvarlagi(secili, boyut: 24),
               ),
@@ -135,7 +135,7 @@ class SayfaKutusu extends StatelessWidget {
         : sayfa.tur == SayfaTuru.not && sayfa.ozet.isNotEmpty
         ? ClipRect(
             child: Align(
-              alignment: Alignment.topLeft,
+              alignment: AlignmentDirectional.topStart,
               child: Text(
                 sayfa.ozet.length > 400
                     ? sayfa.ozet.substring(0, 400)

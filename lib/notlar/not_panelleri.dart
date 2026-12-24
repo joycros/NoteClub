@@ -196,7 +196,7 @@ class EklePaneli extends StatelessWidget {
     }
 
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
+      padding: EdgeInsetsDirectional.fromSTEB(
         25,
         2,
         18,
