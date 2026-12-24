@@ -95,7 +95,8 @@ def alarm():
 
 
 def hatirlatma():
-    kabuk(f"pm grant {PAKET} android.permission.POST_NOTIFICATIONS")
+    if int(kabuk("getprop ro.build.version.sdk")) >= 33:
+        kabuk(f"pm grant {PAKET} android.permission.POST_NOTIFICATIONS")
     geri_don()
     yeni("Görev", "Ilac")
     dokun("Bugün") if var("Bugün") else None
@@ -127,7 +128,7 @@ def hatirlatma():
         d = bul("Görev, ", tam=False)
         kabuk(f"input swipe {d.orta[0]} {d.orta[1]} {d.orta[0]} {d.orta[1]} 90")
         time.sleep(3)
-        if not var("Clear all"):
+        if not (var("Clear all") or var("CLEAR ALL")):
             break
         print("Bildirim ilk dokunuşta açılmadı")
     bul("Biten", sure=20)

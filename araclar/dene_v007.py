@@ -66,6 +66,10 @@ def ekle(tur):
     dokun("Kişisel kitaplığı")
 
 
+# Android 10'dan önce izin penceresinde yalnız "Allow" ve "Deny" vardır.
+ESKI = ("Allow", "ALLOW") if int(kabuk("getprop ro.build.version.sdk")) < 30 else ()
+
+
 def izin(*adlar):
     """Android'in izin penceresinde verilen düğmelerden ilk bulduğuna basar."""
     son, basildi = time.time() + 20, False
@@ -93,7 +97,7 @@ def kayit():
     ekle("Ses")
     cek("01_ses_ekle")
     dokun("Kayda başla")
-    izin("While using the app", "WHILE USING THE APP")
+    izin("While using the app", "WHILE USING THE APP", *ESKI)
     bul("Kaydediliyor", sure=15)
     # Bildirim izni sorulursa verilir; sorulmazsa sürer.
     time.sleep(3)
@@ -240,7 +244,7 @@ def pdfler():
 
 def tara():
     ekle("Tara")
-    izin("While using the app", "WHILE USING THE APP")
+    izin("While using the app", "WHILE USING THE APP", *ESKI)
     bul("Çek", sure=20)
     time.sleep(6)
     cek("22_tara")
