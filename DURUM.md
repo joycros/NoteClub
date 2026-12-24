@@ -4,7 +4,7 @@
 
 ## Şu an
 - **v0.0.1 – v0.0.9 ve v1.0.0:** çıktı (Releases), ön sürüm işaretli.
-- **v1.0.1:** kullanıcının altı değişikliği. Kullanıcı "tam sürüm çıkar" dedi: ön sürüm işareti olmadan çıkar.
+- **v1.0.1:** kullanıcının altı değişikliği. Kullanıcı "tam sürüm çıkar" dedi: ön sürüm işareti olmadan çıktı.
 - **Sıradaki adım:** kullanıcı v1.0.1'i telefonunda dener. Yeni istekler `main` üstünde yapılır, yeni sürüm numarasıyla çıkar.
 
 ## Genel test
@@ -45,7 +45,7 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 | v0.0.1 | çıktı |
 | v0.0.2 – v0.0.9 | çıktı |
 | v1.0.0 | çıktı |
-| v1.0.1 | yayımlanıyor |
+| v1.0.1 | çıktı, tam sürüm |
 
 ## Lisans kararı
 - `flutter_local_notifications` paketi derlemede `desugar_jdk_libs` ister; onun lisansı GPL (sınıf yolu istisnalı). Tarif "GPL/AGPL kullanma" dediği için paket çıkarıldı, bildirimleri `Hatirlatmalar.kt` kendisi kuruyor.

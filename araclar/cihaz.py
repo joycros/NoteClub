@@ -147,8 +147,9 @@ def yaz(metin):
         for i, k in enumerate(metin.split(" ")):
             if i:
                 kabuk("input keyevent 62")
-            # Yavaş emülatörde harfler birbirine karışabiliyor; tek tek yazılır.
-            for p in [k] if deneme == 0 else list(k):
+            # Klavye yeni açılmışken art arda gelen tuşlar yutuluyor; ilk
+            # sözcük harf harf yazılır.
+            for p in [k] if deneme == 0 and i else list(k):
                 if p:
                     kabuk("input text '" + p.replace("'", "") + "'")
         time.sleep(0.8 + deneme)
@@ -164,9 +165,14 @@ def yaz(metin):
 def _yanlis(metin):
     """Kutuda yazılmak istenenin bozuk hali varsa onu döndürür. Yavaş
     emülatörde harfler geç gelir; yazı durulana kadar beklenir."""
-    onceki, son = None, time.time() + 12
+    onceki, bos, son = None, 0, time.time() + 12
     while True:
         y = kutudaki()
+        if y is None and bos < 2:
+            # Ekran ağacı klavye açılırken eksik gelebiliyor.
+            bos += 1
+            time.sleep(0.7)
+            continue
         if y is None or metin.lower() in y.lower():
             return None
         if (y and y == onceki) or time.time() > son:
