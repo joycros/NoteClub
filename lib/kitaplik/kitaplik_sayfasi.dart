@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../ana/kabuk.dart';
+import '../kilit/kilit.dart';
 import '../ortak/duzen.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/renkler.dart';
@@ -28,6 +29,8 @@ class KitaplikSayfasi extends StatelessWidget {
         kabuk.acikKlasor,
         kabuk.secim,
         kabuk.bolmeSayaci,
+        // Klasör yeniden kilitlenince listeden çıkılır.
+        Kilit.ornek,
       ]),
       builder: (context, _) => LayoutBuilder(
         builder: (context, k) => Padding(

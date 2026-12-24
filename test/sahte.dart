@@ -2,11 +2,13 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
+import 'package:noteclub/kilit/kilit.dart';
 import 'package:noteclub/ortak/cihaz.dart';
 import 'package:noteclub/pdf/pdf_motoru.dart';
 import 'package:noteclub/ses/ses_motoru.dart';
 import 'package:noteclub/tara/kamera.dart';
 import 'package:noteclub/tara/kenar_bul.dart';
+import 'package:noteclub/yedek/yedek.dart';
 
 /// Mikrofonu ve hoparlörü olmayan ses tarafı; süre elle ilerletilir.
 class SahteSes implements SesMotoru {
@@ -88,6 +90,9 @@ class SahteSes implements SesMotoru {
 
 /// İzinleri ve seçilen dosyaları denemenin belirlediği telefon.
 class SahteCihaz extends Cihaz {
+  @override
+  Future<bool> depolamaIzniGerek() async => false;
+
   final izinler = <Izin, IzinDurumu>{
     for (final i in Izin.values) i: IzinDurumu.var_,
   };
@@ -169,4 +174,86 @@ class SahteKamera implements Kamera {
   Future<void> isik(bool a) async => isikAcik = a;
   @override
   Future<void> kapat() async => acik = false;
+}
+
+/// Anahtar deposu ve parmak okuyucusu olmayan kilit tarafı.
+class SahteKilit extends KilitKapisi {
+  bool parmak_ = false;
+  String parmakSonucu = 'vazgec';
+  bool telefonKilitli = true;
+  bool telefonOnayi = true;
+  int parmakSoruldu = 0;
+  bool? gizli;
+  VoidCallback? disari;
+
+  @override
+  void disariyiDinle(VoidCallback f) => disari = f;
+  @override
+  Future<String> ozet(String sifre) async =>
+      'o:${sifre.split('').reversed.join()}';
+  @override
+  Future<bool> dogrula(String sifre, String kayit) async =>
+      await ozet(sifre) == kayit;
+  @override
+  Future<bool> parmakVar() async => parmak_;
+  @override
+  Future<String> parmak(String baslik) async {
+    parmakSoruldu++;
+    return parmakSonucu;
+  }
+
+  @override
+  Future<bool> telefonKilidiVar() async => telefonKilitli;
+  @override
+  Future<bool> telefonKilidi(String baslik) async => telefonOnayi;
+  @override
+  Future<void> gizle(bool g) async => gizli = g;
+}
+
+/// Yedeği gerçek zip yerine düz klasör olarak tutar.
+class SahteYedek extends YedekKapisi {
+  SahteYedek(this.klasor);
+  final Directory klasor;
+  bool? otomatikAcik;
+  Object? hata;
+  int icerideSayisi = 0;
+  YedekBilgisi bilgi = (veri: 7, sayfa: 1, zaman: DateTime(2026, 12, 23, 23));
+  List<IcYedek> yedekler = const [];
+
+  @override
+  Future<void> otomatik(bool acik) async => otomatikAcik = acik;
+  @override
+  Future<YedekDurumu> durum() async => (
+    son: DateTime.now().subtract(const Duration(days: 1)),
+    hata: null,
+    yedekler: yedekler,
+  );
+  @override
+  Future<String> belgelere() async {
+    if (hata != null) throw hata!;
+    return 'content://yedek/1';
+  }
+
+  @override
+  Future<void> iceride() async => icerideSayisi++;
+
+  @override
+  Future<YedekBilgisi> coz(String yol, String hedef) async {
+    if (hata != null) throw hata!;
+    kopyala(Directory(yol), Directory(hedef));
+    return bilgi;
+  }
+
+  static void kopyala(Directory a, Directory b) {
+    if (b.existsSync()) b.deleteSync(recursive: true);
+    b.createSync(recursive: true);
+    for (final e in a.listSync(recursive: true)) {
+      final y = '${b.path}${e.path.substring(a.path.length)}';
+      if (e is Directory) Directory(y).createSync(recursive: true);
+      if (e is File) {
+        File(y).parent.createSync(recursive: true);
+        e.copySync(y);
+      }
+    }
+  }
 }

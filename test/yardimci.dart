@@ -4,6 +4,7 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noteclub/notlar/not_sayfasi.dart';
 import 'package:noteclub/ortak/parcalar.dart';
 import 'package:noteclub/uygulama.dart';
 import 'package:noteclub/veri/depo.dart';
@@ -77,6 +78,25 @@ extension Kolaylik on WidgetTester {
     addTearDown(view.reset);
     await pumpWidget(NoteclubUygulamasi(depo: depo));
     await pumpAndSettle();
+  }
+
+  /// Saniye sayan ekranda durulması beklenmez.
+  Future<void> uygulamayiAcBeklemeden(Depo depo) async {
+    await pumpWidget(NoteclubUygulamasi(depo: depo));
+    await pump(const Duration(milliseconds: 300));
+  }
+
+  Future<void> basligaYaz(String metin) async {
+    await enterText(
+      find
+          .descendant(
+            of: find.byType(NotSayfasi).last,
+            matching: find.byType(EditableText),
+          )
+          .first,
+      metin,
+    );
+    await pump();
   }
 
   /// + menüsünden yeni not açar.

@@ -48,19 +48,6 @@ extension on WidgetTester {
     await bekle();
   }
 
-  Future<void> basligaYaz(String metin) async {
-    await enterText(
-      find
-          .descendant(
-            of: find.byType(NotSayfasi).last,
-            matching: find.byType(EditableText),
-          )
-          .first,
-      metin,
-    );
-    await pump();
-  }
-
   Rect yer(Finder f) => getRect(f);
 }
 
