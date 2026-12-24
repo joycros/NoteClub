@@ -10,7 +10,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PAKET = "com.zencros.noteclubgo"
+PAKET = "com.zencros.noteclub"
 # Kotlin sınıflarının paketi; uygulama kimliği değişse de aynı kaldı.
 KOD = "com.zencros.noteclub"
 CIKTI = Path(os.environ.get("CIKTI", "cikti"))

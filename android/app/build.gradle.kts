@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.zencros.noteclubgo"
+        applicationId = "com.zencros.noteclub"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

@@ -52,7 +52,7 @@ object Hatirlatmalar {
 
     private fun niyet(c: Context, no: Int) = PendingIntent.getBroadcast(
         c, no,
-        Intent(c, HatirlatmaAlici::class.java).setAction("com.zencros.noteclubgo.HATIRLAT")
+        Intent(c, HatirlatmaAlici::class.java).setAction("${c.packageName}.HATIRLAT")
             .putExtra("no", no),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
@@ -141,7 +141,7 @@ object Hatirlatmalar {
 
 class HatirlatmaAlici : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
-        if (i.action == "com.zencros.noteclubgo.HATIRLAT") {
+        if (i.action == "${c.packageName}.HATIRLAT") {
             Hatirlatmalar.goster(c, i.getIntExtra("no", 0))
         } else {
             Hatirlatmalar.yenidenKur(c)
