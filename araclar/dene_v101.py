@@ -158,6 +158,14 @@ def ayarlar():
         kaydir(e / 2, b * 0.75, e / 2, b * 0.3)
     bul("1.0.1", tam=False)
     dokun("Lisanslar", tam=False, bekle=2)
+    # Ad, uzun listenin en altında yazar.
+    e, b = boyut()
+    for _ in range(12):
+        for _ in range(6):
+            kaydir(e / 2, b * 0.85, e / 2, b * 0.1, 90, 0.05)
+        time.sleep(1.5)
+        if var("Zencros", tam=False):
+            break
     bul("Zencros", tam=False)
     assert not var("Zencros Labs", tam=False)
     cek("09_lisanslar")
