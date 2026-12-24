@@ -56,9 +56,9 @@ class KabukState extends State<Kabuk> {
   /// Bölmedeki sayfa değişince artar; liste açık olanı işaretler.
   final ValueNotifier<int> bolmeSayaci = ValueNotifier(0);
 
-  /// Yatay tablette Kitaplık açıkken sayfalar listenin yanında açılır.
-  bool get bolmeli =>
-      _sekme == Sekme.kitaplik && context.duzenOku == Duzen.yatay;
+  /// Tablette Kitaplık'tan açılan sayfa bölmede durur: yatayda listenin
+  /// yanında, dikeyde bütün ekranda. Döndürünce böylece yerini bulur.
+  bool get bolmeli => _sekme == Sekme.kitaplik && context.duzenOku.tablet;
 
   /// Bu geçmişten açılacak sayfa bölmeye mi gelmeli?
   bool bolmedeAcilir(NavigatorState n) =>
@@ -195,15 +195,19 @@ class KabukState extends State<Kabuk> {
       children: [
         Positioned.fill(
           left: yatay ? menuEni : 0,
-          child: PageView(
-            controller: _sayfa,
-            physics: const NeverScrollableScrollPhysics(),
-            children: const [
-              _Canli(AnaSayfa()),
-              _Canli(KitaplikSayfasi()),
-              _Canli(GorevlerSayfasi()),
-              _Canli(TakvimSayfasi()),
-            ],
+          // Bölme bütün ekranı kaplıyorsa altındaki liste okunmaz.
+          child: ExcludeSemantics(
+            excluding: !yatay && kitaplikta && dolu,
+            child: PageView(
+              controller: _sayfa,
+              physics: const NeverScrollableScrollPhysics(),
+              children: const [
+                _Canli(AnaSayfa()),
+                _Canli(KitaplikSayfasi()),
+                _Canli(GorevlerSayfasi()),
+                _Canli(TakvimSayfasi()),
+              ],
+            ),
           ),
         ),
         if (!yatay)
@@ -236,7 +240,7 @@ class KabukState extends State<Kabuk> {
                   child: Bolme(
                     key: _bolme,
                     bosalinca: () => setState(() {}),
-                    degisince: () => bolmeSayaci.value++,
+                    degisince: () => setState(() => bolmeSayaci.value++),
                     bos: const _BosBolme(),
                   ),
                 ),

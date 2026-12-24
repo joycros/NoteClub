@@ -134,6 +134,23 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('dikeyde açılan sayfa yatayda listenin yanına geçer', (t) async {
+    await hazirla(t);
+    await t.dondur(dikey);
+    await t.sayfa('Birinci');
+    expect(t.yer(find.byType(NotSayfasi)), Offset.zero & dikey);
+    expect(find.byType(AltMenu).hitTestable(), findsNothing);
+    expect(find.semantics.byLabel('Tümü'), findsNothing);
+    await t.dondur(yatay);
+    expect(t.yer(find.byType(NotSayfasi)).left, KabukState.listeSonu);
+    expect(find.text('Tümü').hitTestable(), findsOneWidget);
+    await t.dondur(dikey);
+    await t.geriTusu();
+    expect(find.byType(NotSayfasi), findsNothing);
+    expect(find.byType(AltMenu).hitTestable(), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('bölünmüş ekranda telefon düzenine geçer ve geri gelir', (
     t,
   ) async {
