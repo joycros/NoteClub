@@ -24,7 +24,11 @@ class KameraHatasi implements Exception {
 abstract class Kamera {
   static Kamera ornek = TelefonKamerasi();
 
-  Future<KameraGoruntusu> ac(Future<void> Function(GriResim) kare);
+  /// [hizli]: netleme beklenmeden çekilir; bazı kameralar netlemede takılır.
+  Future<KameraGoruntusu> ac(
+    Future<void> Function(GriResim) kare, {
+    bool hizli = false,
+  });
   Future<void> cek(String yol);
   Future<void> isik(bool acik);
   Future<void> kapat();
@@ -34,7 +38,10 @@ class TelefonKamerasi implements Kamera {
   static const _k = MethodChannel('noteclub/kamera');
 
   @override
-  Future<KameraGoruntusu> ac(Future<void> Function(GriResim) kare) async {
+  Future<KameraGoruntusu> ac(
+    Future<void> Function(GriResim) kare, {
+    bool hizli = false,
+  }) async {
     _k.setMethodCallHandler((c) async {
       if (c.method != 'kare') return;
       final m = c.arguments as Map;
@@ -43,7 +50,7 @@ class TelefonKamerasi implements Kamera {
       );
     });
     try {
-      final m = (await _k.invokeMapMethod<String, Object?>('ac'))!;
+      final m = (await _k.invokeMapMethod<String, Object?>('ac', hizli))!;
       final don = m['donus']! as int;
       final kendi = m['kendiDoner']! as bool;
       final en = (m['en']! as int).toDouble();

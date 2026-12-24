@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -156,10 +157,18 @@ class SahteKamera implements Kamera {
   bool isikAcik = false;
   Uint8List? foto;
   bool cekilemez = false;
+
+  /// Netlemede takılan kamera: hızlı kipte açılmadıkça çekim hiç bitmez.
+  bool takilir = false;
+  bool hizli = false;
   late Future<void> Function(GriResim) kare;
 
   @override
-  Future<KameraGoruntusu> ac(Future<void> Function(GriResim) k) async {
+  Future<KameraGoruntusu> ac(
+    Future<void> Function(GriResim) k, {
+    bool hizli = false,
+  }) async {
+    this.hizli = hizli;
     if (yok) throw const KameraHatasi(yok: true);
     kare = k;
     acik = true;
@@ -169,6 +178,7 @@ class SahteKamera implements Kamera {
   @override
   Future<void> cek(String yol) async {
     if (cekilemez) throw const FileSystemException('kamera');
+    if (takilir && !hizli) return Completer<void>().future;
     File(yol).writeAsBytesSync(foto!);
   }
 

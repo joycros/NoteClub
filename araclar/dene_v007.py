@@ -259,7 +259,14 @@ def tara():
     cek("22_tara")
     print("Tarama ekranı:", [d.hepsi for d in agac()])
     dokun("Çek", bekle=4)
-    bul("Kullan", sure=20)
+    try:
+        bul("Kullan", sure=16)
+    except AssertionError:
+        # Eski emülatörün kamerası netlemede takılabiliyor; uygulama kamerayı
+        # hızlı kipte yeniden açar, ikinci dokunuş çeker.
+        print("İlk çekim takıldı")
+        dokun("Çek", bekle=4)
+        bul("Kullan", sure=20)
     time.sleep(3)
     cek("23_kose")
     dokun("Kullan", bekle=3)

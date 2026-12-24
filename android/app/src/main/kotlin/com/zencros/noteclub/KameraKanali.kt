@@ -50,7 +50,7 @@ class KameraKanali(
     init {
         kanal.setMethodCallHandler { c, sonuc ->
             when (c.method) {
-                "ac" -> ac(sonuc)
+                "ac" -> ac(c.arguments as? Boolean ?: false, sonuc)
                 "cek" -> cek(c.arguments as String, sonuc)
                 "isik" -> {
                     kamera?.cameraControl?.enableTorch(c.arguments as Boolean)
@@ -65,11 +65,11 @@ class KameraKanali(
         }
     }
 
-    private fun ac(sonuc: MethodChannel.Result) {
+    private fun ac(hizli: Boolean, sonuc: MethodChannel.Result) {
         val f = ProcessCameraProvider.getInstance(a as Context)
         f.addListener({
             try {
-                bagla(f.get(), sonuc)
+                bagla(f.get(), hizli, sonuc)
             } catch (e: Exception) {
                 kapat()
                 sonuc.error("kamera", e.message, null)
@@ -77,7 +77,7 @@ class KameraKanali(
         }, anaYurutucu)
     }
 
-    private fun bagla(p: ProcessCameraProvider, sonuc: MethodChannel.Result) {
+    private fun bagla(p: ProcessCameraProvider, hizli: Boolean, sonuc: MethodChannel.Result) {
         kapat()
         saglayici = p
         if (!p.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)) {
@@ -92,7 +92,10 @@ class KameraKanali(
         val yon = a.windowManager.defaultDisplay?.rotation ?: Surface.ROTATION_0
         val onizleme = Preview.Builder().setResolutionSelector(oran).setTargetRotation(yon).build()
         val cekim = ImageCapture.Builder()
-            .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
+            .setCaptureMode(
+                if (hizli) ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY
+                else ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY,
+            )
             .setResolutionSelector(oran)
             .setTargetRotation(yon)
             .build()

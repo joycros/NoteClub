@@ -47,6 +47,9 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
   bool _mesgul = false;
   bool _onde = true;
 
+  /// Çekim bir kez takıldıysa kamera netleme beklemeden çeker.
+  bool _hizli = false;
+
   /// Ekranda gösterilen, titremesi alınmış köşeler.
   Dortgen? _bulunan;
   int _kac = 0;
@@ -82,7 +85,7 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
     if (!mounted) return;
     if (!izinli) return setState(() => _hal = _Hal.izinYok);
     try {
-      final g = await Kamera.ornek.ac(_kare);
+      final g = await Kamera.ornek.ac(_kare, hizli: _hizli);
       if (!mounted) return;
       setState(() {
         _g = g;
@@ -141,9 +144,15 @@ class _TaraSayfasiState extends State<TaraSayfasi> with WidgetsBindingObserver {
     unawaited(HapticFeedback.mediumImpact());
     final f = File(p.join(_klasor!.path, geciciAd()));
     try {
-      await Kamera.ornek.cek(f.path);
+      await Kamera.ornek.cek(f.path).timeout(const Duration(seconds: 12));
       if (!mounted) return;
       await _duzelt(f);
+    } on TimeoutException {
+      debugPrint('Kamera yanıt vermedi');
+      if (!mounted) return;
+      _hizli = true;
+      await _basla(sor: false);
+      if (mounted) bildir(context, 'Fotoğraf çekilemedi, yeniden dene');
     } on Object catch (e) {
       debugPrint('Fotoğraf çekilemedi: $e');
       if (mounted) bildir(context, 'Fotoğraf çekilemedi, yeniden dene');

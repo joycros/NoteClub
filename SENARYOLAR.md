@@ -27,6 +27,7 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 | Kilit özelliği eklenince galeriden resim seçme hiç açılmaz olmuştu | v0.0.9 çıkmadan düzeldi |
 | Yavaş telefonda nota formül ekleyip dönünce imleç ve araç şeridi kayboluyordu | v0.0.9'da düzeldi |
 | Tabloda bağlı klavyenin Enter tuşu sağdaki hücre yerine alt satıra geçiyordu | v0.0.9'da düzeldi |
+| Android 9'da kamera netlemede takılırsa belge tarama ekranı kilitleniyordu; şimdi kamera yeniden açılıyor ve "yeniden dene" deniyor | v1.0.0'da düzeldi |
 
 ## Emülatörde denenen uzun senaryolar
 

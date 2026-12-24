@@ -368,6 +368,16 @@ void main() {
       await t.tap(dugme('Çek'));
       await t.gorun(find.text('Fotoğraf çekilemedi, yeniden dene'));
       k.cekilemez = false;
+      await t.pump(const Duration(seconds: 5));
+      await t.pumpAndSettle();
+      // Çekim takılırsa ekran kilitlenmez; kamera hızlı kipte yeniden açılır.
+      k.takilir = true;
+      await t.tap(dugme('Çek'));
+      await t.pump(const Duration(seconds: 5));
+      expect(k.hizli, isFalse);
+      await t.pump(const Duration(seconds: 8));
+      await t.gorun(find.text('Fotoğraf çekilemedi, yeniden dene'));
+      expect(k.hizli, isTrue);
       await t.pump(const Duration(seconds: 3));
       await t.pumpAndSettle();
       g.dosyalar = [dosya(geciciKlasor(), 'g.png', k.foto)];
