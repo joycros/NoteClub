@@ -185,7 +185,8 @@ def resim():
         basili("bir.png")
         dokun("iki.png")
     cek("12_secildi")
-    d = [x for x in agac() if x.hepsi.startswith(("Add", "Done", "Open", "OPEN", "Select", "SELECT"))]
+    d = [x for x in agac() if x.hepsi.startswith(("Add", "Open", "OPEN", "Select", "SELECT"))] or [
+        x for x in agac() if x.hepsi.startswith("Done")]
     assert d, [x.hepsi for x in agac() if x.hepsi]
     nokta(*d[0].orta, bekle=3)
     bul("Resim ekle", sure=15)
