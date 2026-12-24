@@ -68,11 +68,15 @@ def ekle(tur):
 
 def izin(*adlar):
     """Android'in izin penceresinde verilen düğmelerden ilk bulduğuna basar."""
-    son = time.time() + 12
+    son, basildi = time.time() + 20, False
     while time.time() < son:
-        for d in agac():
-            if d.hepsi in adlar:
-                return nokta(*d.orta, bekle=1.5)
+        d = next((d for d in agac() if d.hepsi in adlar), None)
+        if d:
+            # Android, yeni açılan pencereye gelen ilk dokunuşu yok sayabiliyor.
+            nokta(*d.orta, bekle=1.5)
+            basildi = True
+        elif basildi:
+            return
         time.sleep(0.4)
     raise AssertionError(f"İzin penceresi yok: {adlar}")
 

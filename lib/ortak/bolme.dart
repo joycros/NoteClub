@@ -81,23 +81,29 @@ class BolmeState extends State<Bolme> {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, k) {
       final m = MediaQuery.of(context), t = Theme.of(context);
-      return MediaQuery(
-        data: m.copyWith(size: k.biggest),
-        child: Theme(
-          data: t.copyWith(pageTransitionsTheme: _gecissiz),
-          child: ClipRect(
-            child: Navigator(
-              key: yol,
-              observers: [_izle],
-              onGenerateInitialRoutes: (_, _) => [
-                PageRouteBuilder<void>(
-                  pageBuilder: (context, _, _) => ColoredBox(
-                    color: context.renk.zemin,
-                    child: widget.bos ?? const SizedBox.expand(),
+      // Sayfa geçmişinin perdesi, ekran okuyucuda yandaki listeyi de
+      // susturmasın diye bölme ayrı bir bölüm sayılır.
+      return Semantics(
+        container: true,
+        explicitChildNodes: true,
+        child: MediaQuery(
+          data: m.copyWith(size: k.biggest),
+          child: Theme(
+            data: t.copyWith(pageTransitionsTheme: _gecissiz),
+            child: ClipRect(
+              child: Navigator(
+                key: yol,
+                observers: [_izle],
+                onGenerateInitialRoutes: (_, _) => [
+                  PageRouteBuilder<void>(
+                    pageBuilder: (context, _, _) => ColoredBox(
+                      color: context.renk.zemin,
+                      child: widget.bos ?? const SizedBox.expand(),
+                    ),
                   ),
-                ),
-                if (widget.ilk != null) widget.ilk!(),
-              ],
+                  if (widget.ilk != null) widget.ilk!(),
+                ],
+              ),
             ),
           ),
         ),
