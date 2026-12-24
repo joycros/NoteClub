@@ -21,7 +21,7 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 
 <!-- liste -->
 
-**272 senaryo, 272 geçti, 0 kaldı.**
+**337 senaryo, 337 geçti, 0 kaldı.**
 
 ## Kitaplık, klasör, arama, çalışma alanı (72)
 
@@ -312,6 +312,86 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 | Y03 | Kilitli notlu yedek, hiç şifresi olmayan telefona yüklenip nota dokunulur | Kapıda kalınmaz: yeni şifre koydurur, sonra not açılır | geçti |
 | Y04 | Hatırlatması olan telefona başka görevli yedek yüklenir | Eski görevin bildirimi kalkar, yedektekininki kurulur | geçti |
 | Y05 | Yedeğin veri dosyası 20 ayrı yerinden kesik gelir | Ya hata söylenir ve şimdiki notlar durur ya da eksiksiz açılır | geçti |
+
+## Tablet (12)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| T01 | Not yazılırken tablet 10 kez döndürülür, her seferinde bir harf eklenir | Hiçbir harf kaybolmaz, tek not açık kalır | geçti |
+| T02 | Çizim yaparken tablet döndürülür, çizmeye devam edilir | Önceki çizgi durur, yeni çizgi doğru yere düşer | geçti |
+| T03 | Sayfa açıkken listede bulunduğu klasör silinir | Sayfa kapanır ya da söylenir, silinmiş sayfaya yazılmaz, hata çıkmaz | geçti |
+| T04 | Yan yana iki sayfa açıkken ekran telefon genişliğine daraltılır, sonra genişletilir | İki sayfa da açık kalır, yazılanlar durur | geçti |
+| T05 | Listeden 4 sayfa art arda, beklemeden dokunulur | Yalnız son dokunulan açık kalır | geçti |
+| T06 | Sayfa açıkken çalışma alanı değiştirilir | Yeni alanın listesi gelir, eski alanın sayfasına yazılan kaybolmaz | geçti |
+| T07 | 960x600 ekranda (küçük, büyük tablet, katlanan telefon) her sekme gezilir, not ve çizim açılır | Taşma olmaz, + düğmesi ve menü görünür | geçti |
+| T08 | 1180x820 ekranda (küçük, büyük tablet, katlanan telefon) her sekme gezilir, not ve çizim açılır | Taşma olmaz, + düğmesi ve menü görünür | geçti |
+| T09 | 1366x1024 ekranda (küçük, büyük tablet, katlanan telefon) her sekme gezilir, not ve çizim açılır | Taşma olmaz, + düğmesi ve menü görünür | geçti |
+| T10 | 2000x1200 ekranda (küçük, büyük tablet, katlanan telefon) her sekme gezilir, not ve çizim açılır | Taşma olmaz, + düğmesi ve menü görünür | geçti |
+| T11 | 673x841 ekranda (küçük, büyük tablet, katlanan telefon) her sekme gezilir, not ve çizim açılır | Taşma olmaz, + düğmesi ve menü görünür | geçti |
+| T12 | 884x1104 ekranda (küçük, büyük tablet, katlanan telefon) her sekme gezilir, not ve çizim açılır | Taşma olmaz, + düğmesi ve menü görünür | geçti |
+
+## Ayarlar, büyük yazı, ekran okuyucu (13)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| A01 | Ayar kaydı bütünüyle bozulur: tema "mor", yazı "dev", görünüm "x", süre "sonsuz" | Uygulama baştaki ayarlarla açılır | geçti |
+| A02 | Ana sayfadaki bütün bölümler kapatılır | Ana sayfa boş ama çalışır, Özelleştir ile geri açılır | geçti |
+| A03 | Otomatik yedek satırının yazısına, sonra düğmesine basılır | İkisi de aynı işi yapar: kapanır, açılır | geçti |
+| A04 | Aç kapa düğmesine 9 kez hızlı hızlı basılır | Son hali doğrudur, kayıtla ekran aynıdır | geçti |
+| A05 | Ayarların en içine girilip geri tuşuyla tek tek çıkılır | Her basışta bir önceki sayfa gelir, sonunda ana sayfa | geçti |
+| A06 | Not açıkken yazı boyutu Büyük, Küçük ve Orta yapılmış olarak girilir | Notun yazısı her birinde farklı boydadır, not değişmez | geçti |
+| A07 | Not açıkken tema değişir | Not açık kalır, yazılan kaybolmaz | geçti |
+| A08 | Şimdi yedekle ye çift basılır | Uygulama donmaz, sonuç bir kez söylenir | geçti |
+| A09 | Telefonun yazı boyu %85, ekranı 411x914 iken dört sekme, + menüsü, Ayarlar ve bir not gezilir | Taşma olmaz, düğmelere basılabilir | geçti |
+| A10 | Telefonun yazı boyu %115, ekranı 360x640 iken dört sekme, + menüsü, Ayarlar ve bir not gezilir | Taşma olmaz, düğmelere basılabilir | geçti |
+| A11 | Telefonun yazı boyu %150, ekranı 360x740 iken dört sekme, + menüsü, Ayarlar ve bir not gezilir | Taşma olmaz, düğmelere basılabilir | geçti |
+| A12 | Telefonun yazı boyu %200, ekranı 411x914 iken dört sekme, + menüsü, Ayarlar ve bir not gezilir | Taşma olmaz, düğmelere basılabilir | geçti |
+| A13 | Telefonun yazı boyu %200, ekranı 280x653 iken dört sekme, + menüsü, Ayarlar ve bir not gezilir | Taşma olmaz, düğmelere basılabilir | geçti |
+
+## Rastgele dokunan parmak (40)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| PR01 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 1) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR31 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 31) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR32 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 32) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR02 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 2) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR33 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 33) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR03 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 3) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR04 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 4) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR34 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 34) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR05 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 5) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR35 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 35) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR06 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 6) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR36 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 36) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR21 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 21) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR11 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 11) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR07 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 7) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR37 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 37) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR22 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 22) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR08 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 8) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR38 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 38) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR12 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 12) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR23 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 23) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR09 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 9) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR39 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 39) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR13 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 13) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR24 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 24) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR10 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 10) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR40 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 40) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR14 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 14) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR25 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 25) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR15 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 15) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR26 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 26) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR16 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 16) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR27 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 27) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR17 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 17) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR28 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 28) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR29 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 29) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR18 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 18) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR30 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 30) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR19 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 19) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR20 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 20) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 
 ## Günlük hayattan uzun denemeler (12)
 

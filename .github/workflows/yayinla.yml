@@ -150,8 +150,37 @@ jobs:
           python3 -m venv /tmp/ortam && /tmp/ortam/bin/pip -q install pillow==11.3.0
           /tmp/ortam/bin/python araclar/ekran_bas.py
 
+  # İmzalı, küçültülmüş APK'nın kendisi uzun denemelerden geçer.
+  imzali:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        senaryo: [dene_v007.py, dene_v009.py, dene_genel.py]
+    env:
+      SURUM: ${{ inputs.surum || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      - name: Emülatörü aç
+        env:
+          API: "35"
+          PROFIL: pixel_6
+        run: bash araclar/emulator_ac.sh
+      - name: Dene
+        run: python3 "araclar/${{ matrix.senaryo }}" "Noteclub-$SURUM.apk"
+      - name: Ekranları kayda yaz
+        if: always()
+        run: |
+          python3 -m venv /tmp/ortam && /tmp/ortam/bin/pip -q install pillow==11.3.0
+          /tmp/ortam/bin/python araclar/ekran_bas.py
+
   yayimla:
-    needs: guncelleme
+    needs: [guncelleme, imzali]
     runs-on: ubuntu-latest
     permissions:
       contents: write
