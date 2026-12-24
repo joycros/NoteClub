@@ -225,7 +225,9 @@ def binlerce_not():
     yaz("Cok not 4321")
     bul("Cok not 4321", tam=False, sure=20)
     cek("g06_arama")
-    dokun("Cok not 4321", tam=False, bekle=2)
+    # Aynı yazı arama kutusunda da var; alttaki sonuçtur.
+    d = max((d for d in agac() if "Cok not 4321" in d.hepsi), key=lambda d: d.kutu[1])
+    nokta(*d.orta, bekle=2)
     bul("Kirinim", tam=False)
     ana()
 
