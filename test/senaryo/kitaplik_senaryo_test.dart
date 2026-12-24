@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noteclub/kitaplik/kitaplik_ayari.dart';
 import 'package:noteclub/kitaplik/kitaplik_parcalari.dart';

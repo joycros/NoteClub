@@ -103,6 +103,9 @@ Future<Depo> yedegiKoy(
 }) async {
   if (bilgi.veri > veriSurumu) throw YeniYedek();
   final gelenYol = p.join(gelen.path, p.basename(yol));
+  // Boş dosya da hatasız açılır ve notların yerine boşluk koyardı.
+  final v = File(gelenYol);
+  if (!v.existsSync() || v.lengthSync() < 512) throw const FormatException();
   // Önce kenarda açılıp eski sürümse güncellenir; bozuksa burada anlaşılır.
   final deneme = await Depo.ac(f, gelenYol);
   try {

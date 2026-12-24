@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart' hide Path;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noteclub/notlar/geri_alma.dart';
 import 'package:noteclub/notlar/not_icerigi.dart';
 import 'package:noteclub/notlar/not_islemleri.dart';
 import 'package:noteclub/notlar/not_paylas.dart';
@@ -18,13 +19,17 @@ import '../yardimci.dart';
 import 'senaryo.dart';
 
 EditorState ed(List<Node> l) =>
-    EditorState(document: Document.blank()..insert([0], l));
+    EditorState(document: Document.blank()..insert([0], l))..yinelemeyiKoru();
 
 void imlec(EditorState e, Path p, [int yer = 0]) =>
     e.selection = Selection.collapsed(Position(path: p, offset: yer));
 
+/// Uygulamadaki sırayla: ilk uyan kural çalışır, yoksa düz yeni satır açılır.
 Future<void> enter(EditorState e) async {
-  if (!await notYeniSatir.execute(e)) await e.insertNewLine();
+  for (final k in [notYeniSatir, ...standardCharacterShortcutEvents]) {
+    if (k.character == '\n' && await k.execute(e)) return;
+  }
+  await e.insertNewLine();
 }
 
 String metin(EditorState e) => belgeMetni(e.document);
@@ -340,7 +345,7 @@ void main() {
               case 14:
                 e.undoManager.undo();
               case 15:
-                e.undoManager.redo();
+                e.yinele();
             }
             await Future<void>.delayed(Duration.zero);
             final neden =
@@ -426,7 +431,7 @@ void main() {
         await bekleKayit(t);
         await t.tap(dugme('Geri'));
         await t.bekle();
-        await t.tap(find.textContaining('Satır 0').first);
+        await t.tap(find.text('Adsız not').first);
         await t.bekle();
         await t.bekle();
         expect(t.editor.document.root.children, hasLength(501));
@@ -483,7 +488,7 @@ void main() {
         }
         expect(belgeOzeti(t.editor.document), isEmpty);
         for (var i = 0; i < 12; i++) {
-          t.editor.undoManager.redo();
+          t.editor.yinele();
           await t.pump();
         }
         expect(belgeOzeti(t.editor.document), 'bir');

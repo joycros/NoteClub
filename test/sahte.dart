@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart' show ValueChanged;
 import 'package:flutter/services.dart';
 import 'package:noteclub/gorevler/hatirlatici.dart';
 import 'package:noteclub/kilit/kilit.dart';

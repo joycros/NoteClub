@@ -48,7 +48,10 @@ class AltSayfa extends StatelessWidget {
                       ),
                       const Spacer(),
                       if (sag != null)
-              Padding(padding: const EdgeInsets.only(left: 10), child: sag),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: sag,
+                        ),
                     ],
                   ),
                   const SizedBox(height: 7),
@@ -182,6 +185,8 @@ class AyarSatiri extends StatelessWidget {
                 children: [
                   Text(
                     ad,
+                    // Anahtarın kendi adı okunur, iki kez söylenmesin.
+                    semanticsLabel: sag is Anahtar ? '' : null,
                     style: TextStyle(
                       fontSize: 16,
                       height: 1.25,
@@ -213,6 +218,17 @@ class AyarSatiri extends StatelessWidget {
         ),
       ),
     );
+    if (sag case final Anahtar a when onTap == null) {
+      // Yalnız küçük anahtar değil, satırın her yeri açıp kapatır.
+      return MergeSemantics(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          excludeFromSemantics: true,
+          onTap: () => a.onDegis(!a.acik),
+          child: satir,
+        ),
+      );
+    }
     if (onTap == null) return satir;
     return Dokun(
       kucul: .985,
