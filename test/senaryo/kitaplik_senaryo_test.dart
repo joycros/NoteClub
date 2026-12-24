@@ -697,7 +697,7 @@ void main() {
         await t.pumpAndSettle();
         await t.tap(dugme('Not'));
         await t.pumpAndSettle();
-        await t.tap(dugme('Fizik').last);
+        await t.tap(dugme('Buraya ekle'));
         await t.bekle();
         await t.bekle();
         await t.basligaYaz('İçerideki');

@@ -64,7 +64,7 @@ def kurulum():
 def ekle(tur):
     dokun("Ekle")
     dokun(tur)
-    dokun("Kişisel kitaplığı")
+    dokun("Buraya ekle")
 
 
 # Android 10'dan önce izin penceresinde yalnız "Allow" ve "Deny" vardır.

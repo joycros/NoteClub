@@ -58,7 +58,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(dugme(tur));
     await t.pumpAndSettle();
-    await t.tap(dugme('Kişisel kitaplığı'));
+    await t.tap(dugme('Buraya ekle'));
     await t.bekle();
   }
 
@@ -162,7 +162,7 @@ void main() {
         await t.ilerle(8);
         await t.tap(dugme('Not'));
         await t.ilerle(8);
-        await t.tap(dugme('Kişisel kitaplığı'));
+        await t.tap(dugme('Buraya ekle'));
         await t.ilerle(10);
         await t.enterText(find.byType(TextField).first, 'Ders notu');
         await t.ilerle(20);
@@ -196,7 +196,7 @@ void main() {
         await t.ilerle(8);
         await t.tap(dugme('Ses'));
         await t.ilerle(8);
-        final yer = dugme('Kişisel kitaplığı').hitTestable();
+        final yer = dugme('Buraya ekle').hitTestable();
         if (yer.evaluate().isNotEmpty) await t.tap(yer);
         await t.ilerle(8);
         final b = dugme('Kayda başla').hitTestable();

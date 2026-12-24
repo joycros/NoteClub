@@ -10,7 +10,9 @@ import sys
 
 BASLIK = {
     "kitaplik": "Kitaplık, klasör, arama, çalışma alanı",
+    "yer": "Nereye eklensin, taşıma ve Kitaplık menüsü",
     "not": "Notlar",
+    "gecmis": "Sürüm geçmişi",
     "cizim": "Çizim",
     "gorev": "Görev, takvim, hatırlatma",
     "medya": "Ses, resim, PDF",

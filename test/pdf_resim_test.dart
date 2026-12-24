@@ -79,7 +79,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(dugme(tur));
     await t.pumpAndSettle();
-    await t.tap(dugme('Kişisel kitaplığı'));
+    await t.tap(dugme('Buraya ekle'));
     await t.pump();
   }
 

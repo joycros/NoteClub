@@ -105,9 +105,9 @@ class _IcerikState extends State<_Icerik> {
             children: [
               _UstSira(
                 klasorId: id,
-                onMenu: () => kitaplikMenusuAc(
+                onMenu: (dugme) => kitaplikMenusuAc(
                   context,
-                  ust: MediaQuery.paddingOf(context).top + 68,
+                  dugme: dugme,
                   klasorEkle: () => klasorPenceresi(context, ustId: id),
                   sec: secim.baslat,
                 ),
@@ -221,7 +221,9 @@ class _IcerikState extends State<_Icerik> {
 class _UstSira extends StatelessWidget {
   const _UstSira({required this.klasorId, required this.onMenu});
   final String? klasorId;
-  final VoidCallback onMenu;
+
+  /// Düğmenin ekrandaki yeriyle çağrılır.
+  final ValueChanged<Rect> onMenu;
 
   @override
   Widget build(BuildContext context) {
@@ -277,11 +279,16 @@ class _UstSira extends StatelessWidget {
             onTap: () => Navigator.of(context).push(AramaSayfasi.yol()),
           ),
           const SizedBox(width: 8),
-          YuvarlakDugme(
-            simge: S.ucNokta,
-            etiket: 'Kitaplık menüsü',
-            boyut: 48,
-            onTap: onMenu,
+          Builder(
+            builder: (context) => YuvarlakDugme(
+              simge: S.ucNokta,
+              etiket: 'Kitaplık menüsü',
+              boyut: 48,
+              onTap: () {
+                final k = context.findRenderObject()! as RenderBox;
+                onMenu(k.localToGlobal(Offset.zero) & k.size);
+              },
+            ),
           ),
         ],
       ),

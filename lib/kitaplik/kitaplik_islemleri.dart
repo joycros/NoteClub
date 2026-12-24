@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../kilit/kilit_ekrani.dart';
-import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
-import '../ortak/renkler.dart';
 import '../veri/depo.dart';
 import 'klasor_sec.dart';
 
@@ -69,21 +67,46 @@ Future<bool> secimiTasi(
   final yazi = secimYazisi(depo, s);
   if (!acik && !await kilitGec(context, s, alt: '$yazi kilitli')) return false;
   if (!context.mounted) return false;
-  final yer = await altPencere<_Hedef>(
+  final yer = await altPencere<KlasorYeri>(
     context,
+    disariKapatir: true,
     icerik: (_) => _TasiPenceresi(s),
   );
   if (yer == null) return false;
+  final alan = yer.alan ?? depo.alan.id;
   final ad = secimYazisi(depo, s);
-  await depo.tasi(s, klasorId: yer.klasorId, alanId: yer.alanId);
-  bildirimGoster(
-    mesaj,
-    '$ad taşındı: ${depo.yolYazisi(yer.alanId, yer.klasorId)}',
-  );
+  await depo.tasi(s, klasorId: yer.klasor, alanId: alan);
+  bildirimGoster(mesaj, '$ad taşındı: ${depo.yolYazisi(alan, yer.klasor)}');
   return true;
 }
 
-typedef _Hedef = ({String alanId, String? klasorId});
+/// Seçilenlerin hepsinin durduğu en yakın ortak yer. [tam] yanlışsa bazıları
+/// daha alttaki klasörlerdedir.
+({KlasorYeri yer, bool tam}) secimYeri(Depo depo, Secim s) {
+  final yerler = {
+    for (final id in s.sayfalar)
+      if (depo.sayfa(id) case final p?) (alan: p.alanId, klasor: p.klasorId),
+    for (final id in s.klasorler)
+      if (depo.klasorBul(id) case final k?) (alan: k.alanId, klasor: k.ustId),
+  };
+  if (yerler.length == 1) {
+    final y = depo.gecerliYer(yerler.single);
+    return (yer: y, tam: y == yerler.single);
+  }
+  final alan = yerler.map((y) => y.alan).toSet().singleOrNull;
+  String? ortak;
+  if (alan != null) {
+    final yollar = [for (final y in yerler) depo.klasorYolu(y.klasor)];
+    for (final (i, k) in yollar.first.indexed) {
+      if (yollar.any((l) => l.length <= i || l[i].id != k.id)) break;
+      ortak = k.id;
+    }
+  }
+  return (
+    yer: depo.gecerliYer((alan: alan ?? depo.alan.id, klasor: ortak)),
+    tam: false,
+  );
+}
 
 class _TasiPenceresi extends StatefulWidget {
   const _TasiPenceresi(this.secim);
@@ -94,61 +117,35 @@ class _TasiPenceresi extends StatefulWidget {
 }
 
 class _TasiPenceresiState extends State<_TasiPenceresi> {
-  late String _alan = context.depoOku.alan.id;
+  late final _ilk = secimYeri(context.depoOku, widget.secim);
+  late KlasorYeri _yer = _ilk.yer;
 
   @override
   Widget build(BuildContext context) {
-    final r = context.renk;
     final depo = context.depo;
-    final gizle = {
-      for (final k in widget.secim.klasorler) ...depo.altKlasorler(k),
-    };
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 20, 12, 12),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: PencereBasligi(
-              'Nereye taşınsın?',
-              alt: secimYazisi(depo, widget.secim),
-            ),
-          ),
-          const SizedBox(height: 10),
-          if (depo.alanlar.length > 1)
-            SizedBox(
-              height: 44,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                children: [
-                  for (final a in depo.alanlar)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: Cip(
-                        a.ad,
-                        secili: a.id == _alan,
-                        zemin: r.koyu
-                            ? const Color(0x59000000)
-                            : const Color(0x12000000),
-                        onTap: () => setState(() => _alan = a.id),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          const SizedBox(height: 6),
-          Flexible(
-            child: KlasorSecici(
-              alanId: _alan,
-              gizle: gizle,
-              onSec: (y) =>
-                  Navigator.pop(context, (alanId: _alan, klasorId: y.id)),
-            ),
-          ),
-        ],
+    final alanlar = depo.alanlar.length > 1;
+    final ust = depo.ustYer(_yer, alanlarVar: alanlar);
+    return PopScope(
+      canPop: ust == null,
+      onPopInvokedWithResult: (cikti, _) {
+        if (!cikti && ust != null) setState(() => _yer = ust);
+      },
+      child: AnimatedSize(
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+        alignment: Alignment.bottomCenter,
+        child: KlasorSecici(
+          baslik: 'Nereye taşınsın?',
+          alt: secimYazisi(depo, widget.secim),
+          eylem: 'Buraya taşı',
+          yer: _yer,
+          alanlar: alanlar,
+          tasinan: widget.secim.klasorler,
+          bulundugu: _ilk.tam ? _ilk.yer : null,
+          onYer: (y) => setState(() => _yer = y),
+          onSec: (y) => Navigator.pop(context, y),
+          onGeri: () => Navigator.pop(context),
+        ),
       ),
     );
   }

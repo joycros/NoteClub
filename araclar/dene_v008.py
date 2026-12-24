@@ -45,7 +45,7 @@ def kurulum():
 def not_yaz(ad, satir):
     dokun("Ekle")
     dokun("Not")
-    dokun("Kişisel kitaplığı", bekle=2)
+    dokun("Buraya ekle", bekle=2)
     yaz(ad)
     enter()
     yaz(satir)
@@ -66,7 +66,7 @@ def yatay():
     dokun("Ana sayfa")
     dokun("Ekle")
     dokun("Çizim")
-    dokun("Kişisel kitaplığı", bekle=2)
+    dokun("Buraya ekle", bekle=2)
     en, boy = ekran()
     kaydir(en * 0.3, boy * 0.4, en * 0.7, boy * 0.5, 500)
     kaydir(en * 0.7, boy * 0.5, en * 0.4, boy * 0.7, 500)

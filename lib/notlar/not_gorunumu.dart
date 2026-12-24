@@ -35,7 +35,7 @@ TextStyle? _temayaUydur(TextStyle? s, Attributes? a, Renkler r) {
   );
 }
 
-/// Ayarlar › Yazı boyutu.
+/// Ayarlar › Not yazı boyutu.
 const yaziBoyutlari = {'kucuk': 14.5, 'orta': 16.0, 'buyuk': 18.5};
 
 double notBoyutu(Depo d) => yaziBoyutlari[d.ayar('yazi_boyutu')] ?? 16;

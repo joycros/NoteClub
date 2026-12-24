@@ -219,6 +219,9 @@ void main() {
       await t.tap(dugme('Ekle').last);
       await t.bekle();
       await t.bekle();
+      await t.tap(dugme('Buraya ekle'));
+      await t.bekle();
+      await t.bekle();
       await t.enterText(find.byType(TextField), 'Optik');
       expect(find.text('Kişisel › Fizik'), findsOneWidget);
       await t.tap(dugme('Geri').last);

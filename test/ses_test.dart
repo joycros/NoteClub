@@ -30,15 +30,12 @@ void main() {
   File sesDosyasi(Directory k, [String ad = 'ders.m4a']) =>
       File('${k.path}/$ad')..writeAsBytesSync(List.filled(900, 1));
 
-  Future<void> sesSec(
-    WidgetTester t, [
-    String yer = 'Kişisel kitaplığı',
-  ]) async {
+  Future<void> sesSec(WidgetTester t) async {
     await t.tap(dugme('Ekle'));
     await t.pumpAndSettle();
     await t.tap(dugme('Ses'));
     await t.pumpAndSettle();
-    await t.tap(dugme(yer));
+    await t.tap(dugme('Buraya ekle'));
     await t.bekle();
   }
 

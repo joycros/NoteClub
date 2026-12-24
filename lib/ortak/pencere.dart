@@ -11,14 +11,18 @@ const _sure = Duration(milliseconds: 260);
 const _egri = Cubic(.16, 1, .3, 1);
 
 /// Ekranın altından çıkan buzlu cam pencere. Klavye açılınca yukarı kayar.
+/// [disariKapatir]: geri tuşu pencerenin içinde adım geri gitse de dışına
+/// dokunmak hep kapatır.
 Future<T?> altPencere<T>(
   BuildContext context, {
   required WidgetBuilder icerik,
   double enFazla = 480,
   Color? karartma,
+  bool disariKapatir = false,
 }) => Navigator.of(context, rootNavigator: true).push(
   _CamYolu<T>(
     karartma: karartma ?? context.renk.karartma,
+    disariKapatir: disariKapatir,
     icerik: (context, a) {
       final m = MediaQuery.of(context);
       return AnimatedPadding(
@@ -121,9 +125,14 @@ Future<T?> _ustMenuAc<T>(
 );
 
 class _CamYolu<T> extends PopupRoute<T> {
-  _CamYolu({required this.icerik, required this.karartma});
+  _CamYolu({
+    required this.icerik,
+    required this.karartma,
+    this.disariKapatir = false,
+  });
 
   final Color karartma;
+  final bool disariKapatir;
 
   final Widget Function(BuildContext, Animation<double>) icerik;
 
@@ -133,6 +142,20 @@ class _CamYolu<T> extends PopupRoute<T> {
   bool get barrierDismissible => true;
   @override
   String? get barrierLabel => 'Kapat';
+  @override
+  Widget buildModalBarrier() => disariKapatir
+      ? AnimatedBuilder(
+          animation: animation!,
+          builder: (_, _) => ModalBarrier(
+            color: karartma.withValues(alpha: karartma.a * animation!.value),
+            semanticsLabel: barrierLabel,
+            barrierSemanticsDismissible: semanticsDismissible,
+            onDismiss: () {
+              if (isCurrent) navigator?.pop();
+            },
+          ),
+        )
+      : super.buildModalBarrier();
   @override
   Duration get transitionDuration => _sure;
   @override

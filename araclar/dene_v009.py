@@ -23,7 +23,7 @@ def sifre(s):
 def not_yaz(ad, satir):
     dokun("Ekle")
     dokun("Not")
-    dokun("Kişisel kitaplığı", bekle=2)
+    dokun("Buraya ekle", bekle=2)
     yaz(ad)
     enter()
     yaz(satir)
@@ -124,7 +124,7 @@ def disaridan():
     """Uygulamanın kendi açtığı galeriden dönünce kilit sorulmaz."""
     dokun("Ekle")
     dokun("Resim")
-    dokun("Kişisel kitaplığı", bekle=4)
+    dokun("Buraya ekle", bekle=4)
     son = time.time() + 20
     while f"{PAKET}/" in kabuk("dumpsys activity activities | grep -i resumedactivity | head -1"):
         assert time.time() < son, "Galeri açılmadı"

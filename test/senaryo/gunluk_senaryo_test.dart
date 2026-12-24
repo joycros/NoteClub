@@ -368,7 +368,7 @@ void main() {
       await t.tap(dugme('Not'));
       await t.tap(dugme('Not'), warnIfMissed: false);
       await t.pumpAndSettle();
-      final yer = t.getCenter(dugme('Kişisel kitaplığı').hitTestable().first);
+      final yer = t.getCenter(dugme('Buraya ekle').hitTestable().first);
       await t.tapAt(yer);
       await t.tapAt(yer);
       await t.bekle();

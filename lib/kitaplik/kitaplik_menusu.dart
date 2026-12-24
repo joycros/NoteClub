@@ -1,6 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
-import '../ayarlar/ayar_parcalari.dart';
 import '../ortak/parcalar.dart';
 import '../ortak/pencere.dart';
 import '../ortak/renkler.dart';
@@ -8,86 +9,117 @@ import '../ortak/simgeler.dart';
 import '../veri/depo.dart';
 import 'kitaplik_ayari.dart';
 
-/// Kitaplığın ⋯ menüsü. Sıra ve görünüm seçilince kapanmaz.
+const _siraSimgeleri = {
+  Siralama.degisme: S.saat,
+  Siralama.isim: S.adaGore,
+  Siralama.tur: S.ture,
+};
+
+const _gorunumSimgeleri = {
+  Gorunum.liste: S.satirlar,
+  Gorunum.kutular: S.kutular,
+};
+
+/// Kitaplığın ⋯ menüsü: [dugme]nin altında, sağa yaslı küçük liste. Her satır
+/// tek dokunuşla işini yapar ve menü kapanır.
 Future<void> kitaplikMenusuAc(
   BuildContext context, {
-  required double ust,
+  required Rect dugme,
   required VoidCallback klasorEkle,
   required VoidCallback sec,
-}) => ustMenu<void>(
-  context,
-  ust: ust,
-  sol: 16,
-  sag: 16,
-  icerik: (context) {
-    final r = context.renk;
-    final depo = context.depo;
-    Widget kare(SimgeVeri s, String ad, VoidCallback f) => Expanded(
-      child: Dokun(
-        etiket: ad,
-        onTap: () {
-          Navigator.pop(context);
-          f();
-        },
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 70),
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          decoration: BoxDecoration(
-            color: r.koyu ? const Color(0x59000000) : const Color(0x12000000),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Simge(s, renk: r.yazi),
-              const SizedBox(height: 6),
-              Text(
-                ad,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: r.yazi,
+}) {
+  final en = MediaQuery.sizeOf(
+    Navigator.of(context, rootNavigator: true).context,
+  ).width;
+  // Büyük yazıda liste de genişler ama ekrandan taşmaz.
+  final genislik = math.min(
+    MediaQuery.textScalerOf(context).scale(230),
+    en - 32,
+  );
+  return ustMenu<void>(
+    context,
+    ust: dugme.bottom + 8,
+    sag: math.min(en - dugme.right, en - genislik - 16),
+    genislik: genislik,
+    icerik: (context) {
+      final r = context.renk;
+      final depo = context.depo;
+      Widget satir(SimgeVeri s, String ad, VoidCallback f, {bool? secili}) =>
+          Dokun(
+            etiket: ad,
+            secili: secili,
+            kucul: .98,
+            onTap: () {
+              Navigator.pop(context);
+              f();
+            },
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 46),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 7,
+                ),
+                child: Row(
+                  children: [
+                    Simge(s, renk: r.yazi, boyut: 22),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Text(
+                        ad,
+                        style: TextStyle(
+                          fontSize: 15.5,
+                          height: 1.25,
+                          color: r.yazi,
+                        ),
+                      ),
+                    ),
+                    if (secili ?? false) Simge(S.tik, renk: r.yazi, boyut: 20),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+          );
+      final cizgi = Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+        child: SizedBox(height: 1, child: ColoredBox(color: r.cizgi)),
+      );
+      Widget baslik(String s) => Semantics(
+        header: true,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 6, 18, 3),
+          child: Text(s, style: TextStyle(fontSize: 13, color: r.ikincil)),
         ),
-      ),
-    );
-    Widget baslik(String s) => Padding(
-      padding: const EdgeInsets.fromLTRB(6, 12, 6, 6),
-      child: Text(s, style: TextStyle(fontSize: 13.5, color: r.ikincil)),
-    );
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 420),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(13),
+      );
+      return SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 9),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                kare(S.klasorEkle, 'Klasör ekle', klasorEkle),
-                const SizedBox(width: 8),
-                kare(S.secTik, 'Seç', sec),
-              ],
-            ),
+            satir(S.klasorEkle, 'Klasör ekle', klasorEkle),
+            satir(S.secTik, 'Seç', sec),
+            cizgi,
             baslik('Sırala'),
-            SecimHapi(
-              secenekler: {for (final s in Siralama.values) s: s.ad},
-              secili: depo.siralama,
-              onSec: depo.siralamaYaz,
-            ),
+            for (final s in Siralama.values)
+              satir(
+                _siraSimgeleri[s]!,
+                s.ad,
+                () => depo.siralamaYaz(s),
+                secili: s == depo.siralama,
+              ),
+            cizgi,
             baslik('Görünüm'),
-            SecimHapi(
-              secenekler: {for (final g in Gorunum.values) g: g.ad},
-              secili: depo.gorunum,
-              onSec: depo.gorunumYaz,
-            ),
+            for (final g in Gorunum.values)
+              satir(
+                _gorunumSimgeleri[g]!,
+                g.ad,
+                () => depo.gorunumYaz(g),
+                secili: g == depo.gorunum,
+              ),
           ],
         ),
-      ),
-    );
-  },
-);
+      );
+    },
+  );
+}

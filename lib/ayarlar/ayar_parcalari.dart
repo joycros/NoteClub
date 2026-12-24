@@ -46,12 +46,14 @@ class AltSayfa extends StatelessWidget {
                         boyut: 46,
                         onTap: () => Navigator.of(context).maybePop(),
                       ),
-                      const Spacer(),
-                      if (sag != null)
-                        Padding(
-                          padding: const EdgeInsets.only(left: 10),
+                      const SizedBox(width: 10),
+                      // Büyük yazıda da ekrana sığsın.
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerRight,
                           child: sag,
                         ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 7),
@@ -77,6 +79,45 @@ class AltSayfa extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Sayfanın sağ üstünde duran, kalıcı silen işin düğmesi.
+class SilHapi extends StatelessWidget {
+  const SilHapi(this.metin, {super.key, this.etiket, required this.onTap});
+
+  final String metin;
+  final String? etiket;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    return Dokun(
+      etiket: etiket ?? metin,
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 46),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+        decoration: BoxDecoration(
+          color: r.dugme.withValues(alpha: r.koyu ? .55 : 1),
+          borderRadius: BorderRadius.circular(23),
+          border: Border.all(color: r.camKenar),
+        ),
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Text(
+            metin,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
+              color: r.sil,
+            ),
+          ),
         ),
       ),
     );

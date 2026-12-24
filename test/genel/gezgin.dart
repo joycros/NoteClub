@@ -9,6 +9,7 @@ import 'package:noteclub/cizim/cizim_kodu.dart';
 import 'package:noteclub/cizim/kagit.dart';
 import 'package:noteclub/gorevler/hatirlatici.dart';
 import 'package:noteclub/kilit/kilit.dart';
+import 'package:noteclub/kitaplik/klasor_sec.dart';
 import 'package:noteclub/notlar/not_icerigi.dart';
 import 'package:noteclub/ortak/cihaz.dart';
 import 'package:noteclub/ortak/renkler.dart';
@@ -43,11 +44,13 @@ final yollar = <String, List<Pattern>>{
   'Arama': ['Ara'],
   'Ekle': ['Ekle'],
   'Yer seçme': ['Ekle', 'Not'],
+  'Klasörde yer seçme': ['Ekle', 'Not', RegExp('^Fizik, ')],
+  'Uzun adlı boş klasör': ['Ekle', 'Ses', RegExp('klasörü, Boş')],
   'Yeni görev': ['Ekle', 'Görev'],
   'Gün seçme': ['Ekle', 'Görev', 'Tarih'],
   'Saat seçme': ['Ekle', 'Etkinlik', 'Saat, yok'],
-  'Ses ekle': ['Ekle', 'Ses', 'Kişisel kitaplığı'],
-  'Tara': ['Ekle', 'Tara', 'Kişisel kitaplığı'],
+  'Ses ekle': ['Ekle', 'Ses', 'Buraya ekle'],
+  'Tara': ['Ekle', 'Tara', 'Buraya ekle'],
   'Kitaplık': ['Kitaplık'],
   'Kitaplık menüsü': ['Kitaplık', 'Kitaplık menüsü'],
   'Yeni klasör': ['Kitaplık', 'Kitaplık menüsü', 'Klasör ekle'],
@@ -56,6 +59,7 @@ final yollar = <String, List<Pattern>>{
   'Diğer': ['Kitaplık', '~Fizik', 'Diğer'],
   'Klasör düzenle': ['Kitaplık', '~Fizik', 'Diğer', 'Klasörü düzenle'],
   'Taşı': ['Kitaplık', '~Fizik', 'Taşı'],
+  'Taşı, alanlar': ['Kitaplık', '~Fizik', 'Taşı', 'Alanlar yerine dön'],
   'Görevler': ['Görevler'],
   'Görev düzenle': ['Görevler', RegExp('^Rapor.*düzenle')],
   'Takvim': ['Takvim'],
@@ -261,8 +265,14 @@ Future<void> bas(WidgetTester t, Pattern adim) async {
     if (f.evaluate().isEmpty) {
       // Listenin aşağısındadır.
       for (var k = 0; k < 60 && f.evaluate().isEmpty; k++) {
+        final pencere = find.descendant(
+          of: find.byType(KlasorSecici),
+          matching: find.byType(ListView),
+        );
         await t.drag(
-          find.byType(Scrollable).hitTestable().first,
+          pencere.evaluate().isEmpty
+              ? find.byType(Scrollable).hitTestable().first
+              : pencere,
           const Offset(0, -200),
         );
         await t.ilerle(2);

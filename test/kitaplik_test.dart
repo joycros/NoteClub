@@ -393,7 +393,9 @@ void main() {
       await t.tap(dugme('Taşı'));
       await t.pumpAndSettle();
       expect(find.text('Nereye taşınsın?'), findsOneWidget);
-      await t.tap(find.text('Fizik').last);
+      await t.tap(dugme(RegExp('^Fizik, ')));
+      await t.pumpAndSettle();
+      await t.tap(dugme('Buraya taşı'));
       await t.bekle();
       final s = d.sayfalar.firstWhere((s) => s.baslik == 'Liste');
       expect(d.klasorBul(s.klasorId)!.ad, 'Fizik');
@@ -471,7 +473,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(dugme('Not'));
       await t.pumpAndSettle();
-      final not = t.getCenter(dugme('Kişisel kitaplığı'));
+      final not = t.getCenter(dugme('Buraya ekle'));
       await t.tapAt(not);
       await t.tapAt(not);
       await t.bekle();
@@ -528,11 +530,13 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.text('Ad'));
       await t.bekle();
+      expect(find.text('Sırala'), findsNothing);
+      await t.tap(dugme('Kitaplık menüsü'));
+      await t.pumpAndSettle();
       await t.tap(find.text('Kutular'));
       await t.bekle();
       expect(d.siralama, Siralama.isim);
       expect(d.gorunum, Gorunum.kutular);
-      await t.tapAt(const Offset(200, 800));
       await t.pumpAndSettle();
       expect(find.byType(SayfaSatiri), findsNothing);
       expect(

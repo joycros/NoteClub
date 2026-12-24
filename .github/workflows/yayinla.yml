@@ -158,7 +158,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        senaryo: [dene_v007.py, dene_v009.py, dene_genel.py]
+        senaryo: [dene_v007.py, dene_v009.py, dene_v101.py, dene_genel.py]
     env:
       SURUM: ${{ inputs.surum || github.ref_name }}
     steps:
@@ -198,5 +198,8 @@ jobs:
           set -euo pipefail
           NOT="surum_notlari/$SURUM.md"
           [ -f "$NOT" ] || { echo "$NOT yok"; exit 1; }
+          # v0.x ön sürümdür; v1.0.1'den sonrası tam sürüm olarak çıkar.
+          TUR=(--latest)
+          [[ "$SURUM" = v0.* ]] && TUR=(--prerelease)
           gh release create "$SURUM" "Noteclub-$SURUM.apk" \
-            --target "$GITHUB_SHA" --prerelease --title "Noteclub $SURUM" --notes-file "$NOT"
+            --target "$GITHUB_SHA" "${TUR[@]}" --title "Noteclub $SURUM" --notes-file "$NOT"

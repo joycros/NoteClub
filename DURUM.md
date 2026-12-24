@@ -3,8 +3,9 @@
 İşin nerede kaldığını buradan izle. Sıradaki oturum yalnız bu dosyayı okuyup devam edebilmeli.
 
 ## Şu an
-- **v0.0.1 – v0.0.9 ve v1.0.0:** çıktı (Releases). v1.0.0 kullanıcı onaylayana kadar ön sürüm işaretli kalır.
-- **Sıradaki adım:** kullanıcı v1.0.0'ı telefonunda dener. Onaylarsa Releases'ta "ön sürüm" işareti kaldırılır. Bulduğu hatalar `main` üstünde düzeltilir, yeni sürüm numarasıyla çıkar.
+- **v0.0.1 – v0.0.9 ve v1.0.0:** çıktı (Releases), ön sürüm işaretli.
+- **v1.0.1:** kullanıcının altı değişikliği. Kullanıcı "tam sürüm çıkar" dedi: ön sürüm işareti olmadan çıkar.
+- **Sıradaki adım:** kullanıcı v1.0.1'i telefonunda dener. Yeni istekler `main` üstünde yapılır, yeni sürüm numarasıyla çıkar.
 
 ## Genel test
 - `flutter test -x ekran`: hepsi. `test/genel`: 51 ekran telefon, yatay tablet, küçük telefon (%200 yazı) ve çok dar ekranda (280 birim, %200 yazı) gezilir; taşma ve adsız düğme aranır.
@@ -29,6 +30,13 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 - [x] v0.0.9: Ayarlar, Görünüm grubuna "Klasör renkleri" satırı ve sayfası. Yeni klasör: Sırayla (varsayılan), Rastgele, Hep aynı renk. Alt klasör: Üst klasörün rengi (varsayılan) ya da Kendi rengi. Yalnız sonradan açılan klasörleri etkiler.
 - [x] Her özellikte olumsuz ve hata durumları önceden düşünülür, yazılır, denenir (aşağıda "Hata durumları").
 - [x] v0.0.9'dan sonra yüzlerce kurgusal senaryo: çoğu kısa ve otomatik, uzunları emülatörde adım adım. Liste `SENARYOLAR.md`. Otomatikler her sürümde eklenir ve her yayından önce hepsi çalışır.
+- [x] v1.0.1:
+  - Geliştirici adı yalnız "Zencros" (`lib/ortak/surum.dart`). Paket adı ve anahtar aynı.
+  - Sürüm geçmişi: not başına en çok 20 eski hal; not değiştiyse çıkarken son hali de saklanır. Son saklananla aynı olan hal ikinci kez saklanmaz; notun şimdiki haliyle aynı olan en yeni kayıt listede görünmez.
+  - "Geçmişi temizle" yalnız o notun eski hallerini siler, önce sorar. Basılı tutmak tek hali siler. Bütün notların geçmişini silen düğme yok (kullanıcıyla konuşuldu).
+  - Kitaplık ⋯ menüsü: sağ üstte küçük liste, tek dokunuş, seçili olanda tik.
+  - Nereye eklensin ve nereye taşınsın: `KlasorSecici`, adım adım. Kitaplık'ta açık klasörde, ana sayfadan en üstte, taşırken öğenin durduğu yerde başlar. Geri tuşu bir kat çıkar. Birden çok alan varsa taşıma yolu "Alanlar"dan başlar.
+  - Ayarlar'da "Not yazı boyutu".
 - Kullanıcı bazı önemli kararları verme yetkisini bana bıraktı (24 Aralık).
 
 ## Sürümler
@@ -36,7 +44,8 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 |---|---|
 | v0.0.1 | çıktı |
 | v0.0.2 – v0.0.9 | çıktı |
-| v1.0.0 | çıktı, kullanıcının onayını bekliyor |
+| v1.0.0 | çıktı |
+| v1.0.1 | yayımlanıyor |
 
 ## Lisans kararı
 - `flutter_local_notifications` paketi derlemede `desugar_jdk_libs` ister; onun lisansı GPL (sınıf yolu istisnalı). Tarif "GPL/AGPL kullanma" dediği için paket çıkarıldı, bildirimleri `Hatirlatmalar.kt` kendisi kuruyor.
@@ -59,7 +68,12 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 | Telefon doluyken yazmak | Yazı bellekte durur, "Kaydedilemedi" denir, 4 saniyede bir yeniden denenir, kaydedilmeden çıkılırken sorulur | `not_test`, emülatör (E05) |
 | Kayıt dosyası açılamaz | Hiçbir şey silinmez, "Yeniden dene" ekranı gelir | elle |
 | Yazarken uygulama kapanır | Son yarım saniyeye kadar yazılan durur; uygulama arkaya geçerken hemen kaydedilir | emülatör |
-| Klasörü kendi içine taşımak | Listede görünmez, istense de yapılmaz | `kitaplik_test` |
+| Klasörü kendi içine taşımak | Satırı soluktur, içine girilmez; istense de yapılmaz | `kitaplik_test`, senaryo B21 |
+| Yer seçerken klasör silinir | Hâlâ duran en yakın üst klasöre çıkılır | senaryo B08, B26 |
+| Yer seçerken kilitli klasöre girilir | İçi görünmez, orada klasör açılamaz, ama içine eklenebilir | senaryo B12 |
+| Güncellemeden önce 50 eski hali olan not | En yeni 20'si görünür, fazlası ilk temizlikte silinir | senaryo S01 – S03 |
+| Geçmiş doluyken en eski hale dönülür | Yer açmak için o hal silinmez, not ona döner | senaryo S17 |
+| Eski hal açıkken geçmiş temizlenir | "Bu eski hal artık yok" denir, not değişmez | senaryo S25 |
 | Çöpten dönen öğenin eski yeri de çöpte | Aynı alanda kitaplığın en üstüne döner | `kitaplik_test` |
 | Kalıcı silinen klasörün içinden önceden ayrıca silinmiş sayfa | Çöpte kalır | `kitaplik_test` |
 | Açık alan ya da açık klasör silinir | Başka alana ya da kitaplığa geçilir | `alan_test`, `kitaplik_test` |
@@ -121,7 +135,7 @@ Nereye eklensin ve nereye taşınsın, alan düzenleme, silinen alanlar, yeni kl
 ## Nasıl çalışılır
 - Yerelde Android SDK yok. `flutter analyze` ve `flutter test` yerelde, APK ve emülatör GitHub Actions'ta.
 - "Dene": `araclar/dene_*.py` dosyasını emülatörde çalıştırır, ekranları iş kaydına `@@EKRAN` satırlarıyla yazar.
-- "Yayınla": imzalı APK, imza denetimi, önceki sürümün üstüne kurma denemesi, sonra ön sürüm olarak Releases.
+- "Yayınla": imzalı APK, imza denetimi, önceki sürümün üstüne kurma denemesi, sonra Releases (v0.x ön sürüm, v1.0.1 ve sonrası tam sürüm).
 - `test/ekran/`: ekran görüntüsü üretir, `flutter test --update-goldens test/ekran`, çıktı `test/ekran/cikti/` (depoya girmez).
 
 ## Bilinen hatalar

@@ -101,27 +101,10 @@ class CopSayfasi extends StatelessWidget {
       baslik: 'Çöp kutusu',
       sag: l.isEmpty
           ? null
-          : Dokun(
+          : SilHapi(
+              'Boşalt',
               etiket: 'Çöp kutusunu boşalt',
               onTap: () => _bosalt(context, l.length),
-              child: Container(
-                height: 46,
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: r.dugme.withValues(alpha: r.koyu ? .55 : 1),
-                  borderRadius: BorderRadius.circular(23),
-                  border: Border.all(color: r.camKenar),
-                ),
-                child: Text(
-                  'Boşalt',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
-                    color: r.sil,
-                  ),
-                ),
-              ),
             ),
       children: [
         Padding(

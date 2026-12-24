@@ -193,7 +193,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(dugme('Ses'));
       await t.pumpAndSettle();
-      await t.tap(dugme('Okul kitaplığı'));
+      await t.tap(dugme('Buraya ekle'));
       await t.bekle();
       await t.cek('v007_${tema}_1_ses_ekle');
       Kabuk.anahtar.currentState!.pencereKapat();
@@ -224,7 +224,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(dugme('Tara'));
       await t.pumpAndSettle();
-      await t.tap(dugme('Okul kitaplığı'));
+      await t.tap(dugme('Buraya ekle'));
       await t.gorun(find.text('Belgeyi ekrana sığdır'));
       final gri = (await t.runAsync(() async => griYap(await sahne(kagit))))!;
       for (var i = 0; i < 4; i++) {
@@ -245,7 +245,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(dugme('Ses'));
       await t.pumpAndSettle();
-      await t.tap(dugme('Okul kitaplığı'));
+      await t.tap(dugme('Buraya ekle'));
       await t.bekle();
       await t.tap(dugme('Kayda başla'));
       s.kayitSure = const Duration(seconds: 754);

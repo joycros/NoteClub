@@ -69,16 +69,21 @@ extension DepoSayfalar on Depo {
     return s;
   }
 
-  Future<String> icerikOku(String id) async {
+  Future<String> icerikOku(String id) async =>
+      await _uzunOku('sayfalar', 'icerik', id) ?? '';
+
+  /// Satır yoksa boş döner.
+  Future<String?> _uzunOku(String tablo, String sutun, String id) async {
     // Android bir satırdan en çok 2 MB okuyabilir; uzun not parça parça gelir.
     const parca = 300000;
     final b = StringBuffer();
     for (var yer = 1; ; yer += parca) {
       final l = await _db.rawQuery(
-        'SELECT substr(icerik, ?, $parca) AS p FROM sayfalar WHERE id = ?',
+        'SELECT substr($sutun, ?, $parca) AS p FROM $tablo WHERE id = ?',
         [yer, id],
       );
-      final p = l.isEmpty ? '' : l.first['p']! as String;
+      if (l.isEmpty) return null;
+      final p = l.first['p']! as String;
       b.write(p);
       if (p.runes.length < parca) return b.toString();
     }

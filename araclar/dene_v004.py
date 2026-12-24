@@ -41,7 +41,7 @@ def kurulum():
 def yeni(ad):
     dokun("Ekle")
     dokun("Not")
-    dokun("Kişisel kitaplığı")
+    dokun("Buraya ekle")
     time.sleep(2)
     yaz(ad)
     enter()

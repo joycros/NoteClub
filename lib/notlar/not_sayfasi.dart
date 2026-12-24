@@ -64,6 +64,9 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   StreamSubscription<EditorTransactionValue>? _dinleyici;
   Timer? _kayitSaati;
   bool _degisti = false;
+
+  /// Not açıldığından beri değiştiyse çıkarken son hali geçmişe eklenir.
+  bool _acikkenDegisti = false;
   bool _yazilamadi = false;
   bool _bitti = false;
   double _oncekiKlavye = 0;
@@ -113,12 +116,14 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   Future<void> _yenidenOku() async {
     _kayitSaati?.cancel();
     _degisti = false;
+    _acikkenDegisti = false;
     _baslik.text = _sayfa?.baslik ?? '';
     await _ac();
   }
 
   void _kaydetSonra() {
     _degisti = true;
+    _acikkenDegisti = true;
     _kayitSaati?.cancel();
     _kayitSaati = Timer(const Duration(milliseconds: 500), _kaydet);
   }
@@ -179,6 +184,13 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     }
     await _kaydet();
     _bitti = true;
+    if (!_acikkenDegisti || _degisti) return;
+    try {
+      await _depo.cikistaSakla(widget.id);
+    } on Object catch (hata) {
+      // Yer kalmadıysa yalnız eski hal eksik kalır; not kaydedilmiştir.
+      if (!kayitHatasi(hata)) rethrow;
+    }
   }
 
   @override

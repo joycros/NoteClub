@@ -132,7 +132,7 @@ class _AyarlarSayfasiState extends State<AyarlarSayfasi> {
             ),
             AyarSatiri(
               simge: _yaziSimgesi,
-              ad: 'Yazı boyutu',
+              ad: 'Not yazı boyutu',
               sag: SecimHapi(
                 genis: false,
                 secenekler: const {

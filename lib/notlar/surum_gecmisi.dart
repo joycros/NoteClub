@@ -29,86 +29,131 @@ class SurumGecmisi extends StatefulWidget {
 }
 
 class _SurumGecmisiState extends State<SurumGecmisi> {
-  late final Future<List<Surum>> _liste = context.depoOku.surumler(
-    widget.sayfaId,
-  );
+  late final _depo = context.depoOku;
+  List<Surum>? _liste;
+
+  @override
+  void initState() {
+    super.initState();
+    _oku();
+  }
+
+  Future<void> _oku() async {
+    final l = await _depo.surumler(widget.sayfaId);
+    if (mounted) setState(() => _liste = l);
+  }
+
+  Future<void> _temizle() async {
+    final evet = await onayla(
+      context,
+      baslik: 'Geçmiş temizlensin mi?',
+      metin:
+          'Bu notun bütün eski halleri kalıcı olarak silinecek. Notun kendisi '
+          've öbür notların geçmişi durur. Bu işlem geri alınamaz.',
+      evet: 'Temizle',
+    );
+    if (!evet) return;
+    await _depo.gecmisiTemizle(widget.sayfaId);
+    await _oku();
+  }
+
+  Future<void> _sil(Surum s) async {
+    final evet = await onayla(
+      context,
+      baslik: 'Bu eski hal silinsin mi?',
+      metin:
+          '${_zaman(s.zaman)} hali kalıcı olarak silinecek. Not değişmez. '
+          'Bu işlem geri alınamaz.',
+      evet: 'Sil',
+    );
+    if (!evet) return;
+    await _depo.surumSil(s.id);
+    await _oku();
+  }
 
   Future<void> _ac(Surum s) async {
     final dondu = await Navigator.of(context).push<bool>(
       MaterialPageRoute(builder: (_) => _Onizleme(widget.sayfaId, s)),
     );
-    if (dondu == true && mounted) Navigator.of(context).pop(true);
+    if (!mounted) return;
+    if (dondu == true) return Navigator.of(context).pop(true);
+    await _oku();
   }
 
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
-    return FutureBuilder(
-      future: _liste,
-      builder: (context, d) {
-        final l = d.data;
-        return AltSayfa(
-          baslik: 'Sürüm geçmişi',
-          children: [
-            if (l != null && l.isEmpty)
-              const Padding(
-                padding: EdgeInsets.only(top: 110),
-                child: BosYazi(
-                  simge: S.gecmis,
-                  baslik: 'Henüz eski hali yok',
-                  alt: 'Notu değiştirdikçe önceki halleri burada birikir',
-                ),
-              ),
-            for (final s in l ?? const <Surum>[])
-              Dokun(
-                kucul: .985,
-                etiket: _zaman(s.zaman),
-                onTap: () => _ac(s),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 64),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(6, 8, 6, 8),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                _zaman(s.zaman),
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  height: 1.25,
-                                  fontWeight: FontWeight.w600,
-                                  color: r.yazi,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                [
-                                  if (s.baslik.isNotEmpty) s.baslik,
-                                  if (s.ozet.isNotEmpty)
-                                    s.ozet.replaceAll('\n', ' '),
-                                ].join(', '),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 13.5,
-                                  color: r.ikincil,
-                                ),
-                              ),
-                            ],
+    final l = _liste;
+    return AltSayfa(
+      baslik: 'Sürüm geçmişi',
+      sag: l == null || l.isEmpty
+          ? null
+          : SilHapi('Geçmişi temizle', onTap: _temizle),
+      children: [
+        if (l != null && l.isEmpty)
+          const Padding(
+            padding: EdgeInsets.only(top: 110),
+            child: BosYazi(
+              simge: S.gecmis,
+              baslik: 'Henüz eski hali yok',
+              alt: 'Notu değiştirdikçe önceki halleri burada birikir',
+            ),
+          ),
+        if (l != null && l.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+            child: Text(
+              'Son ${DepoSurumler.enCok} eski hal saklanır. Birini silmek '
+              'için üstüne basılı tut.',
+              style: TextStyle(fontSize: 14, height: 1.4, color: r.ikincil),
+            ),
+          ),
+        for (final s in l ?? const <Surum>[])
+          Dokun(
+            kucul: .985,
+            etiket: _zaman(s.zaman),
+            onTap: () => _ac(s),
+            onLongPress: () => _sil(s),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 64),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(6, 8, 6, 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _zaman(s.zaman),
+                            style: TextStyle(
+                              fontSize: 16,
+                              height: 1.25,
+                              fontWeight: FontWeight.w600,
+                              color: r.yazi,
+                            ),
                           ),
-                        ),
-                        Simge(S.ileriOk, boyut: 18, renk: r.silik),
-                      ],
+                          const SizedBox(height: 2),
+                          Text(
+                            [
+                              if (s.baslik.isNotEmpty) s.baslik,
+                              if (s.ozet.isNotEmpty)
+                                s.ozet.replaceAll('\n', ' '),
+                            ].join(', '),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 13.5, color: r.ikincil),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
+                    Simge(S.ileriOk, boyut: 18, renk: r.silik),
+                  ],
                 ),
               ),
-          ],
-        );
-      },
+            ),
+          ),
+      ],
     );
   }
 }
@@ -128,12 +173,14 @@ class _Onizleme extends StatefulWidget {
 
 class _OnizlemeState extends State<_Onizleme> {
   EditorState? _e;
+  bool _donuyor = false;
 
   @override
   void initState() {
     super.initState();
     context.depoOku.surumIcerigi(widget.surum.id).then((s) {
       if (!mounted) return;
+      if (s == null) return _artikYok();
       setState(() => _e = EditorState(document: belgeOku(s))..editable = false);
     });
   }
@@ -144,10 +191,24 @@ class _OnizlemeState extends State<_Onizleme> {
     super.dispose();
   }
 
+  /// Eski hal, bu sayfa açılırken ya da açıkken silinmiş.
+  void _artikYok() {
+    final mesaj = ScaffoldMessenger.of(context);
+    Navigator.of(context).pop(false);
+    bildirimGoster(mesaj, 'Bu eski hal artık yok');
+  }
+
   Future<void> _don() async {
+    if (_donuyor) return;
+    _donuyor = true;
     final gezgin = Navigator.of(context);
     final mesaj = ScaffoldMessenger.of(context);
-    await context.depoOku.surumeDon(widget.sayfaId, widget.surum.id);
+    final dondu = await context.depoOku.surumeDon(
+      widget.sayfaId,
+      widget.surum.id,
+    );
+    if (!mounted) return;
+    if (!dondu) return _artikYok();
     gezgin.pop(true);
     bildirimGoster(mesaj, '${_zaman(widget.surum.zaman)} haline dönüldü');
   }

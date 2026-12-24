@@ -267,7 +267,7 @@ void main() {
       await d.kapat();
     });
 
-    test('en çok 50 hal tutulur', () async {
+    test('en çok 20 hal tutulur', () async {
       final d = await depoAc();
       final s = await d.sayfaEkle(SayfaTuru.not, baslik: 'S');
       for (var i = 0; i < 60; i++) {
@@ -275,7 +275,7 @@ void main() {
         await d.db.execute('UPDATE surumler SET alinma = alinma - 700000');
       }
       final l = await d.surumler(s.id);
-      expect(l, hasLength(50));
+      expect(l, hasLength(20));
       expect(l.first.ozet, '58');
       await d.kapat();
     });
@@ -735,7 +735,9 @@ void main() {
       await menu('Kopyala');
       expect(d.sayfalar, hasLength(2));
       await menu('Taşı');
-      await t.tap(find.text('Fizik').last);
+      await t.tap(dugme(RegExp('^Fizik, ')));
+      await t.pumpAndSettle();
+      await t.tap(dugme('Buraya taşı'));
       await t.bekle();
       expect(find.text('Kişisel › Fizik'), findsOneWidget);
       await menu('Sürüm geçmişi');

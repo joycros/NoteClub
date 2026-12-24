@@ -40,11 +40,50 @@ enum _Ne {
 class _EkleMenusuState extends State<EkleMenusu> {
   _Ne? _ne;
 
+  /// "Nereye eklensin?" penceresinde açık olan yer.
+  KlasorYeri _yer = (alan: null, klasor: null);
+
   /// Ses için seçilen klasör; doluysa ses penceresi görünür.
   KlasorYeri? _sesYeri;
   bool _ekleniyor = false;
 
-  void _sec(_Ne n) => setState(() => _ne = n);
+  late final KabukState _kabuk = Kabuk.of(context);
+
+  @override
+  void initState() {
+    super.initState();
+    _kabuk.pencereGerisi = _geri;
+  }
+
+  @override
+  void dispose() {
+    if (_kabuk.pencereGerisi == _geri) _kabuk.pencereGerisi = null;
+    super.dispose();
+  }
+
+  /// Telefonun geri tuşu bir adım geri gider; "Ekle" menüsünde kapatır.
+  bool _geri() {
+    if (_ne == null) return false;
+    setState(() {
+      if (_sesYeri != null) {
+        _sesYeri = null;
+      } else if (context.depoOku.ustYer(_yer) case final ust?) {
+        _yer = ust;
+      } else {
+        _ne = null;
+      }
+    });
+    return true;
+  }
+
+  /// Kitaplık'ta hangi klasör açıksa seçim orada başlar.
+  void _sec(_Ne n) => setState(() {
+    _ne = n;
+    _yer = (
+      alan: context.depoOku.alan.id,
+      klasor: _kabuk.sekme == Sekme.kitaplik ? _kabuk.gecerliKlasor : null,
+    );
+  });
 
   void _is({required bool etkinlik}) {
     final k = Kabuk.of(context);
@@ -66,13 +105,16 @@ class _EkleMenusuState extends State<EkleMenusu> {
     k.pencereKapat();
     switch (ne) {
       case _Ne.tarama:
-        await taramaSayfasiAc(k.context, klasorId: yer.id);
+        await taramaSayfasiAc(k.context, klasorId: yer.klasor);
       case _Ne.resim:
-        await resimSayfasiAc(k.context, klasorId: yer.id);
+        await resimSayfasiAc(k.context, klasorId: yer.klasor);
       case _Ne.pdf:
-        await pdfEkle(k.context, klasorId: yer.id);
+        await pdfEkle(k.context, klasorId: yer.klasor);
       case _:
-        final s = await k.context.depoOku.sayfaEkle(ne.tur!, klasorId: yer.id);
+        final s = await k.context.depoOku.sayfaEkle(
+          ne.tur!,
+          klasorId: yer.klasor,
+        );
         if (k.mounted) await sayfaAc(k.context, s.id, yeni: true);
     }
   }
@@ -92,47 +134,28 @@ class _EkleMenusuState extends State<EkleMenusu> {
   Widget _ses(BuildContext context, KlasorYeri yer) {
     final k = Kabuk.of(context);
     return SesEkle(
-      yer: context.depo.yolYazisi(context.depo.alan.id, yer.id),
+      yer: context.depo.yolYazisi(context.depo.alan.id, yer.klasor),
       geri: () => setState(() => _sesYeri = null),
       kaydet: () async {
         if (!await kayitHazir(context)) return;
         k.pencereKapat();
-        if (k.mounted) await kayitSayfasiAc(k.context, klasorId: yer.id);
+        if (k.mounted) await kayitSayfasiAc(k.context, klasorId: yer.klasor);
       },
       secildi: (s) async {
         k.pencereKapat();
-        await sesSayfasiAc(k.context, s, klasorId: yer.id);
+        await sesSayfasiAc(k.context, s, klasorId: yer.klasor);
       },
     );
   }
 
-  Widget _yerSec(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(12, 18, 12, 12),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Dokun(
-              etiket: 'Geri',
-              onTap: () => setState(() => _ne = null),
-              child: const SizedBox(
-                width: 40,
-                height: 44,
-                child: Center(child: Simge(S.geri)),
-              ),
-            ),
-            const SizedBox(width: 6),
-            Expanded(
-              child: PencereBasligi('Nereye eklensin?', alt: 'Yeni ${_ne!.ad}'),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Flexible(child: KlasorSecici(onSec: _ekle)),
-      ],
-    ),
+  Widget _yerSec(BuildContext context) => KlasorSecici(
+    baslik: 'Nereye eklensin?',
+    alt: 'Yeni ${_ne!.ad}',
+    eylem: 'Buraya ekle',
+    yer: _yer,
+    onYer: (y) => setState(() => _yer = y),
+    onSec: _ekle,
+    onGeri: () => setState(() => _ne = null),
   );
 
   Widget _menu(BuildContext context) {

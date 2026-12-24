@@ -49,6 +49,9 @@ class KabukState extends State<Kabuk> {
   /// Takvimde seçili gün; boşsa bugün. Yeni iş bu güne eklenir.
   final ValueNotifier<DateTime?> takvimGunu = ValueNotifier(null);
 
+  /// Açık pencere geri tuşunu kendisi kullandıysa doğru döner.
+  bool Function()? pencereGerisi;
+
   final secim = SecimDenetimi();
 
   final _bolme = GlobalKey<BolmeState>();
@@ -160,7 +163,10 @@ class KabukState extends State<Kabuk> {
   }
 
   void _geri() {
-    if (_pencere != null) return pencereKapat();
+    if (_pencere != null) {
+      if (!(pencereGerisi?.call() ?? false)) pencereKapat();
+      return;
+    }
     if (secim.acik) return secim.bitir();
     if (_sekme == Sekme.kitaplik && (bolmeOku?.dolu ?? false)) {
       bolme.geri();

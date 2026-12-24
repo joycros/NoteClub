@@ -17,7 +17,7 @@ APK = sys.argv[1]
 def not_ac(ad=None, satir=None):
     dokun("Ekle")
     dokun("Not")
-    dokun("kitaplığı", tam=False, bekle=2)
+    dokun("Buraya ekle", bekle=2)
     if ad:
         yaz(ad)
         enter()
@@ -81,7 +81,7 @@ def izin_reddi():
     for tur in ("Tara", "Ses"):
         dokun("Ekle")
         dokun(tur)
-        dokun("kitaplığı", tam=False, bekle=2)
+        dokun("Buraya ekle", bekle=2)
         if tur == "Ses":
             dokun("Kayda başla", bekle=2)
         for _ in range(3):
@@ -103,7 +103,7 @@ def tutulmayan_ekran():
     try:
         dokun("Ekle")
         dokun("PDF")
-        dokun("kitaplığı", tam=False, bekle=2)
+        dokun("Buraya ekle", bekle=2)
         dosya_sec("ohm.pdf")
         time.sleep(4)
         cek("g02_ekran_kapandi")
@@ -249,7 +249,7 @@ def gunluk():
     bul("Optik dersi", tam=False)
     dokun("Ekle")
     dokun("Çizim")
-    dokun("kitaplığı", tam=False, bekle=3)
+    dokun("Buraya ekle", bekle=3)
     en, boy = boyut()
     for i in range(4):
         kaydir(en * .2, boy * (.35 + i * .06), en * .8, boy * (.38 + i * .06), ms=300, bekle=.2)

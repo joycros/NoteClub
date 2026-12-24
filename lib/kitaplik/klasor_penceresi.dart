@@ -13,16 +13,23 @@ import 'klasor_simgesi.dart';
 Future<Klasor?> klasorPenceresi(
   BuildContext context, {
   String? ustId,
+  String? alanId,
   Klasor? klasor,
 }) => altPencere<Klasor>(
   context,
-  icerik: (_) =>
-      _KlasorPenceresi(ustId: klasor?.ustId ?? ustId, klasor: klasor),
+  icerik: (_) => _KlasorPenceresi(
+    ustId: klasor?.ustId ?? ustId,
+    alanId: klasor?.alanId ?? alanId,
+    klasor: klasor,
+  ),
 );
 
 class _KlasorPenceresi extends StatefulWidget {
-  const _KlasorPenceresi({this.ustId, this.klasor});
+  const _KlasorPenceresi({this.ustId, this.alanId, this.klasor});
   final String? ustId;
+
+  /// Boşsa açık alan.
+  final String? alanId;
   final Klasor? klasor;
 
   @override
@@ -38,7 +45,7 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
   VurguRenk get _renk =>
       _secilen ??
       widget.klasor?.renk ??
-      context.depoOku.yeniKlasorRengi(widget.ustId);
+      context.depoOku.yeniKlasorRengi(widget.ustId, widget.alanId);
 
   @override
   void dispose() {
@@ -59,7 +66,12 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
         gezgin.pop(depo.klasorBul(eski.id));
       } else {
         gezgin.pop(
-          await depo.klasorEkle(_ad.text, renk: _secilen, ustId: widget.ustId),
+          await depo.klasorEkle(
+            _ad.text,
+            renk: _secilen,
+            ustId: widget.ustId,
+            alanId: widget.alanId,
+          ),
         );
       }
     } finally {
@@ -78,7 +90,7 @@ class _KlasorPenceresiState extends State<_KlasorPenceresi> {
         children: [
           PencereBasligi(
             widget.klasor == null ? 'Yeni klasör' : 'Klasörü düzenle',
-            alt: depo.yolYazisi(depo.alan.id, widget.ustId),
+            alt: depo.yolYazisi(widget.alanId ?? depo.alan.id, widget.ustId),
           ),
           const SizedBox(height: 14),
           Row(

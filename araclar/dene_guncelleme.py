@@ -26,7 +26,11 @@ def not_yaz(ad, yazi):
     if var("Ekle"):
         dokun("Ekle")
         dokun("Not")
-        dokun("kitaplığı", tam=False)
+        # v1.0.1'den önce yer, listedeki kitaplık satırıyla seçilirdi.
+        if var("Buraya ekle"):
+            dokun("Buraya ekle")
+        else:
+            dokun("kitaplığı", tam=False)
     else:
         dokun("Yeni not")
     time.sleep(2)

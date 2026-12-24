@@ -103,13 +103,17 @@ extension Kolaylik on WidgetTester {
     await pump();
   }
 
-  /// + menüsünden yeni not açar.
-  Future<void> yeniNot([String yer = 'Kişisel kitaplığı']) async {
+  /// + menüsünden yeni not açar; [klasor] verilirse önce ona girer.
+  Future<void> yeniNot([String? klasor]) async {
     await tap(dugme('Ekle'));
     await pumpAndSettle();
     await tap(dugme('Not'));
     await pumpAndSettle();
-    await tap(dugme(yer));
+    if (klasor != null) {
+      await tap(dugme(RegExp('^$klasor, ')));
+      await pumpAndSettle();
+    }
+    await tap(dugme('Buraya ekle'));
     await bekle();
     await bekle();
   }

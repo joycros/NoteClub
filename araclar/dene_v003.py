@@ -14,10 +14,10 @@ def kurulum():
     bul("Bugün", sure=40)
 
 
-def not_ekle(ad, yazi, yer):
+def not_ekle(ad, yazi):
     dokun("Ekle")
     dokun("Not")
-    dokun(yer)
+    dokun("Buraya ekle")
     time.sleep(2)
     yaz(ad)
     enter()
@@ -43,8 +43,8 @@ def klasor_ekle():
 
 
 def notlar():
-    not_ekle("Ohm yasasi", "gerilim ve akim", "Kişisel kitaplığı")
-    not_ekle("Liste", "ekmek sut", "Kişisel kitaplığı")
+    not_ekle("Ohm yasasi", "gerilim ve akim")
+    not_ekle("Liste", "ekmek sut")
     dokun("Kitaplık")
     bul("Ohm yasasi", tam=False)
     cek("04_notlar")
@@ -55,7 +55,8 @@ def tasi():
     cek("05_secim")
     dokun("Taşı")
     cek("06_tasi")
-    dokun("Fizik")
+    dokun("Fizik, ", tam=False)
+    dokun("Buraya taşı")
     time.sleep(1)
     cek("07_tasindi")
     dokun("Fizik", tam=False)
@@ -102,7 +103,6 @@ def kapat_ac():
     cek("11_acik_tema")
     dokun("Kitaplık menüsü")
     dokun("Kutular")
-    geri()
     cek("12_kutular")
 
 

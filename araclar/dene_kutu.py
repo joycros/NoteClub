@@ -12,7 +12,7 @@ def kutu():
     bul("Bugün", sure=40)
     dokun("Ekle")
     dokun("Çizim")
-    dokun("Kişisel kitaplığı")
+    dokun("Buraya ekle")
     time.sleep(2)
     cek("0_sayfa")
     dokun("Kalem")
