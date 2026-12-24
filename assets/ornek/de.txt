@@ -1,0 +1,124 @@
+=== hosgeldin | Willkommen bei {uygulama} | yildiz | sari
+Diese Notiz ist eine kurze Tour. Tippe irgendwo hin und ändere, was du willst, du kannst nichts kaputt machen.
+! yesil | Alles, was du schreibst, bleibt **nur auf diesem Handy**. Du brauchst kein Konto und kein Internet.
+## Schreib los
+Tippe auf eine leere Stelle und schreib. Das **+** über der Tastatur fügt einen neuen Baustein ein, **Aa** ändert das Aussehen des Textes.
+Text kann **fett**, *kursiv*, __unterstrichen__ oder ~~durchgestrichen~~ sein. Wichtiges kannst du ==sari:markieren== oder {mavi:farbig machen}.
+## Probier es gleich aus
+[ ] Tippe links auf das Kästchen, um diese Aufgabe abzuhaken
+[ ] Drück am Ende dieser Zeile Enter für eine neue
+[x] So sieht eine erledigte Aufgabe aus
+## Lange Notizen aufräumen
++- Tippe auf den Pfeil neben diesem Titel, um ihn zu öffnen
+  Hier verstecken sich Details, so bleibt die Notiz kurz.
+  - Auch Listen, Tabellen und Bilder passen hinein.
+## Was steckt im + Menü?
+- **{{Çizim}}**: mit dem Finger oder einem Stift zeichnen
+- **{{Belge tara}}**: das Foto eines Blatts in eine saubere Seite verwandeln
+- **{{Ses}}**: Unterricht aufnehmen, deine Notizen gehören zu dem Moment
+- **{{Tablo}}**, **{{Formül}}**, **{{Bilgi kutusu}}** und mehr
+## Halte Ordnung
+1. Leg in {{Kitaplık}} einen Ordner an und wähle seine Farbe.
+2. Halte eine Seite gedrückt, um sie zu verschieben, zu kopieren oder zu löschen.
+3. Was du aus Versehen löschst, wartet in {{Çöp kutusu}}.
+## Weitere Beispiele
+- [[fizik]]
+- [[hafta]]
+- [[gezi]]
+- [[cizim]]
+---
+> Du brauchst die Beispiele nicht? Lösch den Ordner {{Örnekler}}. So kommen sie zurück: {{Ayarlar}}, {{Örnek notları ekle}}.
+=== fizik | Physik: Gleichmäßig beschleunigte Bewegung | atom | mavi
+! mavi | Ändert sich die Geschwindigkeit jede Sekunde **um denselben Betrag**, ist die Beschleunigung konstant.
+## Formeln
+$$ v = v_0 + a t
+$$ x = v_0 t + \frac{1}{2} a t^2
+$$ v^2 = v_0^2 + 2 a x
+- **v₀** Anfangsgeschwindigkeit, **v** Endgeschwindigkeit (m/s)
+- **a** Beschleunigung (m/s²)
+- **x** zurückgelegter Weg (m)
+## Beispiel: stehendes Auto, a = 2 m/s²
+| t (s) | v (m/s) | x (m)
+| 0 | 0 | 0
+| 1 | 2 | 1
+| 2 | 4 | 4
+| 3 | 6 | 9
+| 4 | 8 | 16
+## Geschwindigkeit-Zeit-Diagramm
+@cizim grafik
+Die {yesil:grüne Fläche} unter der Geraden ist der zurückgelegte Weg.
+## Teste dich
++- Wie weit fährt das Auto in 5 Sekunden?
+  $$ x = \frac{1}{2} \cdot 2 \cdot 5^2 = 25
+  Es fährt ==sari:25 Meter==.
++- Was passiert, wenn die Beschleunigung null ist?
+  Die Geschwindigkeit ändert sich nie. Das heißt gleichförmige Bewegung.
++- Warum ist die Beschleunigung eines bremsenden Autos negativ?
+  Weil die Geschwindigkeit jede Sekunde sinkt; die Beschleunigung zeigt gegen die Bewegung.
+## Vor der Prüfung
+[x] Formeln auswendig aufschreiben
+[ ] Das Diagramm selbst zeichnen
+[ ] Noch drei Aufgaben lösen
+=== hafta | Wochenplan | hedef | mercan
+> Nimm dir am Sonntagabend fünf Minuten und plane hier deine Woche.
+## Drei Dinge für diese Woche
+[x] Physiknotizen ins Reine schreiben
+[ ] Ersten Entwurf der Präsentation fertigstellen
+[ ] Hotel für die Reise buchen
+## Programm
+| Tag | Morgen | Abend
+| Montag | Unterricht | Sport
+| Dienstag | Referat | Lesen
+| Mittwoch | Unterricht | Freunde
+| Donnerstag | Referat | Sport
+| Freitag | Einkaufen | Film
+## Erinnerung einrichten
+! mavi | In deinem Kalender steht morgen um 10:00 Uhr ein Beispieltermin: **{etkinlik}**. Lösch ihn, wenn du magst.
+1. Tippe auf **+** und wähle {{Görev}} oder {{Etkinlik}}.
+2. Wähle Tag und Uhrzeit und tippe auf {{Kaydet}}.
+3. Wenn du Mitteilungen erlaubt hast, meldet sich dein Handy rechtzeitig.
+## Am Ende der Woche
++- Was lief gut?
+  - Ich habe jeden Abend eine halbe Stunde gelesen.
++- Was ändere ich nächste Woche?
+  - Nachts bleibt das Handy in einem anderen Zimmer.
+=== gezi | Reise nach Kappadokien | ucak | turkuaz
+@resim gezi
+**3 Tage, 2 Nächte, 2 Personen.** Frühling und Herbst sind die schönsten Zeiten.
+! sari | Ballons starten nur bei gutem Wetter. Plane die Fahrt für den ersten Morgen, dann hast du am nächsten Tag noch eine Chance.
+## Tag für Tag
+### Tag 1: Göreme
+- Ballons bei Sonnenaufgang
+- Freilichtmuseum Göreme
+- Burg Uçhisar am späten Nachmittag
+### Tag 2: Unter der Erde
+- Unterirdische Stadt Derinkuyu
+- Wanderung im Ihlara-Tal
+### Tag 3: Avanos
+- Töpferwerkstatt
+- Frühstück am Roten Fluss
+## Budget (Beispielbeträge)
+| Ausgabe | Betrag
+| Anreise | 180 €
+| Hotel, 2 Nächte | 160 €
+| Essen | 90 €
+| Museen | 50 €
+| Summe | 480 €
+## Packliste
+[ ] Ein warmer Pullover, morgens ist es kühl
+[ ] Bequeme Wanderschuhe
+[ ] Ladegerät
+[ ] Ausweis
+## Passende Notiz
+Denk an das Hotel: [[hafta]]
+=== cizim | Beispielzeichnung | palet | lila
+=== etkinlik | {uygulama} entdecken
+=== yazi
+baslik = Meine Stifte
+vurgu = Wichtiges markieren
+sekil = Formen
+su = Wasserkreislauf
+buhar = Verdunstung
+yogun = Kondensation
+yagis = Regen
+deniz = Meer

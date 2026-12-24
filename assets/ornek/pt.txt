@@ -1,0 +1,124 @@
+=== hosgeldin | Boas-vindas ao {uygulama} | yildiz | sari
+Esta nota é um passeio rápido. Toque onde quiser e mude o que quiser, não dá para estragar nada.
+! yesil | Tudo o que você escreve fica **só neste celular**. Não precisa de conta nem de internet.
+## Comece a escrever
+Toque em um espaço vazio e escreva. O **+** acima do teclado adiciona um bloco novo, **Aa** muda a aparência do texto.
+O texto pode ficar em **negrito**, *itálico*, __sublinhado__ ou ~~riscado~~. Dá também para ==sari:destacar== o que importa ou {mavi:colocar cor}.
+## Experimente agora
+[ ] Toque na caixinha à esquerda para concluir esta tarefa
+[ ] Aperte Enter no fim desta linha para adicionar outra
+[x] Uma tarefa concluída fica assim
+## Organize notas longas
++- Toque na seta ao lado deste título para abrir
+  Os detalhes ficam guardados aqui e a nota continua curta.
+  - Dentro também cabem listas, tabelas e imagens.
+## O que tem no menu +?
+- **{{Çizim}}**: desenhe com o dedo ou com uma caneta
+- **{{Belge tara}}**: transforme a foto de um papel em uma página limpa
+- **{{Ses}}**: grave a aula e suas notas ficam ligadas àquele momento
+- **{{Tablo}}**, **{{Formül}}**, **{{Bilgi kutusu}}** e mais
+## Mantenha tudo em ordem
+1. Crie uma pasta em {{Kitaplık}} e escolha a cor.
+2. Toque e segure uma página para mover, copiar ou excluir.
+3. O que você apagar sem querer espera em {{Çöp kutusu}}.
+## Mais exemplos
+- [[fizik]]
+- [[hafta]]
+- [[gezi]]
+- [[cizim]]
+---
+> Não quer os exemplos? Exclua a pasta {{Örnekler}}. Para trazê-los de volta: {{Ayarlar}}, {{Örnek notları ekle}}.
+=== fizik | Física: Aceleração constante | atom | mavi
+! mavi | Se a velocidade muda **o mesmo tanto** a cada segundo, a aceleração é constante.
+## Fórmulas
+$$ v = v_0 + a t
+$$ x = v_0 t + \frac{1}{2} a t^2
+$$ v^2 = v_0^2 + 2 a x
+- **v₀** velocidade inicial, **v** velocidade final (m/s)
+- **a** aceleração (m/s²)
+- **x** distância percorrida (m)
+## Exemplo: um carro parado, a = 2 m/s²
+| t (s) | v (m/s) | x (m)
+| 0 | 0 | 0
+| 1 | 2 | 1
+| 2 | 4 | 4
+| 3 | 6 | 9
+| 4 | 8 | 16
+## Gráfico de velocidade e tempo
+@cizim grafik
+A {yesil:área verde} sob a reta é a distância percorrida.
+## Teste seus conhecimentos
++- Quantos metros o carro anda em 5 segundos?
+  $$ x = \frac{1}{2} \cdot 2 \cdot 5^2 = 25
+  Ele anda ==sari:25 metros==.
++- O que acontece se a aceleração for zero?
+  A velocidade nunca muda. Isso se chama movimento retilíneo uniforme.
++- Por que a aceleração de um carro freando é negativa?
+  Porque a velocidade cai a cada segundo; a aceleração aponta contra o movimento.
+## Antes da prova
+[x] Escrever as fórmulas de memória
+[ ] Desenhar o gráfico
+[ ] Resolver mais três exercícios
+=== hafta | Plano da semana | hedef | mercan
+> Tire cinco minutos no domingo à noite e monte sua semana aqui.
+## Três coisas para esta semana
+[x] Passar a limpo as notas de física
+[ ] Terminar a primeira versão da apresentação
+[ ] Reservar o hotel da viagem
+## Programação
+| Dia | Manhã | Noite
+| Segunda | Aulas | Esporte
+| Terça | Apresentação | Leitura
+| Quarta | Aulas | Amigos
+| Quinta | Apresentação | Esporte
+| Sexta | Compras | Filme
+## Crie um lembrete
+! mavi | Colocamos um evento de exemplo no seu calendário para amanhã às 10:00: **{etkinlik}**. Exclua se quiser.
+1. Toque no botão **+** e escolha {{Görev}} ou {{Etkinlik}}.
+2. Escolha o dia e a hora e toque em {{Kaydet}}.
+3. Se você permitiu notificações, o celular avisa na hora certa.
+## No fim da semana
++- O que deu certo?
+  - Li meia hora todas as noites.
++- O que vou mudar na próxima semana?
+  - À noite vou deixar o celular em outro cômodo.
+=== gezi | Viagem à Capadócia | ucak | turkuaz
+@resim gezi
+**3 dias, 2 noites, 2 pessoas.** Primavera e outono são as melhores épocas.
+! sari | Os balões só sobem se o tempo ajudar. Marque para a primeira manhã e você terá outra chance no dia seguinte.
+## Dia a dia
+### Dia 1: Göreme
+- Balões ao nascer do sol
+- Museu a Céu Aberto de Göreme
+- Castelo de Uçhisar no fim da tarde
+### Dia 2: Debaixo da terra
+- Cidade subterrânea de Derinkuyu
+- Caminhada no vale de Ihlara
+### Dia 3: Avanos
+- Oficina de cerâmica
+- Café da manhã à beira do rio Vermelho
+## Orçamento (valores de exemplo)
+| Despesa | Valor
+| Transporte | R$ 900
+| Hotel, 2 noites | R$ 800
+| Comida | R$ 450
+| Museus | R$ 250
+| Total | R$ 2.400
+## Mala
+[ ] Um casaco quente, as manhãs são frias
+[ ] Sapatos confortáveis para caminhar
+[ ] Carregador
+[ ] Documento de identidade
+## Nota relacionada
+Não esqueça o hotel: [[hafta]]
+=== cizim | Desenho de exemplo | palet | lila
+=== etkinlik | Explorar o {uygulama}
+=== yazi
+baslik = Minhas canetas
+vurgu = Destaque o que importa
+sekil = Formas
+su = Ciclo da água
+buhar = Evaporação
+yogun = Condensação
+yagis = Chuva
+deniz = Mar

@@ -1,0 +1,124 @@
+=== hosgeldin | Welcome to {uygulama} | yildiz | sari
+This note is a short tour. Tap anywhere and change it as you like, you can't break anything.
+! yesil | Everything you write stays **only on this phone**. You don't need an account or the internet.
+## Start writing
+Tap an empty spot and write. **+** above the keyboard adds a new block, **Aa** changes how the text looks.
+Text can be **bold**, *italic*, __underlined__ or ~~crossed out~~. You can ==sari:highlight== what matters or {mavi:give it a color}.
+## Try it now
+[ ] Tap the box on the left to finish this task
+[ ] Press Enter at the end of this line to add a new one
+[x] A finished task looks like this
+## Tidy up long notes
++- Tap the arrow next to this title to open it
+  Details hide in here, so the note stays short.
+  - You can put lists, tables and pictures inside, too.
+## What's in the + menu?
+- **{{Çizim}}**: draw with your finger or a pen
+- **{{Belge tara}}**: turn a photo of paper into a clean page
+- **{{Ses}}**: record a class, your notes link to that moment
+- **{{Tablo}}**, **{{Formül}}**, **{{Bilgi kutusu}}** and more
+## Stay organized
+1. Create a folder in {{Kitaplık}} and pick its color.
+2. Touch and hold a page to move, copy or delete it.
+3. Anything you delete by mistake waits in {{Çöp kutusu}}.
+## More examples
+- [[fizik]]
+- [[hafta]]
+- [[gezi]]
+- [[cizim]]
+---
+> Don't need the examples? Delete the {{Örnekler}} folder. To get them back: {{Ayarlar}}, {{Örnek notları ekle}}.
+=== fizik | Physics: Constant acceleration | atom | mavi
+! mavi | If the velocity changes by **the same amount** every second, the acceleration is constant.
+## Formulas
+$$ v = v_0 + a t
+$$ x = v_0 t + \frac{1}{2} a t^2
+$$ v^2 = v_0^2 + 2 a x
+- **v₀** initial velocity, **v** final velocity (m/s)
+- **a** acceleration (m/s²)
+- **x** distance traveled (m)
+## Example: a car at rest, a = 2 m/s²
+| t (s) | v (m/s) | x (m)
+| 0 | 0 | 0
+| 1 | 2 | 1
+| 2 | 4 | 4
+| 3 | 6 | 9
+| 4 | 8 | 16
+## Velocity-time graph
+@cizim grafik
+The {yesil:green area} under the line is the distance traveled.
+## Test yourself
++- How far does the car go in 5 seconds?
+  $$ x = \frac{1}{2} \cdot 2 \cdot 5^2 = 25
+  It goes ==sari:25 meters==.
++- What happens if the acceleration is zero?
+  The velocity never changes. This is called uniform motion.
++- Why is the acceleration of a braking car negative?
+  Because its velocity drops every second; the acceleration points against the motion.
+## Before the exam
+[x] Write the formulas from memory
+[ ] Draw the graph yourself
+[ ] Solve three more problems
+=== hafta | Weekly plan | hedef | mercan
+> Take five minutes on Sunday evening and set up your week here.
+## Three things for this week
+[x] Rewrite the physics notes
+[ ] Finish the first draft of the presentation
+[ ] Book a hotel for the trip
+## Schedule
+| Day | Morning | Evening
+| Monday | Classes | Sports
+| Tuesday | Presentation | Reading
+| Wednesday | Classes | Friends
+| Thursday | Presentation | Sports
+| Friday | Shopping | Movie
+## Set a reminder
+! mavi | We put a sample event in your calendar for tomorrow at 10:00: **{etkinlik}**. Delete it if you like.
+1. Tap the **+** button and choose {{Görev}} or {{Etkinlik}}.
+2. Pick the day and time, then tap {{Kaydet}}.
+3. If you allowed notifications, your phone lets you know in time.
+## At the end of the week
++- What went well?
+  - I read for half an hour every evening.
++- What will I change next week?
+  - I'll leave my phone in another room at night.
+=== gezi | Trip to Cappadocia | ucak | turkuaz
+@resim gezi
+**3 days, 2 nights, 2 people.** Spring and fall are the best times.
+! sari | Balloons only fly when the weather is right. Plan it for the first morning so you can try again the next day.
+## Day by day
+### Day 1: Göreme
+- Balloons at sunrise
+- Göreme Open Air Museum
+- Uçhisar Castle in the late afternoon
+### Day 2: Underground
+- Derinkuyu underground city
+- A walk in the Ihlara Valley
+### Day 3: Avanos
+- Pottery workshop
+- Breakfast by the Red River
+## Budget (sample amounts)
+| Expense | Amount
+| Travel | $180
+| Hotel, 2 nights | $160
+| Food | $90
+| Museums | $50
+| Total | $480
+## Packing
+[ ] A warm sweater, mornings are chilly
+[ ] Comfortable walking shoes
+[ ] Charger
+[ ] ID or passport
+## Related note
+Don't forget the hotel: [[hafta]]
+=== cizim | Sample drawing | palet | lila
+=== etkinlik | Explore {uygulama}
+=== yazi
+baslik = My pens
+vurgu = Highlight what matters
+sekil = Shapes
+su = Water cycle
+buhar = Evaporation
+yogun = Condensation
+yagis = Rain
+deniz = Sea
