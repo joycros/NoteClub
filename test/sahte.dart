@@ -1,7 +1,9 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show ValueChanged;
 import 'package:flutter/services.dart';
+import 'package:noteclub/gorevler/hatirlatici.dart';
 import 'package:noteclub/kilit/kilit.dart';
 import 'package:noteclub/ortak/cihaz.dart';
 import 'package:noteclub/pdf/pdf_motoru.dart';
@@ -255,5 +257,47 @@ class SahteYedek extends YedekKapisi {
         e.copySync(y);
       }
     }
+  }
+}
+
+/// Telefonun bildirimleri; kurulanları aklında tutar.
+class SahteBildirimler implements Bildirimler {
+  final planli = <int, Hatirlatma>{};
+  final olaylar = <String>[];
+  bool izin = false;
+  bool izinVerir = true;
+  bool bozuk = false;
+  Set<int> eskiler = {};
+  ValueChanged<String?>? dokunuldu;
+
+  @override
+  Future<void> kur(ValueChanged<String?> d) async {
+    if (bozuk) throw Exception('yok');
+    dokunuldu = d;
+  }
+
+  @override
+  Future<bool> izinVar() async => izin;
+  @override
+  Future<bool> izinIste() async {
+    olaylar.add('izin');
+    return izin = izinVerir;
+  }
+
+  @override
+  Future<void> ayarlariAc() async => olaylar.add('ayarlar');
+  @override
+  Future<Set<int>> bekleyenler() async => {...eskiler, ...planli.keys};
+  @override
+  Future<void> planla(Hatirlatma h) async {
+    planli[h.no] = h;
+    olaylar.add('planla ${h.no}');
+  }
+
+  @override
+  Future<void> iptal(int no) async {
+    planli.remove(no);
+    eskiler.remove(no);
+    olaylar.add('iptal $no');
   }
 }

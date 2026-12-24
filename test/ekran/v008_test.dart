@@ -18,7 +18,7 @@ import 'package:noteclub/ortak/bicim.dart';
 import 'package:noteclub/ortak/renkler.dart';
 import 'package:noteclub/veri/modeller.dart';
 
-import '../gorev_test.dart' show SahteBildirimler;
+import '../sahte.dart' show SahteBildirimler;
 import '../yardimci.dart';
 
 const yatay = Size(1280, 800), dikey = Size(800, 1280);

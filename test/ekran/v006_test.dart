@@ -7,7 +7,7 @@ import 'package:noteclub/gorevler/hatirlatici.dart';
 import 'package:noteclub/ortak/bicim.dart';
 import 'package:noteclub/ortak/renkler.dart';
 
-import '../gorev_test.dart' show SahteBildirimler;
+import '../sahte.dart' show SahteBildirimler;
 import '../yardimci.dart';
 
 void main() {
