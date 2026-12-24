@@ -32,6 +32,7 @@ class Dugum:
         self.yazi = a.get("text", "")
         self.etiket = a.get("content-desc", "")
         self.sinif = a.get("class", "")
+        self.odakta = a.get("focused") == "true"
         self.secili = a.get("selected") == "true" or a.get("checked") == "true"
         x = list(map(int, re.findall(r"-?\d+", a.get("bounds", "[0,0][0,0]"))))
         self.kutu = x
@@ -103,6 +104,17 @@ def dokun(metin, tam=True, bekle=0.9):
     return d
 
 
+def kutu(n=0, bekle=0.9):
+    """Yazı kutusuna dokunur; içindeki silik ipucu ağaçta görünmez."""
+    son = time.time() + 15
+    while True:
+        l = [d for d in agac() if d.sinif.endswith("EditText")]
+        if len(l) > n:
+            return nokta(*l[n].orta, bekle=bekle)
+        assert time.time() < son, "Yazı kutusu yok"
+        time.sleep(0.5)
+
+
 def nokta(x, y, bekle=0.9):
     kabuk(f"input tap {int(x)} {int(y)}")
     time.sleep(bekle)
@@ -126,12 +138,28 @@ def yaz(metin):
     while not klavye_acik() and time.time() < son:
         time.sleep(0.3)
     time.sleep(0.4)
-    for i, k in enumerate(metin.split(" ")):
-        if i:
-            kabuk("input keyevent 62")
-        if k:
-            kabuk("input text '" + k.replace("'", "") + "'")
-    time.sleep(0.8)
+    for _ in range(3):
+        for i, k in enumerate(metin.split(" ")):
+            if i:
+                kabuk("input keyevent 62")
+            if k:
+                kabuk("input text '" + k.replace("'", "") + "'")
+        time.sleep(0.8)
+        if not _eksik(metin):
+            return
+        # Klavye ilk açılışta hazır olmadan gelen harfleri yutuyor; baştan yazılır.
+        print(f"Harfler yutuldu, yeniden yazılıyor: {metin}", flush=True)
+        kabuk("input keycombination 113 29")
+        kabuk("input keyevent 67")
+
+
+def _eksik(metin):
+    """Kutudaki yazı, yazılmak istenenin birkaç harfi eksik hali mi?"""
+    for d in agac():
+        if d.odakta and d.sinif.endswith("EditText"):
+            y = iter(metin)
+            return 0 < len(d.yazi) < len(metin) and all(h in y for h in d.yazi)
+    return False
 
 
 def tus(kod, bekle=0.8):
