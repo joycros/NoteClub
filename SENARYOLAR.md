@@ -10,6 +10,8 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 |---|---|---|
 | N21, NR dizileri | Notta "Yinele" art arda basınca yalnız ilk adımı getiriyordu; her şey geri alınıp yeni bir şey yazılınca eski adım yeni yazıya karışıyor, not bozulabiliyordu | v0.0.6'da düzeldi |
 | Y05 | İçi boş gelen yedek dosyası "yüklendi" sayılıp notların yerine boş kitaplık konuyordu | v0.0.9'da düzeldi |
+| Kod incelemesi, S17 | Geçmiş doluyken en alttaki en eski hale dönmek istenince o hal yer açmak için siliniyor, not değişmediği halde "dönüldü" deniyordu | v1.0.1'de düzeldi |
+| Kod incelemesi | 2 MB'tan uzun notun eski hali Android'in okuma sınırına takılıp açılmayabiliyordu | v1.0.1'de düzeldi |
 
 ## Telefon ve tablet emülatöründe bulunan hatalar
 
@@ -46,7 +48,7 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 
 <!-- liste -->
 
-**337 senaryo, 337 geçti, 0 kaldı.**
+**389 senaryo, 389 geçti, 0 kaldı.**
 
 ## Kitaplık, klasör, arama, çalışma alanı (72)
 
@@ -125,6 +127,38 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | K51 | Klasörün içindeyken + ile not eklenir | O klasör hazır seçilidir, not oraya gider | geçti |
 | K52 | Bir klasör ile bir sayfa birlikte seçilip silinir, Geri al denir | İkisi de tek dokunuşla döner | geçti |
 
+## Nereye eklensin, taşıma ve Kitaplık menüsü (27)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| B01 | Ana sayfada + ve Not a basılır, hiç klasöre girmeden Buraya ekle denir | Not en üste, hiçbir klasöre girmeden eklenir | geçti |
+| B02 | Kitaplık’ta Fizik › Elektrik açıkken + ve Not a basılır | Seçim Elektrik’te başlar, tek dokunuşla oraya eklenir | geçti |
+| B03 | Kitaplık’ta Fizik açık bırakılıp ana sayfadan + ile not eklenir | Ana sayfadan hep en üstte başlar | geçti |
+| B04 | Üç kat inilir, geri tuşuna dört kez basılır | Her basış bir kat çıkar, sonra Ekle menüsüne döner, sonra kapanır | geçti |
+| B05 | Üç kat inilip yoldaki Fizik adına, sonra Kişisel’e dokunulur | Ara katlar atlanıp doğrudan oraya dönülür | geçti |
+| B06 | Boş klasöre girilir, orada Yeni klasör açılır, içine not eklenir | Yeni klasörün içine girilir, not oraya gider | geçti |
+| B07 | Yeni klasör penceresi açılıp vazgeçilir | Aynı klasörde kalınır, klasör eklenmez | geçti |
+| B08 | Pencere Elektrik’teyken Elektrik, sonra Fizik silinir | Hâlâ duran en yakın üst klasöre çıkılır, not kaybolmaz | geçti |
+| B09 | Ses için klasöre girilip seçilir, ses penceresinden geri dönülür | Aynı klasöre dönülür, baştan seçmek gerekmez | geçti |
+| B10 | 12 kat iç içe, uzun adlı klasörlerin en altına inilir | Yolun sonu görünür, hiçbir yazı taşmaz, not en alta eklenir | geçti |
+| B11 | %200 yazı ve 320 birim genişlikte 30 klasör arasından sonuncusu seçilir | Liste kayar, düğme hep görünür, taşma olmaz | geçti |
+| B12 | Kilitli klasöre girilir | İçindekiler görünmez, Yeni klasör çalışmaz, ama içine eklenebilir | geçti |
+| B13 | Buraya ekle düğmesine iki kez hızla basılır | Tek not açılır | geçti |
+| B14 | Yeni klasör simgesi ile renkli klasör simgelerinin boyuna bakılır | Ekleme ve taşıma penceresinde hepsi aynı boydadır | geçti |
+| B15 | Kitaplık ada göre sıralıyken yer seçilir | Klasörler burada da ada göre gelir | geçti |
+| B20 | Fizik’teki not Kimya’ya taşınır | Pencere Fizik’te açılır, orada düğme çalışmaz; Kimya’ya taşınır | geçti |
+| B21 | Fizik klasörü taşınırken kendi satırına dokunulur | Satır soluktur, içine girilmez; Kimya’nın içine taşınır | geçti |
+| B22 | Taşıma penceresinde iki kat inilip geri tuşuna basılır, sonra dışarı dokunulur | Geri bir kat çıkar; dışarı dokununca pencere kapanır, bir şey taşınmaz | geçti |
+| B23 | İki çalışma alanı varken not öbür alanın klasörüne taşınır | Yol Alanlar’dan başlar, orada düğme çalışmaz; not öbür alana geçer | geçti |
+| B24 | Not taşınırken öbür alanda Yeni klasör açılır | Klasör o alanda oluşur, not oraya gider, açık alan değişmez | geçti |
+| B25 | Tek çalışma alanı varken taşıma penceresi açılır | Yolda Alanlar görünmez, geri tuşu en üstte pencereyi kapatır | geçti |
+| B26 | Pencere açıkken hedef klasör silinir, sonra Buraya taşı denir | Bir üst klasöre taşınır, çöpteki klasöre gitmez | geçti |
+| B27 | Farklı klasörlerdeki notlar birlikte seçilip taşınmak istenir | Pencere hepsinin ortak üst klasöründe açılır | geçti |
+| B30 | Menü açılır, sırayla her sıralama ve görünüm seçilir | Her dokunuş işini yapıp menüyü kapatır, tik seçilende durur | geçti |
+| B31 | Menü telefonda, dikey ve yatay tablette açılır | Küçük kalır, düğmenin hemen altında sağa yaslıdır, ekrandan taşmaz | geçti |
+| B32 | %200 yazıyla küçük telefonda menünün en altındaki Kutular seçilir | Menü kayar, hiçbir yazı kesilmez | geçti |
+| B33 | Menüden Seç, sonra yeniden menüden Klasör ekle denir | Seçim başlar; klasör açık klasörün içine eklenir | geçti |
+
 ## Notlar (48)
 
 | No | Yapılan | Beklenen | Sonuç |
@@ -177,6 +211,36 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | N21 | Geri al düğmesine yazılanlar bitene kadar, sonra 10 kez daha basılır | Not boşalır, hata çıkmaz, yinele ile yazı döner | geçti |
 | N22 | Yalnız ayraç ya da boş tablo eklenip nottan çıkılır | Not silinmez, listede "Adsız not" olarak durur | geçti |
 | N23 | Başlık yazılıp Enter a basılır | İmleç notun içine geçer, başlığa satır eklenmez | geçti |
+
+## Sürüm geçmişi (25)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| S01 | v1.0.0’dan kalma 50 eski hali olan nota güncellemeden sonra bakılır | En yeni 20’si görünür | geçti |
+| S02 | 50 eski hali olan notun yazısı güncellemeden sonra değiştirilir | Fazla eskiler silinir, en yeniler ve yazmadan önceki hal durur | geçti |
+| S03 | Üç notun 50, 35 ve 5 eski hali varken uygulama açılışta temizlik yapar | 20, 20 ve 5 kalır; hiç açılmayan notlar da yer kaplamaz | geçti |
+| S04 | Not 30 kez açılıp değiştirilip kapatılır | En çok 20 hal saklanır, hepsi farklı ve en yeniden eskiye sıralıdır | geçti |
+| S05 | On dakika dolmadan üç kez girilip değiştirilip çıkılır | Her çıkıştaki hal ayrı ayrı durur | geçti |
+| S06 | On dakikalık kayıt alındıktan hemen sonra bir harf daha yazılıp çıkılır | Kayıttaki hal ile çıkıştaki hal ayrı durur, kaybolan olmaz | geçti |
+| S07 | Çıkışta saklanan nota bir saat sonra girilip harf harf yazılır | Yarım yazılar araya girmez, yalnız bir saat önceki hal görünür | geçti |
+| S08 | Değişiklik geri alınıp eski haliyle çıkılır, bu beş kez yapılır | Aynı hal üst üste saklanmaz | geçti |
+| S09 | Yalnız notun adı değiştirilip çıkılır | Eski adıyla olan hal geçmişte durur, dönünce adı da döner | geçti |
+| S10 | Eski hale dönülür, sonra yeni haline, sonra yine eskiye dönülür | Hiçbiri kaybolmaz | geçti |
+| S11 | Bir notun geçmişi temizlenir, yanında iki not daha vardır | Not aynen durur, öbürlerinin geçmişine dokunulmaz | geçti |
+| S12 | Geçmiş temizlendikten sonra nota yazmaya devam edilir | Geçmiş yeniden birikmeye başlar | geçti |
+| S13 | Boş geçmiş temizlenir, olmayan bir eski hal silinir, ona dönülmek istenir | Hata çıkmaz, not değişmez, boşuna yeni kayıt oluşmaz | geçti |
+| S14 | Kaydı 1 MB olan not beş kez değiştirilip çıkılır | Bütün halleri eksiksiz geri gelir | geçti |
+| S17 | 20 eski hal doluyken listenin en altındaki en eski hale dönülür | Yer açmak için o hal silinmez, not gerçekten ona döner | geçti |
+| S15 | Çizim ve resim sayfaları için çıkışta saklama istenir | Geçmiş yalnız notlarda tutulur | geçti |
+| S16 | Not kalıcı silinir | Çıkışta saklanan halleri de silinir | geçti |
+| S20 | Nota girilip hiç dokunmadan çıkılır, bu üç kez yapılır | Geçmişe hiçbir şey eklenmez | geçti |
+| S21 | Nota yazılıp hemen çıkılır, yeniden girilip biraz daha yazılır | İlk çıkıştaki hal geçmişte görünür, dokununca açılır ve ona dönülür | geçti |
+| S22 | Yeni not açılıp boş bırakılır, sonra yalnız adı yazılıp çıkılır | Boş not iz bırakmaz; adı olan not durur, geçmişi boş görünür | geçti |
+| S23 | Geçmişi temizle denir, önce Vazgeç, sonra Temizle seçilir | Vazgeçince hepsi durur; temizleyince liste boşalır, not aynen kalır | geçti |
+| S24 | Bir eski hale basılı tutulur, Sil denir | Yalnız o hal gider, öbürleri ve not durur | geçti |
+| S25 | Bir eski hal açıkken geçmiş başka yerden temizlenir, Bu hale dön denir | Not bozulmaz; “artık yok” denip boş listeye dönülür | geçti |
+| S26 | Bu hale dön düğmesine iki kez hızla basılır | Bir kez döner, nota gelinir, not açık kalır | geçti |
+| S27 | 20 eski hal varken %200 yazıyla küçük telefonda listeye bakılır | Taşma olmaz, en alttaki hale kadar inilir | geçti |
 
 ## Çizim (52)
 
@@ -389,29 +453,29 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | PR35 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 35) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR06 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 6) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR36 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 36) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR21 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 21) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR11 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 11) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR07 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 7) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR37 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 37) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR22 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 22) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR21 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 21) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR08 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 8) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR12 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 12) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR38 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 38) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR23 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 23) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR09 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 9) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR11 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 11) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR22 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 22) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR39 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 39) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR13 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 13) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR24 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 24) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR10 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 10) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR09 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 9) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR23 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 23) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR12 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 12) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR40 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 40) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR14 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 14) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR10 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 10) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR24 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 24) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR13 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 13) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR25 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 25) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR15 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 15) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR14 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 14) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR26 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 26) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR16 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 16) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR15 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 15) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR27 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 27) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR17 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 17) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR16 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 16) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR28 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 28) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR17 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 17) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR29 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 29) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR18 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 18) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR30 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 30) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
