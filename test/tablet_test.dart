@@ -97,6 +97,17 @@ void main() {
     expect(find.text('Açık sayfa yok'), findsOneWidget);
   });
 
+  testWidgets('ekran okuyucu listeyi de yandaki sayfayı da okur', (t) async {
+    final s = t.ensureSemantics();
+    await hazirla(t);
+    expect(find.bySemanticsLabel(RegExp('^Tümü')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Açık sayfa yok')), findsOneWidget);
+    await t.sayfa('Birinci');
+    expect(find.bySemanticsLabel(RegExp('^Tümü')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^İkinci')), findsOneWidget);
+    s.dispose();
+  });
+
   testWidgets('başka sayfaya geçerken yazılanlar kaydedilir', (t) async {
     final d = await hazirla(t);
     await t.sayfa('Birinci');
