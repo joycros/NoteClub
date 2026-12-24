@@ -121,6 +121,11 @@ def kaydir(x1, y1, x2, y2, ms=350, bekle=0.8):
 
 def yaz(metin):
     """Yalnız ASCII; adb Türkçe harf gönderemez."""
+    # Klavye açılırken gönderilen tuşlar emülatörde yolda kaybolabiliyor.
+    son = time.time() + 6
+    while not klavye_acik() and time.time() < son:
+        time.sleep(0.3)
+    time.sleep(0.4)
     for i, k in enumerate(metin.split(" ")):
         if i:
             kabuk("input keyevent 62")
