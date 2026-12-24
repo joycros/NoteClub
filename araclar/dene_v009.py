@@ -1,5 +1,6 @@
 """v0.0.9 denemesi: ayarlar, uygulama kilidi, sayfa kilidi, yedek ve geri yükleme."""
 
+import re
 import sys
 
 from cihaz import *
@@ -9,6 +10,11 @@ APK = sys.argv[1]
 
 
 def sifre(s):
+    # Yavaş makinede önceki denemeden rakam kalmış olabilir.
+    for _ in range(6):
+        if not any(re.search(r"^[1-9] hane girildi", x) for d in agac() for x in d.hepsi.split("\n")):
+            break
+        dokun("Son haneyi sil", bekle=0.2)
     for h in s:
         dokun(h, bekle=0.15)
     time.sleep(1)
@@ -106,8 +112,9 @@ def kilit():
         sifre("0000")
     bul("saniye bekle", tam=False)
     cek("08_bekle")
-    sifre("2580")
-    assert var("Şifreni gir"), "Beklerken açıldı"
+    dokun("2", bekle=0.2)
+    dokun("5", bekle=0.2)
+    assert var("0 hane girildi", tam=False), "Beklerken rakam yazıldı"
     time.sleep(31)
     sifre("2580")
     bul("Bugün", tam=False)
