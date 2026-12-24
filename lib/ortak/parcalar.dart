@@ -51,6 +51,8 @@ class _DokunState extends State<Dokun> {
       onLongPress: widget.onLongPress,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
+        // İçindeki yazı düğmenin adı olsun diye dokunma yalnız üstte söylenir.
+        excludeFromSemantics: true,
         onTap: widget.onTap,
         onLongPress: widget.onLongPress,
         onTapDown: etkin ? (_) => _bas(true) : null,
@@ -258,6 +260,7 @@ class Anahtar extends StatelessWidget {
       onTap: () => onDegis(!acik),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
         onTap: () => onDegis(!acik),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 9),
@@ -330,4 +333,24 @@ class Cip extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Sığarsa eşit aralıklı, dar ekranda yana kayan sıra.
+class KayanSira extends StatelessWidget {
+  const KayanSira({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, k) => SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minWidth: k.maxWidth),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: children,
+        ),
+      ),
+    ),
+  );
 }

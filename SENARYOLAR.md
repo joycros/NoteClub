@@ -1,11 +1,333 @@
-# Senaryolar
+# Kurgusal senaryolar
 
-Büyük genel testte baştan sona oynanacak kurgular. Veriler uydurmadır. Kısa otomatik senaryolar `test/` içinde; burada uzun olanlar durur.
+Bir insanın uygulamada yapabileceği şeyler, adım adım denenir. Aşağıdaki liste otomatik çalışan senaryolardır; her düzeltmeden sonra hepsi yeniden çalışır. Bütün veriler uydurmadır.
 
-| No | Senaryo | Beklenen | Sonuç |
+Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasında karışık işlem yapar ve her adımda kaydın bozulmadığına bakar. Dizi numarası sabittir, aynı dizi her seferinde aynı işlemleri yapar.
+
+## Senaryoların bulduğu hatalar
+
+| Bulan | Hata | Durum |
+|---|---|---|
+| N21, NR dizileri | Notta "Yinele" art arda basınca yalnız ilk adımı getiriyordu; her şey geri alınıp yeni bir şey yazılınca eski adım yeni yazıya karışıyor, not bozulabiliyordu | v0.0.6'da düzeldi |
+| Y05 | İçi boş gelen yedek dosyası "yüklendi" sayılıp notların yerine boş kitaplık konuyordu | v0.0.9'da düzeldi |
+
+## Telefon ve tablet emülatöründe bulunan hatalar
+
+| Hata | Durum |
+|---|---|
+| Tablette dikey tutarken açılan sayfa, tablet yan çevrilince listenin yanına geçmiyor, bütün ekranı kaplıyordu | v0.0.8'de düzeldi |
+| Uzun bildirimler (örneğin "Bu dosya açılamadı, bozuk olabilir") okunmadan kayboluyordu | v0.0.6'da düzeldi |
+| Ayarlarda aç kapa satırlarının yalnız küçük düğmesi çalışıyor, satırın kendisine basınca bir şey olmuyordu | v0.0.9'da düzeldi |
+
+<!-- liste -->
+
+**272 senaryo, 272 geçti, 0 kaldı.**
+
+## Kitaplık, klasör, arama, çalışma alanı (72)
+
+| No | Yapılan | Beklenen | Sonuç |
 |---|---|---|---|
-| U1 | Bir okul dönemi: aylarca ders notu, çizim, ses kaydı, PDF, görev, etkinlik; iç içe klasörler, birkaç alan | Her şey bulunur, sıralama ve arama doğru, uygulama yavaşlamaz | bekliyor |
-| U2 | Şanssız gün: yazarken arama gelir, pil biter, telefon dolar | Kaydedilen yazı durur, kaydedilemeyen söylenir | bekliyor |
-| U3 | Dalgın kullanıcı: yanlış klasörü siler, geri getirir, kilit şifresini unutur | Silinen eksiksiz döner, kilit atlatılamaz, ne yapacağı söylenir | bekliyor |
-| U4 | Yeni telefon: yedek al, boş cihazda geri yükle, içerikleri karşılaştır | Birebir aynı | bekliyor |
-| U5 | v0.0.1'den başlayıp aynı veriyle her sürümü sırayla üstüne kurmak | Hiçbir veri kaybolmaz | bekliyor |
+| K01 | 5 ders klasörü, her birine 4 sayfa eklenip uygulama kapatılıp açılır | Klasörler eklenme sırasıyla, sayıları 4 olarak döner | geçti |
+| K02 | Üç kat iç içe klasörün en altına sayfa eklenir | Üstteki bütün klasörlerin sayısı artar, yol doğru yazılır | geçti |
+| K03 | Orta klasör silinir, sonra çöpten geri alınır | Alt klasör ve sayfa eski yerine, aynı yolla döner | geçti |
+| K04 | Önce sayfa, sonra klasörü, sonra üst klasörü silinir; sayfa geri alınır | Sayfa kitaplığın en üstünde görünür, klasörler çöpte kalır | geçti |
+| K05 | Üst klasör geri alınır ama ayrıca silinmiş alt klasör çöpte bırakılır | Yalnız üst klasör görünür, alttaki çöpte kalır | geçti |
+| K06 | Klasör A, B içine; sonra B, A içine taşınmak istenir | İkincisi yapılmaz, hiçbir klasör kaybolmaz | geçti |
+| K07 | Bir klasör ile onun içindeki sayfa birlikte seçilip başka yere taşınır | İkisi de hedefe gider, sayfa iki kez sayılmaz | geçti |
+| K08 | Klasör, içinde kendisiyle aynı adlı klasör olan yere taşınır | İkisi de durur, karışmaz | geçti |
+| K09 | Kopyanın kopyası alınır, sonra asıl silinir | Kopyalar içleriyle birlikte sağlam kalır | geçti |
+| K10 | Sayfanın kopyası değiştirilir | Asıl sayfanın yazısı değişmez | geçti |
+| K11 | Adı boş bırakılmış not sayfası kopyalanıp silinir ve geri alınır | Her yerde "Adsız not" diye görünür, türü değişmez | geçti |
+| K12 | Adı boş bırakılmış çizim sayfası kopyalanıp silinir ve geri alınır | Her yerde "Adsız çizim" diye görünür, türü değişmez | geçti |
+| K13 | Adı boş bırakılmış ses sayfası kopyalanıp silinir ve geri alınır | Her yerde "Adsız ses" diye görünür, türü değişmez | geçti |
+| K14 | Adı boş bırakılmış resim sayfası kopyalanıp silinir ve geri alınır | Her yerde "Adsız resimler" diye görünür, türü değişmez | geçti |
+| K15 | Adı boş bırakılmış PDF sayfası kopyalanıp silinir ve geri alınır | Her yerde "Adsız PDF" diye görünür, türü değişmez | geçti |
+| K16 | Sabitlenen sayfa silinir, geri alınır | Çöpteyken Sabitlenenler boşalır, dönünce yine sabittir | geçti |
+| K17 | Sabitlenen sayfa kopyalanır | Kopya sabit değildir, simgesi aynıdır | geçti |
+| K18 | 12 sayfa sırayla açılır | Kaldığın yer son açılan 8 sayfayı, en yenisi başta gösterir | geçti |
+| K19 | Eski bir sayfa yalnız açılıp bakılır | Kaldığın yer başına gelir ama değişme tarihi değişmez | geçti |
+| K20 | Sayfa başka klasöre taşınır, sonra yeni klasörü silinir ve kalıcı yok edilir | Sayfa da klasörle gider, eski klasör boş kalır | geçti |
+| K21 | 10 klasör açılır | İlk sekizi ayrı renktedir, dokuzuncuda renkler başa döner | geçti |
+| K22 | Ayarlardan "Hep aynı renk: Pembe" seçilip 3 klasör açılır | Üçü de pembedir, eski klasörler değişmez | geçti |
+| K23 | Ayarlardan "Rastgele" seçilip 40 klasör açılır | En az 5 ayrı renk çıkar, hepsi uygulamanın renklerindendir | geçti |
+| K24 | Alt klasör "Kendi rengi" iken mavi klasörün içine 3 klasör açılır | Alt klasörler sırayla kendi renklerini alır | geçti |
+| K25 | Alt klasörü olan klasörün rengi değiştirilir, biri elle boyanmıştır | Elle boyanan kalır, ötekiler yeni rengi alır | geçti |
+| K26 | Rengi üstünden gelen klasör başka renkli klasöre taşınıp çöpe atılır, geri alınır | Yeni üst klasörünün rengindedir | geçti |
+| K27 | Kitaplıkta "ISI" aranır | Yalnız Isı ve sıcaklık bulunur | geçti |
+| K28 | Kitaplıkta "isi" aranır | Yalnız Isı ve sıcaklık bulunur | geçti |
+| K29 | Kitaplıkta "İSTANBUL" aranır | Yalnız istanbul turu bulunur | geçti |
+| K30 | Kitaplıkta "ıstanbul" aranır | Yalnız istanbul turu bulunur | geçti |
+| K31 | Kitaplıkta "şeker" aranır | Yalnız Şeker hesabı bulunur | geçti |
+| K32 | Kitaplıkta "SEKER" aranır | Yalnız Şeker hesabı bulunur | geçti |
+| K33 | Kitaplıkta "tur plan" aranır | Yalnız istanbul turu bulunur | geçti |
+| K34 | Kitaplıkta "plan   tur" aranır | Yalnız istanbul turu bulunur | geçti |
+| K35 | Kitaplıkta "%" aranır | Yalnız %50 indirim bulunur | geçti |
+| K36 | Kitaplıkta "_" aranır | Sonuç çıkmaz | geçti |
+| K37 | Kitaplıkta "d'ü" aranır | Yalnız Mehmed'ün notu bulunur | geçti |
+| K38 | Kitaplıkta "🙂" aranır | Yalnız gülen 🙂 yüz bulunur | geçti |
+| K39 | Kitaplıkta "zzz" aranır | Sonuç çıkmaz | geçti |
+| K40 | Kitaplıkta "   " aranır | Sonuç çıkmaz | geçti |
+| K41 | Aranan kelime bir sayfanın adında, ötekinin yazısında geçer | Adında geçen önce gelir | geçti |
+| K42 | Başka çalışma alanındaki not aranır | Bu alanda çıkmaz, o alana geçince çıkar | geçti |
+| K43 | Sayfanın yazısı değiştirilip hemen aranır | Yeni kelime bulunur, eskisi bulunmaz | geçti |
+| K44 | Ada göre sıralanır: Çilek, Dut, Cam, İncir, Izgara, Zar | Türk alfabesine göre Cam, Çilek, Dut, Izgara, İncir, Zar olur | geçti |
+| K45 | Sıralama ve görünüm değiştirilip uygulama kapatılıp açılır | Seçimler hatırlanır | geçti |
+| K46 | Klasör, içindekilerle başka çalışma alanına taşınır ve alan silinir | Alan geri alınınca klasör ve içi yerindedir | geçti |
+| K47 | Açık olan çalışma alanı silinir | Başka bir alana geçilir, sayfa eklenince oraya gider | geçti |
+| K48 | İki alanda da çöpe sayfa atılıp birinin çöpü boşaltılır | Öteki alanın çöpü durur | geçti |
+| K49 | 15 çalışma alanı açılır, 14ü silinmeye çalışılır, sonuncusu da | Bir alan her zaman kalır | geçti |
+| KR01 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 1) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR02 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 2) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR03 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 3) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR04 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 4) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR05 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 5) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR06 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 6) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR07 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 7) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR08 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 8) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR09 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 9) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR10 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 10) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR11 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 11) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR12 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 12) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR13 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 13) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR14 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 14) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR15 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 15) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR16 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 16) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR17 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 17) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR18 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 18) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR19 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 19) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| KR20 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 20) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
+| K50 | 60 klasör ve 200 sayfa varken Kitaplık açılıp en alta kaydırılır | Takılmadan kayar, son sayfa menünün altında kalmaz | geçti |
+| K51 | Klasörün içindeyken + ile not eklenir | O klasör hazır seçilidir, not oraya gider | geçti |
+| K52 | Bir klasör ile bir sayfa birlikte seçilip silinir, Geri al denir | İkisi de tek dokunuşla döner | geçti |
+
+## Notlar (48)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| N01 | Yapılacaklar listesinde satır yazılıp Enter a basılır, 3 kez | Her yeni satır işaretsiz kutucukla başlar | geçti |
+| N02 | Boş yapılacak satırında bir kez daha Enter a basılır | Kutucuk kalkar, düz yazıya geçilir | geçti |
+| N03 | Numaralı listenin ortasına satır eklenir, sonra biri silinir | Numaralar 1 den başlayıp atlamadan gider | geçti |
+| N04 | Başlığın ortasında Enter a basılır | Yazı ikiye bölünür, hiçbir harf kaybolmaz | geçti |
+| N05 | Bir kelime kalın, vurgulu ve renkli yapılıp yazı düz yazıdan maddeye çevrilir | Biçimler kelimenin üstünde kalır | geçti |
+| N06 | Yazının tamamı seçilip silinir, geri alınır | Bütün satırlar biçimleriyle döner | geçti |
+| N07 | Aç kapa başlığının içine 3 satır yazılıp kapatılır, not paylaşılır | Kapalı olsa da içindekiler yazıda çıkar | geçti |
+| N08 | 20 satır 8 sütun tablo doldurulur, ortadaki satır ve sütun silinir | Kalan hücreler yerinde, sıra bozulmaz | geçti |
+| N09 | Belge yazısı 300 ayrı yerinden yarım kesilip açılır | Her seferinde açılır, okunan harfler gösterilir | geçti |
+| N10 | Kayıttaki belgede tanınmayan bir parça türü bulunur | Not yine açılır, tanınan yazılar durur | geçti |
+| N11 | Adı "Fizik: 1/2 \"özet\"?" olan not PDF olarak paylaşılır | Dosya adı telefonun kabul ettiği biçimde olur | geçti |
+| N12 | Adı "..gizli" olan not PDF olarak paylaşılır | Dosya adı telefonun kabul ettiği biçimde olur | geçti |
+| N13 | Adı "   " olan not PDF olarak paylaşılır | Dosya adı telefonun kabul ettiği biçimde olur | geçti |
+| N14 | Adı "😀😀😀😀…" olan not PDF olarak paylaşılır | Dosya adı telefonun kabul ettiği biçimde olur | geçti |
+| N15 | Adı "Satır\nsonu\tve sekme" olan not PDF olarak paylaşılır | Dosya adı telefonun kabul ettiği biçimde olur | geçti |
+| N16 | 400 satırlık, tablolu, Türkçe harfli not PDF yapılır | PDF oluşur, sayfalara bölünür | geçti |
+| NR01 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 1) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR02 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 2) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR03 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 3) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR04 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 4) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR05 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 5) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR06 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 6) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR07 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 7) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR08 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 8) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR09 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 9) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR10 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 10) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR11 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 11) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR12 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 12) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR13 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 13) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR14 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 14) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR15 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 15) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR16 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 16) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR17 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 17) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR18 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 18) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR19 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 19) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR20 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 20) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR21 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 21) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR22 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 22) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR23 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 23) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR24 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 24) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| NR25 | Notta karışık 120 işlem: yaz, Enter, sil, biçim, tablo, aç kapa, formül, geri al, yinele (dizi 25) | Not hiç bozulmaz, kaydedilip okunan aynıdır, hep yazacak yer kalır | geçti |
+| N17 | Not yazılırken uygulama aniden arka plana atılıp kapatılır | Son yazılan harfler de kayıttadır | geçti |
+| N18 | 500 satırlık not açılıp en alta inilir, satır eklenir, kapatılıp açılır | Takılmaz, eklenen satır sonda durur | geçti |
+| N19 | Başlığa 300 harf ve satır sonu yapıştırılır | Kaydolur, listede ve yolda taşma olmaz | geçti |
+| N20 | Not açıkken başka yerden (Kitaplık) çöpe atılmış gibi silinip dönülür | Yazılanlar kaybolmaz, çöpten geri alınınca durur | geçti |
+| N21 | Geri al düğmesine yazılanlar bitene kadar, sonra 10 kez daha basılır | Not boşalır, hata çıkmaz, yinele ile yazı döner | geçti |
+| N22 | Yalnız ayraç ya da boş tablo eklenip nottan çıkılır | Not silinmez, listede "Adsız not" olarak durur | geçti |
+| N23 | Başlık yazılıp Enter a basılır | İmleç notun içine geçer, başlığa satır eklenmez | geçti |
+
+## Çizim (52)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| Ç01 | 120 çizgi çizilip 130 kez geri alınır, 130 kez yinelenir | En çok 100 adım geri gider, yinelenince hepsi döner | geçti |
+| Ç02 | Geri alınıp yeni çizgi çizilir, sonra Yinele ye basılır | Eski çizgi dönmez, yeni çizgi durur | geçti |
+| Ç03 | Alan silgisiyle uzun çizginin 3 ayrı yeri silinir | 4 parça kalır, geri alınca tek çizgi olur | geçti |
+| Ç04 | Silgi sayfanın bir ucundan ötekine çok hızlı geçirilir | Aradaki 40 çizginin hepsi silinir, atlanan olmaz | geçti |
+| Ç05 | Seçim kesilir, başka kâğıda yapıştırılır, iki kez geri alınır | Çizgi ilk yerine döner, iki yerde birden durmaz | geçti |
+| Ç06 | Seçim kâğıdın çok dışına sürüklenip bırakılır | Çizgi kaybolmaz, geri alınca yerine gelir | geçti |
+| Ç07 | Kopyalanan sayfadaki çizgi silinir | Asıl sayfadaki aynı çizgi durur | geçti |
+| Ç08 | Seçim varken geri alınır, sonra Sil denir | Seçim bırakılmıştır, yanlış bir şey silinmez | geçti |
+| Ç09 | Boş yere kement çizilir, sonra Kopyala ve Yapıştır denir | Hiçbir şey eklenmez, hata çıkmaz | geçti |
+| Ç10 | 25 sayfa eklenir, son sayfa en başa taşınır, hepsi tek tek silinir | Sıra doğru kalır, sonunda bir boş sayfa durur | geçti |
+| Ç11 | 12 kâğıt deseninin her biri 3 aralık ve bütün renklerle denenir | Hepsi kapanıp açılınca aynı döner | geçti |
+| Ç12 | Seçim 0 a yakın küçültülür, sonra 1000 kat büyütülür | Çizgi bozulmaz, kayıttan okunur | geçti |
+| Ç13 | 20.000 noktalı tek çizgi çizilir (elini hiç kaldırmadan) | Kaydedilir, okunur, silgi yarım saniyeden kısa sürer | geçti |
+| Ç14 | Araç ayarı kaydı bozulur (yazılar yerine saçma değerler) | Araçlar baştaki ayarlarla açılır | geçti |
+| Ç15 | Kayıt sırasında bir çizim kâğıdının verisi yarıda kesilmiş bulunur | Öteki kâğıtlar eksiksiz açılır | geçti |
+| ÇR01 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 1) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR02 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 2) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR03 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 3) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR04 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 4) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR05 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 5) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR06 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 6) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR07 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 7) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR08 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 8) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR09 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 9) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR10 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 10) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR11 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 11) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR12 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 12) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR13 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 13) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR14 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 14) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR15 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 15) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR16 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 16) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR17 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 17) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR18 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 18) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR19 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 19) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| ÇR20 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 20) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
+| Ç16 | Dolma kalem seçilip çizilir, çizim kapatılıp açılır | Çizgi aynı kalemle, aynı yerde döner | geçti |
+| Ç17 | Tükenmez seçilip çizilir, çizim kapatılıp açılır | Çizgi aynı kalemle, aynı yerde döner | geçti |
+| Ç18 | Kurşun kalem seçilip çizilir, çizim kapatılıp açılır | Çizgi aynı kalemle, aynı yerde döner | geçti |
+| Ç19 | Keçeli seçilip çizilir, çizim kapatılıp açılır | Çizgi aynı kalemle, aynı yerde döner | geçti |
+| Ç20 | Fırça seçilip çizilir, çizim kapatılıp açılır | Çizgi aynı kalemle, aynı yerde döner | geçti |
+| Ç21 | Uçlu fosforlu seçilip çizilir, çizim kapatılıp açılır | Çizgi aynı kalemle, aynı yerde döner | geçti |
+| Ç22 | Yuvarlak fosforlu seçilip çizilir, çizim kapatılıp açılır | Çizgi aynı kalemle, aynı yerde döner | geçti |
+| Ç23 | Şekil aracıyla daire çizilir | Sürüklenen alan kadar tek bir şekil oluşur, geri alınca gider | geçti |
+| Ç24 | Şekil aracıyla dikdörtgen çizilir | Sürüklenen alan kadar tek bir şekil oluşur, geri alınca gider | geçti |
+| Ç25 | Şekil aracıyla üçgen çizilir | Sürüklenen alan kadar tek bir şekil oluşur, geri alınca gider | geçti |
+| Ç26 | Şekil aracıyla ok çizilir | Sürüklenen alan kadar tek bir şekil oluşur, geri alınca gider | geçti |
+| Ç27 | Şekil aracıyla düz çizgi çizilir | Sürüklenen alan kadar tek bir şekil oluşur, geri alınca gider | geçti |
+| Ç28 | Çizerken telefon çalar, uygulama arka plana gider | O ana kadarki çizim kaydolur, dönünce çizmeye devam edilir | geçti |
+| Ç29 | 15 çizgi ard arda, hiç beklemeden çizilip hemen geri çıkılır | Hepsi kaydolur | geçti |
+| Ç30 | Hep silinip boşaltılan çizimden çıkılır | Boş çizim listede kalmaz, hata çıkmaz | geçti |
+| Ç31 | Üç parmakla dokunulur, biri kaldırılır, ötekiler sürüklenir | Çizgi oluşmaz, sayfa kayıp gitmez | geçti |
+| Ç32 | Kalemle çizilirken avuç içi ekrana değer ve kalkar | Yalnız kalemin çizgisi kalır, bölünmez | geçti |
+
+## Görev, takvim, hatırlatma (50)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| G01 | 31.12.2026 23:59 iken 1.1.2027 gününün işine bakılır | "Yarın" yazar | geçti |
+| G02 | 1.1.2027 00:01 iken 31.12.2026 gününün işine bakılır | "Dün" yazar | geçti |
+| G03 | 28.2.2028 12:00 iken 29.2.2028 gününün işine bakılır | "Yarın" yazar | geçti |
+| G04 | 28.2.2028 12:00 iken 1.3.2028 gününün işine bakılır | "1 Mart, Çarşamba" yazar | geçti |
+| G05 | 28.2.2027 12:00 iken 1.3.2027 gününün işine bakılır | "Yarın" yazar | geçti |
+| G06 | 20.12.2026 00:00 iken 15.1.2027 gününün işine bakılır | "15 Ocak, Cuma" yazar | geçti |
+| G07 | 20.12.2026 00:00 iken 15.6.2027 gününün işine bakılır | "15 Haziran 2027" yazar | geçti |
+| G08 | 29.3.2026 01:00 iken 30.3.2026 gününün işine bakılır | "Yarın" yazar | geçti |
+| G09 | 25.10.2026 23:00 iken 25.10.2026 gününün işine bakılır | "Bugün" yazar | geçti |
+| G10 | Takvimde 2.2027 açılır | 4 hafta görünür, ilk gün Pazartesidir, ayın son günü içindedir | geçti |
+| G11 | Takvimde 2.2028 açılır | 5 hafta görünür, ilk gün Pazartesidir, ayın son günü içindedir | geçti |
+| G12 | Takvimde 8.2026 açılır | 6 hafta görünür, ilk gün Pazartesidir, ayın son günü içindedir | geçti |
+| G13 | Takvimde 12.2026 açılır | 5 hafta görünür, ilk gün Pazartesidir, ayın son günü içindedir | geçti |
+| G14 | Takvimde 1.2027 açılır | 5 hafta görünür, ilk gün Pazartesidir, ayın son günü içindedir | geçti |
+| G15 | Takvimde 5.2027 açılır | 6 hafta görünür, ilk gün Pazartesidir, ayın son günü içindedir | geçti |
+| G16 | Aynı güne, aynı saate 3 görev konur | Üçü için de ayrı hatırlatma kurulur | geçti |
+| G17 | Yarın 00:00 ve 23:59 için görev konur | İkisi de doğru güne, doğru dakikaya kurulur | geçti |
+| G18 | Yarınki görevin günü düne alınır | Hatırlatması kalkar, görev gecikmiş olarak durur | geçti |
+| G19 | Görev bitirilir, sonra yanlışlıkla bitirildiği için geri açılır | Hatırlatma kalkar, geri açılınca yeniden kurulur | geçti |
+| G20 | Saatli görev silinir, Geri al denir | Hatırlatma aynı saate yeniden kurulur | geçti |
+| G21 | Saatli görevin saati kaldırılır | Hatırlatma kalkar, görev kalır | geçti |
+| G22 | Görevin yalnız adı değiştirilir | Bildirimde yeni ad çıkar, ikinci bildirim oluşmaz | geçti |
+| G23 | Uygulama kapatılıp açılır | Kurulu hatırlatmalar iki katına çıkmaz, eksilmez | geçti |
+| G24 | Bitmiş 3, bitmemiş 2 görev varken "Bitenleri temizle" denir | Yalnız bitenler gider, bitmiş etkinlik ve öteki işler kalır | geçti |
+| G25 | 300 saatli görev varken en yakın 150si bitirilir | Sıradakiler kurulur, telefonda en çok 200 hatırlatma olur | geçti |
+| G26 | Çok uzun adlı ve emojili etkinlik konur | Bildirim adı ve saati bozulmadan çıkar | geçti |
+| GR01 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 1) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR02 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 2) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR03 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 3) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR04 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 4) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR05 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 5) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR06 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 6) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR07 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 7) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR08 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 8) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR09 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 9) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR10 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 10) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR11 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 11) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR12 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 12) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR13 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 13) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR14 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 14) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| GR15 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 15) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
+| G27 | Görev adı boş ya da yalnız boşluk bırakılıp Ekle ye basılır | Kaydedilmez, pencere açık kalır | geçti |
+| G28 | Görev yazılırken geri tuşuna basılır | Pencere kapanır, yarım görev kaydedilmez | geçti |
+| G29 | Ekle düğmesine çok hızlı iki kez basılır | Bir görev eklenir | geçti |
+| G30 | 6 renkten her biriyle görev eklenir | Her görev seçilen renkle kaydedilir | geçti |
+| G31 | Takvimde 14 ay ileri gidilir, ay adına dokunulur | Yıl doğru yazar, dokununca bu aya ve bugüne döner | geçti |
+| G32 | 3 gün önceki bitmemiş görev varken uygulama açılır | Görevlerde kırmızı tarihle en üstte durur, bitirilince Biten e geçer | geçti |
+| G33 | Aynı güne 12 iş eklenip Takvimde o güne bakılır | Hepsi listelenir, sonuncusu kaydırınca menünün üstünde görünür | geçti |
+| G34 | Yazı boyu %200 iken görev penceresi açılıp 200 harflik ad yazılır | Taşma olmaz, Ekle düğmesine ulaşılır | geçti |
+| G35 | Bildirim izni kapalıyken saatli görev eklenip Ayarlar a basılır | Görev kayıtlıdır, telefonun ayarı açılır | geçti |
+
+## Ses, resim, PDF (12)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| M01 | 3 saatlik kayda 400 not ve 200 işaret konur | Hepsi zaman sırasıyla kaydolur ve okunur | geçti |
+| M02 | Üç ayrı kayıt yarım kalmışken telefon kapanır, uygulama açılır | Üçü de dinlenir hale gelir, notları yanlarındadır | geçti |
+| M03 | Yarım kalan kaydın sayfası çöpteyken uygulama açılır, sayfa geri alınır | Ses sayfada durur, ikinci bir "Kurtarılan kayıt" oluşmaz | geçti |
+| M04 | Ses kaydı sürerken not sayfası açılıp yazı yazılır, kayda dönülür | Kayıt hiç durmaz, ikisi de kaydolur | geçti |
+| M05 | Kayıt sürerken ikinci bir ses kaydı başlatılmak istenir | İki kayıt birden olmaz, ilk kayıt bozulmaz | geçti |
+| M06 | 100 resimlik sayfada resimler karışık taşınır, açıklanır, silinir | Hiçbir resim iki kez görünmez, sıra bozulmaz | geçti |
+| M07 | Galeriden 12 resim birden seçilir, geri çıkılıp girilir | Tek sayfa olur, 12si de görünür, dosyaları uygulamanın içine kopyalanır | geçti |
+| M08 | Galeri açılır, hiçbir resim seçilmeden geri dönülür | Boş sayfa oluşmaz, hata yazısı çıkmaz | geçti |
+| M09 | Galeri izni tamamen kapatılmışken Resim seçilir | Ne yapılacağı söylenir, uygulama donmaz | geçti |
+| M10 | 600 sayfalık ders kitabı PDF olarak eklenir | Bir saniyeden kısa sürede açılacak hale gelir, sayfalar tamdır | geçti |
+| M11 | Aynı PDF iki kez eklenir, biri kalıcı silinir | Öteki açılmaya devam eder | geçti |
+| M12 | PDF açılıp üstüne çizilir, bütün çizilenler geri alınır | PDF sayfası durur, listeden kaybolmaz | geçti |
+
+## Kilit ve yedek (26)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| L01 | 4 kez yanlış, 1 kez doğru, yine 4 kez yanlış girilir | Doğru girince sayaç sıfırlanır, bekletme olmaz | geçti |
+| L02 | 4 yanlıştan sonra uygulama kapatılıp açılır, bir yanlış daha girilir | Kapatıp açmak sayacı sıfırlamaz, 30 saniye bekletir | geçti |
+| L03 | Şifre 1234 iken "" denenir | Kabul edilmez | geçti |
+| L04 | Şifre 1234 iken "12" denenir | Kabul edilmez | geçti |
+| L05 | Şifre 1234 iken "12345" denenir | Kabul edilmez | geçti |
+| L06 | Şifre 1234 iken " 1234" denenir | Kabul edilmez | geçti |
+| L07 | Şifre 1234 iken "1234 " denenir | Kabul edilmez | geçti |
+| LR01 | Karışık 100 kilitleme, taşıma, kopyalama, silme, geri alma (dizi 1) | Kilitli bir sayfanın yazısı aramada ve Kaldığın yer de hiç görünmez, kilit kendiliğinden kalkmaz | geçti |
+| LR02 | Karışık 100 kilitleme, taşıma, kopyalama, silme, geri alma (dizi 2) | Kilitli bir sayfanın yazısı aramada ve Kaldığın yer de hiç görünmez, kilit kendiliğinden kalkmaz | geçti |
+| LR03 | Karışık 100 kilitleme, taşıma, kopyalama, silme, geri alma (dizi 3) | Kilitli bir sayfanın yazısı aramada ve Kaldığın yer de hiç görünmez, kilit kendiliğinden kalkmaz | geçti |
+| LR04 | Karışık 100 kilitleme, taşıma, kopyalama, silme, geri alma (dizi 4) | Kilitli bir sayfanın yazısı aramada ve Kaldığın yer de hiç görünmez, kilit kendiliğinden kalkmaz | geçti |
+| LR05 | Karışık 100 kilitleme, taşıma, kopyalama, silme, geri alma (dizi 5) | Kilitli bir sayfanın yazısı aramada ve Kaldığın yer de hiç görünmez, kilit kendiliğinden kalkmaz | geçti |
+| LR06 | Karışık 100 kilitleme, taşıma, kopyalama, silme, geri alma (dizi 6) | Kilitli bir sayfanın yazısı aramada ve Kaldığın yer de hiç görünmez, kilit kendiliğinden kalkmaz | geçti |
+| LR07 | Karışık 100 kilitleme, taşıma, kopyalama, silme, geri alma (dizi 7) | Kilitli bir sayfanın yazısı aramada ve Kaldığın yer de hiç görünmez, kilit kendiliğinden kalkmaz | geçti |
+| LR08 | Karışık 100 kilitleme, taşıma, kopyalama, silme, geri alma (dizi 8) | Kilitli bir sayfanın yazısı aramada ve Kaldığın yer de hiç görünmez, kilit kendiliğinden kalkmaz | geçti |
+| LR09 | Karışık 100 kilitleme, taşıma, kopyalama, silme, geri alma (dizi 9) | Kilitli bir sayfanın yazısı aramada ve Kaldığın yer de hiç görünmez, kilit kendiliğinden kalkmaz | geçti |
+| LR10 | Karışık 100 kilitleme, taşıma, kopyalama, silme, geri alma (dizi 10) | Kilitli bir sayfanın yazısı aramada ve Kaldığın yer de hiç görünmez, kilit kendiliğinden kalkmaz | geçti |
+| L08 | Sabitlenmiş kilitli nota ana sayfadan dokunulur | Yazısı kartta görünmez, önce şifre sorulur | geçti |
+| L09 | Başka bir nottaki bağlantıyla kilitli nota gidilir | Bağlantı kilidi aşmaz, şifre sorulur | geçti |
+| L10 | Kilitli not silinir, çöp kutusuna bakılır, geri alınır | Çöpte yazısı görünmez, dönünce hâlâ kilitlidir | geçti |
+| L11 | Hepsi seçilip silinmek istenir, seçimde bir kilitli not vardır | Şifre sorulur; vazgeçilirse hiçbiri silinmez | geçti |
+| Y01 | Not, çizim, görev, çöp, kilitli not ve silinmiş alan içeren yedek boş telefona yüklenir | Kaydın her satırı birebir aynıdır | geçti |
+| Y02 | Yedek ard arda iki kez yüklenir, arada yeni not eklenir | İkincisinden sonra yalnız yedektekiler kalır, sayfa çoğalmaz | geçti |
+| Y03 | Kilitli notlu yedek, hiç şifresi olmayan telefona yüklenip nota dokunulur | Kapıda kalınmaz: yeni şifre koydurur, sonra not açılır | geçti |
+| Y04 | Hatırlatması olan telefona başka görevli yedek yüklenir | Eski görevin bildirimi kalkar, yedektekininki kurulur | geçti |
+| Y05 | Yedeğin veri dosyası 20 ayrı yerinden kesik gelir | Ya hata söylenir ve şimdiki notlar durur ya da eksiksiz açılır | geçti |
+
+## Günlük hayattan uzun denemeler (12)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| H01 | Yeni kullanıcı: klasör açar, içine not yazar, sabitler, uygulamayı kapatıp açar | Klasör, not ve sabitleme durur; nota ana sayfadan tek dokunuşla girilir | geçti |
+| H02 | Öğrenci haftası: 5 ödev ekler, 2sini bitirir, birini yarına erteler, uygulamayı kapatıp açar | Sayılar ve gruplar aynı kalır, ertelenen Yaklaşan da görünür | geçti |
+| H03 | Yanlışlıkla: klasör silinir, Geri al kaçırılır, çöp kutusundan geri getirilir, içindeki not açılır | Not yazısıyla birlikte klasöründedir | geçti |
+| H04 | İki çalışma alanı arasında gidip gelinir, aynı adlı klasör ve notlar açılır, arama yapılır | Alanların içerikleri birbirine hiç karışmaz | geçti |
+| H05 | Gece kullanımı: açık temaya geçilir, büyük yazı seçilir, uygulama kapatılıp açılır | Seçimler durur, not büyük yazıyla açılır | geçti |
+| H06 | Günlük kilitlenir, telefon arkadaşa verilir: arama, ana sayfa, Kitaplık ve Çöp gezilir | Günlüğün yazısı hiçbir yerde görünmez, dokununca şifre sorar | geçti |
+| H07 | Sınav günü takvimde seçilir, etkinlik eklenir, saati değiştirilir, bildirimine dokunulur | Tek bildirim kurulur, dokununca Takvim o günde açılır | geçti |
+| H08 | Notta liste, tablo ve başlık yapılır, geçmişten eski haline dönülür, vazgeçilip yeni haline dönülür | İki hal de eksiksiz durur | geçti |
+| H09 | Acele: not yazılırken geri tuşuna 6 kez üst üste basılır | Not kaydolur, uygulama ana sayfadan çıkar, hata olmaz | geçti |
+| H10 | Sabırsız: + düğmesine, sonra Not a ve yere çift çift basılır | Tek not açılır | geçti |
+| H11 | Listede bir nota çok hızlı iki kez dokunulur, sonra bir kez geri basılır | Not bir kez açılır, geri basınca listeye dönülür | geçti |
+| H12 | Telefonda yer biter: not yazılır, görev eklenir, klasör açılır; sonra yer açılır | Her birinde söylenir, uygulama kapanmaz, yazılan ekranda durur ve yer açılınca kaydolur | geçti |
+
+<!-- /liste -->

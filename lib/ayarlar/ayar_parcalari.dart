@@ -208,7 +208,7 @@ class AyarSatiri extends StatelessWidget {
             ),
             if (deger != null)
               Text(deger!, style: TextStyle(fontSize: 15.5, color: r.ikincil)),
-            ?sag,
+            if (sag != null) ...[const SizedBox(width: 10), sag!],
             if (ok)
               Padding(
                 padding: const EdgeInsets.only(left: 5),

@@ -47,6 +47,8 @@ Directory geciciKlasor() {
   return k;
 }
 
+File geciciDosya([String ad = 'a.png']) => File('${geciciKlasor().path}/$ad');
+
 Future<Depo> depoAc([Directory? klasor]) {
   sqfliteFfiInit();
   return Depo.ac(

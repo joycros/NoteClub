@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'parcalar.dart';
 import 'renkler.dart';
 import 'simgeler.dart';
 
@@ -169,8 +170,7 @@ class SimgeSecici extends StatelessWidget {
       children: [
         SizedBox(
           height: 34,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: KayanSira(
             children: [
               for (final v in [null, ...VurguRenk.values])
                 RenkDairesi(

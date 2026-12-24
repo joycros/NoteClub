@@ -124,8 +124,7 @@ class RenkSirasi extends StatelessWidget {
   final List<VurguRenk> renkler;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  Widget build(BuildContext context) => KayanSira(
     children: [
       for (final v in renkler)
         RenkDairesi(

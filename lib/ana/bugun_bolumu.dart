@@ -42,11 +42,19 @@ class _BugunBolumuState extends State<BugunBolumu> {
                   boyut: 34,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 5),
-                child: Text(
-                  uzunGun(gun),
-                  style: TextStyle(fontSize: 15, color: r.ikincil),
+              const SizedBox(width: 8),
+              ConstrainedBox(
+                // Büyük yazıda tarih iki satıra iner, başlığa yer kalır.
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * .48,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 5),
+                  child: Text(
+                    uzunGun(gun),
+                    textAlign: TextAlign.end,
+                    style: TextStyle(fontSize: 15, color: r.ikincil),
+                  ),
                 ),
               ),
             ],

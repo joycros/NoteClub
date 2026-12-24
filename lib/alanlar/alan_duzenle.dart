@@ -92,6 +92,18 @@ class _AlanPenceresiState extends State<_AlanPenceresi> {
   Widget build(BuildContext context) {
     final r = context.renk;
     final yeni = widget.alan == null;
+    final yaziKati = MediaQuery.textScalerOf(context).scale(16) / 16;
+    return LayoutBuilder(
+      builder: (context, k) {
+        // Küçük ekranda büyük yazıyla hepsi sığmaz; o zaman pencere kayar.
+        final kayar = k.maxHeight < 250 * yaziKati + 110;
+        final icerik = _icerik(r, yeni, kayar);
+        return kayar ? SingleChildScrollView(child: icerik) : icerik;
+      },
+    );
+  }
+
+  Widget _icerik(Renkler r, bool yeni, bool kayar) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
       child: Column(
@@ -126,6 +138,9 @@ class _AlanPenceresiState extends State<_AlanPenceresi> {
           ),
           const SizedBox(height: 16),
           Flexible(
+            // Kayan pencerede yüksekliği kendisi belirler.
+            fit: FlexFit.loose,
+            flex: kayar ? 0 : 1,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: 238),
               child: SimgeSecici(
@@ -162,12 +177,14 @@ class _AlanPenceresiState extends State<_AlanPenceresi> {
                   children: [
                     Simge(S.cop, boyut: 20, renk: r.sil),
                     const SizedBox(width: 8),
-                    Text(
-                      'Çalışma alanını sil',
-                      style: TextStyle(
-                        fontSize: 15.500,
-                        fontWeight: FontWeight.w500,
-                        color: r.sil,
+                    Flexible(
+                      child: Text(
+                        'Çalışma alanını sil',
+                        style: TextStyle(
+                          fontSize: 15.500,
+                          fontWeight: FontWeight.w500,
+                          color: r.sil,
+                        ),
                       ),
                     ),
                   ],
