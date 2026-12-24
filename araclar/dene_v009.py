@@ -195,7 +195,7 @@ def geri_yukle():
     bul("Sonradan", tam=False)
     ayarlar()
     dokun("Yedekten geri yükle", bekle=2)
-    dokun("Dosyadan seç", bekle=2)
+    dokun("Dosyadan seç", tam=False, bekle=2)
     cek("15_dosya")
     ad = kabuk("ls /sdcard/Documents/Noteclub").strip().splitlines()[0]
     if not var(ad):
@@ -228,7 +228,7 @@ def bozuk_yedek():
     kabuk("content call --uri content://media/external/file --method scan_volume --arg external_primary", sessiz=True)
     ayarlar()
     dokun("Yedekten geri yükle", bekle=2)
-    dokun("Dosyadan seç", bekle=2)
+    dokun("Dosyadan seç", tam=False, bekle=2)
     if not var("yarim.zip"):
         dokun("Show roots")
         dokun("Documents")
