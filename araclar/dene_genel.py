@@ -66,9 +66,13 @@ def arka_plan():
     dokun("Ani", tam=False, bekle=2)
     nokta(*[x // 2 for x in boyut()])
     bul("son yazilan cumle", tam=False)
-    tus(3, 2)
-    kabuk(f"am kill {PAKET}")
-    time.sleep(1)
+    tus(3, 3)
+    # Uygulama arkaya tam geçmeden "am kill" bir şey yapmaz.
+    for _ in range(10):
+        kabuk(f"am kill {PAKET}")
+        time.sleep(1.5)
+        if not kabuk(f"pidof {PAKET}", sessiz=True).strip():
+            break
     ac()
     bul("Bugün", tam=False, sure=30)
     dokun("Ani", tam=False, bekle=2)
