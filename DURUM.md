@@ -5,8 +5,9 @@
 ## Şu an
 - **v0.0.1 – v0.0.9 ve v1.0.0:** çıktı (Releases), ön sürüm işaretli.
 - **v1.0.1:** kullanıcının altı değişikliği. Kullanıcı "tam sürüm çıkar" dedi: ön sürüm işareti olmadan çıktı.
-- **v1.0.2:** yeni çizim araçları, aç kapa, tablo, + menüsü, 15 dil, örnek notlar, silme onayı, NoteClub adı. Dal: `surum-1.0.2`.
-- **Sıradaki adım: v1.0.3:** kalan 10 dil (Rusça, Çince, Japonca, Korece, Hintçe, Arapça, Bengalce, Urduca, Tayca, Filipince), Yazdır, "NoteClub hakkında" sayfası, çatallamaya hazırlık ve `CATALLAMA.md`. Sonra v1.0.3'ün kaynağından joycros/NCX deposuna Mericate adıyla kopya (com.mericate.noteclub, v1.0.0).
+- **v1.0.2:** yeni çizim araçları, aç kapa, tablo, + menüsü, 15 dil, örnek notlar, silme onayı, NoteClub adı. Çıktı, tam sürüm.
+- **v1.0.3:** on dil daha, Yazdır, "NoteClub hakkında", çatallama aracı ve rehberi. Tam sürüm olarak çıkıyor ("Yayınla" iş akışı). Dal: `surum-1.0.3`.
+- **Sıradaki adım:** bu kaynaktan joycros/NCX deposuna Mericate adıyla kopya (com.mericate.noteclub, v1.0.0). `araclar/catalla.py` ile çıkarılır.
 
 ## Genel test
 - `flutter test -x ekran`: hepsi. `test/genel`: 60'tan çok ekran telefon, yatay tablet, küçük telefon (%200 yazı) ve çok dar ekranda (280 birim, %200 yazı) gezilir; taşma ve adsız düğme aranır. `dil_gezi_test` aynı ekranları yazısı en uzun dillerde gezer; başka diller için `DILLER=es,pl`.
@@ -40,6 +41,7 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
   - Kitaplık ⋯ menüsü: sağ üstte küçük liste, tek dokunuş, seçili olanda tik.
   - Nereye eklensin ve nereye taşınsın: `KlasorSecici`, adım adım. Kitaplık'ta açık klasörde, ana sayfadan en üstte, taşırken öğenin durduğu yerde başlar. Geri tuşu bir kat çıkar. Birden çok alan varsa taşıma yolu "Alanlar"dan başlar.
   - Ayarlar'da "Not yazı boyutu".
+- [x] v1.0.3: 25 yabancı dilin tamamı, Yazdır (not, çizim, PDF), NoteClub hakkında sayfası, ileride çatallanabilmesi için kimliğin tek yerde toplanması. Yazılarda "diğer" kullanılır.
 - [x] v1.0.2:
   - Görünen ad her yerde **NoteClub** (`lib/kimlik.dart`). Kimlik `com.zencros.noteclub`, anahtar ve siyah simge aynı. Beyaz simge yalnız dosya olarak `tasarim/beyaz_simge/` içinde. Yedek dosyasının içindeki tanıtma sözü "Noteclub" kaldı ki eski yedekler açılsın.
   - Çizim: kaligrafi kalemi, kurşun kalemde koyuluk, yana kayan renk sırası (ilk sayfa son kullanılanlar), damlalık, metne uyan fosforlu, düzenlenebilen araç şeridi. Bant aracı istenmedi.
@@ -58,8 +60,8 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 | v0.0.2 – v0.0.9 | çıktı |
 | v1.0.0 | çıktı |
 | v1.0.1 | çıktı, tam sürüm |
-| v1.0.2 | hazırlanıyor |
-| v1.0.3 | hazırlanıyor, dal `surum-1.0.3` |
+| v1.0.2 | çıktı, tam sürüm |
+| v1.0.3 | tam sürüm |
 
 ## v1.0.3 kararları
 - **Kimlik tek yerde:** `lib/kimlik.dart` ve `android/kimlik.properties`; uyuştuğunu `kimlik_test` denetler. Çevirilerde ad yerine `{uygulama}` yazar. Çatallama: `araclar/catalla.py` ve `CATALLAMA.md`. Deneme çatalında ("Kır Defteri", sitesiz) bütün testler çalıştırıldı.
