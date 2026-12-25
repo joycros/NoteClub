@@ -21,6 +21,7 @@ PAKET = KIMLIK["kimlik"]
 AD = KIMLIK["ad"]
 # Kotlin sınıflarının paketi; uygulama kimliğinden farklı olabilir.
 KOD = re.search(r'namespace = "([^"]+)"', (KOK / "android/app/build.gradle.kts").read_text())[1]
+GELISTIRICI = re.search(r"^const gelistirici = '(.*)';", (KOK / "lib/kimlik.dart").read_text(encoding="utf-8"), re.M)[1]
 # Yedeklerin konduğu klasör.
 BELGELER = f"/sdcard/Documents/{AD}"
 CIKTI = Path(os.environ.get("CIKTI", "cikti"))
@@ -224,6 +225,17 @@ def sil():
     dokun("Sil")
     bul("silinsin mi?", tam=False)
     dokun("Sil")
+
+
+def hakkinda_ac():
+    """Ayarlar sayfasından Hakkında'yı açar."""
+    e, b = boyut()
+    for _ in range(8):
+        if var(f"{AD} hakkında", tam=False):
+            break
+        kaydir(e / 2, b * 0.7, e / 2, b * 0.4)
+    dokun(f"{AD} hakkında", tam=False, bekle=1.5)
+    bul("Uygulama adı", tam=False)
 
 
 def surum():

@@ -126,7 +126,7 @@ def main():
     aranan = [x for x in {eski_ad, eski_kimlik, eski_gel, eski_site} if x and x not in (s.ad, s.kimlik, s.gelistirici, s.site)]
     if aranan:
         c = subprocess.run(
-            ["git", "grep", "-nIiF", *[y for x in aranan for y in ("-e", x)], "--", ".", ":!surum_notlari/v[!%s]*" % s.surum],
+            ["git", "grep", "-nIF", *[y for x in aranan for y in ("-e", x)], "--", ".", ":!surum_notlari/v[!%s]*" % s.surum],
             cwd=KOK, capture_output=True, text=True,
         ).stdout.splitlines()
         if c:
