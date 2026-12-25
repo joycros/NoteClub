@@ -206,7 +206,7 @@ void main() {
   }
 
   senaryo(
-    'OR24',
+    'OR41',
     'Örnek notların hepsi PDF yapılır, çizim sayfası okunur',
     'Dört PDF de oluşur; çizimde el yazısı, şekil ve renk vardır',
     () async {
@@ -231,7 +231,7 @@ void main() {
   );
 
   senaryo(
-    'OR25',
+    'OR42',
     'Örneklerdeki resim, örnekler dururken ve silindikten sonra dosya '
         'temizliği çalışır',
     'Dururken resim silinmez; çöp boşaltılınca yer açılır',
@@ -252,7 +252,7 @@ void main() {
   );
 
   ekranda(
-    'OR26',
+    'OR43',
     'Ayarlar’da "Örnek notları ekle" satırına art arda iki kez dokunulur',
     'Örnekler bir kez eklenir, eklendiği söylenir',
     (t) async {
@@ -282,7 +282,7 @@ void main() {
   );
 
   ekranda(
-    'OR27',
+    'OR44',
     'Hoş geldin notundaki kutucuk işaretlenir, not kapatılır',
     'Kutucuk kayıtta da işaretlidir, notun geri kalanı değişmez',
     (t) async {
