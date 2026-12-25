@@ -97,7 +97,7 @@ extension DepoSayfalar on Depo {
     Map<String, Object?>? ek,
   }) async {
     final s = _sayfalar[id];
-    // Notun parçaları kendi içinde korunur; ötekilerin kaydı burada.
+    // Notun parçaları kendi içinde korunur; diğerlerinin kaydı burada.
     if (icerik != null && s != null && s.tur != SayfaTuru.not) {
       icerik = bilinmeyeniKoru(
         await _uzunOku('sayfalar', 'icerik', id),

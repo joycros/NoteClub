@@ -375,7 +375,7 @@ void main() {
     senaryo(
       'K25',
       'Alt klasörü olan klasörün rengi değiştirilir, biri elle boyanmıştır',
-      'Elle boyanan kalır, ötekiler yeni rengi alır',
+      'Elle boyanan kalır, diğerleri yeni rengi alır',
       () async {
         final a = await d.klasorEkle('A', renk: VurguRenk.mavi);
         final b = await d.klasorEkle('B', ustId: a.id);
@@ -440,7 +440,7 @@ void main() {
 
     senaryo(
       'K41',
-      'Aranan kelime bir sayfanın adında, ötekinin yazısında geçer',
+      'Aranan kelime bir sayfanın adında, diğerinin yazısında geçer',
       'Adında geçen önce gelir',
       () async {
         await not('Fizik');
@@ -554,7 +554,7 @@ void main() {
     senaryo(
       'K48',
       'İki alanda da çöpe sayfa atılıp birinin çöpü boşaltılır',
-      'Öteki alanın çöpü durur',
+      'Diğer alanın çöpü durur',
       () async {
         final a = await not('kişisel');
         await d.sil(s([a]));

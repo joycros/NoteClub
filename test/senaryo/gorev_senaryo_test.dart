@@ -220,7 +220,7 @@ void main() {
     senaryo(
       'G24',
       'Bitmiş 3, bitmemiş 2 görev varken "Bitenleri temizle" denir',
-      'Yalnız bitenler gider, bitmiş etkinlik ve öteki işler kalır',
+      'Yalnız bitenler gider, bitmiş etkinlik ve diğer işler kalır',
       () async {
         for (var i = 0; i < 5; i++) {
           final g = await ekle('$i', 1, saat: 600 + i);

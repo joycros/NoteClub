@@ -132,7 +132,7 @@ def yaz(metin, tohum):
         x = tip.getlength(metin[:i + 1]) - tip.getlength(c)
         if c not in bellek:
             bellek[c] = harf(c)
-        # Hiçbir harf ötekinin tıpatıp aynısı olmasın.
+        # Hiçbir harf diğerinin tıpatıp aynısı olmasın.
         b, e, dy = 1 + r.normal(0, .025), r.normal(0, .02), r.normal(0, 2.2)
         for s in bellek[c]:
             q = s * b

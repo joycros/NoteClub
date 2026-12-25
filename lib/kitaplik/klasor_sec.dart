@@ -332,7 +332,7 @@ class _Bilgi extends StatelessWidget {
   );
 }
 
-/// Açık yerin yolu. Son parça açık yerdir, ötekilere dokununca oraya dönülür.
+/// Açık yerin yolu. Son parça açık yerdir, diğerlerine dokununca oraya dönülür.
 class _Yol extends StatelessWidget {
   const _Yol(this.yer, {required this.alanlar, required this.onYer});
   final KlasorYeri yer;

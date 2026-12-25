@@ -281,7 +281,19 @@ void main() {
       ('Görevler', <Object>['Görevler']),
       ('Ayarlar', <Object>['Menü', 'Ayarlar']),
       ('Dil', <Object>['Menü', 'Ayarlar', gezgin.k('Dil')]),
-      ('Lisanslar', <Object>['Menü', 'Ayarlar', gezgin.k('Lisanslar')]),
+      (
+        'Hakkında',
+        <Object>['Menü', 'Ayarlar', gezgin.k('{uygulama} hakkında')],
+      ),
+      (
+        'Lisanslar',
+        <Object>[
+          'Menü',
+          'Ayarlar',
+          gezgin.k('{uygulama} hakkında'),
+          gezgin.k('Lisanslar'),
+        ],
+      ),
       ('Resim sayfası', <Object>['Kitaplık', 'Tahta']),
       ('Ses sayfası', <Object>['Kitaplık', 'Ders kaydı']),
     ]) {

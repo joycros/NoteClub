@@ -76,7 +76,7 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 
 ## Örnek notlar
 - Yalnız yeni kurulumda bir kez konur (`ayarlar.ornek`): bekliyor, eklendi, geçildi. Silinince, güncellemede ve yedekten dönünce gelmez. Ayarlar > "Örnek notları ekle" yeniden koyar; aynı adda klasör varsa "Örnekler 2" olur.
-- Metinler `assets/ornek/{tr,en,es,pt,de,fr,it}.txt`; öbür dillerde İngilizcesi. Çizimler uygulamanın kendi çizgileriyle kurulur, el yazısı `araclar/ornek/el_yazisi.py` ile hazırlanır.
+- Metinler `assets/ornek/{tr,en,es,pt,de,fr,it}.txt`; diğer dillerde İngilizcesi. Çizimler uygulamanın kendi çizgileriyle kurulur, el yazısı `araclar/ornek/el_yazisi.py` ile hazırlanır.
 - Yarın 10:00'a bir etkinlik de konur; görev değildir ki gecikmiş görünmesin.
 - Klasörün, notların ve ilk çalışma alanının adı kurulduğu dilde kalır, dil değişince çevrilmez: kullanıcının notudur.
 - Hepsi tek işlemde yazılır; bir dosya bile okunamazsa hiçbiri konmaz, uygulama boş açılır.
@@ -176,7 +176,7 @@ Yok.
 Gerçek telefonda deneme yapılamıyor; emülatör kullanılıyor. Kalem basıncı, gerçek avuç teması ve kalem düğmesi yalnız taklitle denendi.
 | Tablet döndürülür, ekran bölünür | Açık sayfa ve yazılan durur; yatayda listenin yanına, dikeyde tam ekrana geçer, dar pencerede telefon düzeni gelir | `tablet_test` |
 | Aynı sayfa iki yerde açılmak istenir | İkincisi açılmaz, açık olana dönülür; yan yanayken "zaten açık" denir | `tablet_test` |
-| Yan yana sayfalardan biri kapanır ya da silinir | Öteki bütün ekranı kaplar | `tablet_test` |
+| Yan yana sayfalardan biri kapanır ya da silinir | Diğeri bütün ekranı kaplar | `tablet_test` |
 | Bölmede başka sayfaya geçerken kaydedilmemiş yazı | Önce kaydedilir; kaydedilemezse geçiş durur, sorulur | `tablet_test`, `not_test` |
 | Telefonun saati geri alınır | Kilit dönüşte sorulur, 30 saniyelik bekleme uzamaz | `kilit_test` |
 | Şifre unutulur, telefonda ekran kilidi yok | Sıfırlanamaz; bu, şifre konurken söylenir | `kilit_test` |

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noteclub/kimlik.dart';
 import 'package:noteclub/kilit/kilit.dart';
 import 'package:noteclub/ortak/cihaz.dart';
 import 'package:noteclub/ortak/hata.dart';
@@ -217,7 +218,7 @@ void main() {
       expect(find.textContaining('Son yedek: Dün'), findsOneWidget);
       await t.tap(dugme(RegExp('^Şimdi yedekle')));
       await t.bekle();
-      expect(find.textContaining('Belgeler › NoteClub'), findsOneWidget);
+      expect(find.textContaining('Belgeler › $uygulamaAdi'), findsOneWidget);
       expect(find.text('Paylaş'), findsOneWidget);
     });
 
@@ -234,7 +235,7 @@ void main() {
       expect(find.textContaining('şifresi yoktur'), findsOneWidget);
       await t.tap(find.text('Yedekle'));
       await t.bekle();
-      expect(find.textContaining('Belgeler › NoteClub'), findsOneWidget);
+      expect(find.textContaining('Belgeler › $uygulamaAdi'), findsOneWidget);
     });
 
     testWidgets('yer yoksa söyler', (t) async {

@@ -1,6 +1,7 @@
 import 'package:appflowy_editor/appflowy_editor.dart' show AppFlowyEditor;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noteclub/kimlik.dart';
 import 'package:noteclub/ana/ana_bolumler.dart';
 import 'package:noteclub/ana/kabuk.dart';
 import 'package:noteclub/ayarlar/ayarlar_sayfasi.dart';
@@ -220,7 +221,7 @@ void main() {
       await t.tap(f);
       await t.tap(f, warnIfMissed: false);
       await t.bekle();
-      expect(find.textContaining('Belgeler › NoteClub'), findsOneWidget);
+      expect(find.textContaining('Belgeler › $uygulamaAdi'), findsOneWidget);
     },
   );
 

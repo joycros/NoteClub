@@ -40,12 +40,21 @@ void main() {
       final d = (await t.runAsync(depoAc))!;
       await t.uygulamayiAc(d);
       await hakkindaAc(t);
-      for (final s in [gelistirici, webSitesi, '© $telifYili $gelistirici']) {
+      for (final s in [
+        gelistirici,
+        // Çatalda site boş bırakılabilir; satırı o zaman hiç görünmez.
+        if (webSitesi.isNotEmpty) webSitesi,
+        '© $telifYili $gelistirici',
+      ]) {
         expect(find.text(s), findsOneWidget, reason: s);
       }
       expect(find.text(uygulamaAdi), findsNWidgets(2));
       expect(find.text('Sürüm $uygulamaSurumu'), findsOneWidget);
-      expect(dugme(RegExp(webSitesi)), findsNothing);
+      if (webSitesi.isEmpty) {
+        expect(find.text('Web sitesi'), findsNothing);
+      } else {
+        expect(dugme(RegExp(RegExp.escape(webSitesi))), findsNothing);
+      }
       await t.tap(dugme(RegExp('^Gizlilik, ')));
       await t.pumpAndSettle();
       expect(find.byType(GizlilikSayfasi), findsOneWidget);
@@ -80,17 +89,23 @@ void main() {
       addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
       await t.uygulamayiAc(d, boyut: const Size(320, 640));
       await hakkindaAc(t);
-      final ad = t.getRect(find.text('Web sitesi'));
-      final site = t.getRect(find.text(webSitesi));
-      expect(site.top, greaterThanOrEqualTo(ad.bottom - 1));
+      final (etiket, deger) = webSitesi.isEmpty
+          ? ('Geliştirici', gelistirici)
+          : ('Web sitesi', webSitesi);
+      final ad = t.getRect(find.text(etiket));
+      final site = t.getRect(find.text(deger));
+      // Kısa değer adın yanına sığar, sığmayan altına iner.
+      if (site.top < ad.bottom - 1) {
+        expect(site.left, greaterThanOrEqualTo(ad.right));
+      }
       expect(site.right, lessThanOrEqualTo(320));
       await t.runAsync(() => d.ayarYaz('tema', 'acik'));
       t.platformDispatcher.textScaleFactorTestValue = 1;
       t.view.physicalSize = const Size(1280, 800) * 2;
       await t.pumpAndSettle();
       expect(
-        t.getRect(find.text(webSitesi)).top,
-        closeTo(t.getRect(find.text('Web sitesi')).top, 6),
+        t.getRect(find.text(deger)).top,
+        closeTo(t.getRect(find.text(etiket)).top, 6),
       );
       await t.runAsync(d.kapat);
     },
@@ -107,7 +122,7 @@ void main() {
         await t.runAsync(() => d.ayarYaz('dil', dil.name));
         await t.pumpAndSettle();
         await hakkindaAc(t);
-        expect(find.text(webSitesi), findsOneWidget, reason: dil.name);
+        expect(find.text(gelistirici), findsOneWidget, reason: dil.name);
         if (dil != Dil.tr) {
           expect(find.text('Web sitesi'), findsNothing, reason: dil.name);
           expect(find.text('Uygulama adı'), findsNothing, reason: dil.name);

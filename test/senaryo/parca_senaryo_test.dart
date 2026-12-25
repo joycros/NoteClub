@@ -326,7 +326,7 @@ void main() {
     senaryo(
       'TB04',
       'Dört hücrelik alan seçilip temizlenir',
-      'Yazılar gider, hücre renkleri ve öbür hücreler durur',
+      'Yazılar gider, hücre renkleri ve diğer hücreler durur',
       () async {
         final e = ed([dolu(3, 3)]);
         e.tabloRenkVer(ilk(e), aralik(e, 0, 0, 1, 1), 'x');

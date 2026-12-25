@@ -24,7 +24,7 @@ class Yazdirma {
   static Yazdirma ornek = Yazdirma();
   static const _kanal = MethodChannel('noteclub/yazdir');
 
-  /// Mektup boyu kâğıt kullanan ülkeler; ötekilerde A4 ile başlanır.
+  /// Mektup boyu kâğıt kullanan ülkeler; diğerlerinde A4 ile başlanır.
   static const _mektup = {
     'US', 'CA', 'MX', 'PH', 'CO', 'CL', 'VE', 'CR', 'GT', 'NI', 'PA', 'SV', //
     'DO', 'PR',

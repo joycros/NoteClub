@@ -325,7 +325,7 @@ void main() {
     senaryo(
       'M11',
       'Aynı PDF iki kez eklenir, biri kalıcı silinir',
-      'Öteki açılmaya devam eder',
+      'Diğeri açılmaya devam eder',
       () async {
         d = await depoAc();
         final k0 = geciciKlasor();

@@ -93,7 +93,7 @@ class _Sayfa extends BlockComponentStatelessWidget {
   }
 }
 
-/// Yalnız son parçanın altına basılan dokunuşları alır; öbürleri
+/// Yalnız son parçanın altına basılan dokunuşları alır; diğerleri
 /// düzenleyicinin kendi dokunuşudur.
 class _AltTiklama extends TapGestureRecognizer {
   _AltTiklama(this.sayfa);

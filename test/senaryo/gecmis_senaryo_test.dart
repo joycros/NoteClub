@@ -222,7 +222,7 @@ void main() {
     senaryo(
       'S11',
       'Bir notun geçmişi temizlenir, yanında iki not daha vardır',
-      'Not aynen durur, öbürlerinin geçmişine dokunulmaz',
+      'Not aynen durur, diğerlerinin geçmişine dokunulmaz',
       () async {
         final l = [
           for (var i = 0; i < 3; i++)
@@ -482,7 +482,7 @@ void main() {
     ekranda(
       'S24',
       'Bir eski hale basılı tutulur, Sil denir',
-      'Yalnız o hal gider, öbürleri ve not durur',
+      'Yalnız o hal gider, diğerleri ve not durur',
       (t) async {
         final id = await ac(t, ['bir', 'iki', 'üç', 'dört']);
         await gir(t, id);

@@ -18,7 +18,7 @@ import '../veri/modeller.dart';
 import 'ornek_cizimi.dart';
 import 'ornek_metni.dart';
 
-/// Örnekleri kendi dilinde yazılmış olanlar; ötekilerde İngilizcesi gelir.
+/// Örnekleri kendi dilinde yazılmış olanlar; diğerlerinde İngilizcesi gelir.
 const ornekDilleri = {'tr', 'en', 'es', 'pt', 'de', 'fr', 'it'};
 
 String get ornekDili =>

@@ -523,8 +523,8 @@ void main() {
 
     ekranda(
       'B23',
-      'İki çalışma alanı varken not öbür alanın klasörüne taşınır',
-      'Yol Alanlar’dan başlar, orada düğme çalışmaz; not öbür alana geçer',
+      'İki çalışma alanı varken not diğer alanın klasörüne taşınır',
+      'Yol Alanlar’dan başlar, orada düğme çalışmaz; not diğer alana geçer',
       (t) async {
         late Alan is_;
         late Klasor p;
@@ -555,7 +555,7 @@ void main() {
 
     ekranda(
       'B24',
-      'Not taşınırken öbür alanda Yeni klasör açılır',
+      'Not taşınırken diğer alanda Yeni klasör açılır',
       'Klasör o alanda oluşur, not oraya gider, açık alan değişmez',
       (t) async {
         late Alan is_;

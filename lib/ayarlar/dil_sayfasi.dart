@@ -27,7 +27,7 @@ class DilSayfasi extends StatelessWidget {
         onTap: () => d.ayarYaz('dil', kod),
       ),
     );
-    // Türkçe ile İngilizce başta, öbürleri kendi adlarına göre sırada.
+    // Türkçe ile İngilizce başta, diğerleri kendi adlarına göre sırada.
     final diller = [
       Dil.tr,
       Dil.en,

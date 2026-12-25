@@ -303,7 +303,7 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
-    testWidgets('birini silince öteki kalır', (t) async {
+    testWidgets('birini silince diğeri kalır', (t) async {
       await ac(t);
       await t.tap(find.text('İkinci').last);
       await t.bekle();

@@ -93,7 +93,7 @@ void main() {
 
     senaryo(
       'Ç04',
-      'Silgi sayfanın bir ucundan ötekine çok hızlı geçirilir',
+      'Silgi sayfanın bir ucundan diğerine çok hızlı geçirilir',
       'Aradaki 40 çizginin hepsi silinir, atlanan olmaz',
       () async {
         final d = denetim([
@@ -284,7 +284,7 @@ void main() {
     senaryo(
       'Ç15',
       'Kayıt sırasında bir çizim kâğıdının verisi yarıda kesilmiş bulunur',
-      'Öteki kâğıtlar eksiksiz açılır',
+      'Diğer kâğıtlar eksiksiz açılır',
       () async {
         final d = denetim([yatay(10), yatay(20)]);
         d.ogeEkle('b', [yatay(30)]);
@@ -564,7 +564,7 @@ void main() {
 
     ekranda(
       'Ç31',
-      'Üç parmakla dokunulur, biri kaldırılır, ötekiler sürüklenir',
+      'Üç parmakla dokunulur, biri kaldırılır, diğerleri sürüklenir',
       'Çizgi oluşmaz, sayfa kayıp gitmez',
       (t) async {
         await ac(t);

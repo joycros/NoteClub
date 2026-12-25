@@ -133,7 +133,7 @@ String aramaHali(String s) {
 
 const _alfabe = 'abcçdefgğhıijklmnoöpqrsştuüvwxyz';
 
-/// Alfabe sırasıyla karşılaştırır. Türkçede ç, c'den sonra gelir; öbür
+/// Alfabe sırasıyla karşılaştırır. Türkçede ç, c'den sonra gelir; diğer
 /// dillerde aksanlı harf, aksansızının yanında durur.
 int adSirala(String a, String b) {
   if (!_turkce) {

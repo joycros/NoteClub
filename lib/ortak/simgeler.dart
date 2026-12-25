@@ -271,7 +271,7 @@ class _YolYazici extends PathProxy {
 }
 
 /// Çizgi simge parçası.
-/// Yana bakan okun aşağıya dönmesi; aynalanmış ok öteki yöne döner.
+/// Yana bakan okun aşağıya dönmesi; aynalanmış ok diğer yöne döner.
 double ceyrekDonus(BuildContext context) =>
     Directionality.of(context) == TextDirection.rtl ? -.25 : .25;
 

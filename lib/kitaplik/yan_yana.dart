@@ -79,7 +79,7 @@ Future<void> pencereIsiYap(
   await kok.push(YanYana.yol(sola ? s : d, sola ? d : s));
 }
 
-/// İki sayfa yan yana. Biri kapanınca öteki bütün ekranı kaplar.
+/// İki sayfa yan yana. Biri kapanınca diğeri bütün ekranı kaplar.
 class YanYana extends StatefulWidget {
   const YanYana(this.sol, this.sag, {super.key});
   final Sayfa sol;

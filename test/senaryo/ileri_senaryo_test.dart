@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noteclub/kimlik.dart';
 import 'package:noteclub/cizim/cizim_belgesi.dart';
 import 'package:noteclub/cizim/cizim_kodu.dart';
 import 'package:noteclub/cizim/kagit.dart';
@@ -159,7 +160,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.text('Yeni tür sayfa').last);
       await t.bekle();
-      expect(find.textContaining('daha yeni bir NoteClub'), findsOneWidget);
+      expect(find.textContaining('daha yeni bir $uygulamaAdi'), findsOneWidget);
       expect(find.byType(EditableText), findsNothing);
       expect(await t.runAsync(() => d.icerikOku('p1')), '{"pano":[1,2,3]}');
       await t.pump(const Duration(seconds: 10));
@@ -260,7 +261,7 @@ void main() {
     'IU07',
     'Yeni sürümün kâğıt deseni ve sayfa bilgisi olan çizimine burada bir '
         'çizgi eklenir',
-    'Desen burada düz görünür ama kayıtta adı ve öbür bilgiler durur',
+    'Desen burada düz görünür ama kayıtta adı ve diğer bilgiler durur',
     () async {
       final d = await depoAc();
       final s = await d.sayfaEkle(SayfaTuru.cizim, baslik: 'Ç');

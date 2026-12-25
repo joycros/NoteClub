@@ -10,7 +10,7 @@ import 'murekkep.dart';
 import 'renk_secici.dart';
 
 /// Renk sırasının sayfaları. İlki uygulamanın kâğıda göre ton değiştiren
-/// renkleri; ötekiler hep aynı kalan renkler.
+/// renkleri; diğerleri hep aynı kalan renkler.
 const paletler = <(String, List<int>)>[
   ('Uygulama renkleri', [0, 1, 2, 3, 4, 5, 6, 7]),
   (

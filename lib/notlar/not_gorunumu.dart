@@ -225,7 +225,7 @@ Map<String, BlockComponentBuilder> notParcalari(
   }..forEach((_, b) => b.showActions = (_) => false);
 }
 
-/// Kalın ve italik düğmesinin harfi; Türkçede K ve İ, öbür dillerde B ve I.
+/// Kalın ve italik düğmesinin harfi; Türkçede K ve İ, diğer dillerde B ve I.
 String get kalinHarf => Dil.simdi == Dil.tr ? 'K' : 'B';
 String get italikHarf => Dil.simdi == Dil.tr ? 'İ' : 'I';
 

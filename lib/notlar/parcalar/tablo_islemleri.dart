@@ -368,7 +368,7 @@ extension TabloIslemleri on EditorState {
     final komsu = yukari ? tablo.previous : tablo.next;
     if (komsu == null) return;
     hucreAraligi.value = null;
-    // Tablo yerinde durur, komşusu öbür yanına geçer.
+    // Tablo yerinde durur, komşusu diğer yanına geçer.
     final yol = yukari ? tablo.path.next : tablo.path;
     final yeni = yukari ? tablo.path.previous : tablo.path.next;
     final s = selection;

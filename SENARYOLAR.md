@@ -82,7 +82,7 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | K22 | Ayarlardan "Hep aynı renk: Pembe" seçilip 3 klasör açılır | Üçü de pembedir, eski klasörler değişmez | geçti |
 | K23 | Ayarlardan "Rastgele" seçilip 40 klasör açılır | En az 5 ayrı renk çıkar, hepsi uygulamanın renklerindendir | geçti |
 | K24 | Alt klasör "Kendi rengi" iken mavi klasörün içine 3 klasör açılır | Alt klasörler sırayla kendi renklerini alır | geçti |
-| K25 | Alt klasörü olan klasörün rengi değiştirilir, biri elle boyanmıştır | Elle boyanan kalır, ötekiler yeni rengi alır | geçti |
+| K25 | Alt klasörü olan klasörün rengi değiştirilir, biri elle boyanmıştır | Elle boyanan kalır, diğerleri yeni rengi alır | geçti |
 | K26 | Rengi üstünden gelen klasör başka renkli klasöre taşınıp çöpe atılır, geri alınır | Yeni üst klasörünün rengindedir | geçti |
 | K27 | Kitaplıkta "ISI" aranır | Yalnız Isı ve sıcaklık bulunur | geçti |
 | K28 | Kitaplıkta "isi" aranır | Yalnız Isı ve sıcaklık bulunur | geçti |
@@ -98,14 +98,14 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | K38 | Kitaplıkta "🙂" aranır | Yalnız gülen 🙂 yüz bulunur | geçti |
 | K39 | Kitaplıkta "zzz" aranır | Sonuç çıkmaz | geçti |
 | K40 | Kitaplıkta "   " aranır | Sonuç çıkmaz | geçti |
-| K41 | Aranan kelime bir sayfanın adında, ötekinin yazısında geçer | Adında geçen önce gelir | geçti |
+| K41 | Aranan kelime bir sayfanın adında, diğerinin yazısında geçer | Adında geçen önce gelir | geçti |
 | K42 | Başka çalışma alanındaki not aranır | Bu alanda çıkmaz, o alana geçince çıkar | geçti |
 | K43 | Sayfanın yazısı değiştirilip hemen aranır | Yeni kelime bulunur, eskisi bulunmaz | geçti |
 | K44 | Ada göre sıralanır: Çilek, Dut, Cam, İncir, Izgara, Zar | Türk alfabesine göre Cam, Çilek, Dut, Izgara, İncir, Zar olur | geçti |
 | K45 | Sıralama ve görünüm değiştirilip uygulama kapatılıp açılır | Seçimler hatırlanır | geçti |
 | K46 | Klasör, içindekilerle başka çalışma alanına taşınır ve alan silinir | Alan geri alınınca klasör ve içi yerindedir | geçti |
 | K47 | Açık olan çalışma alanı silinir | Başka bir alana geçilir, sayfa eklenince oraya gider | geçti |
-| K48 | İki alanda da çöpe sayfa atılıp birinin çöpü boşaltılır | Öteki alanın çöpü durur | geçti |
+| K48 | İki alanda da çöpe sayfa atılıp birinin çöpü boşaltılır | Diğer alanın çöpü durur | geçti |
 | K49 | 15 çalışma alanı açılır, 14ü silinmeye çalışılır, sonuncusu da | Bir alan her zaman kalır | geçti |
 | KR01 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 1) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
 | KR02 | Karışık 150 işlem: ekle, taşı, kopyala, sil, geri al, yok et, kilitle, alan değiştir (dizi 2) | Hiçbir adımda sahipsiz ya da görünmez sayfa kalmaz, dosyadan okunan ile ekrandaki aynıdır | geçti |
@@ -153,8 +153,8 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | B20 | Fizik’teki not Kimya’ya taşınır | Pencere Fizik’te açılır, orada düğme çalışmaz; Kimya’ya taşınır | geçti |
 | B21 | Fizik klasörü taşınırken kendi satırına dokunulur | Satır soluktur, içine girilmez; Kimya’nın içine taşınır | geçti |
 | B22 | Taşıma penceresinde iki kat inilip geri tuşuna basılır, sonra dışarı dokunulur | Geri bir kat çıkar; dışarı dokununca pencere kapanır, bir şey taşınmaz | geçti |
-| B23 | İki çalışma alanı varken not öbür alanın klasörüne taşınır | Yol Alanlar’dan başlar, orada düğme çalışmaz; not öbür alana geçer | geçti |
-| B24 | Not taşınırken öbür alanda Yeni klasör açılır | Klasör o alanda oluşur, not oraya gider, açık alan değişmez | geçti |
+| B23 | İki çalışma alanı varken not diğer alanın klasörüne taşınır | Yol Alanlar’dan başlar, orada düğme çalışmaz; not diğer alana geçer | geçti |
+| B24 | Not taşınırken diğer alanda Yeni klasör açılır | Klasör o alanda oluşur, not oraya gider, açık alan değişmez | geçti |
 | B25 | Tek çalışma alanı varken taşıma penceresi açılır | Yolda Alanlar görünmez, geri tuşu en üstte pencereyi kapatır | geçti |
 | B26 | Pencere açıkken hedef klasör silinir, sonra Buraya taşı denir | Bir üst klasöre taşınır, çöpteki klasöre gitmez | geçti |
 | B27 | Farklı klasörlerdeki notlar birlikte seçilip taşınmak istenir | Pencere hepsinin ortak üst klasöründe açılır | geçti |
@@ -230,7 +230,7 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | S08 | Değişiklik geri alınıp eski haliyle çıkılır, bu beş kez yapılır | Aynı hal üst üste saklanmaz | geçti |
 | S09 | Yalnız notun adı değiştirilip çıkılır | Eski adıyla olan hal geçmişte durur, dönünce adı da döner | geçti |
 | S10 | Eski hale dönülür, sonra yeni haline, sonra yine eskiye dönülür | Hiçbiri kaybolmaz | geçti |
-| S11 | Bir notun geçmişi temizlenir, yanında iki not daha vardır | Not aynen durur, öbürlerinin geçmişine dokunulmaz | geçti |
+| S11 | Bir notun geçmişi temizlenir, yanında iki not daha vardır | Not aynen durur, diğerlerinin geçmişine dokunulmaz | geçti |
 | S12 | Geçmiş temizlendikten sonra nota yazmaya devam edilir | Geçmiş yeniden birikmeye başlar | geçti |
 | S13 | Boş geçmiş temizlenir, olmayan bir eski hal silinir, ona dönülmek istenir | Hata çıkmaz, not değişmez, boşuna yeni kayıt oluşmaz | geçti |
 | S14 | Kaydı 1 MB olan not beş kez değiştirilip çıkılır | Bütün halleri eksiksiz geri gelir | geçti |
@@ -241,7 +241,7 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | S21 | Nota yazılıp hemen çıkılır, yeniden girilip biraz daha yazılır | İlk çıkıştaki hal geçmişte görünür, dokununca açılır ve ona dönülür | geçti |
 | S22 | Yeni not açılıp boş bırakılır, sonra yalnız adı yazılıp çıkılır | Boş not iz bırakmaz; adı olan not durur, geçmişi boş görünür | geçti |
 | S23 | Geçmişi temizle denir, önce Vazgeç, sonra Temizle seçilir | Vazgeçince hepsi durur; temizleyince liste boşalır, not aynen kalır | geçti |
-| S24 | Bir eski hale basılı tutulur, Sil denir | Yalnız o hal gider, öbürleri ve not durur | geçti |
+| S24 | Bir eski hale basılı tutulur, Sil denir | Yalnız o hal gider, diğerleri ve not durur | geçti |
 | S25 | Bir eski hal açıkken geçmiş başka yerden temizlenir, Bu hale dön denir | Not bozulmaz; “artık yok” denip boş listeye dönülür | geçti |
 | S26 | Bu hale dön düğmesine iki kez hızla basılır | Bir kez döner, nota gelinir, not açık kalır | geçti |
 | S27 | 20 eski hal varken %200 yazıyla küçük telefonda listeye bakılır | Taşma olmaz, en alttaki hale kadar inilir | geçti |
@@ -253,7 +253,7 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | Ç01 | 120 çizgi çizilip 130 kez geri alınır, 130 kez yinelenir | En çok 100 adım geri gider, yinelenince hepsi döner | geçti |
 | Ç02 | Geri alınıp yeni çizgi çizilir, sonra Yinele ye basılır | Eski çizgi dönmez, yeni çizgi durur | geçti |
 | Ç03 | Alan silgisiyle uzun çizginin 3 ayrı yeri silinir | 4 parça kalır, geri alınca tek çizgi olur | geçti |
-| Ç04 | Silgi sayfanın bir ucundan ötekine çok hızlı geçirilir | Aradaki 40 çizginin hepsi silinir, atlanan olmaz | geçti |
+| Ç04 | Silgi sayfanın bir ucundan diğerine çok hızlı geçirilir | Aradaki 40 çizginin hepsi silinir, atlanan olmaz | geçti |
 | Ç05 | Seçim kesilir, başka kâğıda yapıştırılır, iki kez geri alınır | Çizgi ilk yerine döner, iki yerde birden durmaz | geçti |
 | Ç06 | Seçim kâğıdın çok dışına sürüklenip bırakılır | Çizgi kaybolmaz, geri alınca yerine gelir | geçti |
 | Ç07 | Kopyalanan sayfadaki çizgi silinir | Asıl sayfadaki aynı çizgi durur | geçti |
@@ -264,7 +264,7 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | Ç12 | Seçim 0 a yakın küçültülür, sonra 1000 kat büyütülür | Çizgi bozulmaz, kayıttan okunur | geçti |
 | Ç13 | 20.000 noktalı tek çizgi çizilir (elini hiç kaldırmadan) | Kaydedilir, okunur, silgi yarım saniyeden kısa sürer | geçti |
 | Ç14 | Araç ayarı kaydı bozulur (yazılar yerine saçma değerler) | Araçlar baştaki ayarlarla açılır | geçti |
-| Ç15 | Kayıt sırasında bir çizim kâğıdının verisi yarıda kesilmiş bulunur | Öteki kâğıtlar eksiksiz açılır | geçti |
+| Ç15 | Kayıt sırasında bir çizim kâğıdının verisi yarıda kesilmiş bulunur | Diğer kâğıtlar eksiksiz açılır | geçti |
 | ÇR01 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 1) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
 | ÇR02 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 2) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
 | ÇR03 | Karışık 80 çizim işlemi: çiz, sil, seç, taşı, döndür, kes, yapıştır, sayfa ekle, taşı, kopyala, kâğıt değiştir (dizi 3) | Hepsi geri alınınca baştaki, yinelenince sondaki çizim çıkar; kaydedilip okunan aynıdır | geçti |
@@ -300,7 +300,7 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | Ç28 | Çizerken telefon çalar, uygulama arka plana gider | O ana kadarki çizim kaydolur, dönünce çizmeye devam edilir | geçti |
 | Ç29 | 15 çizgi ard arda, hiç beklemeden çizilip hemen geri çıkılır | Hepsi kaydolur | geçti |
 | Ç30 | Hep silinip boşaltılan çizimden çıkılır | Boş çizim listede kalmaz, hata çıkmaz | geçti |
-| Ç31 | Üç parmakla dokunulur, biri kaldırılır, ötekiler sürüklenir | Çizgi oluşmaz, sayfa kayıp gitmez | geçti |
+| Ç31 | Üç parmakla dokunulur, biri kaldırılır, diğerleri sürüklenir | Çizgi oluşmaz, sayfa kayıp gitmez | geçti |
 | Ç32 | Kalemle çizilirken avuç içi ekrana değer ve kalkar | Yalnız kalemin çizgisi kalır, bölünmez | geçti |
 
 ## Görev, takvim, hatırlatma (50)
@@ -330,7 +330,7 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | G21 | Saatli görevin saati kaldırılır | Hatırlatma kalkar, görev kalır | geçti |
 | G22 | Görevin yalnız adı değiştirilir | Bildirimde yeni ad çıkar, ikinci bildirim oluşmaz | geçti |
 | G23 | Uygulama kapatılıp açılır | Kurulu hatırlatmalar iki katına çıkmaz, eksilmez | geçti |
-| G24 | Bitmiş 3, bitmemiş 2 görev varken "Bitenleri temizle" denir | Yalnız bitenler gider, bitmiş etkinlik ve öteki işler kalır | geçti |
+| G24 | Bitmiş 3, bitmemiş 2 görev varken "Bitenleri temizle" denir | Yalnız bitenler gider, bitmiş etkinlik ve diğer işler kalır | geçti |
 | G25 | 300 saatli görev varken en yakın 150si bitirilir | Sıradakiler kurulur, telefonda en çok 200 hatırlatma olur | geçti |
 | G26 | Çok uzun adlı ve emojili etkinlik konur | Bildirim adı ve saati bozulmadan çıkar | geçti |
 | GR01 | Karışık 120 görev işlemi: ekle, ertele, saati değiştir, bitir, geri aç, sil, geri al (dizi 1) | Telefondaki hatırlatmalar hep görevlerle aynıdır, gruplarda hiçbir görev kaybolmaz, dosyadan okunan aynıdır | geçti |
@@ -372,7 +372,7 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | M08 | Galeri açılır, hiçbir resim seçilmeden geri dönülür | Boş sayfa oluşmaz, hata yazısı çıkmaz | geçti |
 | M09 | Galeri izni tamamen kapatılmışken Resim seçilir | Ne yapılacağı söylenir, uygulama donmaz | geçti |
 | M10 | 600 sayfalık ders kitabı PDF olarak eklenir | Bir saniyeden kısa sürede açılacak hale gelir, sayfalar tamdır | geçti |
-| M11 | Aynı PDF iki kez eklenir, biri kalıcı silinir | Öteki açılmaya devam eder | geçti |
+| M11 | Aynı PDF iki kez eklenir, biri kalıcı silinir | Diğeri açılmaya devam eder | geçti |
 | M12 | PDF açılıp üstüne çizilir, bütün çizilenler geri alınır | PDF sayfası durur, listeden kaybolmaz | geçti |
 
 ## Kilit ve yedek (26)
