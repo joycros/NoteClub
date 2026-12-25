@@ -92,7 +92,14 @@ def _kaydet(ad, kagit=None, resim=None):
         # Kâğıt boyunun açılır kutusu.
         d = [x for x in agac() if "Letter" in x.hepsi]
         nokta(*d[-1].orta, bekle=1.5)
-        dokun(kagit, tam=False, bekle=4)
+        # Uzun liste: aranan boy görünene kadar kaydırılır.
+        for _ in range(8):
+            if var(kagit):
+                break
+            l = [x for x in agac() if x.hepsi and x.hepsi != "Letter"]
+            a, b = l[-2].orta, l[1].orta
+            kaydir(*a, *b, ms=700)
+        dokun(kagit, bekle=4)
     cek(f"{resim or ad}_onizleme")
     for x in ("Save to PDF", "Save as PDF button", "Print"):
         if var(x):
@@ -144,7 +151,10 @@ def not_yazdir():
     dokun("Menü", bekle=1.2)
     cek("04_not_menusu")
     dokun("Yazdır", tam=False, bekle=3)
-    _kaydet("Baski", kagit="A4", resim="05_not")
+    b = _kaydet("Baski", kagit="ISO A4", resim="05_not")
+    # Kâğıt yazdırma ekranında değişince sayfa yeni boya göre kurulur.
+    kutular = [[float(x) for x in m.split()] for m in re.findall(rb"/MediaBox\s*\[([^\]]*)\]", b)]
+    assert any(abs(k[2] - 595) < 3 and abs(k[3] - 842) < 3 for k in kutular), f"A4 değil: {kutular}"
     bul("Baski", tam=False, sure=20)
     cek("06_donus")
     # Yazdırma ekranından vazgeçmek de sorunsuz olmalı.
