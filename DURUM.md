@@ -12,11 +12,12 @@
 - `flutter test -x ekran`: hepsi. `test/genel`: 60'tan çok ekran telefon, yatay tablet, küçük telefon (%200 yazı) ve çok dar ekranda (280 birim, %200 yazı) gezilir; taşma ve adsız düğme aranır. `dil_gezi_test` aynı ekranları yazısı en uzun dillerde gezer; başka diller için `DILLER=es,pl`.
 - `test/senaryo`: kurgusal senaryolar. Liste: `flutter test -x ekran --file-reporter json:sonuc.json`, sonra `python3 araclar/senaryo_listesi.py sonuc.json`.
 - `araclar/dene_genel.py` (emülatör): ani kapanma, bellek boşaltma, izin reddi, dolu telefon, en büyük yazı, 6000 not, günlük kullanım.
+- `araclar/dene_v103.py` (emülatör): Hakkında, yazdırma ("PDF olarak kaydet" ile), sonradan eklenen on dil.
 - `araclar/dene_yedek.py` (emülatör): v1.0.1 içi dolu bırakılır; hem üstüne kurma hem yedekten geri yükleme sonrası bütün kayıtlar ve dosyalar tek tek karşılaştırılır.
 - "Yayınla" imzalı APK'yı hem bir önceki hem ilk sürümün üstüne kurar, ayrıca uzun denemeleri imzalı APK ile çalıştırır.
 
 ## Yalnız gerçek telefonda denenebilecekler
-Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, pil tasarrufunun hatırlatmayı geciktirmesi, gece yedeğinin tam saatinde çalışması, gerçek tablet ve katlanan telefon, menülerdeki buzlu camın akıcılığı, Samsung klavyesinin kendi davranışı. Android 7 emülatörü GitHub makinesinde açılmadığı için denenemedi; en eski denenen Android 8.
+Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, pil tasarrufunun hatırlatmayı geciktirmesi, gece yedeğinin tam saatinde çalışması, gerçek tablet ve katlanan telefon, menülerdeki buzlu camın akıcılığı, Samsung klavyesinin kendi davranışı, gerçek yazıcıdan kâğıda baskı. Android 7 emülatörü GitHub makinesinde açılmadığı için denenemedi; en eski denenen Android 8.
 
 ## Tarif
 - Geçerli tarif: kullanıcının 24 Aralık 01:05 tarihli "Noteclub is tarifi.md" dosyası, "Noteclub degisiklikler v2.zip" içinde (proje klasöründe `/mnt/project-files/noteclub/`). Öncekilerin yerine geçer. İlk paketin ("Noteclub Duet paketi v4.zip") resimleri ve örnek sayfaları hâlâ geçerli; çelişirse tarif kazanır. Tarif ve resimler depoya konmaz.
@@ -58,6 +59,14 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 | v1.0.0 | çıktı |
 | v1.0.1 | çıktı, tam sürüm |
 | v1.0.2 | hazırlanıyor |
+| v1.0.3 | hazırlanıyor, dal `surum-1.0.3` |
+
+## v1.0.3 kararları
+- **Kimlik tek yerde:** `lib/kimlik.dart` ve `android/kimlik.properties`; uyuştuğunu `kimlik_test` denetler. Çevirilerde ad yerine `{uygulama}` yazar. Çatallama: `araclar/catalla.py` ve `CATALLAMA.md`. Deneme çatalında ("Kır Defteri", sitesiz) bütün testler çalıştırıldı.
+- **Yazdırma:** PDF'i uygulama üretir, `YazdirKanali.kt` Android'in yazdırma ekranına verir. Kâğıt boyu ya da yönü orada değişince yenisi üretilir. Paket kullanılmadı. Yazdırma hizmeti olmayan telefonda "PDF olarak paylaş" önerilir.
+- **PDF'te yabancı alfabeler:** gömülü yazı tipinde olmayan alfabelerin paragrafları telefonun kendi yazı tipiyle satır satır resim olarak konur; seçilemez ama doğru görünür.
+- **Sağdan sola (Arapça, Urduca):** ekranlar aynalanır; çizim kâğıdı ve araç şeridi, şifre tuşları, saat seçici ve ses çizgisi aynalanmaz. Notta her satırın yönü yazılan dile göre belirlenir. Ortak yardımcılar `lib/ortak/parcalar.dart`: `SoldanSaga`, `DilinYonu`.
+- **Web sitesi** düz yazıdır, açılmaz; uygulama internete bağlanmaz.
 
 ## Lisans kararı
 - `flutter_local_notifications` paketi derlemede `desugar_jdk_libs` ister; onun lisansı GPL (sınıf yolu istisnalı). Tarif "GPL/AGPL kullanma" dediği için paket çıkarıldı, bildirimleri `Hatirlatmalar.kt` kendisi kuruyor.
