@@ -29,7 +29,9 @@ def not_ekle():
     dokun("Yeni klasör")
     yaz("Fizik")
     cek("05_yeni_klasor")
-    dokun("Ekle", bekle=2.5)
+    dokun("Ekle", bekle=2)
+    # Klasör açılıp içine girilir; not oraya konur.
+    dokun("Buraya ekle", bekle=2.5)
     yaz("Optik")
     enter()
     yaz("isik kirilir")
