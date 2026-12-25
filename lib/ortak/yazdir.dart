@@ -5,7 +5,6 @@ library;
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
-import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -31,7 +30,9 @@ class Yazdirma {
     'DO', 'PR',
   };
   static PdfPageFormat get ilkKagit =>
-      _mektup.contains(PlatformDispatcher.instance.locale.countryCode)
+      _mektup.contains(
+        WidgetsBinding.instance.platformDispatcher.locale.countryCode,
+      )
       ? PdfPageFormat.letter
       : PdfPageFormat.a4;
 

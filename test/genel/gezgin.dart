@@ -49,7 +49,9 @@ Pattern Function() k(String anahtar, [List<String> d = const []]) => () {
 };
 
 Future<void> _sonRenkler(WidgetTester t) async {
-  await t.fling(find.byType(RenkSirasi), const Offset(200, 0), 900);
+  // Önceki sayfa, sağdan sola yazılan dillerde diğer yandadır.
+  final yon = Dil.simdi.sagdan ? -200.0 : 200.0;
+  await t.fling(find.byType(RenkSirasi), Offset(yon, 0), 900);
   await t.pumpAndSettle();
 }
 
@@ -112,8 +114,16 @@ final yollar = <String, List<Object>>{
     'Şifreyi değiştir',
   ],
   'Geri yükle': ['Menü', 'Ayarlar', k('Yedekten geri yükle')],
-  'Lisanslar': ['Menü', 'Ayarlar', k('Lisanslar')],
-  'Lisans yazısı': ['Menü', 'Ayarlar', k('Lisanslar'), 'Inter'],
+  'Hakkında': ['Menü', 'Ayarlar', k('{uygulama} hakkında')],
+  'Gizlilik': ['Menü', 'Ayarlar', k('{uygulama} hakkında'), k('Gizlilik')],
+  'Lisanslar': ['Menü', 'Ayarlar', k('{uygulama} hakkında'), k('Lisanslar')],
+  'Lisans yazısı': [
+    'Menü',
+    'Ayarlar',
+    k('{uygulama} hakkında'),
+    k('Lisanslar'),
+    'Inter',
+  ],
   'Kilit ekranı': ['Kitaplık', 'Günlük'],
   'Not': ['Kitaplık', uzunAd],
   'Not menüsü': ['Kitaplık', uzunAd, 'Menü#son'],
@@ -126,6 +136,7 @@ final yollar = <String, List<Object>>{
   'Seçim aracı': ['Kitaplık', 'Devre', 'Seç#iki'],
   'Çizim menüsü': ['Kitaplık', 'Devre', 'Menü#son'],
   'Kâğıt': ['Kitaplık', 'Devre', 'Menü#son', 'Kâğıt'],
+  'Yazdırma seçeneği': ['Kitaplık', 'Devre', 'Menü#son', 'Yazdır'],
   'Sayfalar': ['Kitaplık', 'Devre', 'Menü#son', 'Sayfalar'],
   'Ses sayfası': ['Kitaplık', 'Ders kaydı'],
   'Ses menüsü': ['Kitaplık', 'Ders kaydı', 'Menü#son'],

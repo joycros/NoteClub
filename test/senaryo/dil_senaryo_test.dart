@@ -27,6 +27,12 @@ const bicimSayisi = {
   Dil.pl: 3,
   Dil.ro: 3,
   Dil.cs: 3,
+  Dil.ru: 3,
+  Dil.zh: 1,
+  Dil.ja: 1,
+  Dil.ko: 1,
+  Dil.th: 1,
+  Dil.ar: 6,
 };
 
 List<String> yerler(String s) =>
@@ -83,7 +89,7 @@ void main() {
   senaryo(
     sonraki(),
     'Uygulama, dili bizde olan ve olmayan telefonlarda ilk kez açılır '
-        '(Almanca, Brezilya Portekizcesi, Japonca, Yunanca, Kürtçe)',
+        '(Almanca, Brezilya Portekizcesi, Japonca, Arapça, Yunanca, Kürtçe)',
     'Dili olan kendi dilinde, olmayan İngilizce açılır',
     () async {
       for (final (kod, dil) in [
@@ -91,6 +97,9 @@ void main() {
         ('pt', Dil.pt),
         ('id', Dil.id),
         ('vi', Dil.vi),
+        ('ja', Dil.ja),
+        ('ar', Dil.ar),
+        ('fil', Dil.fil),
         ('el', Dil.en),
         ('ku', Dil.en),
       ]) {
@@ -239,7 +248,8 @@ void main() {
         expect(gunler.toSet(), hasLength(7), reason: d.name);
         expect(kisaGunler.toSet(), hasLength(7), reason: d.name);
         for (final g in kisaGunler) {
-          expect(g.length, lessThanOrEqualTo(6), reason: '${d.name} $g');
+          // Arapçada kısa ad da tam addır; şeride sığması gezide denenir.
+          expect(g.length, lessThanOrEqualTo(8), reason: '${d.name} $g');
         }
         final t = gunAyYazisi(DateTime(2026, 12, 24), yil: true);
         expect(t, allOf(contains('24'), contains('2026')), reason: d.name);
@@ -266,7 +276,10 @@ void main() {
           final s = anahtar.trp([n]);
           expect(s, isNot(contains('|')), reason: '${d.name} $n');
           expect(s, isNot(contains('{')), reason: '${d.name} $n');
-          expect(s, contains('$n'), reason: '${d.name} $n: $s');
+          // Arapçada sıfır, bir ve iki sayı yazılmadan söylenir.
+          if (d != Dil.ar || n > 2) {
+            expect(s, contains('$n'), reason: '${d.name} $n: $s');
+          }
         }
       }
       Dil.simdi = Dil.en;
@@ -276,6 +289,17 @@ void main() {
       expect(anahtar.trp([2]), isNot(anahtar.trp([5]).replaceAll('5', '2')));
       expect(anahtar.trp([22]).replaceAll('22', '2'), anahtar.trp([2]));
       expect(anahtar.trp([12]).replaceAll('12', '5'), anahtar.trp([5]));
+      Dil.simdi = Dil.ru;
+      expect(anahtar.trp([1]), '1 страница');
+      expect(anahtar.trp([21]), '21 страница');
+      expect(anahtar.trp([3]), '3 страницы');
+      expect(anahtar.trp([11]), '11 страниц');
+      Dil.simdi = Dil.ar;
+      expect(anahtar.trp([1]), 'صفحة واحدة');
+      expect(anahtar.trp([2]), 'صفحتان');
+      expect(anahtar.trp([5]), '5 صفحات');
+      expect(anahtar.trp([12]), '12 صفحة');
+      expect(anahtar.trp([105]), '105 صفحات');
     },
   );
 

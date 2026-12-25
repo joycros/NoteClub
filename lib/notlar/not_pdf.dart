@@ -581,7 +581,11 @@ class _PdfYazici {
       );
       l.addAll(await _parcala(t.text, stil, boyut, web));
     }
-    return pw.RichText(text: pw.TextSpan(children: l));
+    return pw.RichText(
+      text: pw.TextSpan(children: l),
+      // Bir sayfadan uzun paragraf sonraki sayfada sürer.
+      overflow: pw.TextOverflow.span,
+    );
   }
 
   /// Yazı tipimizde bulunmayan bir alfabeyle mi yazılmış?
