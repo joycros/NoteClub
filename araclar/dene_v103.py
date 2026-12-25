@@ -57,10 +57,31 @@ def hakkinda():
         assert "android.permission.INTERNET" not in izin, "İnternet izni var"
 
 
+def _yazici_ac():
+    """Android'in yazdırma ekranı gelene kadar bekler, PDF yazıcısını seçer."""
+    son = time.time() + 45
+    while time.time() < son:
+        if var("Paper size:") or var("Save as PDF", tam=False):
+            break
+        time.sleep(1)
+    time.sleep(2)
+    for _ in range(4):
+        # Yazıcı listesi emülatörde geç dolabiliyor.
+        if var("Save as PDF", tam=False) and not var("Select a printer"):
+            return
+        if var("Select a printer"):
+            dokun("Select a printer", bekle=2)
+        if var("Save as PDF", tam=False):
+            dokun("Save as PDF", tam=False, bekle=2.5)
+        else:
+            cek("yazici_listesi")
+            geri(2)
+    bul("Save as PDF", tam=False)
+
+
 def _kaydet(ad, kagit=None, resim=None):
     """Açılan yazdırma ekranından PDF olarak kaydeder, dosyayı geri verir."""
-    bul("Save as PDF", tam=False, sure=40)
-    time.sleep(3)
+    _yazici_ac()
     if kagit:
         for x in ("Expand handle", "Paper size:", "Letter"):
             if var(x, tam=False):
@@ -129,7 +150,7 @@ def not_yazdir():
     # Yazdırma ekranından vazgeçmek de sorunsuz olmalı.
     dokun("Menü", bekle=1.2)
     dokun("Yazdır", tam=False, bekle=3)
-    bul("Save as PDF", tam=False, sure=30)
+    bul("Paper size:", sure=40)
     for _ in range(3):
         geri(1.5)
         if var("Menü"):
@@ -152,7 +173,8 @@ def cizim_yazdir():
         dokun("Yazdır", bekle=3)
     else:
         cek("07_desensiz")
-    bul("Save as PDF", tam=False, sure=40)
+    bul("Paper size:", sure=40)
+    time.sleep(3)
     ad = [d.hepsi for d in agac() if d.hepsi]
     print(ad)
     cek("08_cizim_onizleme")
