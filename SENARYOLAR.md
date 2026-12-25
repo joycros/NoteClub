@@ -52,7 +52,7 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 
 <!-- liste -->
 
-**389 senaryo, 389 geçti, 0 kaldı.**
+**539 senaryo, 539 geçti, 0 kaldı.**
 
 ## Kitaplık, klasör, arama, çalışma alanı (72)
 
@@ -441,16 +441,201 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | A12 | Telefonun yazı boyu %200, ekranı 411x914 iken dört sekme, + menüsü, Ayarlar ve bir not gezilir | Taşma olmaz, düğmelere basılabilir | geçti |
 | A13 | Telefonun yazı boyu %200, ekranı 280x653 iken dört sekme, + menüsü, Ayarlar ve bir not gezilir | Taşma olmaz, düğmelere basılabilir | geçti |
 
+## Aç kapa, bilgi kutusu, tablo, + menüsü (34)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| AK01 | Boş aç kapa listesinin içindeki soluk yazıya dokunulur, yazılır | İçine satır açılır, imleç oraya geçer, soluk yazı kalkar | geçti |
+| AK02 | Dolu listenin okuna basılıp kapatılır, not kapatılıp yeniden açılır, ok ile açılır | Kapalıyken içi görünmez, kapalı kalır; açılınca her şey yerindedir | geçti |
+| AK03 | Aç kapanın içine üç satır yazılır, sonra boş satırda Enter a basılır | Üç satır içeride kalır, dördüncü dışarı açılır | geçti |
+| AK04 | Aç kapanın içine bir aç kapa daha konur, onun içine yazılır | İç içe durur; kaydedilip okununca aynı kalır | geçti |
+| AK05 | Kapalı aç kapada arama yapılır, not PDF ve yazı olarak paylaşılır | Kapalı listenin içi de bulunur ve paylaşılan yazıda çıkar | geçti |
+| AK06 | Dolu aç kapa düz yazıya, maddeye ve başlığa çevrilir, geri alınır | İçindeki satırlar hiçbir adımda kaybolmaz | geçti |
+| BK01 | Bilgi kutusuna iki satır yazılır, sondaki boş satırda Enter a basılır | İki satır da kutuda kalır, imleç kutunun altına iner | geçti |
+| BK02 | Kutunun ortasında Enter a basılır, sonra geri alınır | Yazı kutunun içinde bölünür; geri alınca eskisi gelir | geçti |
+| BK03 | Boş kutuda Enter a basılır | Kutu düz satıra döner | geçti |
+| BK04 | Her renkte bilgi kutusu kaydedilip okunur | Rengi ve yazısı aynı kalır | geçti |
+| TB01 | Dolu tablonun ortasına satır ve sütun eklenir | Yazılar yerini korur, yeniler boş gelir | geçti |
+| TB02 | İki sütun birden seçilip silinir, sonra geri alınır | Yalnız o ikisi gider; bir basışta hepsi geri gelir | geçti |
+| TB03 | Satır ve sütun çoğaltılır | Kopya hemen yanına, yazısı ve rengiyle gelir | geçti |
+| TB04 | Dört hücrelik alan seçilip temizlenir | Yazılar gider, hücre renkleri ve öbür hücreler durur | geçti |
+| TB05 | Baştan başa renkli sütunun altına satır, yanına sütun eklenir | Yeni sütun o renkte gelir, karışık renkli yerde renksiz gelir | geçti |
+| TB06 | Bütün satırlar seçilip silinir | Tablo kalkar, yerine yazılacak boş satır gelir, geri alınabilir | geçti |
+| TB07 | Tablo aşağı, yukarı taşınır, çoğaltılır | Sıra doğru değişir, en üstte yukarı, en altta aşağı taşıma yoktur | geçti |
+| TB08 | Tabloda imleç dururken üstündeki satır silinir, tablo taşınır | İmleç aynı hücrede kalır | geçti |
+| TB09 | Başlık satırı ve sütunu açılıp kapatılır, genişlik değişir, kaydedilir | Seçimler kayıtta durur, hücrelere dokunulmaz | geçti |
+| TB10 | v1.0.1 de yapılmış tablo (yeni özellikleri olmayan) açılıp düzenlenir | Yazıları durur, başlıksız görünür, satır eklenir | geçti |
+| TB11 | Tabloya rastgele 80 iş yapılır: ekle, sil, çoğalt, temizle, renk, taşı, geri al (dizi 1) | Tablo hiç bozulmaz: her hücre yerindedir; hepsi geri alınınca ilk haline döner | geçti |
+| TB12 | Tabloya rastgele 80 iş yapılır: ekle, sil, çoğalt, temizle, renk, taşı, geri al (dizi 2) | Tablo hiç bozulmaz: her hücre yerindedir; hepsi geri alınınca ilk haline döner | geçti |
+| TB13 | Tabloya rastgele 80 iş yapılır: ekle, sil, çoğalt, temizle, renk, taşı, geri al (dizi 3) | Tablo hiç bozulmaz: her hücre yerindedir; hepsi geri alınınca ilk haline döner | geçti |
+| TB14 | Tabloya rastgele 80 iş yapılır: ekle, sil, çoğalt, temizle, renk, taşı, geri al (dizi 4) | Tablo hiç bozulmaz: her hücre yerindedir; hepsi geri alınınca ilk haline döner | geçti |
+| TB15 | Tabloya rastgele 80 iş yapılır: ekle, sil, çoğalt, temizle, renk, taşı, geri al (dizi 5) | Tablo hiç bozulmaz: her hücre yerindedir; hepsi geri alınınca ilk haline döner | geçti |
+| TB16 | Tabloya rastgele 80 iş yapılır: ekle, sil, çoğalt, temizle, renk, taşı, geri al (dizi 6) | Tablo hiç bozulmaz: her hücre yerindedir; hepsi geri alınınca ilk haline döner | geçti |
+| TB17 | Tabloya rastgele 80 iş yapılır: ekle, sil, çoğalt, temizle, renk, taşı, geri al (dizi 7) | Tablo hiç bozulmaz: her hücre yerindedir; hepsi geri alınınca ilk haline döner | geçti |
+| TB18 | Tabloya rastgele 80 iş yapılır: ekle, sil, çoğalt, temizle, renk, taşı, geri al (dizi 8) | Tablo hiç bozulmaz: her hücre yerindedir; hepsi geri alınınca ilk haline döner | geçti |
+| TB19 | Tabloya rastgele 80 iş yapılır: ekle, sil, çoğalt, temizle, renk, taşı, geri al (dizi 9) | Tablo hiç bozulmaz: her hücre yerindedir; hepsi geri alınınca ilk haline döner | geçti |
+| TB20 | Tabloya rastgele 80 iş yapılır: ekle, sil, çoğalt, temizle, renk, taşı, geri al (dizi 10) | Tablo hiç bozulmaz: her hücre yerindedir; hepsi geri alınınca ilk haline döner | geçti |
+| TB21 | Tabloya rastgele 80 iş yapılır: ekle, sil, çoğalt, temizle, renk, taşı, geri al (dizi 11) | Tablo hiç bozulmaz: her hücre yerindedir; hepsi geri alınınca ilk haline döner | geçti |
+| TB22 | Tabloya rastgele 80 iş yapılır: ekle, sil, çoğalt, temizle, renk, taşı, geri al (dizi 12) | Tablo hiç bozulmaz: her hücre yerindedir; hepsi geri alınınca ilk haline döner | geçti |
+| AM01 | + menüsündeki 11 temel satırın her birine telefonda sırayla basılır | Her biri kendi parçasını ekler, yazılan durur, klavye geri gelir | geçti |
+| AM02 | + menüsündeki 11 temel satırın her birine tablette sırayla basılır | Her biri kendi parçasını ekler, yazılan durur, klavye geri gelir | geçti |
+
+## Çizim araçları (14)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| AR01 | Kaligrafi kalemiyle yatay ve dikey çizgi çizilir | Ucu eğik kalem gibi: iki yönde kalınlık farklıdır, çizgi kopmaz | geçti |
+| AR02 | Kaligrafi çizgisi bütün hat türleriyle kaydedilip okunur | Aynı kalem, aynı hat, aynı yer döner | geçti |
+| AR03 | Kurşun kalemin koyuluğu %30 yapılır, çizilir, sonra tükenmeze dönülür | Kurşun kalem açık renk yazar, tükenmez tam koyu kalır | geçti |
+| AR04 | v1.0.1 de kaydedilmiş kalem ayarıyla (koyuluğu olmayan) açılır | Kalem aynı kalır; koyuluk ilk haline gelir, 100 e takılmaz | geçti |
+| AR05 | Altı ayrı renkle çizilir, çizim kapatılıp başka çizim açılır | Son renkler ilk sayfada en yeniden eskiye durur, en çok yedi tanedir | geçti |
+| AR06 | Kalem kutusunda renkler yana kaydırılır, son sayfadan renk seçilir, çizilir | Çizgi seçilen renkte olur; renk "son kullanılanlar" sayfasına geçer | geçti |
+| AR07 | Damlalıkla kâğıttaki mavi çizginin üstüne basılıp parmak kaldırılır | Kalemin rengi o mavi olur, kâğıda çizgi eklenmez | geçti |
+| AR08 | Damlalıkla uygulamanın kendi rengi alınır (her kâğıt renginde) | Sıradan bir renk değil, o mürekkep seçilir; kâğıt rengi değişince okunur kalır | geçti |
+| AR09 | Metne uyan fosforlu, üç satırlık yazı kutusunun ikinci satırından geçer | Boyu tam o satırın boyu olur; kutunun dışında boyu değişmez | geçti |
+| AR10 | Metne uyan fosforlu PDF sayfasında satırın üstüne, satır arasına ve resmin üstüne konur | Satırın boyunu bulur; boş yerde ve resimde bulmaz, normal kalır | geçti |
+| AR11 | Araç şeridi düzenlenir: lazer ve cetvel gizlenir, uygulama kapanıp açılır | Gizlenenler şeritte yoktur, kalem gizlenemez, seçim kalır | geçti |
+| AR12 | Şerit sırası karışık, eksik, tekrarlı ve bilinmeyen adlarla okunur | Her araç bir kez çıkar, bilinmeyen atlanır, eksik kendi yerine girer | geçti |
+| AR13 | Şerit düzenleme penceresinde silgi en üste sürüklenir, lazer kapatılır | Şerit hemen o sıraya geçer, lazer kalkar | geçti |
+| AR14 | Her kalem, her hat ve her renkle dolu bir sayfa resme çevrilir | Çizim boş çıkmaz, hiçbiri hata vermez | geçti |
+
+## Silme onayı ve başlık (29)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| SO01 | Listede bir not seçilip Sil e basılır; önce Vazgeç, sonra geri tuşu, sonra Sil denir | Türü ve adıyla sorar; vazgeçince sayfa ve seçim durur, Sil deyince çöpe gider ve geri alınır | geçti |
+| SO02 | Listede bir çizim seçilip Sil e basılır; önce Vazgeç, sonra geri tuşu, sonra Sil denir | Türü ve adıyla sorar; vazgeçince sayfa ve seçim durur, Sil deyince çöpe gider ve geri alınır | geçti |
+| SO03 | Listede bir pdf seçilip Sil e basılır; önce Vazgeç, sonra geri tuşu, sonra Sil denir | Türü ve adıyla sorar; vazgeçince sayfa ve seçim durur, Sil deyince çöpe gider ve geri alınır | geçti |
+| SO04 | Listede bir resim seçilip Sil e basılır; önce Vazgeç, sonra geri tuşu, sonra Sil denir | Türü ve adıyla sorar; vazgeçince sayfa ve seçim durur, Sil deyince çöpe gider ve geri alınır | geçti |
+| SO05 | Listede bir ses seçilip Sil e basılır; önce Vazgeç, sonra geri tuşu, sonra Sil denir | Türü ve adıyla sorar; vazgeçince sayfa ve seçim durur, Sil deyince çöpe gider ve geri alınır | geçti |
+| SO06 | İçinde alt klasörüyle 3 sayfa olan klasör silinmek istenir, sonra boş klasör | Kaç sayfanın birlikte gideceği yazar; boş klasörde sayı yazmaz | geçti |
+| SO07 | Bir klasör, iki sayfa birlikte seçilip silinir | Öğe sayısı ve içindekilerle toplam sayfa doğru yazar; hepsi gider, Geri al hepsini getirir | geçti |
+| SO08 | Adı çok uzun ve emojili bir not silinmek istenir (dar ekran, büyük yazı) | Ad kısalır, düğmeler görünür kalır, taşma olmaz | geçti |
+| SO09 | Görev açılıp Sil e basılır, vazgeçilir, sonra silinir | Çöpe gitmediği açıkça yazar; vazgeçince durur, silince Geri al getirir | geçti |
+| SO10 | Etkinlik açılıp Sil e basılır, vazgeçilir, sonra silinir | Çöpe gitmediği açıkça yazar; vazgeçince durur, silince Geri al getirir | geçti |
+| SO11 | Açık notun menüsünden Sil e basılır, vazgeçilir, yazmaya devam edilir, sonra silinir | Vazgeçince not açık kalır, yazılan kaybolmaz; silince not kapanır | geçti |
+| SO12 | Sil düğmesine art arda dört kez çok hızlı basılır | Soru bir kez açılır, bir öğe silinir | geçti |
+| SA01 | Ana sayfa (koyu tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA02 | Kitaplık (koyu tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA03 | Görevler (koyu tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA04 | Ayarlar (koyu tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA05 | Dil (koyu tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA06 | Lisanslar (koyu tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA07 | Resim sayfası (koyu tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA08 | Ses sayfası (koyu tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA09 | Ana sayfa (acik tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA10 | Kitaplık (acik tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA11 | Görevler (acik tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA12 | Ayarlar (acik tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA13 | Dil (acik tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA14 | Lisanslar (acik tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA15 | Resim sayfası (acik tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SA16 | Ses sayfası (acik tema) açılıp yavaş yavaş aşağı kaydırılır | Saatin ve pilin olduğu yer hep boş kalır, hiçbir yazı altına girmez | geçti |
+| SO13 | Silme sorusu 16 dilin hepsinde açılır (dar ekran, büyük yazı) | Soru, açıklama ve iki düğme sığar | geçti |
+
+## Buzlu cam (8)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| BC1 | koyu temada + menüsü açılır, "Nereye" penceresine geçilir, kapatılır | İlk kareden son kareye kadar cam hep buzludur | geçti |
+| BC2 | koyu temada sol üst menü açılır, kapatılır; klasöre uzun basılıp seçim açılır, silme sorusu gelir, vazgeçilir | Her karede cam buzludur | geçti |
+| BC3 | koyu temada çizimde kalem kutusu, ekleme kutusu, kâğıt ve üç nokta menüsü açılıp kapatılır | Her karede cam buzludur | geçti |
+| BC7 | acik temada + menüsü açılır, "Nereye" penceresine geçilir, kapatılır | İlk kareden son kareye kadar cam hep buzludur | geçti |
+| BC8 | acik temada sol üst menü açılır, kapatılır; klasöre uzun basılıp seçim açılır, silme sorusu gelir, vazgeçilir | Her karede cam buzludur | geçti |
+| BC9 | acik temada çizimde kalem kutusu, ekleme kutusu, kâğıt ve üç nokta menüsü açılıp kapatılır | Her karede cam buzludur | geçti |
+| BC4 | koyu temada keskin çizgili bir sayfanın üstünde menü, alt pencere ve yan menü açılıp kapatılır; her karenin resmine bakılır | Menü göründüğü sürece arkasındaki çizgiler hep bulanıktır | geçti |
+| BC10 | acik temada keskin çizgili bir sayfanın üstünde menü, alt pencere ve yan menü açılıp kapatılır; her karenin resmine bakılır | Menü göründüğü sürece arkasındaki çizgiler hep bulanıktır | geçti |
+
+## Diller (29)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| DL01 | English dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL02 | Español dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL03 | Português (Brasil) dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL04 | Deutsch dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL05 | Français dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL06 | Italiano dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL07 | Bahasa Indonesia dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL08 | Bahasa Melayu dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL09 | Tiếng Việt dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL10 | Polski dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL11 | Nederlands dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL12 | Română dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL13 | Čeština dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL14 | Svenska dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL15 | Magyar dilindeki bütün yazılar İngilizcesiyle karşılaştırılır | Eksik ya da boş yazı yok; sayı ve ad yerleri tam; tekil çoğul biçimleri dilin kuralına uyar | geçti |
+| DL16 | Uygulama, dili bizde olan ve olmayan telefonlarda ilk kez açılır (Almanca, Brezilya Portekizcesi, Japonca, Yunanca, Kürtçe) | Dili olan kendi dilinde, olmayan İngilizce açılır | geçti |
+| DL17 | Telefonun dili İspanyolcayken uygulama kurulup açılır | Bütün ana ekran ve hazır çalışma alanının adı İspanyolcadır; ayara dokunulmamıştır | geçti |
+| DL18 | Ayarlar’dan Dil açılır, Almanca seçilir, sonra uygulama kapanıp açılır, telefonun dili Fransızca yapılır | Ekran yerinde Almanca olur; elle seçilen dil sonra da Almanca kalır | geçti |
+| DL19 | Dil ayarı "Telefonun dili" iken uygulama açık dururken telefonun dili İtalyancaya çevrilir | Açık ekran kapanmadan İtalyancaya döner | geçti |
+| DL20 | Bir not yazılırken dil değişir, yazmaya devam edilir | Yazılan durur, imleç yerinde kalır, ipuçları yeni dildedir | geçti |
+| DL21 | Uygulama Almanca telefonda kurulur, hazır çalışma alanının adı değiştirilir, sonra dil Fransızca yapılır | Alan Almanca adla gelir; adlar kullanıcının sayılır, dil değişince değişmez | geçti |
+| DL22 | Her dilde bugünün tarihi, ay başlığı ve haftanın günleri yazılır | Yedi gün de farklı ve o dilde; tarihte gün ve yıl okunur, Türkçe ad kalmaz | geçti |
+| DL23 | Sayılı yazılar 0, 1, 2, 5, 12, 22 ve 105 için her dilde yazılır | Her sayıda o dilin doğru biçimi seçilir, içinde / ya da {0} kalmaz | geçti |
+| DL24 | Saatli görev varken dil değişir | Kurulu hatırlatma yeni dilde yeniden kurulur, iki kez çalmaz | geçti |
+| DL25 | Dil değişince Android tarafına bildirim yazıları gönderilir | Yedi yazının hepsi yeni dilde gider | geçti |
+| DL26 | Haftalık kâğıt Türkçe ve İngilizce çizilir | Kâğıttaki gün adları seçili dilde çıkar, yani iki resim farklıdır | geçti |
+| DL27 | Daha yeni bir sürümde seçilmiş, bu sürümde olmayan bir dil kayıtta durur | Telefonun dili kullanılır, seçim silinmez | geçti |
+| DL28 | Başka dilde yazılmış notlar aranır: "ısı", "ISI", "Übung", "ÉTÉ" | Büyük küçük harf ve işaret fark etmeden bulunur | geçti |
+| DL29 | Dil listesindeki adlara bakılır | Her dil kendi adıyla ve bir kez yazar | geçti |
+
+## Örnek notlar (27)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| OR01 | Uygulama ilk kez kurulup açılır | Kişisel alanda "Örnekler" klasörü ve beş sayfa, takvimde yarın için bir etkinlik vardır; hoş geldin notu sabittir | geçti |
+| OR02 | Örnek notlar silinir, çöp boşaltılır, uygulama beş kez kapanıp açılır | Örnekler bir daha gelmez | geçti |
+| OR03 | Eski sürümden kalma, notları olan bir kayıtla yeni sürüm açılır | Örnek konmaz, eski notlara dokunulmaz | geçti |
+| OR04 | İlk açılışta örneklerin bir dosyası okunamaz (assets/ornek/tr.txt) | Uygulama örneksiz açılır, yarım örnek kalmaz, sonraki açılışta yeniden denenmez; Ayarlar’dan eklenebilir | geçti |
+| OR05 | İlk açılışta örneklerin bir dosyası okunamaz (assets/ornek/el_yazisi.json) | Uygulama örneksiz açılır, yarım örnek kalmaz, sonraki açılışta yeniden denenmez; Ayarlar’dan eklenebilir | geçti |
+| OR06 | İlk açılışta örneklerin bir dosyası okunamaz (assets/ornek/gezi.jpg) | Uygulama örneksiz açılır, yarım örnek kalmaz, sonraki açılışta yeniden denenmez; Ayarlar’dan eklenebilir | geçti |
+| OR07 | Ayarlar’dan örnekler üç kez eklenir | Klasörler "Örnekler", "Örnekler 2", "Örnekler 3" olur, eskiler değişmez | geçti |
+| OR08 | İlk açılış Türkçe dilinde yapılır | Örnekler bu dilde gelir; bağlantılar doğru sayfaya gider, yazılarda işaret artığı kalmaz | geçti |
+| OR09 | İlk açılış English dilinde yapılır | Örnekler bu dilde gelir; bağlantılar doğru sayfaya gider, yazılarda işaret artığı kalmaz | geçti |
+| OR10 | İlk açılış Español dilinde yapılır | Örnekler bu dilde gelir; bağlantılar doğru sayfaya gider, yazılarda işaret artığı kalmaz | geçti |
+| OR11 | İlk açılış Português (Brasil) dilinde yapılır | Örnekler bu dilde gelir; bağlantılar doğru sayfaya gider, yazılarda işaret artığı kalmaz | geçti |
+| OR12 | İlk açılış Deutsch dilinde yapılır | Örnekler bu dilde gelir; bağlantılar doğru sayfaya gider, yazılarda işaret artığı kalmaz | geçti |
+| OR13 | İlk açılış Français dilinde yapılır | Örnekler bu dilde gelir; bağlantılar doğru sayfaya gider, yazılarda işaret artığı kalmaz | geçti |
+| OR14 | İlk açılış Italiano dilinde yapılır | Örnekler bu dilde gelir; bağlantılar doğru sayfaya gider, yazılarda işaret artığı kalmaz | geçti |
+| OR15 | İlk açılış Bahasa Indonesia dilinde yapılır | Bu dilde örnek olmadığı için İngilizce örnekler gelir; bağlantılar doğru sayfaya gider | geçti |
+| OR16 | İlk açılış Bahasa Melayu dilinde yapılır | Bu dilde örnek olmadığı için İngilizce örnekler gelir; bağlantılar doğru sayfaya gider | geçti |
+| OR17 | İlk açılış Tiếng Việt dilinde yapılır | Bu dilde örnek olmadığı için İngilizce örnekler gelir; bağlantılar doğru sayfaya gider | geçti |
+| OR18 | İlk açılış Polski dilinde yapılır | Bu dilde örnek olmadığı için İngilizce örnekler gelir; bağlantılar doğru sayfaya gider | geçti |
+| OR19 | İlk açılış Nederlands dilinde yapılır | Bu dilde örnek olmadığı için İngilizce örnekler gelir; bağlantılar doğru sayfaya gider | geçti |
+| OR20 | İlk açılış Română dilinde yapılır | Bu dilde örnek olmadığı için İngilizce örnekler gelir; bağlantılar doğru sayfaya gider | geçti |
+| OR21 | İlk açılış Čeština dilinde yapılır | Bu dilde örnek olmadığı için İngilizce örnekler gelir; bağlantılar doğru sayfaya gider | geçti |
+| OR22 | İlk açılış Svenska dilinde yapılır | Bu dilde örnek olmadığı için İngilizce örnekler gelir; bağlantılar doğru sayfaya gider | geçti |
+| OR23 | İlk açılış Magyar dilinde yapılır | Bu dilde örnek olmadığı için İngilizce örnekler gelir; bağlantılar doğru sayfaya gider | geçti |
+| OR24 | Örnek notların hepsi PDF yapılır, çizim sayfası okunur | Dört PDF de oluşur; çizimde el yazısı, şekil ve renk vardır | geçti |
+| OR25 | Örneklerdeki resim, örnekler dururken ve silindikten sonra dosya temizliği çalışır | Dururken resim silinmez; çöp boşaltılınca yer açılır | geçti |
+| OR26 | Ayarlar’da "Örnek notları ekle" satırına art arda iki kez dokunulur | Örnekler bir kez eklenir, eklendiği söylenir | geçti |
+| OR27 | Hoş geldin notundaki kutucuk işaretlenir, not kapatılır | Kutucuk kayıtta da işaretlidir, notun geri kalanı değişmez | geçti |
+
+## Daha yeni sürümlerle uyum (9)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| IU01 | Daha yeni bir sürümde yazılmış, bilinmeyen parçası olan not açılır, altına yazılır, kapatılır | Parçanın yerinde kısa bir açıklama durur; kayıtta parça, içi ve bilinmeyen biçimler aynen kalır | geçti |
+| IU02 | Bilinmeyen parçası olan not düz yazı ve PDF olarak paylaşılır | Çökmez; tanınan satırların hepsi çıkar | geçti |
+| IU03 | Daha yeni sürümün bilinmeyen sayfa türüne listeden dokunulur | Sayfa açılmaz, kısa bir açıklama çıkar, içeriği değişmez | geçti |
+| IU04 | Bilinmeyen türdeki sayfa kopyalanır, klasöre taşınır, çöpe atılıp geri getirilir, uygulama kapanıp açılır | Türü ve içeriği her adımda aynı kalır | geçti |
+| IU05 | Yeni sürümün resim sayfasında burada bir açıklama yazılır, bir resim silinir | Kalan resmin ve sayfanın bilinmeyen bilgileri durur, silineninki gider | geçti |
+| IU06 | Yeni sürümün ses sayfasına burada not ve işaret eklenir | Sayfanın ve eski notun bilinmeyen bilgileri durur | geçti |
+| IU07 | Yeni sürümün kâğıt deseni ve sayfa bilgisi olan çizimine burada bir çizgi eklenir | Desen burada düz görünür ama kayıtta adı ve öbür bilgiler durur | geçti |
+| IU08 | Bilinmeyen desenli kâğıda burada başka desen seçilir | Yeni seçim geçerli olur, eski ad geri gelmez | geçti |
+| IU09 | Kayıt bozuksa ya da bilinen bir bilgi burada kaldırıldıysa kaydedilir | Yeni kayıt olduğu gibi yazılır, kaldırılan bilgi geri gelmez | geçti |
+
 ## Rastgele dokunan parmak (40)
 
 | No | Yapılan | Beklenen | Sonuç |
 |---|---|---|---|
 | PR01 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 1) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR31 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 31) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR32 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 32) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR02 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 2) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR33 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 33) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR32 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 32) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR03 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 3) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR33 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 33) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR04 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 4) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR34 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 34) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR05 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 5) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
@@ -459,21 +644,21 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | PR36 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 36) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR07 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 7) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR37 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 37) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR21 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 21) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR08 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 8) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR38 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 38) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR09 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 9) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR39 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 39) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR10 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 10) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR40 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 40) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR21 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 21) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR11 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 11) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR22 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 22) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR39 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 39) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR09 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 9) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR23 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 23) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR12 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 12) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR40 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 40) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR10 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 10) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR24 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 24) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR13 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 13) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR25 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 25) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR14 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 14) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR25 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 25) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR26 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 26) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR15 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 15) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR27 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 27) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
