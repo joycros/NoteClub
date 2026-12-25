@@ -185,6 +185,9 @@ def yedek():
     bul("şifresi yoktur", tam=False)
     cek("12_yedek_uyari")
     dokun("Yedekle", bekle=3)
+    # Android 9 ve altı Belgeler'e yazmak için izin ister.
+    if var("ALLOW"):
+        dokun("ALLOW", bekle=3)
     bul("Belgeler", tam=False)
     cek("13_yedeklendi")
     l = kabuk(f"ls -l '{BELGELER}'").strip()
