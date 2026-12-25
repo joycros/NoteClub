@@ -18,6 +18,12 @@ def ilk_ekran():
     while time.time() < son:
         if var("Bugün") or var("Yeni not"):
             return
+        if var("Today"):
+            # Çok eski sürümde dil ayarı yoktur; yenisi emülatörün dilinde
+            # (İngilizce) açılır. Denemenin gerisi Türkçe ekrana bakar.
+            yonetici()
+            veriyle(turkce)
+            ac()
         time.sleep(1)
     bul("Bugün")
 
