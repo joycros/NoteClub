@@ -83,6 +83,10 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    HardwareKeyboard.instance.addHandler(_tusBasildi);
+    _baslikOdagi.addListener(() {
+      if (_baslikOdagi.hasFocus) _sonDokunus = DateTime.now();
+    });
     _ac();
   }
 
@@ -233,7 +237,8 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       // süre öyle kalınca anlaşılır; yeni dokunulduysa daha uzun beklenir.
       final yeni = DateTime.now().difference(_sonDokunus) < _yeniDokunus;
       _donusSaati = Timer(Duration(milliseconds: yeni ? 900 : 200), () {
-        if (!_donusBitti()) _klavyeyiKapat();
+        if (_donusBitti() || _tuslaYaziyor) return;
+        _klavyeyiKapat();
       });
       return;
     }
@@ -244,7 +249,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       _donusSaati = Timer(const Duration(milliseconds: 2100), () {
         if (_donusBitti()) return;
         _pencereden = false;
-        _klavyeyiKapat();
+        if (!_tuslaYaziyor) _klavyeyiKapat();
       });
     });
   }
@@ -264,6 +269,20 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   /// Yazıya son dokunulan an; klavye en geç bu kadar sürede açılmış olur.
   DateTime _sonDokunus = DateTime(0);
   static const _yeniDokunus = Duration(milliseconds: 1200);
+
+  /// Tablete bağlı klavyede yazılmaya başlanınca Android ekrandaki klavyeyi
+  /// kendisi indirir. Yazı sürüyor demektir, imleç bırakılmaz.
+  DateTime _sonTus = DateTime(0);
+  bool get _tuslaYaziyor =>
+      DateTime.now().difference(_sonTus) < const Duration(seconds: 3);
+
+  bool _tusBasildi(KeyEvent e) {
+    final c = e.character;
+    if (e is! KeyUpEvent && c != null && c.codeUnitAt(0) >= 0x20) {
+      _sonTus = DateTime.now();
+    }
+    return false;
+  }
 
   void _secimIzle() {
     final e = _editor;
@@ -364,6 +383,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    HardwareKeyboard.instance.removeHandler(_tusBasildi);
     _donusSaati?.cancel();
     _imlecSaati?.cancel();
     unawaited(_kapat());
