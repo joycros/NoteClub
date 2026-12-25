@@ -21,6 +21,10 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 
 | Hata | Durum |
 |---|---|
+| Nottaki + ve Aa kutusu 3 saniye sonra kendiliğinden kapanıyor, klavye geliyordu | v1.0.4'te düzeldi |
+| Klavye geri tuşuyla inerken yazıya dokununca klavye geri gelmiyordu | v1.0.4'te düzeldi |
+| 6000 not varken arama yavaş telefonda uygulamayı donduruyordu | v1.0.4'te düzeldi |
+| PDF ve çizimde iki parmakla kaydırıp bırakınca sayfa akmadan duruyordu | v1.0.4'te düzeldi |
 | Yazdırılan çizimin kâğıdı ekrandaki gibi hafif kırık beyazdı, yazıcı zemini nokta nokta basacaktı | v1.0.3'te düzeldi |
 | Tablette bağlı klavyeyle yazmaya başlayınca Android ekrandaki klavyeyi indiriyor, uygulama bunu "yazma bitti" sanıp imleci bırakıyordu; kalan harfler kayboluyordu | v1.0.2'de düzeldi |
 | Tablette dikey tutarken açılan sayfa, tablet yan çevrilince listenin yanına geçmiyor, bütün ekranı kaplıyordu | v0.0.8'de düzeldi |
@@ -51,10 +55,14 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | E06 | Telefonun yazısı ve görüntüsü en büyük yapılır | Bütün sayfalar kullanılır |
 | E07 | 6000 not, 200 klasör varken açılır, kaydırılır, aranır | Takılmaz |
 | E08 | Bir ders günü: not, yapılacak, sabitleme, çizim, görev, silme, geri alma, kapatıp açma | Hepsi yerinde |
+| E09 | 40 sayfalık PDF okunur, tutamakla sona gidilir, kilitlenip çizilir, yeniden açılır, ekran çevrilir (telefon ve tablet) | Parmak kaydırır; kilitliyken sayfa oynamaz, çizilir; çizilen kaydolur |
+| E10 | + ve Aa kutusu açılıp 6 saniye beklenir, başlığa geçilir (telefon; tablette iki yönde ve klavyesiz de) | Kutu açık, klavye kapalı kalır |
+| E11 | Klavye geri tuşuyla inerken aynı yere ve başka yere, 0 ile 0,7 saniye arasında on ayrı anda dokunulur | Klavye her seferinde geri gelir; dokunulmazsa kapalı kalır |
+| E12 | v1.0.3 içi dolu bırakılır; üstüne yenisi kurulur, ayrıca yedeği temiz kuruluma yüklenir | Bütün kayıtlar ve dosyalar aynı kalır |
 
 <!-- liste -->
 
-**588 senaryo, 588 geçti, 0 kaldı.**
+**650 senaryo, 650 geçti, 0 kaldı.**
 
 ## Kitaplık, klasör, arama, çalışma alanı (72)
 
@@ -501,6 +509,73 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | AR13 | Şerit düzenleme penceresinde silgi en üste sürüklenir, lazer kapatılır | Şerit hemen o sıraya geçer, lazer kalkar | geçti |
 | AR14 | Her kalem, her hat ve her renkle dolu bir sayfa resme çevrilir | Çizim boş çıkmaz, hiçbiri hata vermez | geçti |
 
+## PDF okuma hali, akıcı kaydırma, sayfa tutamağı ve sayfa kilidi (62)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| OK01 | telefon: 1 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK02 | telefon: 2 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK03 | telefon: 40 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK04 | telefon: 300 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK05 | telefon: 300 sayfalık PDF’in numaralı tutamağı en alta çekilir | Son sayfaya kadar gidilir, numara 300 olur; geri çekince başa dönülür | geçti |
+| OK06 | telefon: sayfa kilitlenir; bir parmakla, sonra iki parmakla sürüklenir | Bir parmak çizer; sayfa ne kayar ne büyür, tutamak görünmez | geçti |
+| OK07 | telefon: 1 parmakla hızla itilip bırakılır | Sayfa bırakıldıktan sonra da akar, yavaşlayıp durur | geçti |
+| OK08 | telefon: 2 parmakla hızla itilip bırakılır | Sayfa bırakıldıktan sonra da akar, yavaşlayıp durur | geçti |
+| OK09 | dar katlanan telefon: 1 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK10 | dar katlanan telefon: 2 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK11 | dar katlanan telefon: 40 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK12 | dar katlanan telefon: 300 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK13 | dar katlanan telefon: 300 sayfalık PDF’in numaralı tutamağı en alta çekilir | Son sayfaya kadar gidilir, numara 300 olur; geri çekince başa dönülür | geçti |
+| OK14 | dar katlanan telefon: sayfa kilitlenir; bir parmakla, sonra iki parmakla sürüklenir | Bir parmak çizer; sayfa ne kayar ne büyür, tutamak görünmez | geçti |
+| OK15 | dar katlanan telefon: 1 parmakla hızla itilip bırakılır | Sayfa bırakıldıktan sonra da akar, yavaşlayıp durur | geçti |
+| OK16 | dar katlanan telefon: 2 parmakla hızla itilip bırakılır | Sayfa bırakıldıktan sonra da akar, yavaşlayıp durur | geçti |
+| OK17 | dikey tablet: 1 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK18 | dikey tablet: 2 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK19 | dikey tablet: 40 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK20 | dikey tablet: 300 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK21 | dikey tablet: 300 sayfalık PDF’in numaralı tutamağı en alta çekilir | Son sayfaya kadar gidilir, numara 300 olur; geri çekince başa dönülür | geçti |
+| OK22 | dikey tablet: sayfa kilitlenir; bir parmakla, sonra iki parmakla sürüklenir | Bir parmak çizer; sayfa ne kayar ne büyür, tutamak görünmez | geçti |
+| OK23 | dikey tablet: 1 parmakla hızla itilip bırakılır | Sayfa bırakıldıktan sonra da akar, yavaşlayıp durur | geçti |
+| OK24 | dikey tablet: 2 parmakla hızla itilip bırakılır | Sayfa bırakıldıktan sonra da akar, yavaşlayıp durur | geçti |
+| OK25 | yatay tablet: 1 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK26 | yatay tablet: 2 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK27 | yatay tablet: 40 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK28 | yatay tablet: 300 sayfalık PDF açılır, parmakla kaydırılır | Çizgi çıkmaz, sayfa parmakla kayar; hiçbir araç seçili değildir | geçti |
+| OK29 | yatay tablet: 300 sayfalık PDF’in numaralı tutamağı en alta çekilir | Son sayfaya kadar gidilir, numara 300 olur; geri çekince başa dönülür | geçti |
+| OK30 | yatay tablet: sayfa kilitlenir; bir parmakla, sonra iki parmakla sürüklenir | Bir parmak çizer; sayfa ne kayar ne büyür, tutamak görünmez | geçti |
+| OK31 | yatay tablet: 1 parmakla hızla itilip bırakılır | Sayfa bırakıldıktan sonra da akar, yavaşlayıp durur | geçti |
+| OK32 | yatay tablet: 2 parmakla hızla itilip bırakılır | Sayfa bırakıldıktan sonra da akar, yavaşlayıp durur | geçti |
+| OK33 | Yalnızca bir sayfası olan PDF kaydırılır | Sayfa numaralı tutamak hiç çıkmaz | geçti |
+| OK34 | Okuma halinde ekran kalemiyle çizilir, ardından parmakla kaydırılır | Kalem hemen çizer, parmak yine kaydırır | geçti |
+| OK35 | PDF’te Kalem seçilir, çizilir; Okuma hali düğmesine dokunulur, kaydırılır | Önce çizer; düğmeden sonra okumaya döner ve parmak kaydırır | geçti |
+| OK36 | PDF’te Fosforlu seçilir, çizilir; Okuma hali düğmesine dokunulur, kaydırılır | Önce çizer; düğmeden sonra okumaya döner ve parmak kaydırır | geçti |
+| OK37 | PDF’te kaleme iki kez, ayar kutusu açıkken bir daha dokunulur | İlk dokunuş kalemi verir, ikincisi ayarlarını açar, üçüncüsü kapatır; kalem elde kalır | geçti |
+| OK38 | Sayfa kilitliyken Okuma hali düğmesine dokunulur | Kilit açılır, parmak yeniden kaydırır | geçti |
+| OK39 | PDF okunurken menüden "Parmakla çiz" kapatılıp yeniden açılır | Kapalıyken okuma sürer; açılınca parmak çizer | geçti |
+| OK40 | Koyu temada beyaz sayfalı PDF açılır, sonra koyu kâğıtlı çizim açılır | Şeritteki kalem ve seçilen renkler kâğıda göredir: beyaz kâğıtta siyah, koyu kâğıtta beyaz | geçti |
+| OK41 | Okuma halinde "Geri al" ile son çizgi alınır | Çizgi gider, okuma hali bozulmaz | geçti |
+| OK42 | Tutamağa dokunulmadan 2 saniye beklenir, sonra yerine dokunulur | Tutamak gizlenir ve altındaki kâğıda dokunmaya engel olmaz | geçti |
+| OK43 | Tutamak basılı tutulup 5 saniye kıpırdatılmaz | Bırakılana kadar gizlenmez; bırakınca bir süre sonra gider | geçti |
+| OK44 | Sayfa akarken parmakla dokunulur | Akış o anda durur | geçti |
+| OK45 | Sayfa akarken kilit düğmesine basılır | Akış durur, sayfa olduğu yerde kalır | geçti |
+| OK46 | Yavaşça kaydırılıp durulur, sonra bırakılır | Sayfa bırakıldığı yerde kalır, kendiliğinden kaymaz | geçti |
+| OK47 | İki parmak açılarak büyütülür ve bırakılır | Sayfa büyür, bırakınca kaçmaz | geçti |
+| OK48 | Üç kat büyütülüp kilitlenir, parmakla çizilir, kilit açılır | Büyüklük ve yer hiç değişmez, çizgi parmağın altındadır | geçti |
+| OK49 | Kilitliyken kalemle yazılır, avuç ekrana değer | Kalemin çizgisi kalır; avuç çizmez, sayfa oynamaz | geçti |
+| OK50 | Kilitliyken parmakla çizerken ikinci parmak da değer | Süren çizgi bozulmaz, sayfa oynamaz | geçti |
+| OK51 | "Parmakla çiz" kapatılır, sayfa kilitlenir | Parmak ne çizer ne kaydırır, kalem çizer | geçti |
+| OK52 | Kilitliyken sayfadan çıkılır, PDF yeniden açılır | Kilitsiz ve okuma halinde açılır; çizilenler durur | geçti |
+| OK53 | v1.0.3’te kilitli bırakılmış PDF bu sürümde açılır | Kilitsiz ve okuma halinde açılır; çizgileri durur, kaydırılır, çizilir | geçti |
+| OK54 | Kilitliyken telefon yan çevrilir, geri çevrilir | Aynı sayfa önde kalır, kilit açılmaz, çizilebilir | geçti |
+| OK55 | Okurken telefon yan çevrilir | Okunan yer kaybolmaz, tutamak ekranda kalır | geçti |
+| OK56 | 300. sayfaya çizilir, çıkılır, yeniden açılır | Çizgi yine 300. sayfadadır | geçti |
+| OK57 | 1200 sayfalık PDF, en büyük yazı boyuyla hızla sona çekilir | Dört haneli numara tutamağa sığar, taşma olmaz | geçti |
+| OK58 | Arapça arayüzde PDF kaydırılır | Tutamak yine sağda, kitabın kenarındadır; sürüklenebilir | geçti |
+| OK59 | Boş çizim sayfası açılır ve parmakla çizilir | Çizimlerde okuma hali yoktur, parmak hemen çizer | geçti |
+| OK60 | Çizimde sayfa kilitlenir, en alta bakılır, kilit açılır | Kilitliyken "Sayfa ekle" görünmez; açılınca kalem elde kalır | geçti |
+| OK61 | Kilitliyken silgi seçilir ve çizginin üstünden geçilir | Çizgi silinir, sayfa yerinde kalır | geçti |
+| OK62 | Yatay sayfalı ve çok küçük sayfalı PDF’ler açılıp kaydırılır | İkisi de sığar, hata olmaz | geçti |
+
 ## Silme onayı ve başlık (31)
 
 | No | Yapılan | Beklenen | Sonuç |
@@ -697,39 +772,39 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | No | Yapılan | Beklenen | Sonuç |
 |---|---|---|---|
 | PR01 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 1) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR31 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 31) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR02 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 2) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR03 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 3) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR32 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 32) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR04 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 4) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR33 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 33) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR31 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 31) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR05 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 5) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR32 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 32) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR33 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 33) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR34 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 34) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR06 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 6) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR35 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 35) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR07 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 7) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR36 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 36) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR08 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 8) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR37 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 37) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR09 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 9) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR38 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 38) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR10 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 10) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR39 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 39) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR21 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 21) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR40 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 40) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR22 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 22) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR11 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 11) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR23 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 23) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR12 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 12) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR24 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 24) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR13 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 13) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR12 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 12) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR25 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 25) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR13 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 13) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR14 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 14) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR15 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 15) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR06 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 6) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR07 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 7) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR08 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 8) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR09 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 9) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR10 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 10) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR36 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 36) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR37 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 37) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR38 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 38) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR39 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 39) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR40 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 40) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR26 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 26) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR27 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 27) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR15 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 15) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR28 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 28) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR16 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 16) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR28 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 28) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR17 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 17) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR29 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 29) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR18 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 18) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
