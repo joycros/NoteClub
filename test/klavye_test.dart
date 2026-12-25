@@ -1,5 +1,6 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noteclub/notlar/not_seridi.dart';
 import 'package:noteclub/notlar/parcalar/ac_kapa_parcasi.dart';
@@ -180,6 +181,50 @@ void main() {
       await t.tapAt(const Offset(200, 420));
       await k.kare(60);
       acikMi(t, e, 'başlıktan');
+    });
+
+    testWidgets('Yeni notun başlığı ilk açılışta odakta kalır ($kad)', (
+      t,
+    ) async {
+      final d = (await t.runAsync(depoAc))!;
+      await t.uygulamayiAc(d);
+      await t.yeniNot();
+      final k = SahteKlavye(t, acilis);
+      await k.kare(60);
+      expect(t.testTextInput.isVisible, isTrue);
+      expect(k.kapanma, 0);
+      await k.geriTusu();
+      await k.kare(60);
+      expect(
+        FocusManager.instance.primaryFocus?.context?.widget,
+        isNot(isA<EditableText>()),
+      );
+      expect(t.testTextInput.isVisible, isFalse);
+    });
+  }
+
+  for (final baslikta in [true, false]) {
+    testWidgets('Bağlı klavyede yazınca ekrandaki klavye iner, imleç kalır '
+        '(${baslikta ? 'başlık' : 'yazı'})', (t) async {
+      final d = (await t.runAsync(depoAc))!;
+      await t.uygulamayiAc(d, boyut: const Size(1280, 800));
+      await t.yeniNot();
+      final k = SahteKlavye(t, SahteKlavye.olagan);
+      await k.kare(40);
+      if (!baslikta) {
+        await t.tapAt(const Offset(500, 420));
+        await k.kare(60);
+      }
+      // İlk harfle birlikte Android ekrandaki klavyeyi kendisi indirir.
+      await t.sendKeyDownEvent(LogicalKeyboardKey.keyK, character: 'k');
+      await t.sendKeyUpEvent(LogicalKeyboardKey.keyK);
+      await k.geriTusu();
+      await k.kare(80);
+      expect(t.testTextInput.hasAnyClients, isTrue, reason: 'imleç kayboldu');
+      expect(k.kapanma, 0);
+      if (!baslikta) expect(t.editor.selection, isNotNull);
+      await t.pumpWidget(const SizedBox());
+      await t.runAsync(d.kapat);
     });
   }
 }

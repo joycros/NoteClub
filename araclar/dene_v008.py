@@ -45,8 +45,11 @@ def kurulum():
 def not_yaz(ad, satir):
     dokun("Ekle")
     dokun("Not")
-    dokun("Buraya ekle", bekle=2)
+    dokun("Buraya ekle", bekle=2.5)
     yaz(ad)
+    cek(f"02_{ad[:5]}_yazildi")
+    # Yavaş emülatörde sistemin kendi penceresi yazmayı bölebiliyor.
+    assert (kutudaki() or "").strip() == ad, f"Başlıkta {kutudaki()!r}, ekranda: {[d.hepsi for d in agac() if d.hepsi]}"
     enter()
     yaz(satir)
     geri()
