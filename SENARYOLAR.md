@@ -635,8 +635,8 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | PR31 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 31) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR02 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 2) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR32 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 32) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR03 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 3) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR33 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 33) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR03 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 3) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR04 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 4) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR34 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 34) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR05 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 5) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
@@ -658,8 +658,8 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | PR12 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 12) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR24 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 24) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR13 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 13) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR14 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 14) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR25 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 25) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR14 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 14) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR26 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 26) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR15 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 15) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR27 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 27) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
