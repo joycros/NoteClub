@@ -305,6 +305,14 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(dugme(RegExp('Ayarlar')));
     await t.pumpAndSettle();
+    final satir = dugme(RegExp('hakkında'));
+    await t.scrollUntilVisible(
+      satir,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await t.tap(satir);
+    await t.pumpAndSettle();
     expect(find.semantics.byLabel('Lisanslar'), findsOne);
     h.dispose();
   });
