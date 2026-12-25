@@ -130,10 +130,12 @@ void kagitCiz(
   Rect? gorunen,
   double kat = 1,
   bool ornek = false,
+  /// Verilirse kâğıdın renginin yerine boyanır.
+  Color? zemin,
 }) {
   final alan = Offset.zero & b;
   final g = (gorunen ?? alan).intersect(alan);
-  c.drawRect(alan, Paint()..color = k.renk.zemin);
+  c.drawRect(alan, Paint()..color = zemin ?? k.renk.zemin);
   if (g.isEmpty) return;
   final ince = Paint()
     ..color = ornek ? Color.lerp(k.renk.ince, k.renk.kalin, .55)! : k.renk.ince

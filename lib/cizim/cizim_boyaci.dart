@@ -84,10 +84,18 @@ void zeminCiz(
   required double olcek,
   Rect? gorunen,
   double kat = 1,
+  Color? zemin,
 }) {
   final a = s.arka;
   if (a == null) {
-    kagitCiz(t, s.boyut, s.kagit, gorunen: gorunen, kat: kat);
+    kagitCiz(
+      t,
+      s.boyut,
+      s.kagit,
+      gorunen: gorunen,
+      kat: kat,
+      zemin: zemin,
+    );
     return;
   }
   final alan = Offset.zero & s.boyut;
@@ -325,6 +333,7 @@ Future<ui.Image> kagitResmi(
   ResimBellegi resimler, {
   required double en,
   Rect? bolge,
+  Color? zemin,
 }) async {
   await resimler.hepsiniYukle(s.ogeler);
   if (s.arka case final a?) await resimler.pdf.bekle(a, en);
@@ -335,7 +344,7 @@ Future<ui.Image> kagitResmi(
     ..scale(kat)
     ..translate(-b.left, -b.top)
     ..clipRect(Offset.zero & s.boyut);
-  zeminCiz(t, s, resimler, olcek: kat);
+  zeminCiz(t, s, resimler, olcek: kat, zemin: zemin);
   for (final o in s.ogeler) {
     ogeCiz(t, o, s.kagit.renk, resimler);
   }

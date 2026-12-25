@@ -149,6 +149,8 @@ Future<Uint8List> cizimBaskisi(
       s.arka == null ? _baskiHali(s, desen: desen) : s,
       resimler,
       en: 1820,
+      // Ekrandaki beyaz kâğıt hafif kırıktır; yazıcı onu nokta nokta basar.
+      zemin: const Color(0xFFFFFFFF),
     );
     final png = await r.toByteData(format: ui.ImageByteFormat.png);
     r.dispose();

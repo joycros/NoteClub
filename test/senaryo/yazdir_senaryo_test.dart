@@ -18,6 +18,7 @@ import 'package:noteclub/notlar/parcalar/ac_kapa_parcasi.dart';
 import 'package:noteclub/notlar/parcalar/bilgi_kutusu.dart';
 import 'package:noteclub/ortak/parcalar.dart';
 import 'package:noteclub/ortak/yazdir.dart';
+import 'package:noteclub/veri/dosyalar.dart';
 import 'package:pdf/pdf.dart';
 
 import '../yardimci.dart';
@@ -476,6 +477,44 @@ void main() {
       expect(yer.center.dx, lessThan(195));
       expect(y.acilan, isEmpty);
       await _bitir(t, d);
+    },
+  );
+
+  ekranda(
+    'YZ14',
+    'Koyu kâğıttaki çizim desensiz yazdırılır',
+    'Kâğıdın boş yeri bembeyazdır; ekrandaki kırık beyaz basılmaz',
+    (t) async {
+      await t.runAsync(() async {
+        final resimler = ResimBellegi(Dosyalar(geciciKlasor().path));
+        final b = await cizimBaskisi(
+          [
+            const CizimSayfa(
+              id: 'a',
+              kagit: Kagit(
+                desen: KagitDeseni.kareli,
+                renk: KagitRengi.koyu,
+              ),
+            ),
+          ],
+          resimler,
+          PdfPageFormat.a4,
+          baslik: 'Beyaz',
+          desen: false,
+        );
+        resimler.dispose();
+        final m = _metin(b);
+        final r = RegExp(
+          r'/Subtype\s*/Image[^>]*?/Length\s+(\d+)[^>]*>>\s*stream\r?\n',
+        ).allMatches(m).toList();
+        final renkler = <int>{};
+        for (final x in r) {
+          final veri = b.sublist(x.end, x.end + int.parse(x[1]!));
+          renkler.addAll(zlib.decode(veri));
+        }
+        expect(r, isNotEmpty);
+        expect(renkler, {255});
+      });
     },
   );
 }

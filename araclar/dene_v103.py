@@ -200,6 +200,7 @@ def pdf_yazdir():
     adb("push", "/tmp/ohm.pdf", "/sdcard/Download/ohm.pdf")
     kabuk("content call --uri content://media --method scan_volume --arg external_primary", sessiz=True)
     ekle("PDF")
+    dokun("Buraya ekle", bekle=2)
     dosya_sec("ohm.pdf")
     bul("Çizim kâğıdı", sure=20)
     time.sleep(2)
