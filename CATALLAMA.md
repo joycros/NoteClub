@@ -46,6 +46,8 @@ Her uygulama kendi anahtarıyla imzalanır. Anahtar ve şifreler depoya hiçbir 
 
 Adları ortak kalsın; iş akışı bu adlarla arar. Anahtarı ve şifresini ayrıca güvenli bir yerde sakla. Kaybolursa uygulamanın üstüne güncelleme çıkarılamaz.
 
+Dört değeri ekledikten sonra "İmza anahtarını dene" iş akışını başlat. Eksik ya da yanlış olanın yalnız adını söyler, hiçbir değeri kayda yazmaz.
+
 İlk yayından sonra imzanın parmak izini `android/kimlik.properties` içindeki `imza=` satırına yaz (iş akışı onu kayda basar, gizli değildir). O günden sonra yanlış anahtarla imzalanan sürüm yayımlanmaz.
 
 ## 5. Dene ve yayımla

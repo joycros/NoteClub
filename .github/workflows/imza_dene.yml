@@ -1,0 +1,51 @@
+# Dört gizli değerin hazır olduğuna ve anahtarın açıldığına bakar.
+# Hiçbir değer kayda yazılmaz; yalnız adları ve parmak izi görünür.
+name: İmza anahtarını dene
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  anahtar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Anahtarı dene
+        env:
+          NOTECLUB_KEYSTORE_BASE64: ${{ secrets.NOTECLUB_KEYSTORE_BASE64 }}
+          NOTECLUB_KEYSTORE_PASSWORD: ${{ secrets.NOTECLUB_KEYSTORE_PASSWORD }}
+          NOTECLUB_KEY_ALIAS: ${{ secrets.NOTECLUB_KEY_ALIAS }}
+          NOTECLUB_KEY_PASSWORD: ${{ secrets.NOTECLUB_KEY_PASSWORD }}
+        run: |
+          set -uo pipefail
+          eksik=0
+          for ad in NOTECLUB_KEYSTORE_BASE64 NOTECLUB_KEYSTORE_PASSWORD NOTECLUB_KEY_ALIAS NOTECLUB_KEY_PASSWORD; do
+            if [ -n "${!ad}" ]; then echo "$ad: var"; else echo "$ad: YOK"; eksik=1; fi
+          done
+          [ $eksik = 0 ] || exit 1
+          K="$RUNNER_TEMP/yayin.bin"; trap 'rm -f "$K"' EXIT
+          umask 077
+          printf '%s' "$NOTECLUB_KEYSTORE_BASE64" | base64 -d > "$K" 2>/dev/null || { echo "NOTECLUB_KEYSTORE_BASE64: base64 olarak okunamadı"; exit 1; }
+          keytool -list -keystore "$K" -storepass:env NOTECLUB_KEYSTORE_PASSWORD > /dev/null 2>&1 \
+            || { echo "Anahtar dosyası açılmadı: NOTECLUB_KEYSTORE_PASSWORD ya da NOTECLUB_KEYSTORE_BASE64 yanlış"; exit 1; }
+          keytool -list -keystore "$K" -storepass:env NOTECLUB_KEYSTORE_PASSWORD -alias "$NOTECLUB_KEY_ALIAS" > /dev/null 2>&1 \
+            || { echo "Bu adda anahtar yok: NOTECLUB_KEY_ALIAS yanlış"; exit 1; }
+          # PKCS12 dosyasında iki şifre aynıdır; keytool farkı görmezden gelir.
+          if keytool -list -keystore "$K" -storepass:env NOTECLUB_KEYSTORE_PASSWORD 2>/dev/null | grep -qi "type: PKCS12"; then
+            [ "$NOTECLUB_KEY_PASSWORD" = "$NOTECLUB_KEYSTORE_PASSWORD" ] \
+              || { echo "NOTECLUB_KEY_PASSWORD, NOTECLUB_KEYSTORE_PASSWORD ile aynı değil"; exit 1; }
+          fi
+          # İmza isteği üretmek anahtarın kendi şifresini gerektirir.
+          keytool -certreq -keystore "$K" -storepass:env NOTECLUB_KEYSTORE_PASSWORD -alias "$NOTECLUB_KEY_ALIAS" \
+            -keypass:env NOTECLUB_KEY_PASSWORD -file /dev/null > /dev/null 2>&1 \
+            || { echo "Anahtar açılmadı: NOTECLUB_KEY_PASSWORD yanlış"; exit 1; }
+          echo "Anahtar açılıyor."
+          keytool -list -v -keystore "$K" -storepass:env NOTECLUB_KEYSTORE_PASSWORD -alias "$NOTECLUB_KEY_ALIAS" 2>/dev/null \
+            | grep -E "SHA256:|Valid from|Signature algorithm|Public Key" | sed 's/^[[:space:]]*//'
