@@ -85,7 +85,7 @@ def izin_reddi():
         if tur == "Ses":
             dokun("Kayda başla", bekle=2)
         for _ in range(3):
-            d = [x for x in agac() if x.hepsi.lower().startswith("don") and "allow" in x.hepsi.lower()]
+            d = [x for x in agac() if x.hepsi.lower() == "deny" or (x.hepsi.lower().startswith("don") and "allow" in x.hepsi.lower())]
             if not d:
                 break
             nokta(*d[0].orta, bekle=1.5)
