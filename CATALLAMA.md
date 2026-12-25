@@ -88,7 +88,7 @@ Kolay sıra: tarama, PDF, ses, resim, takvim, görevler, kilit, çizim. Veritaba
 
 ## 8. Yanında taşınacak lisanslar
 
-Kod Zencros'undur, tüm hakları saklıdır. Kullanılan parçaların lisansları uygulamanın içinde **Ayarlar › NoteClub hakkında › Lisanslar** sayfasında durur ve çatalda da durmalıdır:
+© Zencros, tüm hakları saklıdır. Kullanılan parçaların lisansları uygulamanın içinde **Ayarlar › NoteClub hakkında › Lisanslar** sayfasında durur ve çatalda da durmalıdır:
 
 - **Inter ve Baloo 2 yazı tipleri:** SIL Open Font License 1.1
 - **Flutter ve paketleri:** BSD, MIT, Apache 2.0

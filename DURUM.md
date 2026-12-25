@@ -34,14 +34,14 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 - [x] Her özellikte olumsuz ve hata durumları önceden düşünülür, yazılır, denenir (aşağıda "Hata durumları").
 - [x] v0.0.9'dan sonra yüzlerce kurgusal senaryo: çoğu kısa ve otomatik, uzunları emülatörde adım adım. Liste `SENARYOLAR.md`. Otomatikler her sürümde eklenir ve her yayından önce hepsi çalışır.
 - [x] v1.0.1:
-  - Geliştirici adı yalnız "Zencros" (`lib/ortak/surum.dart`). Paket adı ve anahtar aynı.
+  - Geliştirici adı yalnız "Zencros" (`lib/kimlik.dart`). Paket adı ve anahtar aynı.
   - Sürüm geçmişi: not başına en çok 20 eski hal; not değiştiyse çıkarken son hali de saklanır. Son saklananla aynı olan hal ikinci kez saklanmaz; notun şimdiki haliyle aynı olan en yeni kayıt listede görünmez.
   - "Geçmişi temizle" yalnız o notun eski hallerini siler, önce sorar. Basılı tutmak tek hali siler. Bütün notların geçmişini silen düğme yok (kullanıcıyla konuşuldu).
   - Kitaplık ⋯ menüsü: sağ üstte küçük liste, tek dokunuş, seçili olanda tik.
   - Nereye eklensin ve nereye taşınsın: `KlasorSecici`, adım adım. Kitaplık'ta açık klasörde, ana sayfadan en üstte, taşırken öğenin durduğu yerde başlar. Geri tuşu bir kat çıkar. Birden çok alan varsa taşıma yolu "Alanlar"dan başlar.
   - Ayarlar'da "Not yazı boyutu".
 - [x] v1.0.2:
-  - Görünen ad her yerde **NoteClub** (`lib/ortak/surum.dart`). Kimlik `com.zencros.noteclub`, anahtar ve siyah simge aynı. Beyaz simge yalnız dosya olarak `tasarim/beyaz_simge/` içinde. Yedek dosyasının içindeki tanıtma sözü "Noteclub" kaldı ki eski yedekler açılsın.
+  - Görünen ad her yerde **NoteClub** (`lib/kimlik.dart`). Kimlik `com.zencros.noteclub`, anahtar ve siyah simge aynı. Beyaz simge yalnız dosya olarak `tasarim/beyaz_simge/` içinde. Yedek dosyasının içindeki tanıtma sözü "Noteclub" kaldı ki eski yedekler açılsın.
   - Çizim: kaligrafi kalemi, kurşun kalemde koyuluk, yana kayan renk sırası (ilk sayfa son kullanılanlar), damlalık, metne uyan fosforlu, düzenlenebilen araç şeridi. Bant aracı istenmedi.
   - Not: Notion gibi çalışan aç kapa, tablo ve iki sütunlu + menüsü; bilgi kutusu.
   - Silmeden önce sorulur: sayfa, klasör, toplu seçim, görev, etkinlik, resim, ses notu. Sorulmayanlar: çizimde seçileni silmek (geri alınır), notta parça silmek (geri alınır), hiç dokunulmamış yeni sayfanın çıkınca kalkması.
