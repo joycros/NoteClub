@@ -160,7 +160,6 @@ const arMetinler = <String, String>{
   'Stili değiştir': 'تغيير النمط',
   'Şekil': 'شكل',
   '{0} artır': 'زيادة {0}',
-  'Sayfa kilitli, çizim yapılmıyor': 'الصفحة مقفلة، لا يمكن الرسم',
   'Değiştirmek istediğin çizgiye dokun': 'انقر على الخط الذي تريد تغييره',
   'Çizim kâğıdı': 'ورقة الرسم',
   '{0} sayfadan {1}.': 'الصفحة {1} من {0}',
@@ -199,7 +198,6 @@ const arMetinler = <String, String>{
   'Yine de çık': 'الخروج على أي حال',
   'Cetvelin kenarına yakın çiz': 'ارسم بمحاذاة حافة المسطرة',
   'Cetvel kapandı': 'أُغلقت المسطرة',
-  'Sayfa kilitlendi': 'أُقفلت الصفحة',
   'Kilit açıldı': 'فُتح القفل',
   'Renk almak için kâğıda dokun': 'انقر على الورقة لالتقاط اللون',
   'Resim eklenemedi': 'تعذرت إضافة الصورة',
@@ -864,4 +862,7 @@ const arMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       'تُطلب أذونات الكاميرا والميكروفون والإشعارات فقط عند استخدام الميزة نفسها.',
   'Reklam ve kullanım takibi yoktur.': 'لا إعلانات ولا تتبّع للاستخدام.',
+  'Okuma hali': 'وضع القراءة',
+  'Okuma hali, parmak kaydırır': 'وضع القراءة، الإصبع للتمرير',
+  'Sayfa kilitlendi, çizebilirsin': 'الصفحة مثبّتة، يمكنك الرسم',
 };

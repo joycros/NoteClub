@@ -162,7 +162,6 @@ const filMetinler = <String, String>{
   'Stili değiştir': 'Baguhin ang istilo',
   'Şekil': 'Hugis',
   '{0} artır': 'Dagdagan ang {0}',
-  'Sayfa kilitli, çizim yapılmıyor': 'Naka-lock ang pahina, hindi makaguguhit',
   'Değiştirmek istediğin çizgiye dokun': 'I-tap ang guhit na babaguhin',
   'Çizim kâğıdı': 'Papel sa pagguhit',
   '{0} sayfadan {1}.': 'Pahina {1} ng {0}',
@@ -201,7 +200,6 @@ const filMetinler = <String, String>{
   'Yine de çık': 'Lumabas pa rin',
   'Cetvelin kenarına yakın çiz': 'Gumuhit malapit sa gilid ng ruler',
   'Cetvel kapandı': 'Isinara ang ruler',
-  'Sayfa kilitlendi': 'Ni-lock ang pahina',
   'Kilit açıldı': 'Inalis ang lock',
   'Renk almak için kâğıda dokun': 'I-tap ang papel para kunin ang kulay',
   'Resim eklenemedi': 'Hindi naidagdag ang larawan',
@@ -875,4 +873,7 @@ const filMetinler = <String, String>{
       'Hinihingi lang ang pahintulot sa camera, mikropono at notification kapag ginamit mo ang feature na iyon.',
   'Reklam ve kullanım takibi yoktur.':
       'Walang ad at walang pagsubaybay sa paggamit.',
+  'Okuma hali': 'Mode sa pagbasa',
+  'Okuma hali, parmak kaydırır': 'Mode sa pagbasa, daliri ang pang-scroll',
+  'Sayfa kilitlendi, çizebilirsin': 'Nakapirmi ang pahina, puwede kang gumuhit',
 };

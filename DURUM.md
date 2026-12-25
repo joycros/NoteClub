@@ -6,15 +6,17 @@
 - **v0.0.1 – v0.0.9 ve v1.0.0:** çıktı (Releases), ön sürüm işaretli.
 - **v1.0.1:** kullanıcının altı değişikliği. Kullanıcı "tam sürüm çıkar" dedi: ön sürüm işareti olmadan çıktı.
 - **v1.0.2:** yeni çizim araçları, aç kapa, tablo, + menüsü, 15 dil, örnek notlar, silme onayı, NoteClub adı. Çıktı, tam sürüm.
-- **v1.0.3:** on dil daha, Yazdır, "NoteClub hakkında", çatallama aracı ve rehberi. Tam sürüm olarak çıkıyor ("Yayınla" iş akışı). Dal: `surum-1.0.3`.
-- **Sıradaki adım:** bu kaynaktan joycros/NCX deposuna Mericate adıyla kopya (com.mericate.noteclub, v1.0.0). `araclar/catalla.py` ile çıkarılır.
+- **v1.0.3:** on dil daha, Yazdır, "NoteClub hakkında", çatallama aracı ve rehberi. Çıktı, tam sürüm.
+- **v1.0.4:** kutu, klavye, arama ve kaydırma hataları; PDF okuma hali ve yeni sayfa kilidi. Dal: `surum-1.0.4`. "Yayınla" ile çıkar.
+- **Sıradaki adım:** Zenda (2.0) bu kaynaktan kopyalanacak; kullanıcı "başla" demeden başlanmaz.
 
 ## Genel test
 - `flutter test -x ekran`: hepsi. `test/genel`: 60'tan çok ekran telefon, yatay tablet, küçük telefon (%200 yazı) ve çok dar ekranda (280 birim, %200 yazı) gezilir; taşma ve adsız düğme aranır. `dil_gezi_test` aynı ekranları yazısı en uzun dillerde gezer; başka diller için `DILLER=es,pl`.
 - `test/senaryo`: kurgusal senaryolar. Liste: `flutter test -x ekran --file-reporter json:sonuc.json`, sonra `python3 araclar/senaryo_listesi.py sonuc.json`.
 - `araclar/dene_genel.py` (emülatör): ani kapanma, bellek boşaltma, izin reddi, dolu telefon, en büyük yazı, 6000 not, günlük kullanım.
 - `araclar/dene_v103.py` (emülatör): Hakkında, yazdırma ("PDF olarak kaydet" ile), sonradan eklenen on dil.
-- `araclar/dene_yedek.py` (emülatör): v1.0.1 içi dolu bırakılır; hem üstüne kurma hem yedekten geri yükleme sonrası bütün kayıtlar ve dosyalar tek tek karşılaştırılır.
+- `araclar/dene_okuma.py`, `dene_panel.py`, `dene_klavye.py` (emülatör): PDF okuma, tutamak, kilit; + ve Aa kutusu; klavye inerken dokunma (önce v1.0.3 ile sayılır). İlk ikisi tablette de çalışır.
+- `araclar/dene_yedek.py` ve `dene_yedek_v103.py` (emülatör): v1.0.1 ve v1.0.3 içi dolu bırakılır; hem üstüne kurma hem yedekten geri yükleme sonrası bütün kayıtlar ve dosyalar tek tek karşılaştırılır.
 - "Yayınla" imzalı APK'yı hem bir önceki hem ilk sürümün üstüne kurar, ayrıca uzun denemeleri imzalı APK ile çalıştırır.
 
 ## Yalnız gerçek telefonda denenebilecekler
@@ -61,7 +63,19 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 | v1.0.0 | çıktı |
 | v1.0.1 | çıktı, tam sürüm |
 | v1.0.2 | çıktı, tam sürüm |
-| v1.0.3 | tam sürüm |
+| v1.0.3 | çıktı, tam sürüm |
+| v1.0.4 | tam sürüm olarak çıkıyor |
+
+## v1.0.4 kararları
+Kullanıcı 26 Aralık 02:06'da "Hepsiyle başla" dedi: düzeltmeler ve iki yeni davranış birlikte.
+- **Okuma hali:** PDF her açılışta okuma halindedir; bir parmak kaydırır, ekran kalemi yine çizer. Kalem'e (ya da başka araca) dokununca çizim başlar, şeritteki kitap düğmesi okumaya döndürür. Çizim sayfalarında okuma hali yoktur.
+- **Sayfa kilidi:** kilitli sayfa kaymaz ve büyümez, parmakla çizilir. Kilit saklanmaz: kilitli açılan PDF ilk sayfasında takılı kalırdı. Eski sürümde kilitli bırakılmış sayfa kilitsiz açılır, çizgileri durur. Kilitliyken "Geri al" çalışır; "Sayfa ekle" ve tutamak görünmez. "Parmakla çiz" elle kapatıldıysa kilitte de parmak çizmez.
+- **Tutamak:** birden çok sayfası olan PDF ve çizimde, kaydırınca sağda sayfa numarasıyla görünür.
+- **+ ve Aa kutusu:** editör, imleç tutamacını 3 saniye sonra gizlerken klavyeyi çağırıyordu; artık çağırmaz. Kutudan önce istenmiş ama geç gelen klavye geri gönderilir.
+- **Klavye inerken dokunma:** iki neden vardı. Editör, imleç yerinden oynamadıysa klavyeyi yeniden istemiyordu; Android de inmekte olan klavye için gelen isteği yutabiliyordu. Artık her dokunuşta istenir, klavye kapanınca bir kez daha istenir (`_yaziyaDokunuldu`, `_klavyeKapandi`). Yalnız gerçek dokunuş sayılır; geri tuşundan sonra dokunulmazsa klavye kapalı kalır.
+- **Arama:** aksansız yazı kopyalanmaz, yalnız ekrana sığan sonuçlar hazırlanır, klavye açılırken arama yinelenmez.
+- **Kalem renkleri** temaya değil kâğıda göre görünür. **Büyük yazı:** en uzun sözcüğü sığmayan başlık küçülür, sözcük bölünmez.
+- "Yayınla" iş akışında `kapsam`: `tam` (varsayılan) ya da `dar`. Düşen iş yeniden çalıştırılınca aynı APK, main'deki güncel deneme betikleriyle denenir.
 
 ## v1.0.3 kararları
 - **Kimlik tek yerde:** `lib/kimlik.dart` ve `android/kimlik.properties`; uyuştuğunu `kimlik_test` denetler. Çevirilerde ad yerine `{uygulama}` yazar. Çatallama: `araclar/catalla.py` ve `CATALLAMA.md`. Deneme çatalında ("Kır Defteri", sitesiz) bütün testler çalıştırıldı.

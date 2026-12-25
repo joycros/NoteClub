@@ -1,6 +1,7 @@
 /// Seçili dile göre tarih, süre ve sıralama yazıları.
 library;
 
+import 'dart:typed_data';
 import 'dart:ui' show TextDirection;
 
 import 'package:intl/date_symbol_data_local.dart';
@@ -117,18 +118,27 @@ const _aksanli =
 const _aksansiz =
     'saaaaaaaceeeeiiiidnoooooouuuuytyaaaccccddeeeeegggghhiiiiijkkllllnnnnoooorrrsssstttuuuuuuwyzzzouaiouuuuuaaagkoojgnaaoaaeeiioorruusthaeooooyabbbcdddddeeeeefghhhhhiikkkllllmmmnnnnoooopprrrrsssssttttuuuuuvvwwwwwxxyzzzhtwyaaaaaaaaaaaaeeeeeeeeiioooooooooooouuuuuuuyyyy';
 
-final _sade = {
-  for (var i = 0; i < _aksanli.length; i++) _aksanli[i]: _aksansiz[i],
-};
+/// Her harfin aksansız hali; aksansız harfin karşılığı kendisidir.
+final _sade = () {
+  final t = Uint16List.fromList(List.generate(0x1F00, (i) => i));
+  for (var i = 0; i < _aksanli.length; i++) {
+    t[_aksanli.codeUnitAt(i)] = _aksansiz.codeUnitAt(i);
+  }
+  return t;
+}();
 
 /// Aramada büyük/küçük harf ve aksan farkını yok sayar. Uzunluk değişmez;
 /// bulunan yer asıl yazıda da aynı yerdir.
 String aramaHali(String s) {
-  final b = StringBuffer();
-  for (final h in _trKucuk(s).split('')) {
-    b.write(_sade[h] ?? h);
+  // Binlerce notun yazısı tek seferde buradan geçer: aksansız yazı kopyalanmaz.
+  final k = _trKucuk(s);
+  Uint16List? b;
+  for (var i = 0; i < k.length; i++) {
+    final h = k.codeUnitAt(i);
+    if (h < 0xC0 || h >= _sade.length || _sade[h] == h) continue;
+    (b ??= Uint16List.fromList(k.codeUnits))[i] = _sade[h];
   }
-  return b.toString();
+  return b == null ? k : String.fromCharCodes(b);
 }
 
 const _alfabe = 'abcçdefgğhıijklmnoöpqrsştuüvwxyz';

@@ -162,8 +162,6 @@ const frMetinler = <String, String>{
   'Stili değiştir': 'Changer le style',
   'Şekil': 'Forme',
   '{0} artır': 'Augmenter {0}',
-  'Sayfa kilitli, çizim yapılmıyor':
-      'La page est verrouillée, impossible de dessiner',
   'Değiştirmek istediğin çizgiye dokun': 'Touche le trait que tu veux changer',
   'Çizim kâğıdı': 'Papier à dessin',
   '{0} sayfadan {1}.': 'Page {1} sur {0}',
@@ -202,7 +200,6 @@ const frMetinler = <String, String>{
   'Yine de çık': 'Quitter quand même',
   'Cetvelin kenarına yakın çiz': 'Dessine près du bord de la règle',
   'Cetvel kapandı': 'Règle désactivée',
-  'Sayfa kilitlendi': 'Page verrouillée',
   'Kilit açıldı': 'Verrou retiré',
   'Renk almak için kâğıda dokun': 'Touche le papier pour prendre une couleur',
   'Resim eklenemedi': 'Impossible d’ajouter l’image',
@@ -880,4 +877,7 @@ const frMetinler = <String, String>{
       'L\'accès à l\'appareil photo, au micro et aux notifications n\'est demandé que lorsque tu utilises la fonction.',
   'Reklam ve kullanım takibi yoktur.':
       'Il n\'y a ni publicité ni suivi de l\'utilisation.',
+  'Okuma hali': 'Mode lecture',
+  'Okuma hali, parmak kaydırır': 'Mode lecture, le doigt fait défiler',
+  'Sayfa kilitlendi, çizebilirsin': 'Page fixée, tu peux dessiner',
 };

@@ -491,10 +491,7 @@ void main() {
           [
             const CizimSayfa(
               id: 'a',
-              kagit: Kagit(
-                desen: KagitDeseni.kareli,
-                renk: KagitRengi.koyu,
-              ),
+              kagit: Kagit(desen: KagitDeseni.kareli, renk: KagitRengi.koyu),
             ),
           ],
           resimler,

@@ -22,6 +22,8 @@ class CizimSeridi extends StatelessWidget {
     required this.cetvelDegis,
     required this.kilitDegis,
     required this.duzenle,
+    this.oku,
+    this.okuma = false,
     this.hap = false,
   });
 
@@ -34,22 +36,33 @@ class CizimSeridi extends StatelessWidget {
   final VoidCallback kilitDegis;
   final VoidCallback duzenle;
 
+  /// PDF'te okumaya döndürür; yalnız PDF'te vardır.
+  final VoidCallback? oku;
+
+  /// PDF okunuyor, elde araç yok.
+  final bool okuma;
+
   /// Tablette yüzen hap biçimi.
   final bool hap;
   static const hapBoyu = 55.0;
-  static const hapEni = 590.0;
+  static double hapEni({required bool pdf}) => pdf ? 641 : 590;
 
   /// Hapta aracın orta noktası; kutusu onun yanında açılır.
-  static double aracYeri(AracAyarlari a, {required bool ekle}) {
+  static double aracYeri(
+    AracAyarlari a, {
+    required bool ekle,
+    required bool pdf,
+  }) {
     if (ekle) return 34;
     final i = seritteki(a).indexWhere((x) => x.arac == a.arac);
-    return 85 + 51.0 * (i < 0 ? 0 : i);
+    return 85 + 51.0 * ((i < 0 ? 0 : i) + (pdf ? 1 : 0));
   }
 
   @override
   Widget build(BuildContext context) {
     final r = context.renk, a = araclar;
-    Color c(int i) => Murekkep.ornek(i, koyu: r.koyu);
+    final kagitKoyu = KagitTonu.of(context);
+    Color c(int i) => Murekkep.ornek(i, koyu: kagitKoyu);
 
     Widget dugme(String ad, Widget simge, bool secili, VoidCallback f) => Dokun(
       etiket: ad,
@@ -88,12 +101,19 @@ class CizimSeridi extends StatelessWidget {
           kilitli,
           kilitDegis,
         ),
-        _ => dugme(x.ad, simge, a.arac == x.arac, () => arac(x.arac!)),
+        _ => dugme(
+          x.ad,
+          simge,
+          !okuma && a.arac == x.arac,
+          () => arac(x.arac!),
+        ),
       };
     }
 
     final l = [
       dugme('Ekle'.tr, Simge(S.arti, boyut: 24, renk: r.yazi), false, ekle),
+      if (oku case final f?)
+        dugme('Okuma hali'.tr, Simge(S.oku, boyut: 24, renk: r.yazi), okuma, f),
       for (final x in seritteki(a)) araci(x),
     ];
     final son = [
@@ -109,6 +129,8 @@ class CizimSeridi extends StatelessWidget {
       return Cam(
         kose: hapBoyu / 2,
         golge: true,
+        // Koyu temada beyaz PDF'in üstünde seçili araç seçilebilsin.
+        renk: r.koyu ? const Color(0xE61B1B1C) : null,
         child: SizedBox(
           height: hapBoyu,
           child: ClipRRect(

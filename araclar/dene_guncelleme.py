@@ -48,6 +48,14 @@ def not_yaz(ad, yazi):
     time.sleep(1)
 
 
+def notlar():
+    """Kayıttaki notlar: ad, içerik ve aranan yazı. Yavaş emülatör yazılanın
+    birkaç harfini yutabilir; bakılan, kaydın olduğu gibi durmasıdır."""
+    return veriyle(lambda c: c.execute(
+        "SELECT id, baslik, icerik, ozet FROM sayfalar WHERE silinme IS NULL ORDER BY olusturma"
+    ).fetchall(), yalniz_oku=True)
+
+
 def not_bak(ad, yazi):
     if var("Kitaplık"):
         dokun("Kitaplık")
@@ -62,6 +70,13 @@ def eski_surum():
     ilk_ekran()
     not_yaz("Eski not", "eski yazi durmali")
     cek("g1_eski")
+    yonetici()
+    eski[:] = notlar()
+    print("Eski sürümdeki notlar:", eski)
+    assert any(b.strip() and o.strip() for _, b, _, o in eski), "Eski sürümde not yazılamadı"
+
+
+eski = []
 
 
 def ustune_kur():
@@ -69,7 +84,11 @@ def ustune_kur():
     ac()
     ilk_ekran()
     cek("g2_yeni")
-    not_bak("Eski not", "eski yazi durmali")
+    _, ad, _, yazi = next(n for n in eski if n[1].strip() and n[3].strip())
+    not_bak(ad.strip(), yazi.strip().splitlines()[-1])
+    assert notlar() == eski, "Üstüne kurunca notlar değişti"
+    ac()
+    ilk_ekran()
 
 
 def temiz_kur():
@@ -80,10 +99,13 @@ def temiz_kur():
 
 def yeni_not():
     not_yaz("Yeni surum notu", "imzali surumde yazildi")
-    oldur()
+    yonetici()
+    _, ad, _, yazi = notlar()[-1]
+    print("Yeni sürümde yazılan:", ad, "/", yazi)
+    assert ad.strip() and yazi.strip(), "Yeni sürümde not yazılamadı"
     ac()
     ilk_ekran()
-    not_bak("Yeni surum notu", "imzali surumde yazildi")
+    not_bak(ad.strip(), yazi.strip().splitlines()[-1])
     cek("g3_yeni_not")
 
 

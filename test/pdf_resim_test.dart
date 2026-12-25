@@ -165,9 +165,17 @@ void main() {
       expect(find.text('Föy'), findsWidgets);
       expect(find.textContaining('PDF · Kişisel'), findsOneWidget);
       expect(p.cizilen, isNotEmpty);
+      final a = t.widget<CizimAlani>(find.byType(CizimAlani)).denetim;
+      int cizgi() => a.belge.sayfalar.fold(0, (n, s) => n + s.ogeler.length);
+      // Okuma halinde parmak çizmez.
+      await t.drag(find.byType(CizimAlani), const Offset(60, 40));
+      await t.pumpAndSettle();
+      expect(cizgi(), 0);
+      await t.aracSec('Kalem');
       await t.drag(find.byType(CizimAlani), const Offset(60, 40));
       await t.pump(const Duration(seconds: 1));
       await t.bekle();
+      expect(cizgi(), 1);
       await t.tap(dugme('Menü'));
       await t.pumpAndSettle();
       expect(find.text('Kâğıt'), findsNothing);

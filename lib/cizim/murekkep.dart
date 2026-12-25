@@ -1,4 +1,4 @@
-import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 
 import '../dil/dil.dart';
 import '../ortak/renkler.dart';
@@ -63,4 +63,18 @@ abstract final class Murekkep {
     final h = HSLColor.fromColor(c);
     return h.withLightness(1 - h.lightness).toColor();
   }
+}
+
+/// Kâğıt koyu mu? Araçlardaki renkler temaya değil kâğıda göre görünür;
+/// beyaz kâğıtta siyah çizen kalem beyaz gösterilmez.
+class KagitTonu extends InheritedWidget {
+  const KagitTonu({super.key, required this.koyu, required super.child});
+  final bool koyu;
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<KagitTonu>()?.koyu ??
+      context.renk.koyu;
+
+  @override
+  bool updateShouldNotify(KagitTonu eski) => eski.koyu != koyu;
 }

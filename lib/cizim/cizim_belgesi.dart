@@ -90,18 +90,9 @@ class CizimBelgesi {
 
   bool get bos => sayfalar.every((s) => s.bos && s.arka == null);
 
-  static bool kilitOku(String yapi) {
-    try {
-      return (jsonDecode(yapi) as Map)['kilit'] == true;
-    } on Object {
-      return false;
-    }
-  }
-
   /// Sayfa sırası, kâğıtlar ve kullanılan dosyalar; çizgiler ayrı yazılır.
-  String yapi({bool kilitli = false}) => jsonEncode({
+  String yapi() => jsonEncode({
     'v': 1,
-    if (kilitli) 'kilit': true,
     'sayfalar': [
       for (final s in sayfalar)
         {

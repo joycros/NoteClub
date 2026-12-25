@@ -162,7 +162,6 @@ const msMetinler = <String, String>{
   'Stili değiştir': 'Tukar gaya',
   'Şekil': 'Bentuk',
   '{0} artır': 'Tambah {0}',
-  'Sayfa kilitli, çizim yapılmıyor': 'Halaman dikunci, tidak boleh melukis',
   'Değiştirmek istediğin çizgiye dokun': 'Ketik garisan yang ingin ditukar',
   'Çizim kâğıdı': 'Kertas lukisan',
   '{0} sayfadan {1}.': 'Halaman {1} daripada {0}',
@@ -201,7 +200,6 @@ const msMetinler = <String, String>{
   'Yine de çık': 'Keluar juga',
   'Cetvelin kenarına yakın çiz': 'Lukis berhampiran tepi pembaris',
   'Cetvel kapandı': 'Pembaris dimatikan',
-  'Sayfa kilitlendi': 'Halaman dikunci',
   'Kilit açıldı': 'Kunci dibuka',
   'Renk almak için kâğıda dokun': 'Ketik kertas untuk mengambil warna',
   'Resim eklenemedi': 'Gambar tidak dapat ditambah',
@@ -868,4 +866,7 @@ const msMetinler = <String, String>{
       'Kebenaran kamera, mikrofon dan pemberitahuan diminta hanya apabila ciri itu digunakan.',
   'Reklam ve kullanım takibi yoktur.':
       'Tiada iklan dan tiada penjejakan penggunaan.',
+  'Okuma hali': 'Mod baca',
+  'Okuma hali, parmak kaydırır': 'Mod baca, jari menatal',
+  'Sayfa kilitlendi, çizebilirsin': 'Halaman ditetapkan, anda boleh melukis',
 };

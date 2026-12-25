@@ -161,8 +161,6 @@ const esMetinler = <String, String>{
   'Stili değiştir': 'Cambiar estilo',
   'Şekil': 'Forma',
   '{0} artır': 'Aumentar {0}',
-  'Sayfa kilitli, çizim yapılmıyor':
-      'La página está bloqueada, no se puede dibujar',
   'Değiştirmek istediğin çizgiye dokun': 'Toca el trazo que quieres cambiar',
   'Çizim kâğıdı': 'Papel de dibujo',
   '{0} sayfadan {1}.': 'Página {1} de {0}',
@@ -201,7 +199,6 @@ const esMetinler = <String, String>{
   'Yine de çık': 'Salir de todos modos',
   'Cetvelin kenarına yakın çiz': 'Dibuja cerca del borde de la regla',
   'Cetvel kapandı': 'Regla desactivada',
-  'Sayfa kilitlendi': 'Página bloqueada',
   'Kilit açıldı': 'Bloqueo quitado',
   'Renk almak için kâğıda dokun': 'Toca el papel para tomar un color',
   'Resim eklenemedi': 'No se pudo añadir la imagen',
@@ -875,4 +872,7 @@ const esMetinler = <String, String>{
       'Los permisos de cámara, micrófono y notificaciones se piden solo al usar esa función.',
   'Reklam ve kullanım takibi yoktur.':
       'No hay anuncios ni seguimiento del uso.',
+  'Okuma hali': 'Modo lectura',
+  'Okuma hali, parmak kaydırır': 'Modo lectura, el dedo desplaza',
+  'Sayfa kilitlendi, çizebilirsin': 'Página fija, puedes dibujar',
 };

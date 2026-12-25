@@ -298,7 +298,7 @@ class _AracKutusuState extends State<AracKutusu> {
             CizgiTuru.keceli,
             CizgiTuru.firca,
           ];
-    final renk = Murekkep.ornek(k.renk, koyu: r.koyu);
+    final renk = Murekkep.ornek(k.renk, koyu: KagitTonu.of(context));
     final hatli = a.hazirKalemler.contains(k);
     return [
       _bas(
@@ -465,7 +465,10 @@ class _AracKutusuState extends State<AracKutusu> {
                                     width: 70,
                                     child: _KalemOrnegi(
                                       k,
-                                      Murekkep.ornek(k.renk, koyu: r.koyu),
+                                      Murekkep.ornek(
+                                        k.renk,
+                                        koyu: KagitTonu.of(context),
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(width: 14),

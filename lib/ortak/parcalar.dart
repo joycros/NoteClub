@@ -490,3 +490,38 @@ class DilinYonu extends StatelessWidget {
     child: child,
   );
 }
+
+/// En uzun sözcüğü sığmazsa yazıyı küçültür; sözcük ortadan bölünmez.
+/// Telefonun yazısı çok büyükken dar yerlerde kullanılır.
+class SiganYazi extends StatelessWidget {
+  const SiganYazi(this.metin, this.bicim, {super.key});
+  final String metin;
+  final TextStyle bicim;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, k) {
+      final olcek = MediaQuery.textScalerOf(context);
+      final p = TextPainter(
+        text: TextSpan(
+          text: metin,
+          style: DefaultTextStyle.of(context).style.merge(bicim),
+        ),
+        textDirection: Directionality.of(context),
+        textScaler: olcek,
+      )..layout();
+      final enUzun = p.minIntrinsicWidth;
+      p.dispose();
+      final oran = enUzun <= k.maxWidth ? 1.0 : (k.maxWidth - .5) / enUzun;
+      return Text(
+        metin,
+        textScaler: oran == 1
+            ? olcek
+            : TextScaler.linear(
+                olcek.scale(bicim.fontSize!) / bicim.fontSize! * oran,
+              ),
+        style: bicim,
+      );
+    },
+  );
+}

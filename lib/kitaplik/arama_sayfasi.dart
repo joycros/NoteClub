@@ -43,7 +43,8 @@ class _AramaSayfasiState extends State<AramaSayfasi> {
   Widget build(BuildContext context) {
     final r = context.renk;
     final depo = context.depo;
-    final m = MediaQuery.of(context);
+    // Klavye açılıp kapanırken arama her karede yeniden yapılmasın.
+    final pay = MediaQuery.viewPaddingOf(context);
     final aranan = _yazi.text.trim();
     final sonuc = depo.ara(aranan);
     final bos = sonuc.klasorler.isEmpty && sonuc.sayfalar.isEmpty;
@@ -54,7 +55,7 @@ class _AramaSayfasiState extends State<AramaSayfasi> {
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.fromLTRB(16, m.padding.top + 10, 16, 10),
+                padding: EdgeInsets.fromLTRB(16, pay.top + 10, 16, 10),
                 child: Row(
                   children: [
                     YuvarlakDugme(
@@ -118,37 +119,41 @@ class _AramaSayfasiState extends State<AramaSayfasi> {
                           ),
                         ),
                       )
-                    : ListView(
+                    // Binlerce sonuçta yalnız ekrana sığanlar hazırlanır.
+                    : ListView.builder(
                         keyboardDismissBehavior:
                             ScrollViewKeyboardDismissBehavior.onDrag,
                         padding: EdgeInsets.fromLTRB(
                           16,
                           4,
                           16,
-                          m.padding.bottom + 24,
+                          pay.bottom + 24,
                         ),
-                        children: [
-                          if (sonuc.klasorler.isNotEmpty)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 12),
-                              child: KlasorIzgarasi(
-                                klasorler: sonuc.klasorler,
-                                kart: (k) => KlasorKarti(
-                                  k,
-                                  onTap: () {
-                                    Navigator.pop(context);
-                                    widget.klasorAc(k.id);
-                                  },
-                                ),
-                              ),
-                            ),
-                          for (final s in sonuc.sayfalar)
-                            SayfaSatiri(
+                        itemCount: sonuc.sayfalar.length + 1,
+                        itemBuilder: (_, i) {
+                          if (i > 0) {
+                            final s = sonuc.sayfalar[i - 1];
+                            return SayfaSatiri(
                               s,
                               altYazi: _parca(s, aranan, r, depo),
                               onTap: () => sayfaAc(context, s.id),
+                            );
+                          }
+                          if (sonuc.klasorler.isEmpty) return const SizedBox();
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: KlasorIzgarasi(
+                              klasorler: sonuc.klasorler,
+                              kart: (k) => KlasorKarti(
+                                k,
+                                onTap: () {
+                                  Navigator.pop(context);
+                                  widget.klasorAc(k.id);
+                                },
+                              ),
                             ),
-                        ],
+                          );
+                        },
                       ),
               ),
             ],
@@ -163,8 +168,9 @@ class _AramaSayfasiState extends State<AramaSayfasi> {
   InlineSpan _parca(Sayfa s, String aranan, Renkler r, Depo depo) {
     final kelime = aramaHali(aranan.split(RegExp(r'\s+')).first);
     final metin = s.ozet.replaceAll('\n', ' ');
-    final i = s.kilitli ? -1 : aramaHali(metin).indexOf(kelime);
-    if (i < 0 || metin.length != aramaHali(metin).length) {
+    final hal = s.kilitli ? '' : aramaHali(metin);
+    final i = s.kilitli ? -1 : hal.indexOf(kelime);
+    if (i < 0 || metin.length != hal.length) {
       return TextSpan(text: depo.yolYazisi(s.alanId, s.klasorId));
     }
     final bas = i > 18 ? i - 18 : 0;

@@ -161,7 +161,6 @@ const svMetinler = <String, String>{
   'Stili değiştir': 'Ändra stil',
   'Şekil': 'Form',
   '{0} artır': 'Lägg till {0}',
-  'Sayfa kilitli, çizim yapılmıyor': 'Sidan är låst, du kan inte rita',
   'Değiştirmek istediğin çizgiye dokun': 'Tryck på strecket du vill ändra',
   'Çizim kâğıdı': 'Ritpapper',
   '{0} sayfadan {1}.': 'Sida {1} av {0}',
@@ -200,7 +199,6 @@ const svMetinler = <String, String>{
   'Yine de çık': 'Avsluta ändå',
   'Cetvelin kenarına yakın çiz': 'Rita nära linjalens kant',
   'Cetvel kapandı': 'Linjalen är av',
-  'Sayfa kilitlendi': 'Sidan är låst',
   'Kilit açıldı': 'Låset öppnat',
   'Renk almak için kâğıda dokun': 'Tryck på papperet för att hämta en färg',
   'Resim eklenemedi': 'Bilden kunde inte läggas till',
@@ -874,4 +872,7 @@ const svMetinler = <String, String>{
       'Behörighet till kamera, mikrofon och aviseringar efterfrågas först när du använder funktionen.',
   'Reklam ve kullanım takibi yoktur.':
       'Det finns inga annonser och ingen spårning av användningen.',
+  'Okuma hali': 'Läsläge',
+  'Okuma hali, parmak kaydırır': 'Läsläge, fingret rullar',
+  'Sayfa kilitlendi, çizebilirsin': 'Sidan är låst på plats, du kan rita',
 };

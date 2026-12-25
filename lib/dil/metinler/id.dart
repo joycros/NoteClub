@@ -162,7 +162,6 @@ const idMetinler = <String, String>{
   'Stili değiştir': 'Ubah gaya',
   'Şekil': 'Bentuk',
   '{0} artır': 'Tambah {0}',
-  'Sayfa kilitli, çizim yapılmıyor': 'Halaman terkunci, tidak bisa menggambar',
   'Değiştirmek istediğin çizgiye dokun': 'Ketuk goresan yang ingin diubah',
   'Çizim kâğıdı': 'Kertas gambar',
   '{0} sayfadan {1}.': 'Halaman {1} dari {0}',
@@ -201,7 +200,6 @@ const idMetinler = <String, String>{
   'Yine de çık': 'Tetap keluar',
   'Cetvelin kenarına yakın çiz': 'Gambar di dekat tepi penggaris',
   'Cetvel kapandı': 'Penggaris dimatikan',
-  'Sayfa kilitlendi': 'Halaman dikunci',
   'Kilit açıldı': 'Kunci dibuka',
   'Renk almak için kâğıda dokun': 'Ketuk kertas untuk mengambil warna',
   'Resim eklenemedi': 'Foto tidak bisa ditambahkan',
@@ -871,4 +869,7 @@ const idMetinler = <String, String>{
       'Izin kamera, mikrofon, dan notifikasi hanya diminta saat fiturnya dipakai.',
   'Reklam ve kullanım takibi yoktur.':
       'Tidak ada iklan dan tidak ada pelacakan penggunaan.',
+  'Okuma hali': 'Mode baca',
+  'Okuma hali, parmak kaydırır': 'Mode baca, jari menggulir',
+  'Sayfa kilitlendi, çizebilirsin': 'Halaman ditahan, kamu bisa menggambar',
 };

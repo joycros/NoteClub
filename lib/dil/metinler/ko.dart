@@ -156,7 +156,6 @@ const koMetinler = <String, String>{
   'Stili değiştir': '스타일 바꾸기',
   'Şekil': '도형',
   '{0} artır': '{0} 늘리기',
-  'Sayfa kilitli, çizim yapılmıyor': '페이지가 잠겨 있어 그릴 수 없습니다',
   'Değiştirmek istediğin çizgiye dokun': '바꿀 선을 누르세요',
   'Çizim kâğıdı': '그림 용지',
   '{0} sayfadan {1}.': '{0}페이지 중 {1}페이지',
@@ -195,7 +194,6 @@ const koMetinler = <String, String>{
   'Yine de çık': '그래도 나가기',
   'Cetvelin kenarına yakın çiz': '자 가장자리를 따라 그리세요',
   'Cetvel kapandı': '자를 껐습니다',
-  'Sayfa kilitlendi': '페이지를 잠갔습니다',
   'Kilit açıldı': '잠금을 풀었습니다',
   'Renk almak için kâğıda dokun': '용지를 눌러 색을 고르세요',
   'Resim eklenemedi': '사진을 추가하지 못했습니다',
@@ -840,4 +838,7 @@ const koMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       '카메라, 마이크, 알림 권한은 해당 기능을 쓸 때만 요청합니다.',
   'Reklam ve kullanım takibi yoktur.': '광고도 사용 추적도 없습니다.',
+  'Okuma hali': '읽기 모드',
+  'Okuma hali, parmak kaydırır': '읽기 모드, 손가락으로 스크롤',
+  'Sayfa kilitlendi, çizebilirsin': '페이지 고정됨, 그릴 수 있어요',
 };

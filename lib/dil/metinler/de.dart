@@ -162,8 +162,6 @@ const deMetinler = <String, String>{
   'Stili değiştir': 'Stil ändern',
   'Şekil': 'Form',
   '{0} artır': '{0} erhöhen',
-  'Sayfa kilitli, çizim yapılmıyor':
-      'Die Seite ist gesperrt, Zeichnen geht nicht',
   'Değiştirmek istediğin çizgiye dokun':
       'Tippe auf den Strich, den du ändern willst',
   'Çizim kâğıdı': 'Zeichenpapier',
@@ -203,7 +201,6 @@ const deMetinler = <String, String>{
   'Yine de çık': 'Trotzdem verlassen',
   'Cetvelin kenarına yakın çiz': 'Zeichne nah an der Kante des Lineals',
   'Cetvel kapandı': 'Lineal ist aus',
-  'Sayfa kilitlendi': 'Seite gesperrt',
   'Kilit açıldı': 'Sperre aufgehoben',
   'Renk almak için kâğıda dokun':
       'Tippe aufs Papier, um eine Farbe aufzunehmen',
@@ -883,4 +880,7 @@ const deMetinler = <String, String>{
       'Kamera, Mikrofon und Benachrichtigungen werden erst angefragt, wenn du die Funktion benutzt.',
   'Reklam ve kullanım takibi yoktur.':
       'Es gibt keine Werbung und keine Nutzungsverfolgung.',
+  'Okuma hali': 'Lesemodus',
+  'Okuma hali, parmak kaydırır': 'Lesemodus, der Finger scrollt',
+  'Sayfa kilitlendi, çizebilirsin': 'Seite fixiert, du kannst zeichnen',
 };

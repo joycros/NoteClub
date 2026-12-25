@@ -161,8 +161,6 @@ const ptMetinler = <String, String>{
   'Stili değiştir': 'Mudar estilo',
   'Şekil': 'Forma',
   '{0} artır': 'Aumentar {0}',
-  'Sayfa kilitli, çizim yapılmıyor':
-      'A página está bloqueada, não dá para desenhar',
   'Değiştirmek istediğin çizgiye dokun': 'Toque no traço que você quer mudar',
   'Çizim kâğıdı': 'Papel de desenho',
   '{0} sayfadan {1}.': 'Página {1} de {0}',
@@ -201,7 +199,6 @@ const ptMetinler = <String, String>{
   'Yine de çık': 'Sair mesmo assim',
   'Cetvelin kenarına yakın çiz': 'Desenhe perto da borda da régua',
   'Cetvel kapandı': 'Régua desativada',
-  'Sayfa kilitlendi': 'Página bloqueada',
   'Kilit açıldı': 'Bloqueio removido',
   'Renk almak için kâğıda dokun': 'Toque no papel para pegar uma cor',
   'Resim eklenemedi': 'Não foi possível adicionar a imagem',
@@ -873,4 +870,7 @@ const ptMetinler = <String, String>{
       'As permissões de câmera, microfone e notificações só são pedidas quando você usa o recurso.',
   'Reklam ve kullanım takibi yoktur.':
       'Não há anúncios nem rastreamento de uso.',
+  'Okuma hali': 'Modo de leitura',
+  'Okuma hali, parmak kaydırır': 'Modo de leitura, o dedo rola',
+  'Sayfa kilitlendi, çizebilirsin': 'Página fixa, você pode desenhar',
 };

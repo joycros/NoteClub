@@ -88,14 +88,7 @@ void zeminCiz(
 }) {
   final a = s.arka;
   if (a == null) {
-    kagitCiz(
-      t,
-      s.boyut,
-      s.kagit,
-      gorunen: gorunen,
-      kat: kat,
-      zemin: zemin,
-    );
+    kagitCiz(t, s.boyut, s.kagit, gorunen: gorunen, kat: kat, zemin: zemin);
     return;
   }
   final alan = Offset.zero & s.boyut;

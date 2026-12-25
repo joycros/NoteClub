@@ -163,8 +163,6 @@ const plMetinler = <String, String>{
   'Stili değiştir': 'Zmień styl',
   'Şekil': 'Kształt',
   '{0} artır': 'Dodaj: {0}',
-  'Sayfa kilitli, çizim yapılmıyor':
-      'Strona jest zablokowana, nie można rysować',
   'Değiştirmek istediğin çizgiye dokun': 'Dotknij kreski, którą chcesz zmienić',
   'Çizim kâğıdı': 'Papier do rysowania',
   '{0} sayfadan {1}.': 'Strona {1} z {0}',
@@ -203,7 +201,6 @@ const plMetinler = <String, String>{
   'Yine de çık': 'Mimo to wyjdź',
   'Cetvelin kenarına yakın çiz': 'Rysuj blisko krawędzi linijki',
   'Cetvel kapandı': 'Linijka wyłączona',
-  'Sayfa kilitlendi': 'Strona zablokowana',
   'Kilit açıldı': 'Blokada zdjęta',
   'Renk almak için kâğıda dokun': 'Dotknij papieru, aby pobrać kolor',
   'Resim eklenemedi': 'Nie udało się dodać obrazu',
@@ -878,4 +875,7 @@ const plMetinler = <String, String>{
       'O dostęp do aparatu, mikrofonu i powiadomień aplikacja pyta dopiero przy użyciu danej funkcji.',
   'Reklam ve kullanım takibi yoktur.':
       'Nie ma reklam ani śledzenia użytkowania.',
+  'Okuma hali': 'Tryb czytania',
+  'Okuma hali, parmak kaydırır': 'Tryb czytania, palec przewija',
+  'Sayfa kilitlendi, çizebilirsin': 'Strona unieruchomiona, możesz rysować',
 };

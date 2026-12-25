@@ -20,6 +20,7 @@ import 'gorunum.dart';
 import 'metin_bandi.dart';
 import 'murekkep.dart';
 import 'ogeler.dart';
+import 'sayfa_tutamagi.dart';
 import 'sekiller.dart';
 
 /// Kâğıtların durduğu, çizilen alan. Bütün dokunuşlar burada yorumlanır:
@@ -30,6 +31,9 @@ class CizimAlani extends StatefulWidget {
     required this.denetim,
     required this.resimler,
     required this.kilitli,
+    this.okuma = false,
+    this.ustPay = 0,
+    this.altPay = 0,
     required this.cetvel,
     required this.bildir,
     required this.dokunuldu,
@@ -41,7 +45,16 @@ class CizimAlani extends StatefulWidget {
 
   final CizimDenetimi denetim;
   final ResimBellegi resimler;
+
+  /// Sayfa olduğu yerde durur: kaymaz, büyümez. Çizmeye engel olmaz.
   final bool kilitli;
+
+  /// PDF okunuyor: parmak kaydırır, yalnız ekran kalemi çizer.
+  final bool okuma;
+
+  /// Tablette kâğıdın üstünde yüzen araç hapının örttüğü yer.
+  final double ustPay;
+  final double altPay;
   final Cetvel cetvel;
 
   /// Üstte kısa bilgi balonu; [vurgulu] mavi olur.
@@ -106,7 +119,16 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
   double _aralik = 1;
   double _acik = 0;
   double _ilkYakinlik = 1;
+
+  /// Hız, parmağın yerinden değil kaymanın toplamından ölçülür; parmak sayısı
+  /// değişince sıçramaz, iki parmakla kaydırıp bırakınca da sayfa akar.
   VelocityTracker? _hiz;
+  Offset _toplamKayma = Offset.zero;
+  bool _buyudu = false;
+
+  /// Parmaklardan biri kalktığı andaki hız.
+  Velocity? _ilkKalkisHizi;
+  Duration _ilkKalkis = Duration.zero;
   ({Offset orta, double aralik, double aci, Offset merkez})? _ikili;
   late final Ticker _savrulma;
   FrictionSimulation? _sx, _sy;
@@ -155,7 +177,14 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
   @override
   void didUpdateWidget(CizimAlani eski) {
     super.didUpdateWidget(eski);
-    if (widget.kilitli && !eski.kilitli) _birak();
+    if (widget.kilitli && !eski.kilitli) {
+      _savrulma.stop();
+      if (_kaydiriyor) {
+        _kaydiriyor = false;
+        _yoksay.addAll(_parmaklar.keys);
+        _parmaklar.clear();
+      }
+    }
   }
 
   @override
@@ -208,12 +237,13 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     _parmaklar[e.pointer] = e.localPosition;
     if (_parmaklar.length == 1) {
       final fare = e.kind == PointerDeviceKind.mouse;
-      if (widget.kilitli) {
-        _kaydirmaBasla(e);
-        if (a.parmakCizer) {
-          widget.bildir('Sayfa kilitli, çizim yapılmıyor'.tr);
-        }
-      } else if (a.parmakCizer || fare || _secimdeTutuldu(e.localPosition)) {
+      final cizer = widget.kilitli
+          // Kilitte parmak da çizer; "Parmakla çiz" elle kapatıldıysa çizmez.
+          ? a.parmakla ?? true
+          : !widget.okuma && (a.parmakCizer || fare);
+      if (cizer ||
+          _secimdeTutuldu(e.localPosition) ||
+          widget.cetvel.govdede(e.localPosition)) {
         _basla(e);
       } else {
         widget.dokunuldu();
@@ -233,6 +263,12 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
         return _ikiliBasla();
       }
       if (!yeniBasladi) {
+        _yoksay.add(e.pointer);
+        _parmaklar.remove(e.pointer);
+        return;
+      }
+      // Kilitte ikinci parmak (çoğu kez avuç) süren çizgiyi bozmaz.
+      if (widget.kilitli) {
         _yoksay.add(e.pointer);
         _parmaklar.remove(e.pointer);
         return;
@@ -278,9 +314,11 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     if (_kaydiriyor) {
       if (_parmaklar.isEmpty) {
         _kaydiriyor = false;
-        if (!iptal) _savurmayaBasla();
+        if (!iptal) _savurmayaBasla(e.timeStamp);
       } else {
-        _kaydirmaBasla(null);
+        _ilkKalkisHizi = _hiz?.getVelocity();
+        _ilkKalkis = e.timeStamp;
+        _parmaklariOlc();
       }
       return;
     }
@@ -290,14 +328,30 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
 
   // Kaydırma ve yakınlaştırma
 
-  void _kaydirmaBasla(PointerEvent? e) {
+  void _kaydirmaBasla(PointerEvent e) {
+    // Kilitli sayfa yerinden oynamaz.
+    if (widget.kilitli) {
+      _yoksay.addAll(_parmaklar.keys);
+      _parmaklar.clear();
+      return;
+    }
+    if (!_kaydiriyor || _hiz == null) {
+      _hiz = VelocityTracker.withKind(PointerDeviceKind.touch)
+        ..addPosition(e.timeStamp, Offset.zero);
+      _toplamKayma = Offset.zero;
+      _buyudu = false;
+    }
     _kaydiriyor = true;
+    _ilkKalkisHizi = null;
+    _parmaklariOlc();
+  }
+
+  /// Parmak eklenince ya da kalkınca sayfa sıçramasın diye yeniden ölçülür.
+  void _parmaklariOlc() {
     final l = _parmaklar.values.toList();
     _orta = l.reduce((x, y) => x + y) / l.length.toDouble();
     _aralik = l.length > 1 ? math.max(1, (l[0] - l[1]).distance) : 1;
     _ilkYakinlik = g.yakinlik;
-    _hiz = VelocityTracker.withKind(PointerDeviceKind.touch);
-    if (e != null) _hiz!.addPosition(e.timeStamp, _orta);
   }
 
   void _kaydir(PointerMoveEvent e) {
@@ -306,7 +360,9 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     final orta = l.reduce((x, y) => x + y) / l.length.toDouble();
     if (l.length > 1) {
       final aralik = math.max(1.0, (l[0] - l[1]).distance);
+      final once = g.yakinlik;
       g.yakinlastir(_ilkYakinlik * aralik / _aralik, _orta, tasi: orta - _orta);
+      if ((g.yakinlik / once - 1).abs() > .012) _buyudu = true;
       if (g.yakinlik == Gorunum.enAz || g.yakinlik == Gorunum.enCok) {
         _aralik = aralik;
         _ilkYakinlik = g.yakinlik;
@@ -314,13 +370,23 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     } else {
       g.kaydir(orta - _orta);
     }
+    _toplamKayma += orta - _orta;
     _orta = orta;
-    _hiz?.addPosition(e.timeStamp, orta);
+    _hiz?.addPosition(e.timeStamp, _toplamKayma);
   }
 
-  void _savurmayaBasla() {
-    final v = _hiz?.getVelocity().pixelsPerSecond ?? Offset.zero;
-    if (v.distance < 80) return;
+  void _savurmayaBasla(Duration an) {
+    var v = _hiz?.getVelocity().pixelsPerSecond ?? Offset.zero;
+    // İki parmak hiçbir zaman aynı anda kalkmaz; aradaki kısacık duruş
+    // savrulmayı kesmesin.
+    final ilk = _ilkKalkisHizi?.pixelsPerSecond;
+    if (ilk != null &&
+        ilk.distance > v.distance &&
+        an - _ilkKalkis < const Duration(milliseconds: 120)) {
+      v = ilk;
+    }
+    // Büyütüp küçültürken sayfa kaçmaz, yalnız belirgin itişte akar.
+    if (v.distance < (_buyudu ? 700 : 80)) return;
     _savrulanKayma = g.kayma;
     _sx = FrictionSimulation(.12, g.kayma.dx, v.dx);
     _sy = FrictionSimulation(.12, g.kayma.dy, v.dy);
@@ -332,7 +398,10 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
   void _savrul(Duration t) {
     final s = t.inMicroseconds / 1e6;
     final yeni = Offset(_sx!.x(s), _sy!.x(s));
-    final oynadi = g.kaydir(yeni - _savrulanKayma);
+    final adim = yeni - _savrulanKayma;
+    // İlk karede geçen süre sıfırdır; yol almamak uca gelindi demek değildir.
+    if (adim == Offset.zero) return;
+    final oynadi = g.kaydir(adim);
     _savrulanKayma = yeni;
     if (!oynadi || (_sx!.isDone(s) && _sy!.isDone(s))) _savrulma.stop();
   }
@@ -381,11 +450,6 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
   void _basla(PointerDownEvent e) {
     final p = e.localPosition;
     _panelKapandi = widget.dokunuldu();
-    if (widget.kilitli) {
-      _parmaklar[e.pointer] = p;
-      _kaydirmaBasla(e);
-      return widget.bildir('Sayfa kilitli, çizim yapılmıyor'.tr);
-    }
     _cizen = e.pointer;
     _cizenTur = e.kind;
     _ilk = _son = p;
@@ -409,6 +473,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
       case Arac.kalem || Arac.fosforlu || Arac.sekil:
         if (!g.kagitta(p)) {
           _cizen = null;
+          if (widget.kilitli) return;
           _parmaklar[e.pointer] = p;
           return _kaydirmaBasla(e);
         }
@@ -933,6 +998,19 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
                 listenable: Listenable.merge([g, d, d.canli]),
                 builder: (context, _) => Stack(children: _ustParcalar()),
               ),
+              if (!widget.kilitli && d.belge.sayfalar.length > 1)
+                SayfaTutamagi(
+                  key: const ValueKey('tutamak'),
+                  gorunum: g,
+                  sayfa: d.belge.sayfalar.length,
+                  // PDF'in sağ üstündeki sayfa sayısının altından başlar.
+                  ust: widget.ustPay + (_pdf ? 46 : 0),
+                  alt: widget.altPay,
+                  tutuldu: () {
+                    _savrulma.stop();
+                    widget.dokunuldu();
+                  },
+                ),
               ValueListenableBuilder(
                 valueListenable: widget.renkAlma,
                 builder: (_, al, _) => al == null
@@ -952,8 +1030,10 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     );
   }
 
+  bool get _pdf => d.belge.sayfalar.any((s) => s.arka != null);
+
   void _tekerlek(PointerSignalEvent e) {
-    if (e is PointerScrollEvent) g.kaydir(-e.scrollDelta);
+    if (e is PointerScrollEvent && !widget.kilitli) g.kaydir(-e.scrollDelta);
   }
 
   List<Widget> _ustParcalar() {
@@ -963,11 +1043,10 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     final kutu = k != null && d.gecici == null && _is == _Is.yok
         ? _ekranda(k)
         : null;
-    final pdf = d.belge.sayfalar.any((s) => s.arka != null);
     return [
-      if (pdf && d.belge.sayfalar.length > 1)
+      if (_pdf && d.belge.sayfalar.length > 1)
         Positioned(
-          top: 14,
+          top: widget.ustPay + 14,
           right: 14,
           child: IgnorePointer(
             child: Container(
@@ -995,7 +1074,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
             ),
           ),
         ),
-      if (altY < g.alan.height)
+      if (altY < g.alan.height && !widget.kilitli)
         Positioned(
           top: altY,
           left: 0,
@@ -1003,7 +1082,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
           child: Center(
             child: Dokun(
               etiket: 'Sayfa ekle'.tr,
-              onTap: widget.kilitli ? null : widget.sayfaEkle,
+              onTap: widget.sayfaEkle,
               child: Container(
                 height: 44,
                 padding: const EdgeInsets.symmetric(horizontal: 18),

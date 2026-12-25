@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-for f in sorted(Path("cikti").glob("*.png")):
+for f in sorted(Path("cikti").rglob("*.png")):
     try:
         i = Image.open(f).convert("RGB")
     except OSError as e:
@@ -16,4 +16,4 @@ for f in sorted(Path("cikti").glob("*.png")):
     i.thumbnail((900, 900))
     b = io.BytesIO()
     i.save(b, "JPEG", quality=62)
-    print(f"@@EKRAN {f.stem} {base64.b64encode(b.getvalue()).decode()}")
+    print(f"@@EKRAN {f.parent.name}_{f.stem} {base64.b64encode(b.getvalue()).decode()}")

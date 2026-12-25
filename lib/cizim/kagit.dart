@@ -130,6 +130,7 @@ void kagitCiz(
   Rect? gorunen,
   double kat = 1,
   bool ornek = false,
+
   /// Verilirse kâğıdın renginin yerine boyanır.
   Color? zemin,
 }) {

@@ -21,6 +21,7 @@ BASLIK = {
     "ayar": "Ayarlar, büyük yazı, ekran okuyucu",
     "parca": "Aç kapa, bilgi kutusu, tablo, + menüsü",
     "arac": "Çizim araçları",
+    "okuma": "PDF okuma hali, akıcı kaydırma, sayfa tutamağı ve sayfa kilidi",
     "onay": "Silme onayı ve başlık",
     "cam": "Buzlu cam",
     "dil": "Diller",

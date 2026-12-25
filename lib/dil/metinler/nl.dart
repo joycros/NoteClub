@@ -162,8 +162,6 @@ const nlMetinler = <String, String>{
   'Stili değiştir': 'Stijl wijzigen',
   'Şekil': 'Vorm',
   '{0} artır': '{0} toevoegen',
-  'Sayfa kilitli, çizim yapılmıyor':
-      'De pagina is vergrendeld, tekenen kan niet',
   'Değiştirmek istediğin çizgiye dokun': 'Tik op de lijn die je wilt wijzigen',
   'Çizim kâğıdı': 'Tekenpapier',
   '{0} sayfadan {1}.': 'Pagina {1} van {0}',
@@ -202,7 +200,6 @@ const nlMetinler = <String, String>{
   'Yine de çık': 'Toch afsluiten',
   'Cetvelin kenarına yakın çiz': 'Teken langs de rand van de liniaal',
   'Cetvel kapandı': 'Liniaal uit',
-  'Sayfa kilitlendi': 'Pagina vergrendeld',
   'Kilit açıldı': 'Vergrendeling opgeheven',
   'Renk almak için kâğıda dokun': 'Tik op het papier om een kleur te kiezen',
   'Resim eklenemedi': 'De afbeelding kon niet worden toegevoegd',
@@ -879,4 +876,7 @@ const nlMetinler = <String, String>{
       'Toegang tot camera, microfoon en meldingen wordt pas gevraagd als je die functie gebruikt.',
   'Reklam ve kullanım takibi yoktur.':
       'Er zijn geen advertenties en je gebruik wordt niet gevolgd.',
+  'Okuma hali': 'Leesmodus',
+  'Okuma hali, parmak kaydırır': 'Leesmodus, je vinger scrolt',
+  'Sayfa kilitlendi, çizebilirsin': 'Pagina staat vast, je kunt tekenen',
 };

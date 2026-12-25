@@ -159,7 +159,6 @@ const urMetinler = <String, String>{
   'Stili değiştir': 'انداز بدلیں',
   'Şekil': 'شکل',
   '{0} artır': '{0} بڑھائیں',
-  'Sayfa kilitli, çizim yapılmıyor': 'صفحہ مقفل ہے، ڈرائنگ نہیں ہو سکتی',
   'Değiştirmek istediğin çizgiye dokun': 'جس لکیر کو بدلنا ہے اس پر ٹیپ کریں',
   'Çizim kâğıdı': 'ڈرائنگ کا کاغذ',
   '{0} sayfadan {1}.': '{0} میں سے صفحہ {1}',
@@ -198,7 +197,6 @@ const urMetinler = <String, String>{
   'Yine de çık': 'پھر بھی نکلیں',
   'Cetvelin kenarına yakın çiz': 'پیمانے کے کنارے کے پاس بنائیں',
   'Cetvel kapandı': 'پیمانہ بند ہو گیا',
-  'Sayfa kilitlendi': 'صفحہ مقفل ہو گیا',
   'Kilit açıldı': 'قفل کھل گیا',
   'Renk almak için kâğıda dokun': 'رنگ لینے کے لیے کاغذ پر ٹیپ کریں',
   'Resim eklenemedi': 'تصویر شامل نہیں ہو سکی',
@@ -864,4 +862,7 @@ const urMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       'کیمرے، مائیک اور اطلاعات کی اجازت صرف اس سہولت کے استعمال پر مانگی جاتی ہے۔',
   'Reklam ve kullanım takibi yoktur.': 'نہ اشتہار ہیں، نہ استعمال کی نگرانی۔',
+  'Okuma hali': 'پڑھنے کا موڈ',
+  'Okuma hali, parmak kaydırır': 'پڑھنے کا موڈ، انگلی سے اسکرول',
+  'Sayfa kilitlendi, çizebilirsin': 'صفحہ ساکن ہے، آپ بنا سکتے ہیں',
 };

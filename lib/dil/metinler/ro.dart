@@ -160,7 +160,6 @@ const roMetinler = <String, String>{
   'Stili değiştir': 'Schimbă stilul',
   'Şekil': 'Formă',
   '{0} artır': 'Adaugă {0}',
-  'Sayfa kilitli, çizim yapılmıyor': 'Pagina este blocată, nu poți desena',
   'Değiştirmek istediğin çizgiye dokun':
       'Atinge linia pe care vrei s-o schimbi',
   'Çizim kâğıdı': 'Hârtie de desen',
@@ -200,7 +199,6 @@ const roMetinler = <String, String>{
   'Yine de çık': 'Ieși oricum',
   'Cetvelin kenarına yakın çiz': 'Desenează lângă marginea riglei',
   'Cetvel kapandı': 'Riglă oprită',
-  'Sayfa kilitlendi': 'Pagină blocată',
   'Kilit açıldı': 'Blocare scoasă',
   'Renk almak için kâğıda dokun': 'Atinge hârtia ca să iei culoarea',
   'Resim eklenemedi': 'Imaginea nu a putut fi adăugată',
@@ -875,4 +873,7 @@ const roMetinler = <String, String>{
       'Permisiunile pentru cameră, microfon și notificări sunt cerute doar când folosești funcția respectivă.',
   'Reklam ve kullanım takibi yoktur.':
       'Nu există reclame și nici urmărirea utilizării.',
+  'Okuma hali': 'Mod citire',
+  'Okuma hali, parmak kaydırır': 'Mod citire, degetul derulează',
+  'Sayfa kilitlendi, çizebilirsin': 'Pagină fixată, poți desena',
 };

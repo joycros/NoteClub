@@ -54,10 +54,13 @@ class Gorunum extends ChangeNotifier {
   /// Ekran noktasının üstünde olduğu kâğıdın sırası; aradaysa en yakını.
   int sayfaSirasi(Offset ekran) {
     final y = belgeye(ekran).dy;
-    for (var i = 0; i < _yerler.length; i++) {
-      if (y < _yerler[i].bottom + ara / 2) return i;
+    // Yüzlerce sayfalık PDF'te her karede baştan aranmaz.
+    var a = 0, b = _yerler.length - 1;
+    while (a < b) {
+      final o = (a + b) >> 1;
+      y < _yerler[o].bottom + ara / 2 ? b = o : a = o + 1;
     }
-    return _yerler.length - 1;
+    return a;
   }
 
   /// Nokta gerçekten bir kâğıdın üstünde mi?
@@ -70,6 +73,19 @@ class Gorunum extends ChangeNotifier {
   int get ortadaki => sayfaSirasi(alan.center(Offset.zero));
 
   double get altSinir => _yerler.last.bottom * olcek + altBosluk;
+
+  /// Kaydırılabilen toplam yol; sığan belgede sıfırdır.
+  double get enCokKayma => math.max(0, altSinir - alan.height);
+
+  /// Belgenin neresinde olunduğu, 0–1.
+  double get oran =>
+      enCokKayma <= 0 ? 0 : (-kayma.dy / enCokKayma).clamp(0.0, 1.0);
+
+  void oranaGit(double o) {
+    kayma = Offset(kayma.dx, -o.clamp(0.0, 1.0) * enCokKayma);
+    _sinirla();
+    notifyListeners();
+  }
 
   /// Kaydırılabilecek son yere gelindi mi? Savrulma orada durur.
   bool kaydir(Offset d) {
@@ -99,12 +115,12 @@ class Gorunum extends ChangeNotifier {
 
   void _sinirla() {
     if (alan.isEmpty) return;
-    final en = a4.width * olcek, boy = altSinir;
+    final en = a4.width * olcek;
     kayma = Offset(
       en <= alan.width
           ? (alan.width - en) / 2
           : kayma.dx.clamp(alan.width - en, 0),
-      boy <= alan.height ? 0 : kayma.dy.clamp(alan.height - boy, 0),
+      kayma.dy.clamp(-enCokKayma, 0),
     );
   }
 }

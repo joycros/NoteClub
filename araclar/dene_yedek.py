@@ -1,15 +1,16 @@
-"""Eski sürümden (v1.0.1) geçiş denemesi.
+"""Eski sürümden geçiş denemesi (v1.0.1; v1.0.3 için dene_yedek_v103.py).
 
-v1.0.1 içi dolu bırakılır: bütün parçalarıyla notlar, çizim, resim, PDF, ses,
+Eski sürüm içi dolu bırakılır: bütün parçalarıyla notlar, çizim, resim, PDF, ses,
 klasörler, ikinci çalışma alanı, iki çöp kutusu, kilitli sayfa, eski haller,
 saatli görev. Sonra iki yol denenir:
 1. Yeni sürüm üstüne kurulur.
-2. v1.0.1'de alınan yedek, yeni kurulmuş uygulamada geri yüklenir.
+2. Eski sürümde alınan yedek, yeni kurulmuş uygulamada geri yüklenir.
 İkisinden sonra da kayıtlar ve dosyalar eskisiyle tek tek karşılaştırılır.
 """
 
 import hashlib
 import json
+import os
 import sys
 import urllib.request
 import uuid
@@ -20,7 +21,9 @@ import dene_v007
 
 YENI = sys.argv[1]
 ESKI = "/tmp/eski.apk"
-ESKI_SURUM = "v1.0.1"
+ESKI_SURUM = os.environ.get("ESKI_SURUM", "v1.0.1")
+# v1.0.2'den beri dosyanın adı NoteClub diye başlar.
+ESKI_AD = "Noteclub" if ESKI_SURUM == "v1.0.1" else AD
 KLASOR = BELGELER
 once = {}
 
@@ -61,7 +64,7 @@ def karsilastir(nerede):
 
 
 def eski():
-    surum_ = f"https://github.com/joycros/Noteclub/releases/download/{ESKI_SURUM}/Noteclub-{ESKI_SURUM}.apk"
+    surum_ = f"https://github.com/joycros/Noteclub/releases/download/{ESKI_SURUM}/{ESKI_AD}-{ESKI_SURUM}.apk"
     urllib.request.urlretrieve(surum_, ESKI)
     dene_v004.APK = ESKI
     dene_v004.kurulum()
@@ -262,11 +265,11 @@ def yedekten():
 
 
 calistir([
-    ("v1.0.1 kurulumu", eski),
-    ("v1.0.1'de dolu notlar", eski_icerik),
-    ("v1.0.1'de ses, PDF, çizim", eski_medya),
-    ("v1.0.1'de klasör, alan, çöp, kilit, görev", eski_duzen),
-    ("v1.0.1'de yedek", eski_yedek),
+    (f"{ESKI_SURUM} kurulumu", eski),
+    (f"{ESKI_SURUM} içinde dolu notlar", eski_icerik),
+    (f"{ESKI_SURUM} içinde ses, PDF, çizim", eski_medya),
+    (f"{ESKI_SURUM} içinde klasör, alan, çöp, kilit, görev", eski_duzen),
+    (f"{ESKI_SURUM} içinde yedek", eski_yedek),
     ("Yeni sürüm üstüne", ustune),
     ("Yeni kurulumda yedekten geri yükleme", yedekten),
 ])

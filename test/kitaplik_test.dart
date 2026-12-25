@@ -564,6 +564,28 @@ void main() {
       expect(find.text('Ohm'), findsOneWidget);
     });
 
+    testWidgets('yüzlerce sonuçta yalnız ekrana sığanlar çizilir', (t) async {
+      final d = await hazirla(t);
+      await t.runAsync(() async {
+        for (var i = 0; i < 300; i++) {
+          await d.sayfaEkle(SayfaTuru.not, baslik: 'Kimya $i');
+        }
+      });
+      await t.pumpAndSettle();
+      await t.tap(dugme('Ara'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextField), 'kimya');
+      await t.pumpAndSettle();
+      expect(d.ara('kimya').sayfalar, hasLength(300));
+      final ekranda = find.byType(SayfaSatiri).evaluate().length;
+      expect(ekranda, inInclusiveRange(5, 40));
+      await t.enterText(find.byType(TextField), 'kimya 17');
+      await t.pumpAndSettle();
+      await t.drag(find.byType(SayfaSatiri).first, const Offset(0, -3000));
+      await t.pumpAndSettle();
+      expect(find.text('Kimya 17'), findsOneWidget);
+    });
+
     testWidgets('çöp kutusu: geri getir, kalıcı sil, boşalt', (t) async {
       final d = await hazirla(t);
       await t.runAsync(() => d.sil(sayfaSec(d.klasorSayfalari(null))));

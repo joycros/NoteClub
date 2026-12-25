@@ -156,7 +156,6 @@ const jaMetinler = <String, String>{
   'Stili değiştir': 'スタイルを変更',
   'Şekil': '図形',
   '{0} artır': '{0}を増やす',
-  'Sayfa kilitli, çizim yapılmıyor': 'ページがロックされているため描けません',
   'Değiştirmek istediğin çizgiye dokun': '変更したい線をタップしてください',
   'Çizim kâğıdı': '描画用紙',
   '{0} sayfadan {1}.': '{0} ページ中 {1} ページ目',
@@ -195,7 +194,6 @@ const jaMetinler = <String, String>{
   'Yine de çık': 'それでも終了',
   'Cetvelin kenarına yakın çiz': '定規の端に沿って描いてください',
   'Cetvel kapandı': '定規をオフにしました',
-  'Sayfa kilitlendi': 'ページをロックしました',
   'Kilit açıldı': 'ロックを解除しました',
   'Renk almak için kâğıda dokun': '用紙をタップして色を取ります',
   'Resim eklenemedi': '画像を追加できませんでした',
@@ -841,4 +839,7 @@ const jaMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       'カメラ、マイク、通知の権限は、その機能を使うときにだけ確認します。',
   'Reklam ve kullanım takibi yoktur.': '広告も利用状況の追跡もありません。',
+  'Okuma hali': '閲覧モード',
+  'Okuma hali, parmak kaydırır': '閲覧モード、指でスクロール',
+  'Sayfa kilitlendi, çizebilirsin': 'ページを固定、描けます',
 };

@@ -109,17 +109,21 @@ class _RenkSirasiState extends State<RenkSirasi> {
   }
 
   Future<void> _baska() async {
-    final r = context.renk, s = widget.secili;
+    final s = widget.secili;
     final y = await renkSec(
       context,
-      Murekkep.ornek(s, koyu: r.koyu),
+      Murekkep.ornek(s, koyu: KagitTonu.of(context)),
       sonlar: widget.araclar.sonRenkler,
     );
     if (y != null && mounted) widget.onSec(y);
   }
 
   Future<void> _palet() async {
-    final y = await paletSec(context, widget.secili);
+    final y = await paletSec(
+      context,
+      widget.secili,
+      kagitKoyu: KagitTonu.of(context),
+    );
     if (y == paletBaska) return mounted ? _baska() : null;
     if (y != null && mounted) widget.onSec(y);
   }
@@ -271,7 +275,7 @@ class _RenkNoktasi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
-    final c = Murekkep.ornek(renk, koyu: r.koyu);
+    final c = Murekkep.ornek(renk, koyu: KagitTonu.of(context));
     return Dokun(
       etiket: 'Renk: {0}'.trp([renkAdi(renk)]),
       secili: secili,
@@ -339,44 +343,51 @@ class _Izgara extends CustomPainter {
 const paletBaska = -1;
 
 /// Bütün paletler tek pencerede.
-Future<int?> paletSec(BuildContext context, int secili) => altPencere<int>(
+Future<int?> paletSec(
+  BuildContext context,
+  int secili, {
+  required bool kagitKoyu,
+}) => altPencere<int>(
   context,
-  icerik: (context) => SingleChildScrollView(
-    padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        PencereBasligi('Renkler'.tr),
-        for (final (ad, l) in paletler) ...[
-          const SizedBox(height: 12),
-          Text(
-            ad.tr,
-            style: TextStyle(fontSize: 13.5, color: context.renk.ikincil),
-          ),
-          Row(
-            children: [
-              for (final c in l)
-                Expanded(
-                  child: Center(
-                    child: _RenkNoktasi(
-                      c,
-                      c == secili,
-                      () => Navigator.pop(context, c),
-                      boyut: 28,
+  icerik: (context) => KagitTonu(
+    koyu: kagitKoyu,
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          PencereBasligi('Renkler'.tr),
+          for (final (ad, l) in paletler) ...[
+            const SizedBox(height: 12),
+            Text(
+              ad.tr,
+              style: TextStyle(fontSize: 13.5, color: context.renk.ikincil),
+            ),
+            Row(
+              children: [
+                for (final c in l)
+                  Expanded(
+                    child: Center(
+                      child: _RenkNoktasi(
+                        c,
+                        c == secili,
+                        () => Navigator.pop(context, c),
+                        boyut: 28,
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
+          ],
+          const SizedBox(height: 16),
+          AnaDugme(
+            'Başka renk'.tr,
+            ikincil: true,
+            onTap: () => Navigator.pop(context, paletBaska),
           ),
         ],
-        const SizedBox(height: 16),
-        AnaDugme(
-          'Başka renk'.tr,
-          ikincil: true,
-          onTap: () => Navigator.pop(context, paletBaska),
-        ),
-      ],
+      ),
     ),
   ),
 );

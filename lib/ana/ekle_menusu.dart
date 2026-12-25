@@ -254,9 +254,9 @@ class _EkleMenusuState extends State<EkleMenusu> {
             ),
             const SizedBox(width: 13),
             Expanded(
-              child: Text(
+              child: SiganYazi(
                 ad,
-                style: TextStyle(
+                TextStyle(
                   fontSize: 16.5,
                   fontWeight: FontWeight.w600,
                   color: r.yazi,

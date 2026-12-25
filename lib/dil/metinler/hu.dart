@@ -160,7 +160,6 @@ const huMetinler = <String, String>{
   'Stili değiştir': 'Stílus módosítása',
   'Şekil': 'Alakzat',
   '{0} artır': '{0} hozzáadása',
-  'Sayfa kilitli, çizim yapılmıyor': 'Az oldal zárolt, nem lehet rajzolni',
   'Değiştirmek istediğin çizgiye dokun': 'Koppints a módosítandó vonalra',
   'Çizim kâğıdı': 'Rajzpapír',
   '{0} sayfadan {1}.': '{0} oldalból a {1}.',
@@ -199,7 +198,6 @@ const huMetinler = <String, String>{
   'Yine de çık': 'Kilépés mindenképp',
   'Cetvelin kenarına yakın çiz': 'Rajzolj a vonalzó széléhez közel',
   'Cetvel kapandı': 'Vonalzó kikapcsolva',
-  'Sayfa kilitlendi': 'Oldal zárolva',
   'Kilit açıldı': 'Zár feloldva',
   'Renk almak için kâğıda dokun': 'Koppints a papírra a szín felvételéhez',
   'Resim eklenemedi': 'A képet nem sikerült hozzáadni',
@@ -872,4 +870,7 @@ const huMetinler = <String, String>{
       'A kamera, a mikrofon és az értesítések engedélyét csak az adott funkció használatakor kéri.',
   'Reklam ve kullanım takibi yoktur.':
       'Nincsenek hirdetések, és nincs használatkövetés.',
+  'Okuma hali': 'Olvasó mód',
+  'Okuma hali, parmak kaydırır': 'Olvasó mód, az ujj görget',
+  'Sayfa kilitlendi, çizebilirsin': 'Az oldal rögzítve, rajzolhatsz',
 };

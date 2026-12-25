@@ -4,6 +4,11 @@ set -euo pipefail
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 sudo chmod 666 /dev/kvm
+# Gizli depoda GitHub'ın makinesi daha küçüktür: bu denemede kullanılmayan
+# hazır araçlar silinir, yoksa Android görüntüsü diske sığmıyor.
+if [ -n "${GITHUB_ACTIONS:-}" ]; then
+  sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift
+fi
 df -h / | tail -1
 mkdir -p cikti
 # avdmanager ile emulator aynı klasöre baksın.
@@ -25,7 +30,8 @@ CFG="$ANDROID_AVD_HOME/deneme.avd/config.ini"
 # swiftshader_indirect ile emülatörün kendisi çizim kutularında çöküyor;
 # swangle ve Skia ile aynı ekranlar sorunsuz.
 # Android 7 ise yalnız eski çizici ile ve kamerasız açılıyor.
-CIZIM=swangle_indirect; KAMERA=virtualscene; CEKIRDEK=4
+CIZIM=swangle_indirect; KAMERA=virtualscene; CEKIRDEK=$(nproc)
+[ "$CEKIRDEK" -gt 4 ] && CEKIRDEK=4
 # Eski Android'de sanal oda kamerası fotoğraf çekemiyor.
 [ "$API" -lt 30 ] && KAMERA=emulated
 [ "$API" -lt 26 ] && { CIZIM=swiftshader_indirect; KAMERA=none; CEKIRDEK=2; }
@@ -56,5 +62,14 @@ for _ in $(seq 24); do
   [ "${Y:-9}" -lt 4 ] && break
   sleep 5
 done
+# Küçük makinede ekran, aynı düzende kalarak daha az noktayla çizilir; yoksa
+# ağır ekranlarda düğme adları denemeye yetişmiyor.
+if [ "$(nproc)" -lt 4 ]; then
+  case "$PROFIL" in
+    pixel_tablet) adb shell "wm size 1280x800; wm density 160" ;;
+    pixel_6) adb shell "wm size 720x1600; wm density 280" ;;
+  esac
+  sleep 5
+fi
 adb shell cat /proc/loadavg || true
 adb shell wm size

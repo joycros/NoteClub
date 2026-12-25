@@ -21,6 +21,14 @@ void main() {
     expect(aramaHali('Çalışma ĞÜŞ İIıi'), 'calisma gus iiii');
   });
 
+  test('arama hali aksansız yazıya, emojiye ve diğer alfabelere dokunmaz', () {
+    expect(aramaHali('duz yazi 123'), 'duz yazi 123');
+    expect(aramaHali('😀 Ỳ é 漢字 Привет ß'), '😀 y e 漢字 привет s');
+    final uzun = 'Kırınım ve girişim 😀 ' * 5000;
+    expect(aramaHali(uzun), 'kirinim ve girisim 😀 ' * 5000);
+    expect(aramaHali(uzun).length, uzun.length);
+  });
+
   test('Türkçe sıralama', () {
     final l = ['Zeynep', 'çilek', 'Cam', 'ığdır', 'İnci', 'Şeker', 'su', 'dal'];
     l.sort(adSirala);

@@ -82,8 +82,13 @@ class _CizimSayfasiState extends State<CizimSayfasi>
 
   /// En son yazılan belge; ondan farklı kâğıtlar yazılacak demektir.
   CizimBelgesi? _yazili;
-  bool _yaziliKilit = false;
+
+  /// Sayfa olduğu yerde sabit mi? Kaydedilmez: sayfa hep baştan açıldığı için
+  /// kilitli açılan bir PDF ilk sayfasında takılı kalırdı.
   bool _kilitli = false;
+
+  /// PDF okunuyor, elde araç yok. Çizimlerde hep yanlıştır.
+  late bool _okuma = _pdf;
   Timer? _kayitSaati;
   Future<void>? _suren;
   bool _yazilamadi = false;
@@ -127,7 +132,6 @@ class _CizimSayfasiState extends State<CizimSayfasi>
       _d = d;
       if (k != null) {
         _yazili = b;
-        _kilitli = _yaziliKilit = CizimBelgesi.kilitOku(k.yapi);
       }
     });
   }
@@ -139,8 +143,8 @@ class _CizimSayfasiState extends State<CizimSayfasi>
   bool get _kirli {
     final d = _d;
     if (d == null) return false;
-    if (_yazili == null) return d.geriVar || d.ileriVar || _kilitli;
-    return !identical(d.belge, _yazili) || _kilitli != _yaziliKilit;
+    if (_yazili == null) return d.geriVar || d.ileriVar;
+    return !identical(d.belge, _yazili);
   }
 
   void _degisti() {
@@ -161,7 +165,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
   }
 
   Future<void> _yaz() async {
-    final d = _d!, b = d.belge, kilit = _kilitli;
+    final d = _d!, b = d.belge;
     final eski = {
       for (final s in _yazili?.sayfalar ?? const <CizimSayfa>[]) s.id: s,
     };
@@ -174,13 +178,12 @@ class _CizimSayfasiState extends State<CizimSayfasi>
       await _depo.cizimKaydet(
         widget.cizimId,
         sayfaId: widget.id,
-        yapi: b.yapi(kilitli: kilit),
+        yapi: b.yapi(),
         degisen: degisen,
         kalan: [for (final s in b.sayfalar) s.id],
         ozet: widget.gomulu ? null : b.ozet,
       );
       _yazili = b;
-      _yaziliKilit = kilit;
       if (_pdf && _sayfa?.ek['sayfa'] != b.sayfalar.length) {
         await _depo.sayfaKaydet(widget.id, ek: {'sayfa': b.sayfalar.length});
       }
@@ -274,13 +277,27 @@ class _CizimSayfasiState extends State<CizimSayfasi>
 
   void _aracaDokun(Arac a) {
     final d = _d!;
-    if (d.araclar.arac == a) {
+    if (d.araclar.arac == a && !_okuma) {
       setState(() => _panel = _panel == _Panel.arac ? null : _Panel.arac);
       return;
     }
-    d.aracSec(a);
-    setState(() => _panel = null);
+    if (d.araclar.arac != a) d.aracSec(a);
+    setState(() {
+      _okuma = false;
+      _panel = null;
+    });
     _aracYaz();
+  }
+
+  /// PDF'te araç bırakılır; parmak yeniden kaydırır.
+  void _okumayaDon() {
+    _d!.secimiBirak();
+    setState(() {
+      _panel = null;
+      _kilitli = false;
+      _okuma = true;
+    });
+    _bilgi('Okuma hali, parmak kaydırır'.tr);
   }
 
   void _cetveleDokun() {
@@ -296,13 +313,15 @@ class _CizimSayfasiState extends State<CizimSayfasi>
   }
 
   void _kilideDokun() {
-    _d!.secimiBirak();
+    // Okumaya dönülüyorsa seçim elde kalmaz.
+    if (_kilitli && _pdf) _d!.secimiBirak();
     setState(() {
       _panel = null;
       _kilitli = !_kilitli;
+      // Sabit sayfada parmağa kalan tek iş çizmektir.
+      _okuma = !_kilitli && _pdf;
     });
-    _degisti();
-    _bilgi(_kilitli ? 'Sayfa kilitlendi'.tr : 'Kilit açıldı'.tr);
+    _bilgi(_kilitli ? 'Sayfa kilitlendi, çizebilirsin'.tr : 'Kilit açıldı'.tr);
   }
 
   /// Gizlenen araç elde kalmaz: kaleme dönülür, cetvel kalkar, kilit açılır.
@@ -323,7 +342,6 @@ class _CizimSayfasiState extends State<CizimSayfasi>
       if (!l.contains(SeritAraci.cetvel)) _cetvel.acik = false;
       if (!l.contains(SeritAraci.kilit)) _kilitli = false;
     });
-    _degisti();
     d.canli.ver();
   }
 
@@ -362,6 +380,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
   void _secimeGec(String sayfaId, List<Oge> l) {
     final d = _d!;
     if (l.isEmpty) return;
+    setState(() => _okuma = false);
     d
       ..aracSec(Arac.sec)
       ..ogeEkle(sayfaId, l)
@@ -483,6 +502,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
         await sayfalariGoster(context, d, _resimler);
       case CizimIsi.parmak:
         d.araclar.parmakla = !d.araclar.parmakCizer;
+        if (d.araclar.parmakCizer) _okuma = false;
         d.ayarDegisti();
         _aracYaz();
         _bilgi(
@@ -578,59 +598,72 @@ class _CizimSayfasiState extends State<CizimSayfasi>
           _cik();
         },
         child: SoldanSaga(
-          child: Scaffold(
-            resizeToAvoidBottomInset: false,
-            body: Column(
-              children: [
-                if (y == _HapYeri.cubuk && d != null)
-                  Stack(
-                    alignment: Alignment.bottomCenter,
-                    children: [
-                      _ustCubuk(r, d, ortaBos: true),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 4),
-                        child: SizedBox(
-                          width: CizimSeridi.hapEni,
-                          child: _serit(d, hap: true),
+          child: _KagitlaAyniTon(
+            d: d,
+            child: Scaffold(
+              resizeToAvoidBottomInset: false,
+              body: Column(
+                children: [
+                  if (y == _HapYeri.cubuk && d != null)
+                    Stack(
+                      alignment: Alignment.bottomCenter,
+                      children: [
+                        _ustCubuk(r, d, ortaBos: true),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 4),
+                          child: SizedBox(
+                            width: CizimSeridi.hapEni(pdf: _pdf),
+                            child: _serit(d, hap: true),
+                          ),
                         ),
-                      ),
-                    ],
-                  )
-                else
-                  _ustCubuk(r, d),
-                Expanded(
-                  child: d == null
-                      ? const SizedBox.expand()
-                      : Stack(
-                          children: [
-                            Positioned.fill(
-                              child: CizimAlani(
-                                denetim: d,
-                                resimler: _resimler,
-                                kilitli: _kilitli,
-                                cetvel: _cetvel,
-                                bildir: _bilgi,
-                                dokunuldu: _panelKapat,
-                                sayfaEkle: () => _sayfaEkle(sonda: true),
-                                yaziDuzenle: _yaziDuzenle,
-                                ayarYaz: _aracYaz,
-                                renkAlma: _renkAlma,
+                      ],
+                    )
+                  else
+                    _ustCubuk(r, d),
+                  Expanded(
+                    child: d == null
+                        ? const SizedBox.expand()
+                        : Stack(
+                            children: [
+                              Positioned.fill(
+                                child: CizimAlani(
+                                  denetim: d,
+                                  resimler: _resimler,
+                                  kilitli: _kilitli,
+                                  okuma: _okuma,
+                                  ustPay: y == _HapYeri.ust
+                                      ? 12 + CizimSeridi.hapBoyu
+                                      : 0,
+                                  altPay: y == _HapYeri.alt
+                                      ? MediaQuery.paddingOf(context).bottom +
+                                            20 +
+                                            CizimSeridi.hapBoyu
+                                      : 0,
+                                  cetvel: _cetvel,
+                                  bildir: _bilgi,
+                                  dokunuldu: _panelKapat,
+                                  sayfaEkle: () => _sayfaEkle(sonda: true),
+                                  yaziDuzenle: _yaziDuzenle,
+                                  ayarYaz: _aracYaz,
+                                  renkAlma: _renkAlma,
+                                ),
                               ),
-                            ),
-                            _balonCiz(r, y),
-                            if (y != null && y != _HapYeri.cubuk) _hapCiz(d, y),
-                            _panelCiz(d, y),
-                          ],
-                        ),
-                ),
-                if (y == null) ...[
-                  if (d != null) _serit(d),
-                  Container(
-                    height: MediaQuery.paddingOf(context).bottom,
-                    color: r.panel,
+                              _balonCiz(r, y),
+                              if (y != null && y != _HapYeri.cubuk)
+                                _hapCiz(d, y),
+                              _panelCiz(d, y),
+                            ],
+                          ),
                   ),
+                  if (y == null) ...[
+                    if (d != null) _serit(d),
+                    Container(
+                      height: MediaQuery.paddingOf(context).bottom,
+                      color: r.panel,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
@@ -639,7 +672,10 @@ class _CizimSayfasiState extends State<CizimSayfasi>
   }
 
   Widget _balonCiz(Renkler r, _HapYeri? y) => Positioned(
-    top: y == _HapYeri.ust ? 82 : 14,
+    // PDF'in sağ üstündeki sayfa sayısının altında durur.
+    top:
+        (y == _HapYeri.ust ? 82 : 14) +
+        (_pdf && (_d?.belge.sayfalar.length ?? 0) > 1 ? 40 : 0),
     left: 0,
     right: 0,
     child: IgnorePointer(
@@ -694,6 +730,8 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     arac: _aracaDokun,
     cetvelDegis: _cetveleDokun,
     kilitDegis: _kilideDokun,
+    oku: _pdf ? _okumayaDon : null,
+    okuma: _okuma,
     duzenle: _seridiDuzenle,
   );
 
@@ -709,7 +747,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
           : null,
       child: Center(
         child: SizedBox(
-          width: math.min(CizimSeridi.hapEni, en - 32),
+          width: math.min(CizimSeridi.hapEni(pdf: _pdf), en - 32),
           child: _serit(d, hap: true),
         ),
       ),
@@ -729,10 +767,10 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     }
     // Kutu, açan düğmenin yanında durur.
     final en = MediaQuery.sizeOf(context).width;
-    final hap = math.min(CizimSeridi.hapEni, en - 32);
+    final hap = math.min(CizimSeridi.hapEni(pdf: _pdf), en - 32);
     final x =
         (en - hap) / 2 +
-        CizimSeridi.aracYeri(d.araclar, ekle: _panel == _Panel.ekle);
+        CizimSeridi.aracYeri(d.araclar, ekle: _panel == _Panel.ekle, pdf: _pdf);
     return _panelYeri(
       d,
       sol: (x - (y == _HapYeri.ust ? 22 : 108)).clamp(
@@ -822,7 +860,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     final s = _sayfa;
     final sagBosluk = ortaBos
         ? MediaQuery.sizeOf(context).width / 2 +
-              CizimSeridi.hapEni / 2 +
+              CizimSeridi.hapEni(pdf: _pdf) / 2 +
               14 -
               170
         : 0.0;
@@ -913,13 +951,13 @@ class _CizimSayfasiState extends State<CizimSayfasi>
                 dugme(
                   S.geriAl,
                   'Geri al'.tr,
-                  (d?.geriVar ?? false) && !_kilitli,
+                  d?.geriVar ?? false,
                   () => d!.geriAl(),
                 ),
                 dugme(
                   S.yinele,
                   'Yinele'.tr,
-                  (d?.ileriVar ?? false) && !_kilitli,
+                  d?.ileriVar ?? false,
                   () => d!.yinele(),
                 ),
               ],
@@ -933,6 +971,29 @@ class _CizimSayfasiState extends State<CizimSayfasi>
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Araçların renkleri öndeki kâğıda göre görünür; başka renkte bir kâğıda
+/// kaydırınca değişir.
+class _KagitlaAyniTon extends StatelessWidget {
+  const _KagitlaAyniTon({required this.d, required this.child});
+  final CizimDenetimi? d;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = this.d;
+    return ListenableBuilder(
+      listenable: Listenable.merge([d, d?.gorunum]),
+      builder: (context, child) => KagitTonu(
+        koyu: d == null
+            ? context.renk.koyu
+            : d.belge.sayfalar[d.gorunum.ortadaki].kagit.renk.koyuMu,
+        child: child!,
+      ),
+      child: child,
     );
   }
 }

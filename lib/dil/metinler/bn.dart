@@ -158,7 +158,6 @@ const bnMetinler = <String, String>{
   'Stili değiştir': 'ধরন বদলান',
   'Şekil': 'আকৃতি',
   '{0} artır': '{0} বাড়ান',
-  'Sayfa kilitli, çizim yapılmıyor': 'পাতা লক করা, আঁকা যাবে না',
   'Değiştirmek istediğin çizgiye dokun': 'যে দাগ বদলাবেন তাতে ট্যাপ করুন',
   'Çizim kâğıdı': 'আঁকার কাগজ',
   '{0} sayfadan {1}.': '{0}টির মধ্যে পাতা {1}',
@@ -197,7 +196,6 @@ const bnMetinler = <String, String>{
   'Yine de çık': 'তবু বেরোন',
   'Cetvelin kenarına yakın çiz': 'স্কেলের ধার ঘেঁষে আঁকুন',
   'Cetvel kapandı': 'স্কেল বন্ধ হয়েছে',
-  'Sayfa kilitlendi': 'পাতা লক হয়েছে',
   'Kilit açıldı': 'লক খুলেছে',
   'Renk almak için kâğıda dokun': 'রং নিতে কাগজে ট্যাপ করুন',
   'Resim eklenemedi': 'ছবি যোগ করা গেল না',
@@ -861,4 +859,7 @@ const bnMetinler = <String, String>{
       'ক্যামেরা, মাইক ও নোটিফিকেশনের অনুমতি শুধু সেই সুবিধা ব্যবহারের সময় চাওয়া হয়।',
   'Reklam ve kullanım takibi yoktur.':
       'বিজ্ঞাপন নেই, ব্যবহারের ওপর নজরদারিও নেই।',
+  'Okuma hali': 'পড়ার মোড',
+  'Okuma hali, parmak kaydırır': 'পড়ার মোড, আঙুলে স্ক্রল',
+  'Sayfa kilitlendi, çizebilirsin': 'পাতা স্থির, আঁকতে পারেন',
 };

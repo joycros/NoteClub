@@ -159,7 +159,6 @@ const hiMetinler = <String, String>{
   'Stili değiştir': 'शैली बदलें',
   'Şekil': 'आकृति',
   '{0} artır': '{0} बढ़ाएँ',
-  'Sayfa kilitli, çizim yapılmıyor': 'पेज लॉक है, ड्रॉइंग नहीं हो सकती',
   'Değiştirmek istediğin çizgiye dokun': 'जिस लकीर को बदलना है उस पर टैप करें',
   'Çizim kâğıdı': 'ड्रॉइंग का कागज़',
   '{0} sayfadan {1}.': '{0} में से पेज {1}',
@@ -198,7 +197,6 @@ const hiMetinler = <String, String>{
   'Yine de çık': 'फिर भी बाहर जाएँ',
   'Cetvelin kenarına yakın çiz': 'स्केल के किनारे के पास बनाएँ',
   'Cetvel kapandı': 'स्केल बंद हो गई',
-  'Sayfa kilitlendi': 'पेज लॉक हो गया',
   'Kilit açıldı': 'लॉक खुल गया',
   'Renk almak için kâğıda dokun': 'रंग लेने के लिए कागज़ पर टैप करें',
   'Resim eklenemedi': 'तस्वीर नहीं जुड़ सकी',
@@ -863,4 +861,7 @@ const hiMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       'कैमरा, माइक और नोटिफ़िकेशन की अनुमति सिर्फ़ उस सुविधा के इस्तेमाल पर माँगी जाती है।',
   'Reklam ve kullanım takibi yoktur.': 'न विज्ञापन हैं, न इस्तेमाल पर नज़र।',
+  'Okuma hali': 'पढ़ने का मोड',
+  'Okuma hali, parmak kaydırır': 'पढ़ने का मोड, उँगली से स्क्रॉल',
+  'Sayfa kilitlendi, çizebilirsin': 'पेज स्थिर है, आप बना सकते हैं',
 };

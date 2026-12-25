@@ -11,6 +11,11 @@ on:
         description: "Sürüm (örnek: v0.0.1). pubspec.yaml ile aynı olmalı."
         required: true
         type: string
+      kapsam:
+        description: "tam: bütün emülatör denemeleri; dar: üstüne kurma, not, PDF, medya ve genel (küçük sürümler için, daha az dakika harcar)"
+        default: "tam"
+        type: choice
+        options: [tam, dar]
 
 permissions:
   contents: read
@@ -25,7 +30,7 @@ env:
 jobs:
   apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
 
@@ -116,7 +121,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        eski: [onceki, ilk]
+        eski: ${{ fromJSON(inputs.kapsam == 'dar' && '["onceki"]' || '["onceki", "ilk"]') }}
     timeout-minutes: 30
     env:
       SURUM: ${{ inputs.surum || github.ref_name }}
@@ -157,25 +162,41 @@ jobs:
   imzali:
     needs: apk
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        senaryo: [dene_v007.py, dene_v009.py, dene_v101.py, dene_v102.py, dene_v103.py, dene_yedek.py, dene_genel.py]
+        profil: [pixel_6]
+        senaryo: ${{ fromJSON(inputs.kapsam == 'dar' && '["dene_okuma.py dene_panel.py", "dene_v007.py", "dene_genel.py"]' || '["dene_okuma.py dene_panel.py", "dene_v007.py", "dene_v009.py", "dene_v101.py", "dene_v102.py", "dene_v103.py", "dene_yedek.py", "dene_yedek_v103.py", "dene_klavye.py", "dene_genel.py"]') }}
+        include:
+          - profil: pixel_tablet
+            senaryo: dene_okuma.py dene_panel.py
     env:
       SURUM: ${{ inputs.surum || github.ref_name }}
     steps:
+      # Yalnız düşen deneme yeniden çalıştırılınca aynı APK, denemenin son
+      # halinden geçer.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/download-artifact@v4
         with:
           name: apk
       - name: Emülatörü aç
         env:
           API: "35"
-          PROFIL: pixel_6
+          PROFIL: ${{ matrix.profil }}
         run: bash araclar/emulator_ac.sh
       - name: Dene
-        run: python3 "araclar/${{ matrix.senaryo }}" "$(bash araclar/apk_adi.sh "$SURUM")"
+        env:
+          SENARYO: ${{ matrix.senaryo }}
+        run: |
+          kalan=0
+          for s in $SENARYO; do
+            CIKTI="cikti/${s%.py}"; export CIKTI
+            python3 "araclar/$s" "$(bash araclar/apk_adi.sh "$SURUM")" || kalan=1
+          done
+          exit $kalan
       - name: Ekranları kayda yaz
         if: always()
         run: |

@@ -154,7 +154,6 @@ const zhMetinler = <String, String>{
   'Stili değiştir': '更改样式',
   'Şekil': '形状',
   '{0} artır': '增加{0}',
-  'Sayfa kilitli, çizim yapılmıyor': '页面已锁定，不能绘图',
   'Değiştirmek istediğin çizgiye dokun': '点一下要更改的线条',
   'Çizim kâğıdı': '绘图纸',
   '{0} sayfadan {1}.': '第 {1} 页，共 {0} 页',
@@ -193,7 +192,6 @@ const zhMetinler = <String, String>{
   'Yine de çık': '仍然退出',
   'Cetvelin kenarına yakın çiz': '沿着直尺边缘绘制',
   'Cetvel kapandı': '直尺已关闭',
-  'Sayfa kilitlendi': '页面已锁定',
   'Kilit açıldı': '已解锁',
   'Renk almak için kâğıda dokun': '点纸面取色',
   'Resim eklenemedi': '无法添加图片',
@@ -831,4 +829,7 @@ const zhMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       '相机、麦克风和通知权限只在使用相应功能时才会请求。',
   'Reklam ve kullanım takibi yoktur.': '没有广告，也不跟踪使用情况。',
+  'Okuma hali': '阅读模式',
+  'Okuma hali, parmak kaydırır': '阅读模式，手指滚动',
+  'Sayfa kilitlendi, çizebilirsin': '页面已固定，可以绘画',
 };

@@ -588,7 +588,9 @@ void main() {
       await bitir(t, d);
     });
 
-    testWidgets('kement seçer, sürükler, siler; kilit çizdirmez', (t) async {
+    testWidgets('kement seçer, sürükler, siler; kilitliyken çizilir', (
+      t,
+    ) async {
       final d = await ac(t);
       await surukle(t, duz(const Offset(120, 220), const Offset(200, 260)));
       await t.tap(dugme('Seç'));
@@ -611,16 +613,12 @@ void main() {
       expect(adet(t), 0);
       await t.tap(dugme('Kalem'));
       await t.pump();
-      await t.dragUntilVisible(
-        dugme('Sayfayı kilitle'),
-        dugme('Lazer işaretçi'),
-        const Offset(-60, 0),
-      );
-      await t.tap(dugme('Sayfayı kilitle'));
-      await t.pump();
+      await t.aracSec('Sayfayı kilitle');
+      expect(find.text('Sayfa kilitlendi, çizebilirsin'), findsOneWidget);
+      final yer = den(t).gorunum.kayma;
       await surukle(t, duz(const Offset(120, 220), const Offset(200, 260)));
-      expect(adet(t), 0);
-      expect(find.text('Sayfa kilitli, çizim yapılmıyor'), findsOneWidget);
+      expect(adet(t), 1, reason: 'Kilit çizmeye engel değildir');
+      expect(den(t).gorunum.kayma, yer);
       await bitir(t, d);
     });
 

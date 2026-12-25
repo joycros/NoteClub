@@ -117,6 +117,16 @@ extension Kolaylik on WidgetTester {
     await bekle();
   }
 
+  /// Çizimde aracı seçer; şerit gerekirse yana kayar.
+  Future<void> aracSec(String ad) async {
+    if (dugme(ad).hitTestable().evaluate().isEmpty) {
+      await ensureVisible(dugme(ad));
+      await pumpAndSettle();
+    }
+    await tap(dugme(ad));
+    await pumpAndSettle();
+  }
+
   /// "Silinsin mi?" sorusuna Sil der.
   Future<void> silmeyiOnayla() async {
     await ilerle(3);

@@ -59,8 +59,12 @@ class Dugum:
 # Ekran ağacının geçici yeri; telefon doluyken bellekteki /dev kullanılır.
 AGAC = ["/sdcard/a.xml"]
 
+# Özel depoda deneme makinesi iki çekirdeklidir; ekranı okumak saniyeler sürer.
+YAVAS = (os.cpu_count() or 1) < 4
+
 
 def agac():
+    bos = None
     for _ in range(12):
         y = AGAC[0]
         c = kabuk(f"uiautomator dump {y} >/dev/null 2>&1; cat {y}; rm -f {y}", sessiz=True)
@@ -77,9 +81,15 @@ def agac():
                 for d in l:
                     if d.hepsi == "Wait":
                         kabuk(f"input tap {d.orta[0]} {d.orta[1]}")
-            elif l:
+            elif any(d.hepsi for d in l):
                 return l
+            else:
+                # Uygulama yazıları, ekran okunmaya başlayınca hazırlar; yavaş
+                # makinede ilk okumaya yetişmeyebilir.
+                bos = l or bos
         time.sleep(1)
+    if bos:
+        return bos
     raise RuntimeError("Ekran okunamadı")
 
 
@@ -93,7 +103,7 @@ def _uyan(ds, metin, tam):
     return sorted(r, key=lambda d: (d.kutu[2] - d.kutu[0]) * (d.kutu[3] - d.kutu[1]))
 
 
-def bul(metin, tam=True, sure=15):
+def bul(metin, tam=True, sure=40):
     son = time.time() + sure
     while True:
         r = _uyan(agac(), metin, tam)
@@ -118,8 +128,31 @@ def yok(metin, tam=True, sure=8):
 
 def dokun(metin, tam=True, bekle=0.9):
     d = bul(metin, tam)
+    if YAVAS:
+        # Kutu açılırken okunan yer, dokunuş varana kadar kaymış olur.
+        for _ in range(4):
+            y = next(iter(_uyan(agac(), metin, tam)), None)
+            if y is None or y.orta == d.orta:
+                break
+            d = y
     nokta(*d.orta, bekle=bekle)
     return d
+
+
+def ana_ekrana(*izler):
+    """Geri basa basa ana ekrana döner. Yavaş makinede ekran bir okumada eksik
+    gelebilir: iki kez bakılmadan geri basılmaz, uygulamadan çıkılırsa dönülür."""
+    for _ in range(8):
+        for _ in range(3 if YAVAS else 2):
+            ds = agac()
+            if all(_uyan(ds, m, True) for m in izler):
+                return
+            time.sleep(0.5)
+        if re.search("nexuslauncher|launcher3", kabuk("dumpsys activity activities | grep -m1 ResumedActivity", sessiz=True)):
+            ac()
+        else:  # paylaşma penceresi de (ChooserActivityLauncher) geri ile kapanır
+            geri()
+    raise AssertionError(f"Ana ekrana dönülemedi: {izler}")
 
 
 def kutu(n=0, bekle=0.9):
@@ -181,7 +214,7 @@ def _yanlis(metin):
     onceki, bos, son = None, 0, time.time() + 12
     while True:
         y = kutudaki()
-        if y is None and bos < 2:
+        if y is None and bos < 6:
             # Ekran ağacı klavye açılırken eksik gelebiliyor.
             bos += 1
             time.sleep(0.7)
@@ -380,7 +413,11 @@ def calistir(adimlar):
         except BaseException:
             try:
                 cek(f"HATA_{f.__name__}")
-                (CIKTI / "logcat.txt").write_text(adb("logcat", "-d")[-400000:])
+                g = adb("logcat", "-d")
+                (CIKTI / "logcat.txt").write_text(g[-400000:])
+                # Kayıt dosyası GitHub'da kalmaz; uygulamanın neden gittiği buradan okunur.
+                iz = re.compile(rf"ANR in|Input dispatching timed out|Killing \d+:{re.escape(PAKET)}|FATAL|Fatal signal|E/flutter|E flutter")
+                print("\n".join([x[:300] for x in g.splitlines() if iz.search(x)][-20:]))
             finally:
                 print("::endgroup::")
                 print(f"BAŞARISIZ: {ad}", flush=True)

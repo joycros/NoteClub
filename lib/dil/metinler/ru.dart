@@ -161,7 +161,6 @@ const ruMetinler = <String, String>{
   'Stili değiştir': 'Изменить стиль',
   'Şekil': 'Фигура',
   '{0} artır': '{0}: больше',
-  'Sayfa kilitli, çizim yapılmıyor': 'Страница заблокирована, рисовать нельзя',
   'Değiştirmek istediğin çizgiye dokun':
       'Нажмите на линию, которую хотите изменить',
   'Çizim kâğıdı': 'Лист для рисования',
@@ -201,7 +200,6 @@ const ruMetinler = <String, String>{
   'Yine de çık': 'Всё равно выйти',
   'Cetvelin kenarına yakın çiz': 'Рисуйте у края линейки',
   'Cetvel kapandı': 'Линейка убрана',
-  'Sayfa kilitlendi': 'Страница заблокирована',
   'Kilit açıldı': 'Блокировка снята',
   'Renk almak için kâğıda dokun': 'Нажмите на бумагу, чтобы взять цвет',
   'Resim eklenemedi': 'Не удалось добавить фото',
@@ -871,4 +869,7 @@ const ruMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       'Доступ к камере, микрофону и уведомлениям спрашивается, только когда вы пользуетесь этой функцией.',
   'Reklam ve kullanım takibi yoktur.': 'Нет рекламы и слежки.',
+  'Okuma hali': 'Режим чтения',
+  'Okuma hali, parmak kaydırır': 'Режим чтения, палец прокручивает',
+  'Sayfa kilitlendi, çizebilirsin': 'Страница закреплена, можно рисовать',
 };

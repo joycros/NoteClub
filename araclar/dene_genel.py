@@ -26,12 +26,8 @@ def not_ac(ad=None, satir=None):
 
 
 def ana():
-    for _ in range(6):
-        if var("Ana sayfa") and var("Takvim"):
-            dokun("Ana sayfa")
-            return
-        geri()
-    raise AssertionError("Ana sayfaya dönülemedi")
+    ana_ekrana("Ana sayfa", "Takvim")
+    dokun("Ana sayfa")
 
 
 def kurulum():
@@ -168,7 +164,7 @@ def buyuk_yazi():
         cek("g04_buyuk_not")
     finally:
         kabuk("settings put system font_scale 1.0")
-        kabuk("wm density reset")
+        kabuk(f"wm density {y}")
     time.sleep(3)
     ac()
     ana()

@@ -158,7 +158,6 @@ const thMetinler = <String, String>{
   'Stili değiştir': 'เปลี่ยนสไตล์',
   'Şekil': 'รูปทรง',
   '{0} artır': 'เพิ่ม{0}',
-  'Sayfa kilitli, çizim yapılmıyor': 'หน้านี้ล็อกอยู่ วาดไม่ได้',
   'Değiştirmek istediğin çizgiye dokun': 'แตะเส้นที่จะเปลี่ยน',
   'Çizim kâğıdı': 'กระดาษวาด',
   '{0} sayfadan {1}.': 'หน้า {1} จาก {0}',
@@ -197,7 +196,6 @@ const thMetinler = <String, String>{
   'Yine de çık': 'ออกเลย',
   'Cetvelin kenarına yakın çiz': 'วาดใกล้ขอบไม้บรรทัด',
   'Cetvel kapandı': 'ปิดไม้บรรทัดแล้ว',
-  'Sayfa kilitlendi': 'ล็อกหน้าแล้ว',
   'Kilit açıldı': 'ปลดล็อกแล้ว',
   'Renk almak için kâğıda dokun': 'แตะกระดาษเพื่อเลือกสี',
   'Resim eklenemedi': 'เพิ่มรูปภาพไม่สำเร็จ',
@@ -855,4 +853,7 @@ const thMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       'จะขออนุญาตใช้กล้อง ไมโครโฟน และการแจ้งเตือนเฉพาะเมื่อใช้คุณสมบัตินั้น',
   'Reklam ve kullanım takibi yoktur.': 'ไม่มีโฆษณาและไม่มีการติดตามการใช้งาน',
+  'Okuma hali': 'โหมดอ่าน',
+  'Okuma hali, parmak kaydırır': 'โหมดอ่าน ใช้นิ้วเลื่อน',
+  'Sayfa kilitlendi, çizebilirsin': 'ตรึงหน้าแล้ว วาดได้เลย',
 };

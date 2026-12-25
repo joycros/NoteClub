@@ -160,7 +160,6 @@ const csMetinler = <String, String>{
   'Stili değiştir': 'Změnit styl',
   'Şekil': 'Tvar',
   '{0} artır': 'Přidat: {0}',
-  'Sayfa kilitli, çizim yapılmıyor': 'Stránka je zamčená, nelze kreslit',
   'Değiştirmek istediğin çizgiye dokun': 'Klepni na tah, který chceš změnit',
   'Çizim kâğıdı': 'Kreslicí papír',
   '{0} sayfadan {1}.': 'Stránka {1} z {0}',
@@ -199,7 +198,6 @@ const csMetinler = <String, String>{
   'Yine de çık': 'Přesto odejít',
   'Cetvelin kenarına yakın çiz': 'Kresli podél hrany pravítka',
   'Cetvel kapandı': 'Pravítko vypnuto',
-  'Sayfa kilitlendi': 'Stránka zamčena',
   'Kilit açıldı': 'Zámek otevřen',
   'Renk almak için kâğıda dokun': 'Klepnutím na papír vezmeš barvu',
   'Resim eklenemedi': 'Obrázek se nepodařilo přidat',
@@ -871,4 +869,7 @@ const csMetinler = <String, String>{
       'O přístup k fotoaparátu, mikrofonu a oznámením aplikace žádá až při použití dané funkce.',
   'Reklam ve kullanım takibi yoktur.':
       'Nejsou tu reklamy ani sledování používání.',
+  'Okuma hali': 'Režim čtení',
+  'Okuma hali, parmak kaydırır': 'Režim čtení, prst posouvá',
+  'Sayfa kilitlendi, çizebilirsin': 'Stránka je ukotvená, můžeš kreslit',
 };

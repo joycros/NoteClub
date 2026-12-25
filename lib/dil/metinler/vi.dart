@@ -160,7 +160,6 @@ const viMetinler = <String, String>{
   'Stili değiştir': 'Đổi kiểu',
   'Şekil': 'Hình',
   '{0} artır': 'Thêm {0}',
-  'Sayfa kilitli, çizim yapılmıyor': 'Trang đã khóa, không vẽ được',
   'Değiştirmek istediğin çizgiye dokun': 'Chạm nét bạn muốn đổi',
   'Çizim kâğıdı': 'Giấy vẽ',
   '{0} sayfadan {1}.': 'Trang {1} / {0}',
@@ -199,7 +198,6 @@ const viMetinler = <String, String>{
   'Yine de çık': 'Vẫn thoát',
   'Cetvelin kenarına yakın çiz': 'Vẽ sát mép thước',
   'Cetvel kapandı': 'Đã tắt thước',
-  'Sayfa kilitlendi': 'Đã khóa trang',
   'Kilit açıldı': 'Đã mở khóa',
   'Renk almak için kâğıda dokun': 'Chạm vào giấy để lấy màu',
   'Resim eklenemedi': 'Không thêm được ảnh',
@@ -859,4 +857,7 @@ const viMetinler = <String, String>{
       'Quyền dùng máy ảnh, micrô và thông báo chỉ được hỏi khi bạn dùng tính năng đó.',
   'Reklam ve kullanım takibi yoktur.':
       'Không có quảng cáo và không theo dõi việc sử dụng.',
+  'Okuma hali': 'Chế độ đọc',
+  'Okuma hali, parmak kaydırır': 'Chế độ đọc, ngón tay để cuộn',
+  'Sayfa kilitlendi, çizebilirsin': 'Trang đã cố định, bạn có thể vẽ',
 };

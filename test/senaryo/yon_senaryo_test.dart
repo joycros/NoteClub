@@ -60,10 +60,10 @@ void main() {
         final d = await ac(t, dil);
         final yabanci = 'Ayarlar'.tr;
         final belge = Document.blank()
-          ..insert([0], [
-            paragraphNode(text: yabanci),
-            paragraphNode(text: 'English line'),
-          ]);
+          ..insert(
+            [0],
+            [paragraphNode(text: yabanci), paragraphNode(text: 'English line')],
+          );
         await t.runAsync(() async {
           await d.sayfaEkle(
             SayfaTuru.not,

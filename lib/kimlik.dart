@@ -10,7 +10,7 @@ import 'ana/sekme.dart';
 const uygulamaAdi = 'NoteClub';
 
 /// pubspec.yaml'daki sürümle aynı olmalı.
-const uygulamaSurumu = '1.0.3';
+const uygulamaSurumu = '1.0.4';
 
 const gelistirici = 'Zencros';
 

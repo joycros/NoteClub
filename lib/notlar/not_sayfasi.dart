@@ -85,7 +85,15 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     HardwareKeyboard.instance.addHandler(_tusBasildi);
     _baslikOdagi.addListener(() {
-      if (_baslikOdagi.hasFocus) _sonDokunus = DateTime.now();
+      if (!_baslikOdagi.hasFocus) return;
+      _sonDokunus = DateTime.now();
+      // Başlık editörün içinde durduğundan editör odağı kaybettiğini anlamaz;
+      // imleci yazıda kalırsa + kutusu klavyenin altında açılır.
+      final e = _editor;
+      if (e?.selection == null) return;
+      _sonSecim = e!.selection;
+      if (_panel != null) setState(() => _panel = null);
+      e.selection = null;
     });
     _ac();
   }
@@ -209,15 +217,50 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
 
   @override
   void didChangeMetrics() {
+    final simdi = _klavye;
+    if (simdi != _sonKlavye) {
+      if (simdi > _sonKlavye) {
+        _iniyor = _inisteDokunuldu = false;
+      } else if (!_iniyor) {
+        _iniyor = true;
+        _parmak = false;
+        // İnişin başladığı buraya bir iki kare geç gelir.
+        _inisteDokunuldu = _yeniParmak?.isActive ?? false;
+      }
+      _sonKlavye = simdi;
+      _inisSaati?.cancel();
+      if (_iniyor && simdi > 0) {
+        // Kapanmıyor, yalnız boyu değişti (öneri satırı gibi).
+        _inisSaati = Timer(const Duration(milliseconds: 500), () {
+          _iniyor = _inisteDokunuldu = false;
+        });
+      }
+    }
     // Klavye geri tuşuyla kapanınca şerit de kapansın.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final v = View.of(context);
-      final h = v.viewInsets.bottom / v.devicePixelRatio;
-      if (h == 0 && _oncekiKlavye > 0 && _panel == null) _klavyeKapandi();
-      // Yazıya dokununca klavye gelir, panel yerini ona bırakır.
+      final h = _klavye;
+      if (h == 0 && _oncekiKlavye > 0) {
+        if (_panel == null) {
+          _klavyeKapandi();
+        } else if (_inisteDokunuldu) {
+          _klavyeyiIste();
+        }
+      }
+      // Yazıya dokununca klavye gelir, panel yerini ona bırakır. Panel
+      // açılmadan önce istenmiş, geç gelen klavye ise geri gönderilir.
       if (h > _oncekiKlavye && _panel != null && _panelAcildi) {
-        setState(() => _panel = null);
+        final gecGeldi =
+            !_klavyeliPanel &&
+            !_sonDokunus.isAfter(_panelAni) &&
+            DateTime.now().difference(_panelAni) < _gecKlavye;
+        if (gecGeldi) {
+          unawaited(
+            SystemChannels.textInput.invokeMethod<void>('TextInput.hide'),
+          );
+        } else {
+          setState(() => _panel = null);
+        }
       }
       if (h > _oncekiKlavye) _imleciGoster();
       if (h == 0) _panelAcildi = _panel != null;
@@ -226,11 +269,55 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     });
   }
 
+  double get _klavye {
+    final v = View.of(context);
+    return v.viewInsets.bottom / v.devicePixelRatio;
+  }
+
+  double _sonKlavye = 0;
+
+  /// Klavye en son iniyordu ya da inip kapandı.
+  bool _iniyor = false;
+  Timer? _inisSaati;
+
+  /// Klavye inmeye başladıktan sonra yazıya yeniden dokunuldu mu. Android,
+  /// inmekte olan klavye için gelen isteği yutabilir; klavye kapanınca yeniden
+  /// istenir.
+  bool _inisteDokunuldu = false;
+
+  /// Ekrana dokunuldu ama yazı daha haber vermedi. Editör, seçimi parmak
+  /// değmeden de yeniden bildirebilir; o bildirim klavye istemek değildir.
+  bool _parmak = false;
+  Timer? _yeniParmak;
+
+  /// Yazıya ya da başlığa dokunuldu, klavye isteniyor.
+  void _yaziyaDokunuldu() {
+    _sonDokunus = DateTime.now();
+    _parmak = false;
+    _yeniParmak?.cancel();
+    _yeniParmak = Timer(const Duration(milliseconds: 300), () {});
+    if (_iniyor) _inisteDokunuldu = true;
+    // Editör, imleç yerinden oynamadıysa klavyeyi yeniden istemez.
+    if (_iniyor || _klavye == 0) _klavyeyiIste();
+    // Klavye kapanmış sayılmak üzereyken dokunulduysa bekleme uzar.
+    if (!_pencereden && (_donusSaati?.isActive ?? false)) _klavyeKapandi();
+  }
+
+  /// Editör yazıya bağlandıktan sonra klavyeyi ister; daha önce istenirse
+  /// Android klavyeyi indirir.
+  void _klavyeyiIste() => scheduleMicrotask(() {
+    if (!mounted || _editor?.selection == null && !_baslikOdagi.hasFocus) {
+      return;
+    }
+    unawaited(SystemChannels.textInput.invokeMethod<void>('TextInput.show'));
+  });
+
   /// Bir pencereden dönülünce önce pencerenin klavyesi kapanır, sonra notun
   /// klavyesi açılır; arada imleç kaybolmasın.
   void _klavyeKapandi() {
     _donusSaati?.cancel();
-    if (!_pencereden) {
+    if (_inisteDokunuldu && !_tuslaYaziyor) _klavyeyiIste();
+    if (!_pencereden && !_inisteDokunuldu) {
       // Bazı telefonlar (Samsung) klavye daha açılırken bir an "kapandı" der;
       // kapanırken yazıya yeniden dokunulunca da öyle olur. İkisinde de imleç
       // bırakılırsa klavye gelir gelmez kapanır. Bu yüzden kapandığı ancak bir
@@ -245,10 +332,10 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     // Yavaş telefonda klavye geç gelir; vazgeçmeden önce bir kez daha istenir.
     _donusSaati = Timer(const Duration(milliseconds: 900), () {
       if (_donusBitti()) return;
-      unawaited(SystemChannels.textInput.invokeMethod<void>('TextInput.show'));
+      _klavyeyiIste();
       _donusSaati = Timer(const Duration(milliseconds: 2100), () {
         if (_donusBitti()) return;
-        _pencereden = false;
+        _pencereden = _inisteDokunuldu = false;
         if (!_tuslaYaziyor) _klavyeyiKapat();
       });
     });
@@ -284,14 +371,45 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     return false;
   }
 
+  Selection? _oncekiSecim;
+
+  /// Editör, imleç tutamacını 3 saniye sonra aynı seçimi yeniden bildirerek
+  /// gizler ve o sırada klavyeyi de çağırır. Klavye istenmemişken gelirse açık
+  /// kutuyu kapatır; bu yüzden o bildirimde klavye açılmaz. Editörden önce
+  /// çalışır, çünkü dinleyici editör ekrana gelmeden eklenir.
+  void _klavyeyiCagirma(EditorState e) {
+    final onceki = _oncekiSecim;
+    _oncekiSecim = e.selection;
+    if (e.selection == null ||
+        e.selectionExtraInfo != null ||
+        e.selectionUpdateReason == SelectionUpdateReason.uiEvent) {
+      return;
+    }
+    if (_panel != null) {
+      e.selectionExtraInfo = klavyeAcma;
+    } else if (e.selection == onceki &&
+        View.of(context).viewInsets.bottom == 0) {
+      e.selectionExtraInfo = klavyeAcma;
+      // Yalnız bu bildirim için; sonra yazılanlar klavyeyle eşlenir.
+      scheduleMicrotask(() {
+        if (identical(e.selectionExtraInfo, klavyeAcma) && _panel == null) {
+          e.selectionExtraInfo = null;
+        }
+      });
+    }
+  }
+
   void _secimIzle() {
     final e = _editor;
+    if (e != null) _klavyeyiCagirma(e);
     if (e?.selection == null ||
         e?.selectionUpdateReason != SelectionUpdateReason.uiEvent) {
       return;
     }
+    final klavyesiz =
+        e!.selectionExtraInfo?[selectionExtraInfoDoNotAttachTextService];
+    if (_parmak && klavyesiz != true) return _yaziyaDokunuldu();
     _sonDokunus = DateTime.now();
-    // Klavye kapanmış sayılmak üzereyken dokunulduysa bekleme uzar.
     if (!_pencereden && (_donusSaati?.isActive ?? false)) _klavyeKapandi();
   }
 
@@ -324,6 +442,10 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
 
   /// Panel açıldıktan sonra klavye tamamen kapandı mı.
   bool _panelAcildi = false;
+  DateTime _panelAni = DateTime(0);
+
+  /// Yavaş telefonda, istenen klavyenin en geç gelebileceği süre.
+  static const _gecKlavye = Duration(seconds: 5);
 
   /// Tabletin yüzen şeridi, imleç yokken son yazılan yerde çalışır.
   Selection? _sonSecim;
@@ -365,6 +487,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     setState(() => _panel = p);
     if (p != null) {
       _panelAcildi = View.of(context).viewInsets.bottom == 0;
+      _panelAni = DateTime.now();
       e.selectionExtraInfo = klavyeAcma;
       e.service.keyboardService?.closeKeyboard();
     } else {
@@ -385,6 +508,8 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     HardwareKeyboard.instance.removeHandler(_tusBasildi);
     _donusSaati?.cancel();
+    _inisSaati?.cancel();
+    _yeniParmak?.cancel();
     _imlecSaati?.cancel();
     unawaited(_kapat());
     _dinleyici?.cancel();
@@ -622,7 +747,12 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
                     Expanded(
                       child: Stack(
                         children: [
-                          Positioned.fill(child: _yaziAlani(r, e)),
+                          Positioned.fill(
+                            child: Listener(
+                              onPointerDown: (_) => _parmak = true,
+                              child: _yaziAlani(r, e),
+                            ),
+                          ),
                           PositionedDirectional(
                             start: 0,
                             end: 0,
@@ -851,6 +981,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     keyboardType: TextInputType.text,
     textCapitalization: TextCapitalization.sentences,
     inputFormatters: [FilteringTextInputFormatter.deny('\n')],
+    onTap: _yaziyaDokunuldu,
     onChanged: (_) => _kaydetSonra(),
     onSubmitted: (_) => _baslikBitti(),
     style: TextStyle(

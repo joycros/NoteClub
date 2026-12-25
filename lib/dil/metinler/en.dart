@@ -162,7 +162,6 @@ const enMetinler = <String, String>{
   'Stili değiştir': 'Change style',
   'Şekil': 'Shape',
   '{0} artır': 'Increase {0}',
-  'Sayfa kilitli, çizim yapılmıyor': 'The page is locked, drawing is off',
   'Değiştirmek istediğin çizgiye dokun': 'Tap the stroke you want to change',
   'Çizim kâğıdı': 'Drawing paper',
   '{0} sayfadan {1}.': 'Page {1} of {0}',
@@ -201,7 +200,6 @@ const enMetinler = <String, String>{
   'Yine de çık': 'Leave anyway',
   'Cetvelin kenarına yakın çiz': 'Draw close to the edge of the ruler',
   'Cetvel kapandı': 'Ruler is off',
-  'Sayfa kilitlendi': 'Page locked',
   'Kilit açıldı': 'Lock removed',
   'Renk almak için kâğıda dokun': 'Tap the paper to pick a color',
   'Resim eklenemedi': 'Couldn\'t add the picture',
@@ -871,4 +869,7 @@ const enMetinler = <String, String>{
       'Camera, microphone and notification permissions are asked for only when you use that feature.',
   'Reklam ve kullanım takibi yoktur.':
       'There are no ads and no usage tracking.',
+  'Okuma hali': 'Reading mode',
+  'Okuma hali, parmak kaydırır': 'Reading mode, a finger scrolls',
+  'Sayfa kilitlendi, çizebilirsin': 'Page held in place, you can draw',
 };

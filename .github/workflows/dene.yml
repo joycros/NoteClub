@@ -1,11 +1,12 @@
 # Uygulamayı emülatörde gerçek kullanıcı gibi dener. İmza anahtarını kullanmaz.
 name: Dene
+run-name: Dene ${{ inputs.senaryo }} ${{ inputs.profil }} ${{ inputs.api }}
 
 on:
   workflow_dispatch:
     inputs:
       senaryo:
-        description: "araclar/ içindeki deneme dosyası (örnek: dene_v001.py)"
+        description: "araclar/ içindeki deneme dosyaları, aralarında boşlukla (örnek: dene_okuma.py dene_panel.py)"
         required: true
         type: string
       api:
@@ -76,8 +77,14 @@ jobs:
         env:
           SENARYO: ${{ inputs.senaryo }}
         run: |
-          [[ "$SENARYO" =~ ^dene_[a-z0-9_]+\.py$ ]] || exit 1
-          python3 "araclar/$SENARYO" deneme.apk
+          # Hepsi aynı emülatörde sırayla denenir; biri kalırsa diğerleri de denenir.
+          kalan=0
+          for s in $SENARYO; do
+            [[ "$s" =~ ^dene_[a-z0-9_]+\.py$ ]] || exit 1
+            CIKTI="cikti/${s%.py}"; export CIKTI
+            python3 "araclar/$s" deneme.apk || kalan=1
+          done
+          exit $kalan
 
       - name: Ekranları kayda yaz
         if: always()

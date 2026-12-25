@@ -73,13 +73,18 @@ ESKI = ("Allow", "ALLOW") if int(kabuk("getprop ro.build.version.sdk")) < 30 els
 
 def izin(*adlar):
     """Android'in izin penceresinde verilen düğmelerden ilk bulduğuna basar."""
-    son, basildi = time.time() + 20, False
+    son, basildi = time.time() + 60, 0
     while time.time() < son:
+        okundu = time.time()
         d = next((d for d in agac() if d.hepsi in adlar), None)
-        if d:
+        if d and basildi and okundu < basildi + 5:
+            # Kapanmakta olan pencere yavaş makinede bir süre daha okunur; ikinci
+            # dokunuş alttaki kutuyu kapatırdı.
+            pass
+        elif d:
             # Android, yeni açılan pencereye gelen ilk dokunuşu yok sayabiliyor.
             nokta(*d.orta, bekle=1.5)
-            basildi = True
+            basildi = time.time()
         elif basildi:
             return
         time.sleep(0.4)
@@ -87,11 +92,7 @@ def izin(*adlar):
 
 
 def ana():
-    for _ in range(6):
-        if var("Bugün") and var("Ekle"):
-            return
-        geri()
-    bul("Bugün")
+    ana_ekrana("Bugün", "Ekle")
 
 
 def kayit():
@@ -236,6 +237,8 @@ def pdfler():
     time.sleep(3)
     cek("18_pdf")
     en, boy = boyut()
+    # Okuma halinde parmak çizmez; kalem seçilince çizer.
+    dokun("Kalem")
     kaydir(en * .2, boy * .45, en * .8, boy * .55, ms=500)
     dokun("Menü")
     dokun("Parmakla çiz", tam=False)
