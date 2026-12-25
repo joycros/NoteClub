@@ -149,8 +149,13 @@ def parcalar():
     cek("13_parcalar")
     dokun("Tablo menüsü", bekle=1.2)
     cek("14_tablo_menusu")
-    geri()
-    time.sleep(1)
+    # Klavye açıkken ilk geri tuşu onu, ikincisi menüyü kapatır.
+    for _ in range(3):
+        if not var("Tabloyu sil"):
+            break
+        geri(1.2)
+    if klavye_acik():
+        geri(1.2)
     dokun("Geri", bekle=1.5)
     if not var("Ana sayfa"):
         geri(1.5)

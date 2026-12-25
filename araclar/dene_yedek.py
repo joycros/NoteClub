@@ -151,13 +151,30 @@ def eski_yedek():
     print(kabuk(f"ls -l /sdcard/Documents /sdcard/Documents/Noteclub {KLASOR}", sessiz=True))
     once["zip"] = [x for x in kabuk(f"ls {KLASOR}").split("\n") if ".zip" in x][0].strip()
     geri()
+    veriyle(lambda c: c.execute("DELETE FROM ayarlar WHERE anahtar = 'dil'"))
     once["veri"], once["dosya"] = veriyle(dokum, yalniz_oku=True), dosyalar()
     print({t: len(l) for t, l in once["veri"].items()}, len(once["dosya"]), "dosya")
     assert len(once["dosya"]) >= 3 and once["veri"]["cizimler"] and once["veri"]["surumler"]
 
 
 def ustune():
-    kur(YENI, ustune=True)
+    try:
+        kur(YENI, ustune=True)
+    except RuntimeError as h:
+        # Deneme APK'sının imzası yayımlanandan başkadır; Android üstüne
+        # kurmaz. Eski verinin tamamı yeni kurulumun altına taşınır. Gerçek
+        # üstüne kurma imzalı APK ile yayın sırasında denenir.
+        if "INCOMPATIBLE" not in str(h):
+            raise
+        print("İmza farklı: veri taşınarak deneniyor")
+        oldur()
+        yol = f"/data/data/{PAKET}"
+        kabuk(f"rm -rf /data/local/tmp/eski; cp -a {yol} /data/local/tmp/eski")
+        kur(YENI, bos=False)
+        kabuk(f"pm grant {PAKET} android.permission.POST_NOTIFICATIONS", sessiz=True)
+        sahip = kabuk(f"stat -c %u:%g {yol}").strip()
+        kabuk(f"rm -rf {yol}/*; cp -a /data/local/tmp/eski/. {yol}/; chown -R {sahip} {yol}; "
+              f"restorecon -R {yol}", sessiz=True)
     ac()
     # Dil ayarı eski kayıtta yoktur; emülatörün dili İngilizcedir.
     bul("Today", sure=60)
