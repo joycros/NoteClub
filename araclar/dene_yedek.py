@@ -21,7 +21,7 @@ import dene_v007
 YENI = sys.argv[1]
 ESKI = "/tmp/eski.apk"
 ESKI_SURUM = "v1.0.1"
-KLASOR = "/sdcard/Documents/NoteClub"
+KLASOR = BELGELER
 once = {}
 
 

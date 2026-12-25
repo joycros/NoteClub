@@ -46,9 +46,12 @@ void main() {
   });
 
   test('çevirilerde ve kodda ad elle yazılmamış', () {
+    // Ana uygulamanın adı; çatalda da buradan kalan yer aranır.
+    const anaAd = 'NoteClub';
+    final gel = RegExp('\\b${RegExp.escape(gelistirici)}\\b');
     for (final d in Dil.values) {
       for (final s in [...d.metinler.keys, ...d.metinler.values]) {
-        expect(s, isNot(contains(uygulamaAdi)), reason: '${d.name}: $s');
+        expect(s, isNot(contains(anaAd)), reason: '${d.name}: $s');
       }
     }
     for (final f in Directory('lib').listSync(recursive: true)) {
@@ -57,8 +60,8 @@ void main() {
           .readAsLinesSync()
           .where((s) => !s.trimLeft().startsWith('//'))
           .join('\n');
-      expect(kod, isNot(contains("'$uygulamaAdi")), reason: f.path);
-      expect(kod, isNot(contains(gelistirici)), reason: f.path);
+      expect(kod, isNot(contains("'$anaAd")), reason: f.path);
+      expect(kod, isNot(contains(gel)), reason: f.path);
     }
   });
 }

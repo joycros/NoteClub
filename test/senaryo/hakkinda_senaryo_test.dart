@@ -45,7 +45,7 @@ void main() {
       }
       expect(find.text(uygulamaAdi), findsNWidgets(2));
       expect(find.text('Sürüm $uygulamaSurumu'), findsOneWidget);
-      expect(dugme(RegExp('zencros')), findsNothing);
+      expect(dugme(RegExp(webSitesi)), findsNothing);
       await t.tap(dugme(RegExp('^Gizlilik, ')));
       await t.pumpAndSettle();
       expect(find.byType(GizlilikSayfasi), findsOneWidget);

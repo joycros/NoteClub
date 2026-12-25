@@ -11,9 +11,18 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PAKET = "com.zencros.noteclub"
-# Kotlin sınıflarının paketi; uygulama kimliği değişse de aynı kaldı.
-KOD = "com.zencros.noteclub"
+KOK = Path(__file__).resolve().parent.parent
+KIMLIK = dict(
+    s.split("=", 1)
+    for s in (KOK / "android/kimlik.properties").read_text(encoding="utf-8").splitlines()
+    if "=" in s and not s.startswith("#")
+)
+PAKET = KIMLIK["kimlik"]
+AD = KIMLIK["ad"]
+# Kotlin sınıflarının paketi; uygulama kimliğinden farklı olabilir.
+KOD = re.search(r'namespace = "([^"]+)"', (KOK / "android/app/build.gradle.kts").read_text())[1]
+# Yedeklerin konduğu klasör.
+BELGELER = f"/sdcard/Documents/{AD}"
 CIKTI = Path(os.environ.get("CIKTI", "cikti"))
 CIKTI.mkdir(exist_ok=True)
 
@@ -63,7 +72,7 @@ def agac():
             # Emülatörün kendi uygulamaları takılırsa pencereyi kapat;
             # bizimki takılırsa bırak, deneme bunu hata saysın.
             takilan = [d for d in l if "isn't responding" in d.hepsi]
-            if takilan and "NoteClub" not in takilan[0].hepsi:
+            if takilan and AD not in takilan[0].hepsi:
                 for d in l:
                     if d.hepsi == "Wait":
                         kabuk(f"input tap {d.orta[0]} {d.orta[1]}")

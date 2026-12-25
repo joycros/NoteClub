@@ -187,7 +187,7 @@ def yedek():
     dokun("Yedekle", bekle=3)
     bul("Belgeler", tam=False)
     cek("13_yedeklendi")
-    l = kabuk("ls -l /sdcard/Documents/NoteClub").strip()
+    l = kabuk(f"ls -l '{BELGELER}'").strip()
     print(l)
     assert ".zip" in l, "Yedek dosyası yok"
     # Gece yedeği, zamanı gelmiş gibi çalıştırılır.
@@ -209,7 +209,7 @@ def geri_yukle():
     dokun("Yedekten geri yükle", bekle=2)
     dokun("Dosyadan seç", tam=False, bekle=2)
     cek("15_dosya")
-    ad = kabuk("ls /sdcard/Documents/NoteClub").strip().splitlines()[0]
+    ad = kabuk(f"ls '{BELGELER}'").strip().splitlines()[0]
     # Seçici doğrudan yedeklerin klasöründe açılır.
     bul(ad, tam=False, sure=10)
     dosya_sec(ad)
@@ -237,7 +237,7 @@ def geri_yukle():
 
 
 def bozuk_yedek():
-    kabuk("head -c 700 /sdcard/Documents/NoteClub/*.zip > /sdcard/Documents/NoteClub/yarim.zip")
+    kabuk(f"head -c 700 '{BELGELER}'/*.zip > '{BELGELER}/yarim.zip'")
     kabuk("content call --uri content://media/external/file --method scan_volume --arg external_primary", sessiz=True)
     ayarlar()
     dokun("Yedekten geri yükle", bekle=2)

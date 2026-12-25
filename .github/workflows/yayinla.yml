@@ -21,7 +21,6 @@ concurrency:
 
 env:
   FLUTTER_SURUMU: "3.41.9"
-  PARMAK_IZI: "9A:20:3E:F1:3A:16:18:C3:94:5E:98:DD:7A:49:73:94:4D:77:DA:A2:3D:66:8E:42:58:26:42:F3:22:12:F9:58"
 
 jobs:
   apk:
@@ -39,6 +38,8 @@ jobs:
           PUB="v$(sed -n 's/^version: *\([0-9.]*\)+.*/\1/p' pubspec.yaml)"
           [ "$GIRDI" = "$PUB" ] || { echo "pubspec $PUB, istenen $GIRDI"; exit 1; }
           echo "SURUM=$GIRDI" >> "$GITHUB_ENV"
+          # İmzanın beklenen parmak izi; boşsa yalnız imza var mı diye bakılır.
+          echo "PARMAK_IZI=$(sed -n 's/^imza=//p' android/kimlik.properties)" >> "$GITHUB_ENV"
 
       - uses: actions/setup-java@v4
         with:
@@ -84,20 +85,22 @@ jobs:
       - name: İmzayı denetle
         run: |
           set -euo pipefail
-          APK="NoteClub-$SURUM.apk"
+          APK="$(bash araclar/apk_adi.sh "$SURUM")"
           cp build/app/outputs/flutter-apk/app-release.apk "$APK"
           ARAC=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$ARAC/apksigner" verify --print-certs "$APK" | tee imza.txt
           BULUNAN=$(sed -n 's/.*certificate SHA-256 digest: *//p' imza.txt | head -1 | tr 'a-f' 'A-F')
           BEKLENEN=$(printf '%s' "$PARMAK_IZI" | tr -d ':')
-          [ "$BULUNAN" = "$BEKLENEN" ] || { echo "İmza beklenen anahtarla atılmamış"; exit 1; }
+          [ -n "$BULUNAN" ] || { echo "APK imzasız"; exit 1; }
+          ! grep -q "Android Debug" imza.txt || { echo "Hata ayıklama anahtarıyla imzalanmış"; exit 1; }
+          [ -z "$BEKLENEN" ] || [ "$BULUNAN" = "$BEKLENEN" ] || { echo "İmza beklenen anahtarla atılmamış"; exit 1; }
           "$ARAC/aapt2" dump badging "$APK" | grep -E "^package|targetSdk|minSdk|uses-permission|native-code"
           ls -l "$APK"
 
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: NoteClub-v*.apk
+          path: '*-v*.apk'
           retention-days: 3
 
       - name: Artık bırakma
@@ -140,9 +143,9 @@ jobs:
       - name: Dene
         run: |
           if [ -f eski.apk ]; then
-            python3 araclar/dene_guncelleme.py "NoteClub-$SURUM.apk" eski.apk
+            python3 araclar/dene_guncelleme.py "$(bash araclar/apk_adi.sh "$SURUM")" eski.apk
           else
-            python3 araclar/dene_guncelleme.py "NoteClub-$SURUM.apk"
+            python3 araclar/dene_guncelleme.py "$(bash araclar/apk_adi.sh "$SURUM")"
           fi
       - name: Ekranları kayda yaz
         if: always()
@@ -158,7 +161,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        senaryo: [dene_v007.py, dene_v009.py, dene_v101.py, dene_v102.py, dene_yedek.py, dene_genel.py]
+        senaryo: [dene_v007.py, dene_v009.py, dene_v101.py, dene_v102.py, dene_v103.py, dene_yedek.py, dene_genel.py]
     env:
       SURUM: ${{ inputs.surum || github.ref_name }}
     steps:
@@ -172,7 +175,7 @@ jobs:
           PROFIL: pixel_6
         run: bash araclar/emulator_ac.sh
       - name: Dene
-        run: python3 "araclar/${{ matrix.senaryo }}" "NoteClub-$SURUM.apk"
+        run: python3 "araclar/${{ matrix.senaryo }}" "$(bash araclar/apk_adi.sh "$SURUM")"
       - name: Ekranları kayda yaz
         if: always()
         run: |
@@ -201,5 +204,5 @@ jobs:
           # v0.x ön sürümdür; v1.0.1'den sonrası tam sürüm olarak çıkar.
           TUR=(--latest)
           [[ "$SURUM" = v0.* ]] && TUR=(--prerelease)
-          gh release create "$SURUM" "NoteClub-$SURUM.apk" \
-            --target "$GITHUB_SHA" "${TUR[@]}" --title "NoteClub $SURUM" --notes-file "$NOT"
+          gh release create "$SURUM" "$(bash araclar/apk_adi.sh "$SURUM")" \
+            --target "$GITHUB_SHA" "${TUR[@]}" --title "$(sed -n 's/^ad=//p' android/kimlik.properties) $SURUM" --notes-file "$NOT"

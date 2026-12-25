@@ -218,7 +218,7 @@ void main() {
 
   group('bağlantı', () {
     test('adres tanıma', () {
-      expect(adresYap('zencros.com'), 'https://zencros.com');
+      expect(adresYap('ornek.com'), 'https://ornek.com');
       expect(adresYap('www.a.com.tr/yol?x=1'), 'https://www.a.com.tr/yol?x=1');
       expect(adresYap(' https://a.b/c '), 'https://a.b/c');
       expect(adresYap('ali@okul.edu.tr'), 'mailto:ali@okul.edu.tr');
@@ -519,9 +519,9 @@ void main() {
       }
 
       await pencere();
-      await t.enterText(find.byType(TextField).last, 'zencros.com');
+      await t.enterText(find.byType(TextField).last, 'ornek.com');
       await t.pumpAndSettle();
-      await t.tap(find.text('Bu adrese bağla: zencros.com'));
+      await t.tap(find.text('Bu adrese bağla: ornek.com'));
       await t.pumpAndSettle();
       Object? href() => t
           .editor
@@ -532,7 +532,7 @@ void main() {
           .delta!
           .first
           .attributes?['href'];
-      expect(href(), 'https://zencros.com');
+      expect(href(), 'https://ornek.com');
       await t.imlec([0], 0, 4);
       await pencere();
       await t.tap(find.text('Bağlantıyı kaldır'));

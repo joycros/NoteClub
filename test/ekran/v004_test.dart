@@ -62,7 +62,7 @@ void main() {
                   ..insert('Bir ')
                   ..insert(
                     'bağlantı',
-                    attributes: {'href': 'https://zencros.com'},
+                    attributes: {'href': 'https://ornek.com'},
                   )
                   ..insert(' ve yazı.'),
               ),
