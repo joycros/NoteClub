@@ -8,7 +8,7 @@
 - **v1.0.2:** yeni çizim araçları, aç kapa, tablo, + menüsü, 15 dil, örnek notlar, silme onayı, NoteClub adı. Çıktı, tam sürüm.
 - **v1.0.3:** on dil daha, Yazdır, "NoteClub hakkında", çatallama aracı ve rehberi. Çıktı, tam sürüm.
 - **v1.0.4:** kutu, klavye, arama ve kaydırma hataları; PDF okuma hali ve yeni sayfa kilidi. Çıktı, tam sürüm (26 Aralık 05:56).
-- **v1.0.5:** altı kalemin gerçek izi, notunkine benzeyen araç şeridi, araçsız açılan çizim ve Gezinme. Yapılıyor.
+- **v1.0.5:** altı kalemin gerçek izi, notunkine benzeyen araç şeridi, araçsız açılan çizim ve Gezinme. Çıktı, tam sürüm (26 Aralık 14:08). 1393 test, 689 senaryo, imzalı APK ile 14 emülatör işi geçti.
 - **Sıradaki adım:** Zenda (2.0) bu kaynaktan kopyalanacak; kullanıcı "başla" demeden başlanmaz.
 
 ## Genel test
@@ -18,6 +18,7 @@
 - `araclar/dene_v103.py` (emülatör): Hakkında, yazdırma ("PDF olarak kaydet" ile), sonradan eklenen on dil.
 - `araclar/dene_okuma.py`, `dene_panel.py`, `dene_klavye.py`, `dene_gec.py` (emülatör): PDF okuma, tutamak, kilit; + ve Aa kutusu; klavye inerken dokunma (önce v1.0.3 ile sayılır); geç gelen klavye. Hepsi tablette de çalışır.
 - `araclar/dene_kalemler.py` (emülatör, telefon ve tablet): altı kalem, araçsız açılış, Gezinme, şeridin sonu.
+- GitHub'daki `gecici-acilis` dalı bu ölçümden kaldı, silinebilir.
 - Android 10 emülatöründe uygulama ara sıra açılış ekranında takılıyor (v1.0.4'te de). İş parçacıkları ölçüldü: çizim parçacığı emülatörün kendi ekran sürücüsünde (`QemuPipeStream`, `gralloc.ranchu`) cevap bekliyor; uygulama kodu değil, gerçek telefonda bu sürücü yoktur. Orada düşen deneme yeniden çalıştırılır.
 - `araclar/dene_yedek.py` ve `dene_yedek_v103.py` (emülatör): v1.0.1 ve v1.0.3 içi dolu bırakılır; hem üstüne kurma hem yedekten geri yükleme sonrası bütün kayıtlar ve dosyalar tek tek karşılaştırılır.
 - "Yayınla" imzalı APK'yı hem bir önceki hem ilk sürümün üstüne kurar, ayrıca uzun denemeleri imzalı APK ile çalıştırır.
@@ -68,7 +69,7 @@ Kalem basıncı, eğimi ve avuç içi, kalem izlerinin ekrandaki dokusu ve akıc
 | v1.0.2 | çıktı, tam sürüm |
 | v1.0.3 | çıktı, tam sürüm |
 | v1.0.4 | çıktı, tam sürüm |
-| v1.0.5 | yapılıyor |
+| v1.0.5 | çıktı, tam sürüm |
 
 ## v1.0.5 kararları
 Kullanıcı 26 Aralık 12:00'de "6 farklı kalem var, mantığını iyi araştır, ona göre yap" dedi; Samsung Notes videosu ölçüldü (en, renk, hız). Şerit çizimini 12:31'de onayladı.
