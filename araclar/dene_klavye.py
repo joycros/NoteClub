@@ -46,10 +46,13 @@ def say(ad, kez=1):
     """Takılan deneme sayısı: dokunuştan sonra klavyenin gelmediği."""
     notu_ac()
     takilan = []
-    x, y = bul("ikinci satir", tam=False).orta
+    yazi = bul("ikinci satir", tam=False)
+    x, y = yazi.orta
+    # Yazının başı. Tablette notun solunda liste durur, oraya taşmamalı.
+    bas = yazi.kutu[0] + 6
     for baska in (False, True):
         # Aynı yere dokunmak ya da imleci başka yere koymak ayrı yoldan gider.
-        x2 = x if not baska else x // 3
+        x2 = x if not baska else bas
         for s in ARALIK * kez:
             for tekrar in range(4):
                 for _ in range(4):
@@ -82,6 +85,7 @@ def say(ad, kez=1):
     geri(5)
     assert not klavye_acik(), f"{ad}: klavye kendiliğinden geldi"
     cek(f"{ad}_kapali")
+    print(f"Yazı {yazi.kutu}, dokunulan yerler {x} ve {bas}", flush=True)
     print(f"{ad}: {len(ARALIK) * 2 * kez} denemede {len(takilan)} kez takıldı {takilan}", flush=True)
     return takilan
 
