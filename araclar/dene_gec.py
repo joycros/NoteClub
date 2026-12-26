@@ -10,7 +10,7 @@ import dene_panel
 from cihaz import *
 from dene_panel import KUTU, don, kurulum, notta, notu_ac, yogunluk
 
-ARALIK = [0, .05, .1, .2, .3, .4, .6, .8, 1.1, 1.5]
+ARALIK = [0, .1, .2, .3, .5, .8, 1.2]
 
 
 def klavye_ekranda():
@@ -22,48 +22,75 @@ def klavye_ekranda():
     return m[1] == "true"
 
 
-def durum(ad):
+def durum():
+    """Açık kutu, klavyenin ekranda olması ve Android'in sandığı."""
     ds = agac()
-    kutu_ = any(KUTU[ad] in d.hepsi.split("\n") for d in ds)
+    kutu_ = next((k for k, iz in KUTU.items() if any(iz in d.hepsi.split("\n") for d in ds)), None)
     return kutu_, klavye_ekranda(), klavye_acik()
+
+
+def durulunca(sure=45):
+    """Yavaş emülatörde klavye saniyeler sonra gelir ya da gider; üç okumada
+    aynı kalan hal alınır."""
+    son, once, ayni = time.time() + sure, None, 0
+    while ayni < 3 and time.time() < son:
+        d = durum()
+        ayni = ayni + 1 if d == once else 1
+        once = d
+        time.sleep(1)
+    return once
+
+
+def basa_don():
+    """Not açık, kutu ve klavye kapalı."""
+    for _ in range(6):
+        kutu_, gorunen, _ = durulunca()
+        if gorunen or kutu_:
+            geri(2)
+        elif _uyan_not():
+            return
+        else:
+            ac(2)
+            notu_ac()
+    raise AssertionError("Not hazırlanamadı")
+
+
+def _uyan_not():
+    return any("ikinci satir" in d.hepsi for d in agac())
 
 
 def say(neden):
     notu_ac()
     kotu = []
     x, y = bul("ikinci satir", tam=False).orta
+    tablet = min(boyut()) / yogunluk() >= 600
     for ad in KUTU:
         for s in ARALIK:
-            # Klavye kapalıyken başlanır; şeridin yeri buna göredir.
-            for _ in range(3):
-                if not klavye_ekranda():
-                    break
-                geri(2.5)
-            tablet = min(boyut()) / yogunluk() >= 600
+            basa_don()
             if not tablet:
                 # Telefonda şerit ancak yazıya dokununca gelir.
                 nokta(x, y, bekle=s)
                 notta(ad, bekle=0)
             else:
-                dx, dy = max((d.orta for d in agac() if ad in d.hepsi.split("\n")))
+                dx, dy = max(d.orta for d in agac() if ad in d.hepsi.split("\n"))
                 kabuk(f"input tap {x} {y}; sleep {s}; input tap {dx} {dy}")
-            time.sleep(7)
-            kutu_, gorunen, sanilan = durum(ad)
-            iyi = kutu_ != gorunen
+            time.sleep(4)
+            kutu_, gorunen, sanilan = durulunca()
+            iyi = bool(kutu_) != gorunen
             print(f"{neden}, {ad}, {s} sn: kutu {kutu_}, klavye ekranda {gorunen}, Android'e göre {sanilan}"
                   f"{'' if iyi else ' KÖTÜ'}", flush=True)
             if not iyi:
                 kotu.append((ad, s))
                 cek(f"{neden}_kotu_{len(kotu)}")
             # Yazıya dokununca klavye gelir, kutu kapanır.
-            nokta(x, y, bekle=4)
-            kutu_, gorunen, _ = durum(ad)
+            nokta(x, y, bekle=3)
+            kutu_, gorunen, _ = durulunca()
             if kutu_ or not gorunen:
                 kotu.append((ad, s, "dönüş"))
                 print(f"{neden}, {ad}, {s} sn: yazıya dönünce kutu {kutu_}, klavye {gorunen} KÖTÜ", flush=True)
                 cek(f"{neden}_donus_{len(kotu)}")
-            geri(2.5)
     print(f"{neden}: {len(KUTU) * len(ARALIK)} denemede {len(kotu)} kötü {kotu}", flush=True)
+    basa_don()
     return kotu
 
 
