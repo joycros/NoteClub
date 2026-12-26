@@ -1,10 +1,15 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noteclub/cizim/cizim_belgesi.dart';
+import 'package:noteclub/cizim/cizim_kodu.dart';
+import 'package:noteclub/cizim/murekkep.dart';
 import 'package:noteclub/notlar/not_sayfasi.dart';
+import 'package:noteclub/ornek/ornek_cizimi.dart';
 import 'package:noteclub/ortak/parcalar.dart';
 import 'package:noteclub/uygulama.dart';
 import 'package:noteclub/veri/depo.dart';
@@ -54,6 +59,29 @@ Future<Depo> depoAc([Directory? klasor]) {
     databaseFactoryFfiNoIsolate,
     '${(klasor ?? geciciKlasor()).path}/noteclub.db',
   );
+}
+
+/// Çizimi, çizim sayfasının yazdığı gibi bütünüyle yazar.
+Future<void> cizimYaz(Depo d, String sayfaId, String id, CizimBelgesi b) =>
+    d.cizimKaydet(
+      id,
+      sayfaId: sayfaId,
+      yapi: b.yapi(),
+      degisen: {for (final x in b.sayfalar) x.id: ogeleriYaz(x.ogeler)},
+      kalan: [for (final x in b.sayfalar) x.id],
+    );
+
+/// Örnek notlardaki hazır çizimler.
+OrnekCizimi ornekCizer({bool koyu = true}) {
+  final m =
+      jsonDecode(File('assets/ornek/el_yazisi.json').readAsStringSync()) as Map;
+  return OrnekCizimi({
+    for (final k in ['ortak', 'tr'])
+      for (final e in (m[k] as Map).entries)
+        e.key as String: [
+          for (final s in e.value as List) (s as List).cast<num>(),
+        ],
+  }, koyu ? KagitRengi.koyu : KagitRengi.beyaz);
 }
 
 /// Etiketiyle düğme bulur.

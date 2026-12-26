@@ -3,7 +3,14 @@ import 'package:path_parsing/path_parsing.dart';
 
 /// Uygulamanın kendi çizgi simgeleri. Yollar 24x24 alanda yazılıdır.
 class SimgeVeri {
-  const SimgeVeri(this.cizgi, {this.dolu, this.oyuk, this.kalinlik = 1.8});
+  const SimgeVeri(
+    this.cizgi, {
+    this.dolu,
+    this.oyuk,
+    this.uclu,
+    this.ucluKenar = 1.2,
+    this.kalinlik = 1.8,
+  });
 
   /// Dış çizgi olarak çizilen yol.
   final String cizgi;
@@ -13,6 +20,10 @@ class SimgeVeri {
 
   /// Dolu simgenin içinde zemin görünsün diye kesilen çizgi.
   final String? oyuk;
+
+  /// Köşeleri hafif yuvarlak, hep dolu parça (aç kapa oku gibi).
+  final String? uclu;
+  final double ucluKenar;
   final double kalinlik;
 }
 
@@ -29,6 +40,9 @@ abstract final class S {
     surguler,
     liste,
     acKapa,
+    ucgen,
+    yanaEkle,
+    aciklama,
     yapilacak,
     alinti,
     araclaraDon,
@@ -212,8 +226,20 @@ abstract final class S {
   );
   static const ayrac = SimgeVeri('M4 12h16');
   static const acKapa = SimgeVeri(
-    'M5 6l4 3-4 3zM12.500 9H20M12.500 14H20M12.500 18.500H20',
+    'M12 7.600H20.500M12 16.400H20.500',
+    uclu: 'M4 5l4 2.600-4 2.600zM4 13.800l4 2.600-4 2.600z',
   );
+
+  /// Aç kapa satırının başındaki dolu ok.
+  static const ucgen = SimgeVeri(
+    '',
+    uclu: 'M8.667 7L17 12 8.667 17z',
+    ucluKenar: 2,
+  );
+  static const yanaEkle = SimgeVeri(
+    'M5.500 5h4A1.500 1.500 0 0111 6.500v11A1.500 1.500 0 019.500 19h-4A1.500 1.500 0 014 17.500v-11A1.500 1.500 0 015.500 5zM17.500 8.500v7M14 12h7',
+  );
+  static const aciklama = SimgeVeri('M4 6h16M4 11h16M4 17h9');
   static const araclaraDon = SimgeVeri('M12 6l-6 6 6 6M19 6l-6 6 6 6');
   static const girinti = SimgeVeri(
     'M4 6h16M11 12h9M4 18h16M4 9.500l3.500 2.500L4 14.500',
@@ -378,7 +404,15 @@ class _SimgeBoyaci extends CustomPainter {
       }
       return;
     }
-    canvas.drawPath(svgYolu(veri.cizgi), cizgi);
+    if (veri.uclu case final u?) {
+      final y = svgYolu(u);
+      canvas
+        ..drawPath(y, Paint()..color = renk)
+        ..drawPath(y, Paint.from(cizgi)..strokeWidth = veri.ucluKenar);
+    }
+    if (veri.cizgi.isNotEmpty) {
+      canvas.drawPath(svgYolu(veri.cizgi), cizgi);
+    }
   }
 
   @override

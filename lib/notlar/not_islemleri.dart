@@ -66,6 +66,18 @@ extension NotIslemleri on EditorState {
     if (!ayni) await turDegistir(tur, ek: ek);
   }
 
+  /// Yeni aç kapa kapalı gelir; altında satırlar olan satırdan yapılırsa
+  /// onlar gözden kaybolmasın diye açık kalır.
+  Future<void> acKapaEkle() async {
+    final p = secilenParca;
+    if (p == null || p.type == AcKapa.tur) return;
+    final yazili = p.delta != null && hucresi(p) == null;
+    await turEkle(
+      AcKapa.tur,
+      ek: {AcKapa.kapali: !yazili || p.children.isEmpty},
+    );
+  }
+
   Future<void> baslikEkle(int duzey) =>
       turEkle(HeadingBlockKeys.type, ek: {HeadingBlockKeys.level: duzey});
 

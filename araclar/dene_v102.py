@@ -128,9 +128,10 @@ def parcalar():
     cek("11_arti_menusu")
     dokun("Aç kapa listesi", bekle=1.5)
     yaz("Alinacaklar")
+    # v1.0.6'dan beri yeni liste kapalı gelir; okla açılıp içine yazılır.
+    dokun("Aç", bekle=1.5)
     cek("12_ac_kapa_bos")
-    bul("İçi boş", tam=False)
-    enter()
+    dokun("İçi boş", tam=False, bekle=1.5)
     yaz("defter")
     enter()
     enter()

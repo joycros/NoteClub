@@ -102,6 +102,25 @@ extension DepoCizimler on Depo {
 
   int cizimSayaci(String cizimId) => _cizimSayaci[cizimId] ?? 0;
 
+  /// Çizimin çizgileriyle birlikte ayrı bir kopyasını [sayfaId] sayfasına
+  /// yazar. Kaydı olmayan çizimin kopyası da kayıtsızdır.
+  Future<void> cizimCogalt(
+    String cizimId,
+    String yeniId, {
+    required String sayfaId,
+  }) => _db.transaction((t) async {
+    await t.rawInsert(
+      'INSERT INTO cizimler (id, sayfa_id, yapi, degisme) '
+      'SELECT ?, ?, yapi, ? FROM cizimler WHERE id = ?',
+      [yeniId, sayfaId, Depo._simdi(), cizimId],
+    );
+    await t.rawInsert(
+      'INSERT INTO kagitlar (cizim_id, id, veri) '
+      'SELECT ?, id, veri FROM kagitlar WHERE cizim_id = ?',
+      [yeniId, cizimId],
+    );
+  });
+
   Future<void> _cizimleriKopyala(
     DatabaseExecutor t,
     String eskiSayfa,

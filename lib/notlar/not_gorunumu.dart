@@ -193,9 +193,10 @@ Map<String, BlockComponentBuilder> notParcalari(
     ),
     AcKapa.tur: AcKapaBuilder(
       configuration: duz.copyWith(
-        placeholderText: (_) => 'Başlık'.tr,
-        indentPadding: (_, yon) =>
-            const EdgeInsetsDirectional.only(start: 30).resolve(yon),
+        placeholderText: (_) => 'Aç kapa'.tr,
+        indentPadding: (_, yon) => const EdgeInsetsDirectional.only(
+          start: AcKapa.girinti,
+        ).resolve(yon),
       ),
     ),
     BilgiKutusu.tur: BilgiKutusuBuilder(

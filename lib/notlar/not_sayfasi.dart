@@ -118,6 +118,11 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       _kaydirma = k;
       _panel = null;
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !e.isDisposed) {
+        e.service.keyboardService?.registerInterceptor(AcKapaSilme());
+      }
+    });
     if (eski != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         eskiKaydirma?.dispose();
@@ -624,22 +629,10 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     final e = _editor, s = e?.selection;
     if (e == null || s == null) return;
     _klavyeyiKapat();
-    await cizimEkle(
-      context,
-      widget.id,
-      (n) async {
-        await e.parcaEkle(n, yer: s);
-        await _kaydet();
-        return n;
-      },
-      (id) async {
-        if (e.isDisposed) return;
-        final n = e.document.root.children
-            .where((n) => CizimParcasi.kimlik(n) == id)
-            .firstOrNull;
-        if (n != null) await e.apply(e.transaction..deleteNode(n));
-      },
-    );
+    await cizimEkle(context, widget.id, e, (n) async {
+      await e.parcaEkle(n, yer: s);
+      await _kaydet();
+    });
   }
 
   Future<void> _sesEkle() => _pencereyle((e, s) async {

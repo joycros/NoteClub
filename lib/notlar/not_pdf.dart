@@ -21,7 +21,9 @@ import 'parcalar/ac_kapa_parcasi.dart';
 import 'parcalar/bilgi_kutusu.dart';
 import 'parcalar/formul_parcasi.dart';
 import 'parcalar/tablo_islemleri.dart';
-import '../cizim/cizim_onizleme.dart';
+import '../cizim/cizim_boyaci.dart';
+import '../cizim/cizim_paylas.dart';
+import '../cizim/cizim_sayfalari.dart';
 import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/resim_parcasi.dart';
 import 'parcalar/ses_parcasi.dart';
@@ -41,14 +43,17 @@ List<List<Node?>> tabloHucreleri(Node t) {
 }
 
 /// Notu, içindeki resim, tablo ve formüllerle PDF yapar. Paylaşırken A4,
-/// yazdırırken seçilen [kagit].
+/// yazdırırken seçilen [kagit]. [baski]: koyu kâğıttaki çizimler beyaz kâğıda
+/// çevrilir, bütün sayfa mürekkebe boyanmasın.
 Future<Uint8List> notPdf({
   required String baslik,
   required af.Document belge,
   required Depo depo,
   PdfPageFormat kagit = PdfPageFormat.a4,
+  bool baski = false,
 }) async {
-  final yazici = await _PdfYazici.hazirla(depo, kagit);
+  final yazici = await _PdfYazici.hazirla(depo, kagit)
+    ..baski = baski;
   return yazici.yaz(baslik, belge);
 }
 
@@ -81,6 +86,7 @@ class _PdfYazici {
 
   final Depo depo;
   final PdfPageFormat kagit;
+  bool baski = false;
   final pw.Font duz, kalin, italik, kalinItalik, baslikF;
 
   /// Yazı tipinde bulunan harfler; olmayanlar (emoji gibi) resim olur.
@@ -275,8 +281,9 @@ class _PdfYazici {
             ),
           );
         case CizimParcasi.tur:
-          final r = await _cizim(n).onError((_, _) => null);
-          if (r != null) s.add(_kutu(r, sol: sol, ust: 5));
+          for (final r in await _cizim(n, en).onError((_, _) => const [])) {
+            s.add(_kutu(r, sol: sol, ust: 5));
+          }
         case ResimParcasi.tur:
           final r = await _resim(n).onError((_, _) => null);
           if (r != null) s.add(_kutu(r, sol: sol, ust: 5));
@@ -459,22 +466,102 @@ class _PdfYazici {
     );
   }
 
-  Future<pw.Widget?> _cizim(Node n) async {
-    final r = await cizimResmi(depo, CizimParcasi.kimlik(n), 1400);
-    if (r == null) return null;
-    final b = await r.resim.toByteData(format: ui.ImageByteFormat.png);
-    final enCokEn = _govde, enCokBoy = _resimBoy;
-    var en = enCokEn, boy = en * r.resim.height / r.resim.width;
-    if (boy > enCokBoy) {
-      en *= enCokBoy / boy;
-      boy = enCokBoy;
+  /// Kâğıtta kaydırılamaz: çizimin bütün kâğıtları alt alta gelir, açıklama
+  /// sonuncunun altındadır. Yan yana iki çizim kâğıtta da yan yanadır.
+  Future<List<pw.Widget>> _cizim(Node n, double en) async {
+    const ara = 12.0;
+    final l = CizimParcasi.hepsi(n);
+    final kutuEni = l.length == 1 ? en * l.first.oran : (en - ara) / 2;
+    final sutunlar = [
+      for (final c in l)
+        await _cizimKagitlari(c, kutuEni).onError((_, _) => const []),
+    ];
+    if (l.length == 1) {
+      return [for (final w in sutunlar.first) pw.Center(child: w)];
     }
-    r.resim.dispose();
-    return pw.Image(
-      pw.MemoryImage(b!.buffer.asUint8List()),
-      width: en,
-      height: boy,
-    );
+    final cok = sutunlar.fold(0, (a, s) => math.max(a, s.length));
+    return [
+      for (var i = 0; i < cok; i++)
+        pw.Row(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: _yonle(Dil.simdi.sagdan, [
+            for (final (x, s) in sutunlar.indexed) ...[
+              if (x > 0) pw.SizedBox(width: ara),
+              pw.Expanded(
+                child: pw.Center(child: i < s.length ? s[i] : pw.SizedBox()),
+              ),
+            ],
+          ]),
+        ),
+    ];
+  }
+
+  Future<List<pw.Widget>> _cizimKagitlari(NotCizimi c, double kutuEni) async {
+    final l = await cizimKagitlari(depo, c.kimlik);
+    if (l == null) return const [];
+    final bellek = ResimBellegi(depo.dosyalar);
+    final resimler = <pw.Widget>[];
+    // Açıklama, kâğıtla aynı sayfada kalsın diye yeri baştan ayrılır.
+    final yazi = c.aciklama.isEmpty
+        ? null
+        : pw.Container(
+            width: kutuEni,
+            alignment: pw.Alignment.center,
+            padding: const pw.EdgeInsets.only(top: 5),
+            child: await _satir(
+              Delta()..insert(c.aciklama),
+              en: kutuEni,
+              boyut: 9.5,
+              renk: _gri,
+              ortada: true,
+            ),
+          );
+    final enCokBoy =
+        _resimBoy -
+        (yazi == null
+            ? 0
+            : 20 + 14.0 * (c.aciklama.length * 5.5 / kutuEni).ceil());
+    try {
+      for (final (i, k) in l.indexed) {
+        final oran = k.boyut.height / k.boyut.width;
+        var en = kutuEni, boy = en * oran;
+        if (boy > enCokBoy) {
+          en *= enCokBoy / boy;
+          boy = enCokBoy;
+        }
+        // 220 nokta/inçe yakın: baskıda net, dosya küçük kalır.
+        final r = await kagitResmi(
+          baski && k.arka == null ? baskiHali(k, desen: true) : k,
+          bellek,
+          zemin: baski ? const m.Color(0xFFFFFFFF) : null,
+          en: math.min(math.max(200, en * 3), 8000 / oran),
+        );
+        final b = await r.toByteData(format: ui.ImageByteFormat.png);
+        r.dispose();
+        final resim = pw.Container(
+          foregroundDecoration: pw.BoxDecoration(
+            border: pw.Border.all(color: _cizgi, width: .6),
+          ),
+          child: pw.Image(
+            pw.MemoryImage(b!.buffer.asUint8List()),
+            width: en,
+            height: boy,
+            fit: pw.BoxFit.fill,
+          ),
+        );
+        resimler.add(
+          yazi == null || i < l.length - 1
+              ? resim
+              : pw.Column(
+                  mainAxisSize: pw.MainAxisSize.min,
+                  children: [resim, yazi],
+                ),
+        );
+      }
+    } finally {
+      bellek.dispose();
+    }
+    return resimler;
   }
 
   Future<pw.Widget?> _resim(Node n) async {
@@ -544,10 +631,11 @@ class _PdfYazici {
     double boyut = 11.5,
     pw.Font? font,
     PdfColor? renk,
+    bool ortada = false,
   }) async {
     if (d.isEmpty) return pw.SizedBox(height: boyut * 1.35);
     if (_yabanciYazi(d.toPlainText())) {
-      return _resimSatirlari(d, en, boyut, font, renk ?? _yazi);
+      return _resimSatirlari(d, en, boyut, font, renk ?? _yazi, ortada: ortada);
     }
     final l = <pw.InlineSpan>[];
     for (final t in d.whereType<TextInsert>()) {
@@ -582,6 +670,7 @@ class _PdfYazici {
       l.addAll(await _parcala(t.text, stil, boyut, web));
     }
     return pw.RichText(
+      textAlign: ortada ? pw.TextAlign.center : null,
       text: pw.TextSpan(children: l),
       // Bir sayfadan uzun paragraf sonraki sayfada sürer.
       overflow: pw.TextOverflow.span,
@@ -604,8 +693,9 @@ class _PdfYazici {
     double en,
     double boyut,
     pw.Font? font,
-    PdfColor renk,
-  ) async {
+    PdfColor renk, {
+    bool ortada = false,
+  }) async {
     const kat = 4.0;
     final baslik = font == baslikF, sagdan = _sagdan(d);
     m.TextStyle stil(Attributes a) {
@@ -642,6 +732,7 @@ class _PdfYazici {
     final t = m.TextPainter(
       textDirection: sagdan ? m.TextDirection.rtl : m.TextDirection.ltr,
       locale: Dil.simdi.yer,
+      textAlign: ortada ? m.TextAlign.center : m.TextAlign.start,
       text: m.TextSpan(
         children: [
           for (final x in d.whereType<TextInsert>())

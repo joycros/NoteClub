@@ -8,7 +8,6 @@ import '../ortak/secilen_simgeler.dart';
 import '../ortak/simgeler.dart';
 import 'not_gorunumu.dart';
 import 'not_islemleri.dart';
-import 'parcalar/ac_kapa_parcasi.dart';
 import 'parcalar/bilgi_kutusu.dart';
 import 'parcalar/tablo_parcasi.dart';
 
@@ -113,11 +112,7 @@ class EklePaneli extends StatelessWidget {
           ),
         ),
       ),
-      (
-        simge(S.acKapa),
-        'Aç kapa listesi'.tr,
-        cevir(() => e.turEkle(AcKapa.tur, ek: {AcKapa.kapali: false})),
-      ),
+      (simge(S.acKapa), 'Aç kapa listesi'.tr, cevir(e.acKapaEkle)),
       (simge(S.tablo), 'Tablo'.tr, cevir(() => e.parcaEkle(tabloDugumu()))),
       (
         simge(S.alinti),

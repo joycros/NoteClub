@@ -6,6 +6,7 @@ import 'package:appflowy_editor/src/history/undo_manager.dart';
 import 'package:flutter/widgets.dart';
 
 import '../dil/dil.dart';
+import 'parcalar/ac_kapa_parcasi.dart';
 import 'parcalar/tablo_parcasi.dart';
 
 /// Editörün kendi "yinele"si iki yerde yanılır: bir adım yineleyince
@@ -49,6 +50,14 @@ final notKisayollari = [
           e.yinele();
           return KeyEventResult.handled;
         },
+      )
+    else if (k == backspaceCommand)
+      CommandShortcutEvent(
+        key: k.key,
+        getDescription: () => k.description ?? '',
+        command: k.command,
+        handler: (e) =>
+            kapaliAcKapayaBirlestir(e) ? KeyEventResult.handled : k.handler(e),
       )
     else if (k == enterInTableCell)
       CommandShortcutEvent(

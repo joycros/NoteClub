@@ -1,5 +1,6 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../dil/dil.dart';
 import '../../ortak/parcalar.dart';
@@ -13,17 +14,29 @@ abstract final class AcKapa {
   static String get bosYazisi => 'İçi boş. Yazmak için dokun.'.tr;
 
   static bool kapaliMi(Node n) => n.attributes[kapali] == true;
+
+  /// İçinde yazı ya da parça var mı? Yalnız boş satırlar varsa boş sayılır.
+  static bool bosMu(Node n) => n.children.every(
+    (c) =>
+        c.type == ParagraphBlockKeys.type &&
+        (c.delta?.isEmpty ?? true) &&
+        c.children.isEmpty,
+  );
+
+  /// Okun yeri; içindekiler de bu kadar içeriden başlar.
+  static const girinti = 28.0;
 }
 
-Node acKapaDugumu({Delta? yazi}) => Node(
+Node acKapaDugumu({Delta? yazi, bool kapali = false}) => Node(
   type: AcKapa.tur,
   attributes: {
     blockComponentDelta: (yazi ?? Delta()).toJson(),
-    AcKapa.kapali: false,
+    AcKapa.kapali: kapali,
   },
 );
 
-/// Açık başlıkta Enter içine, kapalıda altına yeni satır açar.
+/// Açık başlıkta Enter içine, kapalıda altına yeni satır açar. Dolu başlığın
+/// en başında ise üstüne boş bir aç kapa gelir: yazı, içindekilerden ayrılmaz.
 Future<bool> acKapadaYeniSatir(EditorState e) async {
   final s = e.selection;
   if (s == null || !s.isCollapsed) return false;
@@ -33,17 +46,81 @@ Future<bool> acKapadaYeniSatir(EditorState e) async {
   final yer = s.start.offset;
   final kapali = AcKapa.kapaliMi(n);
   final t = e.transaction;
+  if (yer == 0 && d.isNotEmpty) {
+    t
+      ..insertNode(n.path, acKapaDugumu(kapali: true))
+      ..afterSelection = Selection.collapsed(Position(path: n.path.next));
+    await e.apply(t);
+    return true;
+  }
   final kalan = d.slice(yer);
   if (yer < d.length) t.deleteText(n, yer, d.length - yer);
   final yol = kapali ? n.path.next : [...n.path, 0];
   t
     ..insertNode(
       yol,
-      kapali ? acKapaDugumu(yazi: kalan) : paragraphNode(delta: kalan),
+      kapali
+          ? acKapaDugumu(yazi: kalan, kapali: true)
+          : paragraphNode(delta: kalan),
     )
     ..afterSelection = Selection.collapsed(Position(path: yol));
   await e.apply(t);
   return true;
+}
+
+/// [n]yi gizleyen en dıştaki kapalı aç kapa. [disi] verilirse onun da içinde
+/// olduğu aç kapalar sayılmaz.
+Node? _gizleyen(Node n, Node disi) {
+  Node? son;
+  for (var p = n.parent; p != null; p = p.parent) {
+    if (p.type != AcKapa.tur || !AcKapa.kapaliMi(p)) continue;
+    if (!p.path.isAncestorOf(disi.path)) son = p;
+  }
+  return son;
+}
+
+/// Satırın başında silme tuşu yazıyı bir öncekine ekler. Üstteki aç kapa
+/// kapalıysa editör onu içindeki gizli satıra ekler, yazı da imleç de
+/// gözden kaybolurdu; burada görünen başlığa eklenir.
+bool kapaliAcKapayaBirlestir(EditorState e) {
+  final s = e.selection;
+  if (s == null || !s.isCollapsed || s.start.offset != 0) return false;
+  final n = e.getNodeAtPath(s.start.path);
+  if (n == null || n.delta == null || convertibleBlockTypes.contains(n.type)) {
+    return false;
+  }
+  // İçerideki son satır önce dışarı çıkar.
+  if (n.next == null &&
+      n.children.isEmpty &&
+      n.parent?.parent != null &&
+      n.parent?.delta != null) {
+    return false;
+  }
+  final ustteki = n.previousNodeWhere(
+    (x) => x.delta != null || x.type == TableBlockKeys.type,
+  );
+  final baslik = ustteki == null ? null : _gizleyen(ustteki, n);
+  if (baslik == null) return false;
+  final yer = baslik.delta!.length;
+  final t = e.transaction;
+  if (n.delta!.isNotEmpty) t.mergeText(baslik, n);
+  t
+    ..insertNodes(n.path.next, [for (final c in n.children) c.deepCopy()])
+    ..deleteNode(n)
+    ..afterSelection = Selection.collapsed(
+      Position(path: baslik.path, offset: yer),
+    );
+  e.apply(t);
+  return true;
+}
+
+/// Ekran klavyesinin silme tuşu editöre kısayollardan geçmeden gelir.
+class AcKapaSilme extends AppFlowyKeyboardServiceInterceptor {
+  @override
+  Future<bool> interceptDelete(
+    TextEditingDeltaDeletion deletion,
+    EditorState editorState,
+  ) async => kapaliAcKapayaBirlestir(editorState);
 }
 
 class AcKapaBuilder extends BlockComponentBuilder {
@@ -156,9 +233,15 @@ class _AcKapaParcasiState extends State<AcKapaParcasi>
       kucul: 1,
       onTap: _iceYaz,
       child: Padding(
-        padding: const EdgeInsetsDirectional.only(start: 30, top: 4, bottom: 6),
+        padding: const EdgeInsetsDirectional.only(
+          start: AcKapa.girinti,
+          top: 4,
+          bottom: 6,
+        ),
         child: Text(
           AcKapa.bosYazisi,
+          // Notun yazısı telefonun yazı boyuyla değil kendi ayarıyla büyür.
+          textScaler: TextScaler.noScaling,
           style: yazi.copyWith(height: 1.56, color: context.renk.silik),
         ),
       ),
@@ -199,15 +282,29 @@ class _AcKapaParcasiState extends State<AcKapaParcasi>
                 behavior: HitTestBehavior.opaque,
                 onTap: _degistir,
                 child: SizedBox(
-                  width: 30,
+                  width: AcKapa.girinti,
                   height: satir,
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: AnimatedRotation(
-                      turns: _kapali ? 0 : ceyrekDonus(context),
-                      duration: const Duration(milliseconds: 150),
-                      child: Simge(S.ileriOk, boyut: 19, renk: r.ikincil),
-                    ),
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      // Okun kendisi satır başına yaslanır, simgenin boşluğu
+                      // kenara taşar.
+                      PositionedDirectional(
+                        start: -6,
+                        top: (satir - 24) / 2,
+                        child: AnimatedRotation(
+                          turns: _kapali ? 0 : ceyrekDonus(context),
+                          duration: const Duration(milliseconds: 150),
+                          child: ListenableBuilder(
+                            listenable: Listenable.merge(node.children),
+                            builder: (_, _) => Simge(
+                              S.ucgen,
+                              renk: AcKapa.bosMu(node) ? r.silik : r.yazi,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

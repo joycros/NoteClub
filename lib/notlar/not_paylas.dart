@@ -53,7 +53,10 @@ String belgeMetni(Document d) {
         case SesParcasi.tur:
           b.add('{0}[Ses: {1}]'.trp([bosluk, sesYazisi(n)]));
         case CizimParcasi.tur:
-          b.add('{0}[Çizim]'.trp([bosluk]));
+          for (final c in CizimParcasi.hepsi(n)) {
+            final a = c.aciklama;
+            b.add('{0}[Çizim]'.trp([bosluk]) + (a.isEmpty ? '' : ' $a'));
+          }
         case FormulParcasi.tur:
           b.add('$bosluk${formulYazisi(n)}');
         case TableBlockKeys.type:
@@ -188,7 +191,13 @@ Future<void> notuYazdir(BuildContext context, Sayfa s) async {
   await yazdir(
     context,
     ad: dosyaAdi(s.gorunenAd),
-    uret: (k) => notPdf(baslik: s.gorunenAd, belge: d, depo: depo, kagit: k),
+    uret: (k) => notPdf(
+      baslik: s.gorunenAd,
+      belge: d,
+      depo: depo,
+      kagit: k,
+      baski: true,
+    ),
     paylas: () => _pdfPaylas(depo, s, d),
   );
 }

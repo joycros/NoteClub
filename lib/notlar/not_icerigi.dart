@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:appflowy_editor/appflowy_editor.dart';
 
+import 'parcalar/cizim_parcasi.dart';
 import 'parcalar/formul_parcasi.dart';
 
 /// Kayıtlı yazıyı belgeye çevirir. Kayıt bozuksa yazı kaybolmasın diye
@@ -27,7 +28,15 @@ String belgeOzeti(Document d) {
   void gez(Node n) {
     final yazi =
         (n.delta?.toPlainText() ??
-                (n.type == FormulParcasi.tur ? formulYazisi(n) : ''))
+                switch (n.type) {
+                  FormulParcasi.tur => formulYazisi(n),
+                  // Çizim, altındaki açıklamasıyla aranıp bulunur.
+                  CizimParcasi.tur => [
+                    for (final c in CizimParcasi.hepsi(n))
+                      if (c.aciklama.isNotEmpty) c.aciklama,
+                  ].join('\n'),
+                  _ => '',
+                })
             .trim();
     if (yazi.isNotEmpty) {
       if (b.isNotEmpty) b.write('\n');

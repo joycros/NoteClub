@@ -128,7 +128,7 @@ Future<void> cizimiPaylas(
 
 /// Kâğıda basılacak hali: zemin beyaz olur, koyu kâğıttaki açık mürekkepler
 /// koyulaşır. [desen] kapalıysa kâğıdın çizgileri de basılmaz.
-CizimSayfa _baskiHali(CizimSayfa s, {required bool desen}) => s.degistir(
+CizimSayfa baskiHali(CizimSayfa s, {required bool desen}) => s.degistir(
   kagit: s.kagit.degistir(
     renk: KagitRengi.beyaz,
     desen: desen ? null : KagitDeseni.duz,
@@ -146,7 +146,7 @@ Future<Uint8List> cizimBaskisi(
   final d = pw.Document(title: baslik, creator: uygulamaAdi);
   for (final s in sayfalar) {
     final r = await kagitResmi(
-      s.arka == null ? _baskiHali(s, desen: desen) : s,
+      s.arka == null ? baskiHali(s, desen: desen) : s,
       resimler,
       en: 1820,
       // Ekrandaki beyaz kâğıt hafif kırıktır; yazıcı onu nokta nokta basar.

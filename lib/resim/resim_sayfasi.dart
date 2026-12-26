@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 import '../dil/dil.dart';
 import '../kitaplik/sayfa_ac.dart';
 import '../kitaplik/sayfa_isleri.dart';
+import '../ortak/aciklama_penceresi.dart';
 import '../ortak/bicim.dart';
 import '../ortak/hata.dart';
 import '../ortak/parcalar.dart';
@@ -427,47 +428,4 @@ Future<void> resimSayfasiAc(BuildContext context, {String? klasorId}) async {
   } on Object catch (e) {
     if (context.mounted) bildir(context, resimHatasi(e));
   }
-}
-
-/// Resmin altına yazılacak yazı; boş bırakılırsa açıklama kalkar.
-class AciklamaPenceresi extends StatefulWidget {
-  const AciklamaPenceresi(this.ilk, {super.key});
-  final String ilk;
-
-  @override
-  State<AciklamaPenceresi> createState() => _AciklamaPenceresiState();
-}
-
-class _AciklamaPenceresiState extends State<AciklamaPenceresi> {
-  late final _y = TextEditingController(text: widget.ilk);
-
-  @override
-  void dispose() {
-    _y.dispose();
-    super.dispose();
-  }
-
-  void _bitir() => Navigator.pop(context, _y.text.trim());
-
-  @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        PencereBasligi('Açıklama'.tr),
-        const SizedBox(height: 14),
-        YaziKutusu(
-          denetleyici: _y,
-          ipucu: 'Bu resimde ne var?'.tr,
-          odak: true,
-          enFazla: 300,
-          bitince: (_) => _bitir(),
-        ),
-        const SizedBox(height: 16),
-        AnaDugme('Kaydet'.tr, onTap: _bitir),
-      ],
-    ),
-  );
 }

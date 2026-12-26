@@ -1,4 +1,4 @@
-"""Eski sürümden geçiş denemesi (v1.0.1; v1.0.3 için dene_yedek_v103.py).
+"""Eski sürümden geçiş denemesi (v1.0.1; diğerleri için dene_yedek_v103.py ve dene_yedek_v105.py).
 
 Eski sürüm içi dolu bırakılır: bütün parçalarıyla notlar, çizim, resim, PDF, ses,
 klasörler, ikinci çalışma alanı, iki çöp kutusu, kilitli sayfa, eski haller,
@@ -126,6 +126,23 @@ def eski_duzen():
                       "degisme, silinme) VALUES (?,?,?,'not',?,?,?,?,?,?,?)",
                       (kimlik(), a, k, ad, belge, "ğüşiöç ĞÜŞİÖÇ yazısı", kilit, t, t, s))
 
+        # İçinde çizim ve aç kapalar olan not; çizgiler çizim sayfasından kopya.
+        n, c1, c2 = kimlik(), kimlik(), kimlik()
+        kaynak = c.execute("SELECT id FROM sayfalar WHERE tur = 'cizim' AND silinme IS NULL").fetchone()[0]
+        delta = lambda x: {"delta": [{"insert": x}]}
+        belge = json.dumps({"document": {"type": "page", "children": [
+            {"type": "cizim", "data": {"cizim": c1}},
+            {"type": "ac_kapa", "data": {**delta("Acik liste"), "kapali": False},
+             "children": [{"type": "paragraph", "data": delta("acik ic")}, {"type": "cizim", "data": {"cizim": c2}}]},
+            {"type": "ac_kapa", "data": {**delta("Kapali liste"), "kapali": True},
+             "children": [{"type": "paragraph", "data": delta("kapali ic")}]}]}}, ensure_ascii=False)
+        c.execute("INSERT INTO sayfalar (id, alan_id, tur, baslik, icerik, ozet, olusturma, degisme) "
+                  "VALUES (?,?,'not','Çizimli not',?,'Acik liste',?,?)", (n, alan, belge, t, t))
+        for x in (c1, c2):
+            c.execute("INSERT INTO cizimler (id, sayfa_id, yapi, degisme) SELECT ?, ?, yapi, degisme FROM cizimler WHERE id = ?",
+                      (x, n, kaynak))
+            c.execute("INSERT INTO kagitlar (cizim_id, id, veri) SELECT ?, id, veri FROM kagitlar WHERE cizim_id = ?", (x, kaynak))
+
     veriyle(f)
     ac()
     bul("Bugün", sure=40)
@@ -204,6 +221,16 @@ def gez(on):
     en, boy = boyut()
     kaydir(en / 2, boy * .75, en / 2, boy * .25)
     cek(f"{on}_not_alt")
+    geri(1.5)
+    dokun("Çizimli not", tam=False, bekle=3)
+    k = bul("Çizim").kutu
+    cek(f"{on}_cizimli")
+    if k[3] < boy * .95:
+        assert abs((k[3] - k[1]) / (k[2] - k[0]) - 594 / 420) < .03, f"Kâğıdın tamamı görünmüyor: {k}"
+    kaydir(en / 2, boy * .75, en / 2, boy * .3)
+    bul("acik ic", tam=False)
+    assert not var("kapali ic", tam=False), "Kapalı liste açık geldi"
+    cek(f"{on}_cizimli_alt")
     geri(1.5)
     for ad, iz in (("ohm", "Çizim kâğıdı"), ("Adsız çizim", "Çizim kâğıdı"), ("kimya", "Dinle")):
         dokun(ad, tam=False, bekle=3)

@@ -130,7 +130,11 @@ class OrnekCizimi {
     const o = Offset(76, 236);
     Offset n(double t, double v) => o + Offset(t * 62, -v * 23);
     return CizimBelgesi([
-      CizimSayfa.yeni(_kagit(KagitDeseni.kareli)).degistir(
+      // Notta kâğıdın tamamı görünür; grafiğin altında boşluk kalmasın.
+      CizimSayfa.yeni(
+        _kagit(KagitDeseni.kareli),
+        boyut: const Size(420, 300),
+      ).degistir(
         ogeler: [
           // Alan, ucu geniş bir fosforluyla taranmış.
           for (var i = 0; i < 9; i++)

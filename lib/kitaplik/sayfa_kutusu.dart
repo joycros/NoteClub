@@ -154,11 +154,7 @@ class SayfaKutusu extends StatelessWidget {
         : sayfa.tur == SayfaTuru.cizim || sayfa.tur == SayfaTuru.pdf
         ? Padding(
             padding: const EdgeInsets.only(bottom: 1),
-            child: CizimOnizleme(
-              cizimId: sayfa.id,
-              kutu: true,
-              yoksa: _simge(r),
-            ),
+            child: CizimOnizleme(cizimId: sayfa.id, yoksa: _simge(r)),
           )
         : sayfa.tur == SayfaTuru.resim
         ? ResimOnizleme(sayfa, yoksa: _simge(r))
