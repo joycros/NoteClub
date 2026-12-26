@@ -187,8 +187,13 @@ def boylar():
 def aciklama():
     menu_ac()
     dokun("Açıklamayı değiştir", bekle=1.5)
-    kabuk("input keyevent 123 " + "67 " * 45)  # Android 10'da tuş birleşimi yok
-    yaz("Kalemler ve su")
+    for _ in range(4):
+        kabuk("input keyevent 123 " + "67 " * 45)  # Android 10'da tuş birleşimi yok
+        time.sleep(2)
+        yaz("Kalemler ve su")
+        if kutudaki() == "Kalemler ve su":
+            break
+        print("Yavaş emülatörde harfler karıştı:", kutudaki(), flush=True)
     cek("d01_aciklama")
     dokun("Kaydet", bekle=2)
     bul("Çizim, Kalemler ve su", tam=False)
