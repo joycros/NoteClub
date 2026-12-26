@@ -172,6 +172,9 @@ void main() {
       await t.tap(dugme('Geri').last);
       await t.bekle();
       await t.cek('v008_${tema}_y7_cizim');
+      // Araçsız açılır: ilki seçer, ikincisi kutuyu açar.
+      await t.tap(dugme('Kalem'));
+      await t.pumpAndSettle();
       await t.tap(dugme('Kalem'));
       await t.pumpAndSettle();
       await t.cek('v008_${tema}_y8_kalem');
@@ -215,6 +218,9 @@ void main() {
       await t.tap(find.text('Gerilim bölücü').first);
       await t.bekle();
       await t.bekle();
+      // Araçsız açılır: ilki seçer, ikincisi kutuyu açar.
+      await t.tap(dugme('Kalem'));
+      await t.pumpAndSettle();
       await t.tap(dugme('Kalem'));
       await t.pumpAndSettle();
       await t.cek('v008_${tema}_d5_cizim');
