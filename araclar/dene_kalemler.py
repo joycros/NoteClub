@@ -88,7 +88,11 @@ def gezinme():
     time.sleep(2)
     dalga(k, .14, kalem=True)
     once = resim(k)
+    # Telefonda sayfa ekrana neredeyse sığar; ekran kalemi onu çoktan sona
+    # kaydırmış olabilir. O zaman diğer yöne kayar.
     it(k, .6, .35, ms=500)
+    if resim(k) == once:
+        it(k, .35, .6, ms=500)
     degisti(k, once, "Gezinirken sayfa kaymadı")
     it(k, .35, .6, ms=500)
     dokun("Geri", bekle=2.5)
