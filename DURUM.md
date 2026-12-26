@@ -18,7 +18,7 @@
 - `araclar/dene_v103.py` (emülatör): Hakkında, yazdırma ("PDF olarak kaydet" ile), sonradan eklenen on dil.
 - `araclar/dene_okuma.py`, `dene_panel.py`, `dene_klavye.py`, `dene_gec.py` (emülatör): PDF okuma, tutamak, kilit; + ve Aa kutusu; klavye inerken dokunma (önce v1.0.3 ile sayılır); geç gelen klavye. Hepsi tablette de çalışır.
 - `araclar/dene_kalemler.py` (emülatör, telefon ve tablet): altı kalem, araçsız açılış, Gezinme, şeridin sonu.
-- Android 10 emülatöründe bir kez, uygulama açılırken emülatörün ekran sürücüsü çöktü (`1.raster`); ikinci koşuda bütün denemeler geçti. Uygulama kodundan kaynaklandığına dair iz yok.
+- Android 10 emülatöründe uygulama ara sıra açılış ekranında takılıyor (v1.0.4'te de). İş parçacıkları ölçüldü: çizim parçacığı emülatörün kendi ekran sürücüsünde (`QemuPipeStream`, `gralloc.ranchu`) cevap bekliyor; uygulama kodu değil, gerçek telefonda bu sürücü yoktur. Orada düşen deneme yeniden çalıştırılır.
 - `araclar/dene_yedek.py` ve `dene_yedek_v103.py` (emülatör): v1.0.1 ve v1.0.3 içi dolu bırakılır; hem üstüne kurma hem yedekten geri yükleme sonrası bütün kayıtlar ve dosyalar tek tek karşılaştırılır.
 - "Yayınla" imzalı APK'yı hem bir önceki hem ilk sürümün üstüne kurar, ayrıca uzun denemeleri imzalı APK ile çalıştırır.
 
