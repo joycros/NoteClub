@@ -24,6 +24,7 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 
 | Hata | Durum |
 |---|---|
+| Aç kapa oku ile başlığı ekran okuyucuda tek düğme sayılıyordu; oka basınca başlığa gidiliyordu | v1.0.6'da düzeldi |
 | Nottaki + ve Aa kutusu 3 saniye sonra kendiliğinden kapanıyor, klavye geliyordu | v1.0.4'te düzeldi |
 | Klavye geri tuşuyla inerken yazıya dokununca klavye geri gelmiyordu | v1.0.4'te düzeldi |
 | Tablette klavye geç gelince açık + kutusunun üstünü örtüyordu | v1.0.4 çıkmadan düzeldi |
@@ -67,7 +68,7 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 
 <!-- liste -->
 
-**689 senaryo, 689 geçti, 0 kaldı.**
+**729 senaryo, 729 geçti, 0 kaldı.**
 
 ## Kitaplık, klasör, arama, çalışma alanı (72)
 
@@ -495,6 +496,51 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | AM01 | + menüsündeki 11 temel satırın her birine telefonda sırayla basılır | Her biri kendi parçasını ekler, yazılan durur, klavye geri gelir | geçti |
 | AM02 | + menüsündeki 11 temel satırın her birine tablette sırayla basılır | Her biri kendi parçasını ekler, yazılan durur, klavye geri gelir | geçti |
 
+## Not içindeki çizimler ve yeni aç kapa (40)
+
+| No | Yapılan | Beklenen | Sonuç |
+|---|---|---|---|
+| NC01 | v1.0.5 ile eklenmiş, boyu yazılmamış çizimli not açılıp kaydedilir | Çizim orta boyda görünür, kayıttaki notun tek harfi değişmez | geçti |
+| NC02 | Çizim parçasının alanları bozuktur: boy yerine yazı, sonsuz ya da eksi sayı, açıklama yerine sayı, yandaki çizim yerine yazı | Not açılır, çizim görünür, boy 0,2 ile 1 arasında kalır | geçti |
+| NC03 | Yan yana iki çizimden ilki kaldırılır, geri alınır, yinelenir, yine geri alınır | Diğeri kendi boyu ve açıklamasıyla kalır; geri alınca ikisi de aynen döner | geçti |
+| NC04 | Yan yana iki çizimden ikincisi kaldırılır, geri alınır, yinelenir, yine geri alınır | Diğeri kendi boyu ve açıklamasıyla kalır; geri alınca ikisi de aynen döner | geçti |
+| NC05 | Notta karışık 150 çizim işi: ekle, yanına ekle, boy ve açıklama değiştir, çoğalt, kaldır, geri al, yinele (dizi 1) | Not her adımda kaydedilip aynen açılır, satırda en çok iki çizim olur; hepsi geri alınınca ilk haline döner | geçti |
+| NC06 | Notta karışık 150 çizim işi: ekle, yanına ekle, boy ve açıklama değiştir, çoğalt, kaldır, geri al, yinele (dizi 2) | Not her adımda kaydedilip aynen açılır, satırda en çok iki çizim olur; hepsi geri alınınca ilk haline döner | geçti |
+| NC07 | Notta karışık 150 çizim işi: ekle, yanına ekle, boy ve açıklama değiştir, çoğalt, kaldır, geri al, yinele (dizi 3) | Not her adımda kaydedilip aynen açılır, satırda en çok iki çizim olur; hepsi geri alınınca ilk haline döner | geçti |
+| NC08 | Notta karışık 150 çizim işi: ekle, yanına ekle, boy ve açıklama değiştir, çoğalt, kaldır, geri al, yinele (dizi 4) | Not her adımda kaydedilip aynen açılır, satırda en çok iki çizim olur; hepsi geri alınınca ilk haline döner | geçti |
+| NC09 | Notta karışık 150 çizim işi: ekle, yanına ekle, boy ve açıklama değiştir, çoğalt, kaldır, geri al, yinele (dizi 5) | Not her adımda kaydedilip aynen açılır, satırda en çok iki çizim olur; hepsi geri alınınca ilk haline döner | geçti |
+| NC10 | Notta karışık 150 çizim işi: ekle, yanına ekle, boy ve açıklama değiştir, çoğalt, kaldır, geri al, yinele (dizi 6) | Not her adımda kaydedilip aynen açılır, satırda en çok iki çizim olur; hepsi geri alınınca ilk haline döner | geçti |
+| NC11 | Açıklamadaki bir kelime aranır, not yazı olarak paylaşılır | Not bulunur; yan yana iki çizim iki satır olarak yazılır | geçti |
+| NC12 | Yan yana çizimi olan not kopyalanır, kopyadaki ikinci çizim değişir; sonra çizimin kendisi çoğaltılıp değiştirilir | Her kopyanın çizgileri ayrıdır, özgün çizimler hiç değişmez | geçti |
+| NC13 | Notta yan yana duran çizimler bir aydır değişmemiştir; günlük temizlik çalışır, sonra ikincisi nottan kaldırılıp temizlik yine çalışır | Nottayken ikisi de durur; kaldırılan yalnız geçmişte de kalmayınca silinir | geçti |
+| NC14 | Tek, yan yana, çok kâğıtlı, çok uzun, çok yassı ve kaydı kaybolmuş çizimler olan not PDF yapılır, A4, mektup ve küçük kâğıda basılır | PDF hep oluşur; bütün kâğıtlar içindedir, sığmayan küçülür | geçti |
+| NC15 | Aç kapanın içine yeni çizim eklenir ama hiçbir şey çizilmeden dönülür | Boş çizim aç kapanın içinden de kalkar, diğerleri durur | geçti |
+| NC16 | Alt yarısı boş bir çizim notta görünür; menüden Küçük, Tam, Orta seçilir | Kâğıdın tamamı görünür (en ile boy A4 oranında); eni yazının yüzde 45, 100 ve 70’i olur, seçim kaydedilir | geçti |
+| NC17 | Üç kâğıtlı çizim notta yana kaydırılır, not aşağı yukarı kaydırılır, kutuya dokunulur | Yana kaydırınca kâğıt değişir, not kaymaz; dikey kaydırınca not kayar. Kutu ekrandan çıkıp dönünce aynı kâğıtta kalır, dokununca tam ekran açılır | geçti |
+| NC18 | Yanına çizim ekle’ye basılır, hiçbir şey çizilmeden dönülür; sonra yeniden basılıp çizilir | Boş kalan yanına konmaz; çizilince ikisi eşit enle yan yana durur | geçti |
+| NC19 | Yan yana duran çizimlerden sağdakine basılı tutulup kaldırılır | Menüde Boyut ve Yanına ekle yoktur; soldaki kendi boyuna döner, Geri al ikisini de getirir | geçti |
+| NC20 | Sağdaki çizime açıklama yazılır, açıklamaya dokunulup değiştirilir, sonra bütünüyle silinir | Açıklama kutunun altında ortada görünür; boşken yer kaplamaz | geçti |
+| NC21 | Açıklamalı çizim çoğaltılır, kopyaya çizilir | Kopya hemen altına, aynı boy ve açıklamayla gelir; özgün değişmez | geçti |
+| NC22 | Çizimin ikinci kâğıdına kaydırılıp Resim olarak paylaş’a basılır | Paylaşılan resim ikinci kâğıttır, adı açıklamadan gelir | geçti |
+| NC23 | Kaydı kaybolmuş, içi silinmiş ve sonunda boş kâğıt kalan çizimler olan not açılır | Kayıp olan “Boş çizim” der; içi silinen boş kâğıdıyla durur; sondaki boş kâğıt sayılmaz | geçti |
+| NC24 | İlk kâğıdı boş bırakılmış, 40 kâğıtlı çizim notta görünür, ekran okuyucuyla kâğıt değiştirilir | Dolu olan ilk kâğıt gelir, noktalar taşmaz; okuyucu kaçıncı kâğıtta olduğunu söyler | geçti |
+| NC25 | Çizime tam ekranda yeni kâğıtlar eklenip nota dönülür, sonra kâğıtlar silinir | Noktalar hemen yenilenir; olmayan kâğıtta kalınmaz | geçti |
+| NC26 | Yan yana çizimi olan notun eski haline sürüm geçmişinden bakılır | İkisi de görünür ama açılmaz, menüsü çıkmaz | geçti |
+| NC27 | İçinde 40 çizim olan not baştan sona hızlı kaydırılır | Hata çıkmaz, geri dönünce ilk çizim aynı yerdedir (not zıplamaz) | geçti |
+| NC32 | Telefonda yer kalmamışken çizim çoğaltılmak istenir, yer açılınca yeniden denenir | “Kaydedilemedi” denir, notta ve kayıtta yarım kopya kalmaz; yer açılınca çoğalır | geçti |
+| NC28 | العربية dilinde 390 birimlik ekranda yan yana iki çizim ve menü açılır | Yazı yönüne göre sıralanır, taşma olmaz, menü o dildedir | geçti |
+| NC29 | اردو dilinde 800 birimlik ekranda yan yana iki çizim ve menü açılır | Yazı yönüne göre sıralanır, taşma olmaz, menü o dildedir | geçti |
+| NC30 | Deutsch dilinde 1280 birimlik ekranda yan yana iki çizim ve menü açılır | Yazı yönüne göre sıralanır, taşma olmaz, menü o dildedir | geçti |
+| NC31 | Menü açıkken çizim başka yerden silinir, sonra menüden boy ve açıklama seçilir | Hata çıkmaz, başka bir parça değişmez | geçti |
+| YA01 | + menüsünden aç kapa eklenir; altında satırları olan bir maddeden ve zaten açık duran bir aç kapadan yapılır | Yenisi kapalı gelir; altı dolu olan açık kalır, var olan değişmez | geçti |
+| YA02 | Kapalı ve içi dolu listenin başlığında Enter’a sonda, ortada ve en başta basılır | Sonda boş, ortada kalan yazıyla yeni kapalı liste altına gelir; başta boş liste üstüne gelir, başlık içindekilerden ayrılmaz | geçti |
+| YA03 | Kapalı, içi dolu listenin altındaki satırın başında silme tuşuna basılır (yazılı, boş, altında satırları olan; iç içe iki kapalı liste) | Yazı gizli satıra değil görünen başlığa eklenir, imleç görünür yerde kalır, içindekiler değişmez | geçti |
+| YA04 | Silme tuşuna açık listenin, tablonun, çizimin altında; satırın ortasında; listenin içinde ve madde satırında basılır | Bunlarda silme eskisi gibi çalışır | geçti |
+| YA05 | İçine dokunulup hiçbir şey yazılmamış liste ile yazı, resim ya da alt liste olanlar yan yana | Yalnız boş satır varsa ok gri kalır, bir şey varsa beyazdır | geçti |
+| YA06 | Notta + menüsünden aç kapa eklenir, ad yazılır, Enter’a iki kez basılır, oka dokunulup içine yazılır, yazı silinir | Kapalı ve gri “Aç kapa” ile gelir; Enter altına yenisini açar, boşken düz satıra döner; ok aşağı döner, yazınca beyazlaşır, silinince yine grileşir | geçti |
+| YA07 | Kapalı ve dolu listenin altındaki satırın başında bağlı klavyenin silme tuşuna basılır | Satır başlığa eklenir, gizli satır değişmez | geçti |
+| YA08 | Kapalı ve dolu listenin altındaki satırın başında ekran klavyesinin silme tuşuna basılır | Satır başlığa eklenir, gizli satır değişmez | geçti |
+
 ## Çizim araçları (14)
 
 | No | Yapılan | Beklenen | Sonuç |
@@ -826,45 +872,45 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | No | Yapılan | Beklenen | Sonuç |
 |---|---|---|---|
 | PR01 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 1) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR31 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 31) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR02 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 2) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR03 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 3) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR32 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 32) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR33 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 33) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR04 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 4) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR05 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 5) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR34 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 34) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR06 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 6) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR35 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 35) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR07 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 7) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR36 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 36) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR08 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 8) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR37 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 37) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR09 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 9) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR38 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 38) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR10 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 10) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR39 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 39) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR40 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 40) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR21 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 21) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR22 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 22) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR23 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 23) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR11 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 11) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR24 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 24) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR12 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 12) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR25 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 25) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR26 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 26) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR13 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 13) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR27 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 27) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR14 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 14) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR28 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 28) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR15 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 15) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR29 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 29) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR16 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 16) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
+| PR30 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 30) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR17 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 17) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR18 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 18) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR19 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 19) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 | PR20 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 20) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR21 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 21) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR22 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 22) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR23 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 23) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR24 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 24) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR25 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 25) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR26 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 26) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR27 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 27) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR28 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 28) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR29 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 29) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR30 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 30) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR31 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 31) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR32 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 32) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR33 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 33) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR34 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 34) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR35 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 35) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR36 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 36) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR37 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 37) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR38 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 38) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR39 | Telefonda rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri (dizi 39) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
-| PR40 | Tablette rastgele 60 dokunuş, uzun basma, yazma, kaydırma, geri, döndürme (dizi 40) | Hiçbir adımda hata çıkmaz, taşma olmaz, kayıt bozulmaz | geçti |
 
 ## Günlük hayattan uzun denemeler (12)
 
