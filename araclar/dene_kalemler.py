@@ -72,7 +72,7 @@ def aracsiz():
     assert cizgi() == n, "Araçsızken parmak çizdi"
     ac_cizim()
     k = kagit()
-    dalga(k, .85, kalem=True)
+    dalga(k, .14, kalem=True)
     cek("k05_ekran_kalemi")
     dokun("Geri", bekle=2.5)
     assert cizgi() > n, "Araçsızken ekran kalemi çizmedi"
@@ -86,7 +86,7 @@ def gezinme():
     dokun("Gezinme", bekle=.6)
     cek("k06_gezinme")
     time.sleep(2)
-    dalga(k, .85, kalem=True)
+    dalga(k, .14, kalem=True)
     once = resim(k)
     it(k, .6, .35, ms=500)
     degisti(k, once, "Gezinirken sayfa kaymadı")
@@ -98,7 +98,7 @@ def gezinme():
     dokun("Gezinme", bekle=.6)
     seritte("Kalem")
     # Ekran kalemi görüldüğü için parmak artık hep kaydırır; kalemle çizilir.
-    dalga(k, .85, kalem=True)
+    dalga(k, .14, kalem=True)
     cek("k07_kalem_secildi")
     dokun("Geri", bekle=2.5)
     assert cizgi() > n, "Gezinmeden kaleme geçince çizilmedi"
