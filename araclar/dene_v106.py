@@ -28,8 +28,8 @@ def not_ekle(c, id, baslik, parcalar, ozet=""):
     t = int(time.time() * 1000)
     alan = c.execute("SELECT id FROM alanlar ORDER BY sira").fetchone()[0]
     belge = json.dumps({"document": {"type": "page", "children": parcalar}}, ensure_ascii=False)
-    c.execute("INSERT INTO sayfalar (id, alan_id, tur, baslik, icerik, ozet, olusturma, degisme) "
-              "VALUES (?,?,'not',?,?,?,?,?)", (id, alan, baslik, belge, ozet, t, t))
+    c.execute("INSERT INTO sayfalar (id, alan_id, tur, baslik, icerik, ozet, olusturma, degisme, acilma) "
+              "VALUES (?,?,'not',?,?,?,?,?,?)", (id, alan, baslik, belge, ozet, t, t, t))
 
 
 def cizim_kopyala(c, kaynak, yeni, sayfa, ilk_kagit=False):
