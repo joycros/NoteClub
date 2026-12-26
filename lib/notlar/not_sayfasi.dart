@@ -224,7 +224,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       } else if (!_iniyor) {
         _iniyor = true;
         _parmak = false;
-        // İnişin başladığı buraya bir iki kare geç gelir.
+        // İnişin başladığı buraya, yavaş telefonda epey geç gelir.
         _inisteDokunuldu = _yeniParmak?.isActive ?? false;
       }
       _sonKlavye = simdi;
@@ -326,7 +326,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     _parmak = false;
     _panelleDokunuldu = _panel != null;
     _yeniParmak?.cancel();
-    _yeniParmak = Timer(const Duration(milliseconds: 300), () {});
+    _yeniParmak = Timer(const Duration(milliseconds: 700), () {});
     if (_iniyor) _inisteDokunuldu = true;
     // Editör, imleç yerinden oynamadıysa klavyeyi yeniden istemez.
     if (_iniyor || _klavye == 0) _klavyeyiIste();
