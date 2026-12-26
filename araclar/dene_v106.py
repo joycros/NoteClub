@@ -240,8 +240,10 @@ def yanina():
     l = cizimler()
     assert "yan" in l[0], l
     notu_ac()
-    k = [d.kutu for d in agac() if d.etiket.startswith("Çizim")][:2]
-    assert k[0][1] == k[1][1], k
+    # Sayfaları olan çizimin adı "yazı" olarak gelir, tek sayfalınınki "etiket".
+    k = sorted((d.kutu for d in agac() if "Çizim" in d.hepsi and d.hepsi != "Çizim ekle"
+                and d.kutu[3] - d.kutu[1] > 250), key=lambda k: (k[1], k[0]))[:2]
+    assert k[0][1] == k[1][1] and k[0][2] < k[1][0], k
     menu_ac()
     assert not var("Boyut") and not var("Yanına çizim ekle"), "Yan yanayken bunlar olmamalı"
     dokun("Çizimi kaldır", bekle=2.5)
