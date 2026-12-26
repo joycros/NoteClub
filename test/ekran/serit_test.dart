@@ -36,7 +36,9 @@ void main() {
       sayfaAc(Kabuk.anahtar.currentContext!, c.id).ignore();
       await t.bekle();
       await t.gorun(find.byType(CizimAlani));
-      await t.bekle(150);
+      // Kurşunun dokusu ayrı iş parçacığında hazırlanır.
+      await t.bekle(400);
+      await t.bekle();
       await t.cek('serit_${ad}_1_acilis');
       if (dil == 'tr') {
         await t.aracSec('Gezinme');
