@@ -187,7 +187,7 @@ def boylar():
 def aciklama():
     menu_ac()
     dokun("Açıklamayı değiştir", bekle=1.5)
-    kabuk("input keycombination 113 29", sessiz=True)
+    kabuk("input keyevent 123 " + "67 " * 45)  # Android 10'da tuş birleşimi yok
     yaz("Kalemler ve su")
     cek("d01_aciklama")
     dokun("Kaydet", bekle=2)
