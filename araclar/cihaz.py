@@ -416,8 +416,8 @@ def calistir(adimlar):
                 g = adb("logcat", "-d")
                 (CIKTI / "logcat.txt").write_text(g[-400000:])
                 # Kayıt dosyası GitHub'da kalmaz; uygulamanın neden gittiği buradan okunur.
-                iz = re.compile(rf"ANR in|Input dispatching timed out|Killing \d+:{re.escape(PAKET)}|FATAL|Fatal signal|E/flutter|E flutter")
-                print("\n".join([x[:300] for x in g.splitlines() if iz.search(x)][-20:]))
+                iz = re.compile(rf"ANR in|Input dispatching timed out|Killing \d+:{re.escape(PAKET)}|FATAL|Fatal signal|E/flutter|E flutter|DEBUG +: +#\d+ ")
+                print("\n".join([x[:300] for x in g.splitlines() if iz.search(x)][-32:]))
             finally:
                 print("::endgroup::")
                 print(f"BAŞARISIZ: {ad}", flush=True)

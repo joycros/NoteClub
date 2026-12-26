@@ -249,9 +249,12 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
       }
       // Yazıya dokununca klavye gelir, panel yerini ona bırakır. Panel
       // açılmadan önce istenmiş, geç gelen klavye ise geri gönderilir.
-      if (h > _oncekiKlavye && _panel != null && _panelAcildi) {
+      if (h > _oncekiKlavye &&
+          _panel != null &&
+          (_panelAcildi || _panelleDokunuldu)) {
         final gecGeldi =
             !_klavyeliPanel &&
+            !_panelleDokunuldu &&
             !_sonDokunus.isAfter(_panelAni) &&
             DateTime.now().difference(_panelAni) < _gecKlavye;
         if (gecGeldi) {
@@ -262,12 +265,39 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
           setState(() => _panel = null);
         }
       }
+      _ortulmesin();
       if (h > _oncekiKlavye) _imleciGoster();
       if (h == 0) _panelAcildi = _panel != null;
       if (h > _klavyeBoyu) _klavyeBoyu = h;
       _oncekiKlavye = h;
     });
   }
+
+  /// Kutu açıkken klavye ekranda kalırsa kutunun üstünü örter. Yavaş telefon
+  /// tek bir "kapan" isteğini yutabilir; birkaç kez istenir, yine inmezse
+  /// kutu yerini klavyeye bırakır.
+  void _ortulmesin() {
+    if (_panel == null || _klavye == 0) {
+      _ortenSaati?.cancel();
+      return;
+    }
+    if (_ortenSaati?.isActive ?? false) return;
+    _ortenSaati = Timer.periodic(const Duration(milliseconds: 700), (saat) {
+      if (_panel == null || _klavye == 0) return saat.cancel();
+      if (saat.tick <= 3 && !_panelleDokunuldu) {
+        unawaited(
+          SystemChannels.textInput.invokeMethod<void>('TextInput.hide'),
+        );
+        return;
+      }
+      saat.cancel();
+      _klavyeliPanel = true;
+      _panelAc(null);
+      if (_panel != null) setState(() => _panel = null);
+    });
+  }
+
+  Timer? _ortenSaati;
 
   double get _klavye {
     final v = View.of(context);
@@ -294,6 +324,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   void _yaziyaDokunuldu() {
     _sonDokunus = DateTime.now();
     _parmak = false;
+    _panelleDokunuldu = _panel != null;
     _yeniParmak?.cancel();
     _yeniParmak = Timer(const Duration(milliseconds: 300), () {});
     if (_iniyor) _inisteDokunuldu = true;
@@ -380,9 +411,10 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   void _klavyeyiCagirma(EditorState e) {
     final onceki = _oncekiSecim;
     _oncekiSecim = e.selection;
-    if (e.selection == null ||
-        e.selectionExtraInfo != null ||
-        e.selectionUpdateReason == SelectionUpdateReason.uiEvent) {
+    final dokunuldu =
+        e.selectionUpdateReason == SelectionUpdateReason.uiEvent &&
+        (_panel == null || _parmak || e.selection != onceki);
+    if (e.selection == null || e.selectionExtraInfo != null || dokunuldu) {
       return;
     }
     if (_panel != null) {
@@ -444,6 +476,9 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   bool _panelAcildi = false;
   DateTime _panelAni = DateTime(0);
 
+  /// Kutu açıkken yazıya dokunuldu; gelen klavye artık istenen klavyedir.
+  bool _panelleDokunuldu = false;
+
   /// Yavaş telefonda, istenen klavyenin en geç gelebileceği süre.
   static const _gecKlavye = Duration(seconds: 5);
 
@@ -488,6 +523,9 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     if (p != null) {
       _panelAcildi = View.of(context).viewInsets.bottom == 0;
       _panelAni = DateTime.now();
+      // Artık istenen kutudur, önceki dokunuş klavyeyi geri çağırmaz.
+      _panelleDokunuldu = _inisteDokunuldu = false;
+      _yeniParmak?.cancel();
       e.selectionExtraInfo = klavyeAcma;
       e.service.keyboardService?.closeKeyboard();
     } else {
@@ -510,6 +548,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     _donusSaati?.cancel();
     _inisSaati?.cancel();
     _yeniParmak?.cancel();
+    _ortenSaati?.cancel();
     _imlecSaati?.cancel();
     unawaited(_kapat());
     _dinleyici?.cancel();

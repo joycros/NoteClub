@@ -63,7 +63,10 @@ class SahteKlavye {
 /// Klavyeyi yalnız uygulamanın istekleriyle açıp kapatır; [yutar] ise
 /// Android gibi, inmekte olan klavye için gelen isteği dikkate almaz.
 class IstekliKlavye {
-  IstekliKlavye(this.t, {required this.yutar});
+  IstekliKlavye(this.t, {required this.yutar, this.inmez = 0});
+
+  /// Bu kadar "kapan" isteği dikkate alınmaz.
+  int inmez;
 
   final WidgetTester t;
   final bool yutar;
@@ -80,7 +83,8 @@ class IstekliKlavye {
       if (c.method == 'TextInput.show' && (boy < tam || _yon < 0)) {
         if (_yon >= 0 || !yutar) _yon = 1;
       } else if (c.method == 'TextInput.hide') {
-        if (boy > 0) _yon = -1;
+        if (boy == 0 && _yon <= 0) continue;
+        inmez > 0 ? inmez-- : _yon = -1;
       }
     }
     _okunan = l.length;
@@ -342,6 +346,57 @@ void main() {
       if (!baslikta) expect(t.editor.selection, isNotNull);
       await t.pumpWidget(const SizedBox());
       await t.runAsync(d.kapat);
+    });
+  }
+
+  // Kutu açılırken klavye daha yoldadır ve "kapan" istekleri yutulur.
+  for (final ad in ['Ekle', 'Yazı boyu']) {
+    for (final (inmez, kutuKalir) in [(0, true), (2, true), (99, false)]) {
+      testWidgets('$ad kutusu klavyenin altında kalmaz '
+          '($inmez istek yutulur)', (t) async {
+        await ac(t, notlar['kısa not']!());
+        final k = IstekliKlavye(t, yutar: true, inmez: inmez);
+        await k.kare(2);
+        await t.tap(find.textContaining('İkinci satır', findRichText: true));
+        await k.kare(2);
+        await t.tap(dugme(ad).last);
+        // İstek yoldayken klavye yine de yükselir.
+        k._yon = 1;
+        await k.kare(150);
+        final kutu = find.byType(ad == 'Ekle' ? EklePaneli : YaziPaneli);
+        expect(kutu, kutuKalir ? findsOne : findsNothing);
+        expect(k.boy, kutuKalir ? 0.0 : IstekliKlavye.tam);
+        if (kutuKalir) return;
+        // Klavye kaldıysa yazıya bağlıdır.
+        expect(t.testTextInput.hasAnyClients, isTrue);
+        expect(find.byType(NotSeridi), findsOne);
+      });
+    }
+
+    testWidgets('$ad açılıp klavye inerken yazıya dokununca klavye gelir', (
+      t,
+    ) async {
+      await ac(t, notlar['kısa not']!());
+      for (var n = 0; n < 8; n++) {
+        final k = IstekliKlavye(t, yutar: n.isEven);
+        await k.kare(2);
+        final yazi = find.textContaining('İkinci satır', findRichText: true);
+        await t.tap(yazi);
+        await k.kare(40);
+        expect(k.boy, IstekliKlavye.tam);
+        await t.tap(dugme(ad).last);
+        await k.kare(n ~/ 2 + 1);
+        await t.tap(yazi);
+        await k.kare(80);
+        expect(k.boy, IstekliKlavye.tam, reason: '$n');
+        expect(
+          find.byType(ad == 'Ekle' ? EklePaneli : YaziPaneli),
+          findsNothing,
+        );
+        k.geriTusu();
+        await k.kare(120);
+        expect(k.boy, 0.0);
+      }
     });
   }
 
