@@ -122,6 +122,8 @@ def dikey():
     geri(1.5)
     bul("Ekle")
     dokun("Adsız çizim", tam=False, bekle=2.5)
+    # Var olan çizim araçsız açılır: ilki seçer, ikincisi kutuyu açar.
+    dokun("Kalem")
     dokun("Kalem")
     cek("15_dikey_cizim")
     dokun("Kapat")

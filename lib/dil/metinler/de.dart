@@ -880,7 +880,9 @@ const deMetinler = <String, String>{
       'Kamera, Mikrofon und Benachrichtigungen werden erst angefragt, wenn du die Funktion benutzt.',
   'Reklam ve kullanım takibi yoktur.':
       'Es gibt keine Werbung und keine Nutzungsverfolgung.',
-  'Okuma hali': 'Lesemodus',
-  'Okuma hali, parmak kaydırır': 'Lesemodus, der Finger scrollt',
+  'Gezinme': 'Bewegen',
+  'Gezinme açık, hiçbir şey çizilmez':
+      'Bewegen ist an, es wird nichts gezeichnet',
+  'Gezinme kapandı': 'Bewegen ist aus',
   'Sayfa kilitlendi, çizebilirsin': 'Seite fixiert, du kannst zeichnen',
 };

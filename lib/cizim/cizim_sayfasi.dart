@@ -87,8 +87,16 @@ class _CizimSayfasiState extends State<CizimSayfasi>
   /// kilitli açılan bir PDF ilk sayfasında takılı kalırdı.
   bool _kilitli = false;
 
-  /// PDF okunuyor, elde araç yok. Çizimlerde hep yanlıştır.
+  /// Sayfaya bakılıyor, elde araç yok: parmak kaydırır, ekran kalemi çizer.
+  /// PDF ve üstünde çizim olan sayfa hep böyle açılır ki kaydırırken
+  /// yanlışlıkla çizilmesin; boş çizim kalem elde açılır.
   late bool _okuma = _pdf;
+
+  /// Gezinme düğmesi açık: [_okuma]dan farkı, ekran kaleminin de çizmemesi.
+  bool _gezinme = false;
+
+  /// Araç seçilmeden kilitlenmişti; kilit açılınca yine seçimsiz kalınır.
+  bool _kilittenOnceOkuma = false;
   Timer? _kayitSaati;
   Future<void>? _suren;
   bool _yazilamadi = false;
@@ -120,6 +128,8 @@ class _CizimSayfasiState extends State<CizimSayfasi>
         ? CizimBelgesi.yeni(yoksa)
         : CizimBelgesi.oku(k.yapi, k.kagitlar, yoksa: yoksa);
     final d = CizimDenetimi(b, AracAyarlari.oku(_depo));
+    _okuma = _pdf || !b.bos;
+    if (_okuma) _kalemiHazirla(d);
     d.addListener(_degisti);
     if (b.sayfalar.any((s) => s.ogeler.any((o) => o is BilinmeyenOge))) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -283,21 +293,33 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     }
     if (d.araclar.arac != a) d.aracSec(a);
     setState(() {
-      _okuma = false;
+      _okuma = _gezinme = _kilittenOnceOkuma = false;
       _panel = null;
     });
     _aracYaz();
   }
 
-  /// PDF'te araç bırakılır; parmak yeniden kaydırır.
-  void _okumayaDon() {
+  /// Hiçbir araç seçili görünmezken ekran kalemi silgi ya da kement gibi
+  /// davranmasın: değince yazar.
+  void _kalemiHazirla(CizimDenetimi d) {
+    final a = d.araclar.arac;
+    if (a != Arac.kalem && a != Arac.fosforlu) d.araclar.arac = Arac.kalem;
+  }
+
+  /// Gezinme açılınca araç bırakılır, sayfa kilidi de kalkar: kilitli sayfa
+  /// kaymaz. Bir daha dokununca kapanır, hiçbir araç seçili kalmaz.
+  void _gezinmeyeDokun() {
     _d!.secimiBirak();
+    _kalemiHazirla(_d!);
     setState(() {
       _panel = null;
-      _kilitli = false;
+      _kilitli = _kilittenOnceOkuma = false;
       _okuma = true;
+      _gezinme = !_gezinme;
     });
-    _bilgi('Okuma hali, parmak kaydırır'.tr);
+    _bilgi(
+      _gezinme ? 'Gezinme açık, hiçbir şey çizilmez'.tr : 'Gezinme kapandı'.tr,
+    );
   }
 
   void _cetveleDokun() {
@@ -313,13 +335,19 @@ class _CizimSayfasiState extends State<CizimSayfasi>
   }
 
   void _kilideDokun() {
+    final oku = _kilitli && (_pdf || _kilittenOnceOkuma);
     // Okumaya dönülüyorsa seçim elde kalmaz.
-    if (_kilitli && _pdf) _d!.secimiBirak();
+    if (oku) {
+      _d!.secimiBirak();
+      _kalemiHazirla(_d!);
+    }
     setState(() {
       _panel = null;
+      _kilittenOnceOkuma = !_kilitli && _okuma;
       _kilitli = !_kilitli;
       // Sabit sayfada parmağa kalan tek iş çizmektir.
-      _okuma = !_kilitli && _pdf;
+      _okuma = oku;
+      _gezinme = false;
     });
     _bilgi(_kilitli ? 'Sayfa kilitlendi, çizebilirsin'.tr : 'Kilit açıldı'.tr);
   }
@@ -340,7 +368,10 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     }
     setState(() {
       if (!l.contains(SeritAraci.cetvel)) _cetvel.acik = false;
-      if (!l.contains(SeritAraci.kilit)) _kilitli = false;
+      if (_kilitli && !l.contains(SeritAraci.kilit)) {
+        _okuma = _pdf || _kilittenOnceOkuma;
+        _kilitli = _kilittenOnceOkuma = false;
+      }
     });
     d.canli.ver();
   }
@@ -380,7 +411,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
   void _secimeGec(String sayfaId, List<Oge> l) {
     final d = _d!;
     if (l.isEmpty) return;
-    setState(() => _okuma = false);
+    setState(() => _okuma = _gezinme = _kilittenOnceOkuma = false);
     d
       ..aracSec(Arac.sec)
       ..ogeEkle(sayfaId, l)
@@ -502,7 +533,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
         await sayfalariGoster(context, d, _resimler);
       case CizimIsi.parmak:
         d.araclar.parmakla = !d.araclar.parmakCizer;
-        if (d.araclar.parmakCizer) _okuma = false;
+        if (d.araclar.parmakCizer) _okuma = _gezinme = false;
         d.ayarDegisti();
         _aracYaz();
         _bilgi(
@@ -612,7 +643,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
                         Padding(
                           padding: const EdgeInsets.only(bottom: 4),
                           child: SizedBox(
-                            width: CizimSeridi.hapEni(pdf: _pdf),
+                            width: CizimSeridi.hapEni,
                             child: _serit(d, hap: true),
                           ),
                         ),
@@ -631,6 +662,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
                                   resimler: _resimler,
                                   kilitli: _kilitli,
                                   okuma: _okuma,
+                                  gezinme: _gezinme,
                                   ustPay: y == _HapYeri.ust
                                       ? 12 + CizimSeridi.hapBoyu
                                       : 0,
@@ -730,7 +762,8 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     arac: _aracaDokun,
     cetvelDegis: _cetveleDokun,
     kilitDegis: _kilideDokun,
-    oku: _pdf ? _okumayaDon : null,
+    gez: _gezinmeyeDokun,
+    gezinme: _gezinme,
     okuma: _okuma,
     duzenle: _seridiDuzenle,
   );
@@ -747,7 +780,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
           : null,
       child: Center(
         child: SizedBox(
-          width: math.min(CizimSeridi.hapEni(pdf: _pdf), en - 32),
+          width: math.min(CizimSeridi.hapEni, en - 32),
           child: _serit(d, hap: true),
         ),
       ),
@@ -767,10 +800,10 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     }
     // Kutu, açan düğmenin yanında durur.
     final en = MediaQuery.sizeOf(context).width;
-    final hap = math.min(CizimSeridi.hapEni(pdf: _pdf), en - 32);
+    final hap = math.min(CizimSeridi.hapEni, en - 32);
     final x =
         (en - hap) / 2 +
-        CizimSeridi.aracYeri(d.araclar, ekle: _panel == _Panel.ekle, pdf: _pdf);
+        CizimSeridi.aracYeri(d.araclar, ekle: _panel == _Panel.ekle);
     return _panelYeri(
       d,
       sol: (x - (y == _HapYeri.ust ? 22 : 108)).clamp(
@@ -860,7 +893,7 @@ class _CizimSayfasiState extends State<CizimSayfasi>
     final s = _sayfa;
     final sagBosluk = ortaBos
         ? MediaQuery.sizeOf(context).width / 2 +
-              CizimSeridi.hapEni(pdf: _pdf) / 2 +
+              CizimSeridi.hapEni / 2 +
               14 -
               170
         : 0.0;

@@ -79,11 +79,7 @@ class KalemAyari {
   bool get koyuluklu => tur.fosforlu || tur == CizgiTuru.kursun;
 
   /// Çizginin gerçek koyuluğu, 0–1.
-  double get etkinOpaklik => koyuluklu
-      ? opaklik / 100
-      : tur == CizgiTuru.firca
-      ? .9
-      : 1;
+  double get etkinOpaklik => koyuluklu ? opaklik / 100 : 1;
 
   Map<String, Object?> get yaz => {
     't': tur.name,

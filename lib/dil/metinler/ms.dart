@@ -866,7 +866,8 @@ const msMetinler = <String, String>{
       'Kebenaran kamera, mikrofon dan pemberitahuan diminta hanya apabila ciri itu digunakan.',
   'Reklam ve kullanım takibi yoktur.':
       'Tiada iklan dan tiada penjejakan penggunaan.',
-  'Okuma hali': 'Mod baca',
-  'Okuma hali, parmak kaydırır': 'Mod baca, jari menatal',
+  'Gezinme': 'Gerak',
+  'Gezinme açık, hiçbir şey çizilmez': 'Gerak dihidupkan, tiada apa dilukis',
+  'Gezinme kapandı': 'Gerak dimatikan',
   'Sayfa kilitlendi, çizebilirsin': 'Halaman ditetapkan, anda boleh melukis',
 };

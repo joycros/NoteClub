@@ -869,7 +869,8 @@ const enMetinler = <String, String>{
       'Camera, microphone and notification permissions are asked for only when you use that feature.',
   'Reklam ve kullanım takibi yoktur.':
       'There are no ads and no usage tracking.',
-  'Okuma hali': 'Reading mode',
-  'Okuma hali, parmak kaydırır': 'Reading mode, a finger scrolls',
+  'Gezinme': 'Pan',
+  'Gezinme açık, hiçbir şey çizilmez': 'Pan is on, nothing is drawn',
+  'Gezinme kapandı': 'Pan is off',
   'Sayfa kilitlendi, çizebilirsin': 'Page held in place, you can draw',
 };

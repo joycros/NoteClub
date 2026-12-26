@@ -1,10 +1,12 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'kalem_izi.dart';
 import 'ogeler.dart';
 
 /// Kalemin bu noktadaki yarıçapı.
 double _yaricap(Cizgi c, double p) {
+  // Eski çizgilerin oranları; yenileri kalem_izi.dart'ta.
   final r = c.kalinlik / 2;
   if (c.hat == HatTuru.incelen) return math.max(.15, r * 1.9 * p);
   return math.max(
@@ -22,9 +24,8 @@ double _yaricap(Cizgi c, double p) {
 
 bool _degisken(Cizgi c) {
   if (c.hat == HatTuru.kesikli || c.hat == HatTuru.noktali) return false;
-  if (c.tur.fosforlu || c.tur == CizgiTuru.keceli || c.tur == CizgiTuru.sekil) {
-    return false;
-  }
+  if (c.tur.fosforlu || c.tur == CizgiTuru.sekil) return false;
+  if (c.tur == CizgiTuru.keceli && !c.gercek) return false;
   if (c.adet == 1) return false;
   final ilk = c.basinc(0);
   for (var i = 1; i < c.adet; i++) {
@@ -38,6 +39,9 @@ bool _degisken(Cizgi c) {
   if (c.tur == CizgiTuru.kaligrafi &&
       (c.hat == HatTuru.duz || c.hat == HatTuru.incelen)) {
     return (yol: _kaligrafiYolu(c), dolgu: true);
+  }
+  if (c.gercek && !c.kapali && !c.koseli && (c.adet == 1 || _degisken(c))) {
+    return (yol: kalemSiniri(c), dolgu: true);
   }
   if (c.adet == 1) {
     final r = c.hat == HatTuru.incelen

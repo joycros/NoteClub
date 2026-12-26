@@ -872,7 +872,8 @@ const svMetinler = <String, String>{
       'Behörighet till kamera, mikrofon och aviseringar efterfrågas först när du använder funktionen.',
   'Reklam ve kullanım takibi yoktur.':
       'Det finns inga annonser och ingen spårning av användningen.',
-  'Okuma hali': 'Läsläge',
-  'Okuma hali, parmak kaydırır': 'Läsläge, fingret rullar',
+  'Gezinme': 'Panorera',
+  'Gezinme açık, hiçbir şey çizilmez': 'Panorering är på, inget ritas',
+  'Gezinme kapandı': 'Panorering är av',
   'Sayfa kilitlendi, çizebilirsin': 'Sidan är låst på plats, du kan rita',
 };

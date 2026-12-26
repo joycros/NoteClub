@@ -829,7 +829,8 @@ const zhMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       '相机、麦克风和通知权限只在使用相应功能时才会请求。',
   'Reklam ve kullanım takibi yoktur.': '没有广告，也不跟踪使用情况。',
-  'Okuma hali': '阅读模式',
-  'Okuma hali, parmak kaydırır': '阅读模式，手指滚动',
+  'Gezinme': '移动',
+  'Gezinme açık, hiçbir şey çizilmez': '移动已开启，不会绘制',
+  'Gezinme kapandı': '移动已关闭',
   'Sayfa kilitlendi, çizebilirsin': '页面已固定，可以绘画',
 };

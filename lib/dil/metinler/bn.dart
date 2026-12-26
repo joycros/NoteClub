@@ -859,7 +859,8 @@ const bnMetinler = <String, String>{
       'ক্যামেরা, মাইক ও নোটিফিকেশনের অনুমতি শুধু সেই সুবিধা ব্যবহারের সময় চাওয়া হয়।',
   'Reklam ve kullanım takibi yoktur.':
       'বিজ্ঞাপন নেই, ব্যবহারের ওপর নজরদারিও নেই।',
-  'Okuma hali': 'পড়ার মোড',
-  'Okuma hali, parmak kaydırır': 'পড়ার মোড, আঙুলে স্ক্রল',
+  'Gezinme': 'সরানো',
+  'Gezinme açık, hiçbir şey çizilmez': 'সরানো চালু, কিছুই আঁকা হবে না',
+  'Gezinme kapandı': 'সরানো বন্ধ',
   'Sayfa kilitlendi, çizebilirsin': 'পাতা স্থির, আঁকতে পারেন',
 };

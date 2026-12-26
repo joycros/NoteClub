@@ -872,7 +872,8 @@ const esMetinler = <String, String>{
       'Los permisos de cámara, micrófono y notificaciones se piden solo al usar esa función.',
   'Reklam ve kullanım takibi yoktur.':
       'No hay anuncios ni seguimiento del uso.',
-  'Okuma hali': 'Modo lectura',
-  'Okuma hali, parmak kaydırır': 'Modo lectura, el dedo desplaza',
+  'Gezinme': 'Mover',
+  'Gezinme açık, hiçbir şey çizilmez': 'Mover activado, no se dibuja nada',
+  'Gezinme kapandı': 'Mover desactivado',
   'Sayfa kilitlendi, çizebilirsin': 'Página fija, puedes dibujar',
 };

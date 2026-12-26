@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'kalem_izi.dart';
 import 'ogeler.dart';
 
 /// Çizgiler ikili düzende saklanır: yazıya göre çok daha küçük ve hızlı.
@@ -88,7 +89,7 @@ Uint8List _cevir(Oge o) {
         ..u8(1)
         ..u8(o.tur.index)
         ..u8(o.hat.index)
-        ..u8((o.koseli ? 1 : 0) | (o.kapali ? 2 : 0) | (_ucKodu(o.uc) << 2))
+        ..u8((o.koseli ? 1 : 0) | (o.kapali ? 2 : 0) | (_ucKodu(o) << 2))
         ..u32(o.renk)
         ..f32(o.kalinlik)
         ..f32(o.opaklik)
@@ -126,8 +127,14 @@ Uint8List _cevir(Oge o) {
   return y.al();
 }
 
-/// Uç açısı bayrak baytının boş altı bitine sığar: 64 adım, yarım tur.
-int _ucKodu(double aci) => (aci / math.pi * 64).round() & 63;
+/// Kaligrafide uç açısı bayrak baytının boş altı bitine sığar: 64 adım, yarım
+/// tur. Diğer kalemlerde açı yoktur; ilk bit [Cizgi.gercek] demektir. Eski
+/// sürümler bu biti görmezden gelir ama saklar.
+int _ucKodu(Cizgi c) => c.tur == CizgiTuru.kaligrafi
+    ? (c.uc / math.pi * 64).round() & 63
+    : c.gercek
+    ? 1
+    : 0;
 
 /// Daha yeni sürümün öğesi mi, yoksa bozuk kayıt mı?
 bool _yeniSurumun(Uint8List b) =>
@@ -184,7 +191,8 @@ Oge? _ogeOku(_Okuyucu o) {
         noktalar: p,
         koseli: bayrak & 1 != 0,
         kapali: bayrak & 2 != 0,
-        uc: (bayrak >> 2) / 64 * math.pi,
+        uc: tur == CizgiTuru.kaligrafi ? (bayrak >> 2) / 64 * math.pi : 0,
+        gercek: gercekKalemler.contains(tur) && bayrak & 4 != 0,
       );
     case 2:
       return ResimOge(

@@ -5,6 +5,7 @@ import 'dart:ui';
 import '../dil/dil.dart';
 import '../ortak/bicim.dart';
 import 'cizgi_yolu.dart';
+import 'kalem_izi.dart';
 
 /// Düzlemde taşıma, döndürme ve büyütme.
 class Donusum {
@@ -105,6 +106,7 @@ class Cizgi extends Oge {
     this.koseli = false,
     this.kapali = false,
     this.uc = 0,
+    this.gercek = false,
   });
 
   final CizgiTuru tur;
@@ -124,12 +126,19 @@ class Cizgi extends Oge {
   /// Çizgi döndürülünce ucu da döner, biçimi bozulmaz.
   final double uc;
 
+  /// Kalem kendi mantığıyla mı çizilir (v1.0.5 ve sonrası)? Eski çizgiler
+  /// çizildikleri gibi görünmeye devam eder.
+  final bool gercek;
+
   int get adet => noktalar.length ~/ 3;
   Offset nokta(int i) => Offset(noktalar[i * 3], noktalar[i * 3 + 1]);
   double basinc(int i) => noktalar[i * 3 + 2];
 
   /// Boyanacak yol. [dolgu] doğruysa içi boyanır, değilse çizgi çekilir.
   late final ({Path yol, bool dolgu}) cizim = cizgiYolu(this);
+
+  /// [gercek] çizginin üst üste boyanacak katları.
+  late final katlar = kalemKatlari(this);
 
   @override
   late final Rect sinir = () {
@@ -142,8 +151,26 @@ class Cizgi extends Oge {
       if (y < ust) ust = y;
       if (y > alt) alt = y;
     }
-    return Rect.fromLTRB(sol, ust, sag, alt).inflate(kalinlik / 2 + .5);
+    return Rect.fromLTRB(
+      sol,
+      ust,
+      sag,
+      alt,
+    ).inflate(kalinlik / 2 * _enCokEn + .5);
   }();
+
+  /// Çizginin en dolgun yerinin [kalinlik]a oranı.
+  double get _enCokEn {
+    final kesik = hat == HatTuru.kesikli || hat == HatTuru.noktali;
+    if (kesik && adet > 1) return 1;
+    if (hat == HatTuru.incelen) return tur.fosforlu || adet < 2 ? 1 : 1.9;
+    if (tur == CizgiTuru.sekil || tur.fosforlu) return 1;
+    var p = 0.0;
+    for (var i = 2; i < noktalar.length; i += 3) {
+      p = math.max(p, noktalar[i]);
+    }
+    return math.max(1, gercek ? kalemEni(tur, p) : .2 + 1.6 * p);
+  }
 
   Cizgi kopya({
     Float32List? noktalar,
@@ -161,6 +188,7 @@ class Cizgi extends Oge {
     koseli: koseli,
     kapali: kapali ?? this.kapali,
     uc: uc ?? this.uc,
+    gercek: gercek,
   );
 
   @override

@@ -8,6 +8,7 @@ import '../pdf/pdf_bellegi.dart';
 import '../veri/dosyalar.dart';
 import 'cizim_belgesi.dart';
 import 'kagit.dart';
+import 'kursun_dokusu.dart';
 import 'murekkep.dart';
 import 'ogeler.dart';
 
@@ -35,10 +36,22 @@ class ResimBellegi extends ChangeNotifier {
 
   Future<void> yukle(String ad) => _yuklenen[ad] ??= _oku(ad);
 
-  Future<void> hepsiniYukle(Iterable<Oge> l) => Future.wait([
+  Future<void> hepsiniYukle(Iterable<Oge> l, KagitRengi k) => Future.wait([
     for (final o in l)
       if (o is ResimOge) yukle(o.dosya),
+    for (final r in {
+      for (final o in l)
+        if (o is Cizgi && o.gercek && o.tur == CizgiTuru.kursun) o.renk,
+    })
+      KursunDokusu.yukle(Murekkep.kagitta(r, k)),
   ]);
+
+  void _dokuHazir() {
+    if (!_bitti) notifyListeners();
+  }
+
+  /// Kurşun kalemin [renk]teki izi; hazırlanana kadar boştur.
+  ui.ImageShader? doku(Color renk) => KursunDokusu.al(renk, _dokuHazir);
 
   Future<void> _oku(String ad) async {
     ui.Image? r;
@@ -121,8 +134,33 @@ Paint _boya(Cizgi c, KagitRengi k, bool dolgu) => Paint()
       ? StrokeJoin.miter
       : StrokeJoin.round;
 
+/// Kendi mantığıyla çizilen kalemin izini boyar. [doku] kurşunun kâğıttaki
+/// pütürüdür; boşsa düz boyanır.
+void izCiz(Canvas t, Cizgi c, Color renk, ui.ImageShader? doku) {
+  final alfa = renk.a * c.opaklik;
+  for (final k in c.katlar) {
+    t.drawPath(
+      k.yol,
+      Paint()
+        // Dokunun rengi kendindedir, buradan yalnız saydamlık alınır.
+        ..color = (doku == null ? renk : const Color(0xFF000000)).withValues(
+          alpha: alfa * k.ton,
+        )
+        ..shader = doku
+        ..isAntiAlias = true
+        ..style = k.dolgu ? PaintingStyle.fill : PaintingStyle.stroke
+        ..strokeWidth = c.kalinlik
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+}
+
 void ogeCiz(Canvas t, Oge o, KagitRengi k, ResimBellegi resimler) {
   switch (o) {
+    case Cizgi(gercek: true):
+      final r = Murekkep.kagitta(o.renk, k);
+      izCiz(t, o, r, o.tur == CizgiTuru.kursun ? resimler.doku(r) : null);
     case Cizgi():
       t.drawPath(o.cizim.yol, _boya(o, k, o.cizim.dolgu));
     case ResimOge():
@@ -199,7 +237,16 @@ class KagitOnbellegi {
 
   int _agirlik(List<Oge> l) => _nokta[l] ??= l.fold<int>(
     0,
-    (n, o) => n + (o is Cizgi ? o.adet + 8 : 20),
+    // Tonu değişen kalem birkaç kat boyanır, o kadar ağırdır.
+    (n, o) =>
+        n +
+        switch (o) {
+          Cizgi(gercek: true, tur: CizgiTuru.firca || CizgiTuru.kursun) =>
+            o.adet * 4 + 24,
+          Cizgi(gercek: true) => o.adet * 2 + 8,
+          Cizgi() => o.adet + 8,
+          _ => 20,
+        },
   );
 
   /// Kâğıttaki öğeleri boyar. [olcek]: bir birimin kaç gerçek piksel olduğu.
@@ -328,7 +375,7 @@ Future<ui.Image> kagitResmi(
   Rect? bolge,
   Color? zemin,
 }) async {
-  await resimler.hepsiniYukle(s.ogeler);
+  await resimler.hepsiniYukle(s.ogeler, s.kagit.renk);
   if (s.arka case final a?) await resimler.pdf.bekle(a, en);
   final b = bolge ?? (Offset.zero & s.boyut);
   final kat = en / b.width;

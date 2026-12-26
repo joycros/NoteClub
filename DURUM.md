@@ -8,6 +8,7 @@
 - **v1.0.2:** yeni çizim araçları, aç kapa, tablo, + menüsü, 15 dil, örnek notlar, silme onayı, NoteClub adı. Çıktı, tam sürüm.
 - **v1.0.3:** on dil daha, Yazdır, "NoteClub hakkında", çatallama aracı ve rehberi. Çıktı, tam sürüm.
 - **v1.0.4:** kutu, klavye, arama ve kaydırma hataları; PDF okuma hali ve yeni sayfa kilidi. Çıktı, tam sürüm (26 Aralık 05:56).
+- **v1.0.5:** altı kalemin gerçek izi, notunkine benzeyen araç şeridi, araçsız açılan çizim ve Gezinme. Yapılıyor.
 - **Sıradaki adım:** Zenda (2.0) bu kaynaktan kopyalanacak; kullanıcı "başla" demeden başlanmaz.
 
 ## Genel test
@@ -16,12 +17,13 @@
 - `araclar/dene_genel.py` (emülatör): ani kapanma, bellek boşaltma, izin reddi, dolu telefon, en büyük yazı, 6000 not, günlük kullanım.
 - `araclar/dene_v103.py` (emülatör): Hakkında, yazdırma ("PDF olarak kaydet" ile), sonradan eklenen on dil.
 - `araclar/dene_okuma.py`, `dene_panel.py`, `dene_klavye.py`, `dene_gec.py` (emülatör): PDF okuma, tutamak, kilit; + ve Aa kutusu; klavye inerken dokunma (önce v1.0.3 ile sayılır); geç gelen klavye. Hepsi tablette de çalışır.
+- `araclar/dene_kalemler.py` (emülatör, telefon ve tablet): altı kalem, araçsız açılış, Gezinme, şeridin sonu.
 - Android 10 emülatöründe bir kez, uygulama açılırken emülatörün ekran sürücüsü çöktü (`1.raster`); ikinci koşuda bütün denemeler geçti. Uygulama kodundan kaynaklandığına dair iz yok.
 - `araclar/dene_yedek.py` ve `dene_yedek_v103.py` (emülatör): v1.0.1 ve v1.0.3 içi dolu bırakılır; hem üstüne kurma hem yedekten geri yükleme sonrası bütün kayıtlar ve dosyalar tek tek karşılaştırılır.
 - "Yayınla" imzalı APK'yı hem bir önceki hem ilk sürümün üstüne kurar, ayrıca uzun denemeleri imzalı APK ile çalıştırır.
 
 ## Yalnız gerçek telefonda denenebilecekler
-Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, pil tasarrufunun hatırlatmayı geciktirmesi, gece yedeğinin tam saatinde çalışması, gerçek tablet ve katlanan telefon, menülerdeki buzlu camın akıcılığı, Samsung klavyesinin kendi davranışı, gerçek yazıcıdan kâğıda baskı. Android 7 emülatörü GitHub makinesinde açılmadığı için denenemedi; en eski denenen Android 8.
+Kalem basıncı, eğimi ve avuç içi, kalem izlerinin ekrandaki dokusu ve akıcılığı, parmak izi, gerçek kamera ve mikrofon kalitesi, pil tasarrufunun hatırlatmayı geciktirmesi, gece yedeğinin tam saatinde çalışması, gerçek tablet ve katlanan telefon, menülerdeki buzlu camın akıcılığı, Samsung klavyesinin kendi davranışı, gerçek yazıcıdan kâğıda baskı. Android 7 emülatörü GitHub makinesinde açılmadığı için denenemedi; en eski denenen Android 8.
 
 ## Tarif
 - Geçerli tarif: kullanıcının 24 Aralık 01:05 tarihli "Noteclub is tarifi.md" dosyası, "Noteclub degisiklikler v2.zip" içinde (proje klasöründe `/mnt/project-files/noteclub/`). Öncekilerin yerine geçer. İlk paketin ("Noteclub Duet paketi v4.zip") resimleri ve örnek sayfaları hâlâ geçerli; çelişirse tarif kazanır. Tarif ve resimler depoya konmaz.
@@ -66,10 +68,20 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 | v1.0.2 | çıktı, tam sürüm |
 | v1.0.3 | çıktı, tam sürüm |
 | v1.0.4 | çıktı, tam sürüm |
+| v1.0.5 | yapılıyor |
+
+## v1.0.5 kararları
+Kullanıcı 26 Aralık 12:00'de "6 farklı kalem var, mantığını iyi araştır, ona göre yap" dedi; Samsung Notes videosu ölçüldü (en, renk, hız). Şerit çizimini 12:31'de onayladı.
+- **Kalemlerin mantığı** (`kalem_hissi.dart` basıncı, `kalem_izi.dart` izi hesaplar, `kursun_dokusu.dart` dokuyu üretir):
+  - Dolma: yukarı çıkarken ince, inerken kalın; en ağır ağır değişir. Tükenmez: basınçtan neredeyse etkilenmez. Kurşun: basınç koyuluğu değiştirir, doku kâğıda sabittir, kendi üstünden geçince koyulaşır, kalem 50 dereceden çok yatınca genişler ve açılır. Keçeli: düz ve geniş. Fırça: iki ucu sivri, hızlanınca incelir ve solar. Kaligrafi: videodakiyle aynı çıktı, değişmedi.
+  - Parmakla çizerken basınç hızdan ve yönden taklit edilir; gerçek ekran kaleminde kalemin basıncı kullanılır.
+- **Eski çizgiler değişmez:** yeni iz yalnız `Cizgi.gercek` işaretli çizgilerde. İşaret, kayıttaki bayrak baytının boş bitidir (4); v1.0.4 onu görmez ama silmez, çizgiyi eski iziyle gösterir. Kopyalanan, taşınan çizgi işaretini korur.
+- **İki seçimsiz hal:** araçsız açılış (`_okuma`: parmak kaydırır, ekran kalemi çizer) ve Gezinme (`_gezinme`: ekran kalemi de kaydırır). Gezinme'ye bir daha dokununca araçsız hale dönülür; araç seçmek ikisini de kapatır. Saklanmazlar. Boş çizim kalemle açılır.
+- **Şerit:** sıra + , Gezinme, araçlar, düzenleme. Telefonda düzenleme düğmesi kayan şeridin sonundadır (kullanıcı: "En sona al"). Gezinme gizlenemez. Şerit simgeleri uygulamanın kendi çizimidir. Kalem kutularının tasarımı aynı; yalnız örnek kıvrımlar gerçek izle çizilir.
 
 ## v1.0.4 kararları
 Kullanıcı 26 Aralık 02:06'da "Hepsiyle başla" dedi: düzeltmeler ve iki yeni davranış birlikte.
-- **Okuma hali:** PDF her açılışta okuma halindedir; bir parmak kaydırır, ekran kalemi yine çizer. Kalem'e (ya da başka araca) dokununca çizim başlar, şeritteki kitap düğmesi okumaya döndürür. Çizim sayfalarında okuma hali yoktur.
+- **Okuma hali:** PDF her açılışta okuma halindedir; bir parmak kaydırır, ekran kalemi yine çizer. Kalem'e (ya da başka araca) dokununca çizim başlar, şeritteki kitap düğmesi okumaya döndürür. Çizim sayfalarında okuma hali yoktur. (v1.0.5'te değişti.)
 - **Sayfa kilidi:** kilitli sayfa kaymaz ve büyümez, parmakla çizilir. Kilit saklanmaz: kilitli açılan PDF ilk sayfasında takılı kalırdı. Eski sürümde kilitli bırakılmış sayfa kilitsiz açılır, çizgileri durur. Kilitliyken "Geri al" çalışır; "Sayfa ekle" ve tutamak görünmez. "Parmakla çiz" elle kapatıldıysa kilitte de parmak çizmez.
 - **Tutamak:** birden çok sayfası olan PDF ve çizimde, kaydırınca sağda sayfa numarasıyla görünür.
 - **+ ve Aa kutusu:** editör, imleç tutamacını 3 saniye sonra gizlerken klavyeyi çağırıyordu; artık çağırmaz. Kutudan önce istenmiş ama geç gelen klavye geri gönderilir.

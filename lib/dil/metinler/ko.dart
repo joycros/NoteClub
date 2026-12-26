@@ -838,7 +838,8 @@ const koMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       '카메라, 마이크, 알림 권한은 해당 기능을 쓸 때만 요청합니다.',
   'Reklam ve kullanım takibi yoktur.': '광고도 사용 추적도 없습니다.',
-  'Okuma hali': '읽기 모드',
-  'Okuma hali, parmak kaydırır': '읽기 모드, 손가락으로 스크롤',
+  'Gezinme': '이동',
+  'Gezinme açık, hiçbir şey çizilmez': '이동 켜짐, 아무것도 그려지지 않음',
+  'Gezinme kapandı': '이동 꺼짐',
   'Sayfa kilitlendi, çizebilirsin': '페이지 고정됨, 그릴 수 있어요',
 };

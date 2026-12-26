@@ -167,7 +167,7 @@ jobs:
       fail-fast: false
       matrix:
         profil: [pixel_6]
-        senaryo: ${{ fromJSON(inputs.kapsam == 'dar' && '["dene_okuma.py dene_panel.py", "dene_v007.py", "dene_genel.py"]' || '["dene_okuma.py dene_panel.py", "dene_v007.py", "dene_v009.py", "dene_v101.py", "dene_v102.py", "dene_v103.py", "dene_yedek.py", "dene_yedek_v103.py", "dene_klavye.py", "dene_genel.py"]') }}
+        senaryo: ${{ fromJSON(inputs.kapsam == 'dar' && '["dene_okuma.py dene_panel.py", "dene_kalemler.py", "dene_v007.py", "dene_genel.py"]' || '["dene_okuma.py dene_panel.py", "dene_kalemler.py", "dene_v007.py", "dene_v009.py", "dene_v101.py", "dene_v102.py", "dene_v103.py", "dene_yedek.py", "dene_yedek_v103.py", "dene_klavye.py", "dene_genel.py"]') }}
         include:
           - profil: pixel_tablet
             senaryo: dene_okuma.py dene_panel.py

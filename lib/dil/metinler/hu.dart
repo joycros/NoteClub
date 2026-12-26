@@ -870,7 +870,9 @@ const huMetinler = <String, String>{
       'A kamera, a mikrofon és az értesítések engedélyét csak az adott funkció használatakor kéri.',
   'Reklam ve kullanım takibi yoktur.':
       'Nincsenek hirdetések, és nincs használatkövetés.',
-  'Okuma hali': 'Olvasó mód',
-  'Okuma hali, parmak kaydırır': 'Olvasó mód, az ujj görget',
+  'Gezinme': 'Mozgatás',
+  'Gezinme açık, hiçbir şey çizilmez':
+      'Mozgatás bekapcsolva, semmi sem rajzolódik',
+  'Gezinme kapandı': 'Mozgatás kikapcsolva',
   'Sayfa kilitlendi, çizebilirsin': 'Az oldal rögzítve, rajzolhatsz',
 };

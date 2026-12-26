@@ -862,7 +862,8 @@ const urMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       'کیمرے، مائیک اور اطلاعات کی اجازت صرف اس سہولت کے استعمال پر مانگی جاتی ہے۔',
   'Reklam ve kullanım takibi yoktur.': 'نہ اشتہار ہیں، نہ استعمال کی نگرانی۔',
-  'Okuma hali': 'پڑھنے کا موڈ',
-  'Okuma hali, parmak kaydırır': 'پڑھنے کا موڈ، انگلی سے اسکرول',
+  'Gezinme': 'حرکت',
+  'Gezinme açık, hiçbir şey çizilmez': 'حرکت آن ہے، کچھ نہیں بنے گا',
+  'Gezinme kapandı': 'حرکت بند ہے',
   'Sayfa kilitlendi, çizebilirsin': 'صفحہ ساکن ہے، آپ بنا سکتے ہیں',
 };

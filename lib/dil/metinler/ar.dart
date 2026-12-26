@@ -862,7 +862,8 @@ const arMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       'تُطلب أذونات الكاميرا والميكروفون والإشعارات فقط عند استخدام الميزة نفسها.',
   'Reklam ve kullanım takibi yoktur.': 'لا إعلانات ولا تتبّع للاستخدام.',
-  'Okuma hali': 'وضع القراءة',
-  'Okuma hali, parmak kaydırır': 'وضع القراءة، الإصبع للتمرير',
+  'Gezinme': 'تنقّل',
+  'Gezinme açık, hiçbir şey çizilmez': 'التنقّل مفعّل، لن يُرسم شيء',
+  'Gezinme kapandı': 'التنقّل متوقف',
   'Sayfa kilitlendi, çizebilirsin': 'الصفحة مثبّتة، يمكنك الرسم',
 };

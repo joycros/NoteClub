@@ -5,6 +5,7 @@ import 'dart:ui';
 import '../cizim/cizim_araclari.dart';
 import '../cizim/cizim_belgesi.dart';
 import '../cizim/kagit.dart';
+import '../cizim/kalem_izi.dart';
 import '../cizim/murekkep.dart';
 import '../cizim/ogeler.dart';
 import '../cizim/sekiller.dart';
@@ -55,6 +56,7 @@ class OrnekCizimi {
       noktalar: n,
       kapali: kapali,
       koseli: koseli,
+      gercek: gercekKalemler.contains(tur),
     );
   }
 

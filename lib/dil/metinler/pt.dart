@@ -870,7 +870,8 @@ const ptMetinler = <String, String>{
       'As permissões de câmera, microfone e notificações só são pedidas quando você usa o recurso.',
   'Reklam ve kullanım takibi yoktur.':
       'Não há anúncios nem rastreamento de uso.',
-  'Okuma hali': 'Modo de leitura',
-  'Okuma hali, parmak kaydırır': 'Modo de leitura, o dedo rola',
+  'Gezinme': 'Mover',
+  'Gezinme açık, hiçbir şey çizilmez': 'Mover ativado, nada é desenhado',
+  'Gezinme kapandı': 'Mover desativado',
   'Sayfa kilitlendi, çizebilirsin': 'Página fixa, você pode desenhar',
 };

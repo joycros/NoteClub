@@ -873,7 +873,9 @@ const roMetinler = <String, String>{
       'Permisiunile pentru cameră, microfon și notificări sunt cerute doar când folosești funcția respectivă.',
   'Reklam ve kullanım takibi yoktur.':
       'Nu există reclame și nici urmărirea utilizării.',
-  'Okuma hali': 'Mod citire',
-  'Okuma hali, parmak kaydırır': 'Mod citire, degetul derulează',
+  'Gezinme': 'Navigare',
+  'Gezinme açık, hiçbir şey çizilmez':
+      'Navigare activată, nu se desenează nimic',
+  'Gezinme kapandı': 'Navigare dezactivată',
   'Sayfa kilitlendi, çizebilirsin': 'Pagină fixată, poți desena',
 };

@@ -857,7 +857,8 @@ const viMetinler = <String, String>{
       'Quyền dùng máy ảnh, micrô và thông báo chỉ được hỏi khi bạn dùng tính năng đó.',
   'Reklam ve kullanım takibi yoktur.':
       'Không có quảng cáo và không theo dõi việc sử dụng.',
-  'Okuma hali': 'Chế độ đọc',
-  'Okuma hali, parmak kaydırır': 'Chế độ đọc, ngón tay để cuộn',
+  'Gezinme': 'Di chuyển',
+  'Gezinme açık, hiçbir şey çizilmez': 'Đang bật di chuyển, không vẽ gì',
+  'Gezinme kapandı': 'Đã tắt di chuyển',
   'Sayfa kilitlendi, çizebilirsin': 'Trang đã cố định, bạn có thể vẽ',
 };

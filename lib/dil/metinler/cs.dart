@@ -869,7 +869,8 @@ const csMetinler = <String, String>{
       'O přístup k fotoaparátu, mikrofonu a oznámením aplikace žádá až při použití dané funkce.',
   'Reklam ve kullanım takibi yoktur.':
       'Nejsou tu reklamy ani sledování používání.',
-  'Okuma hali': 'Režim čtení',
-  'Okuma hali, parmak kaydırır': 'Režim čtení, prst posouvá',
+  'Gezinme': 'Posouvání',
+  'Gezinme açık, hiçbir şey çizilmez': 'Posouvání zapnuto, nic se nekreslí',
+  'Gezinme kapandı': 'Posouvání vypnuto',
   'Sayfa kilitlendi, çizebilirsin': 'Stránka je ukotvená, můžeš kreslit',
 };

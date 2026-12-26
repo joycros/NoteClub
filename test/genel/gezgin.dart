@@ -131,7 +131,7 @@ final yollar = <String, List<Object>>{
   'Not geçmişi': ['Kitaplık', uzunAd, 'Menü#son', 'Sürüm geçmişi'],
   'Not paylaş': ['Kitaplık', uzunAd, 'Menü#son', 'Paylaş'],
   'Çizim': ['Kitaplık', 'Devre'],
-  'Kalem kutusu': ['Kitaplık', 'Devre', 'Kalem'],
+  'Kalem kutusu': ['Kitaplık', 'Devre', 'Kalem#iki'],
   'Silgi': ['Kitaplık', 'Devre', 'Silgi#iki'],
   'Seçim aracı': ['Kitaplık', 'Devre', 'Seç#iki'],
   'Çizim menüsü': ['Kitaplık', 'Devre', 'Menü#son'],
@@ -148,7 +148,13 @@ final yollar = <String, List<Object>>{
   'Tablo menüsü': ['Kitaplık', 'Tablolu', _imlec, 'Tablo menüsü'],
   'Sütun menüsü': ['Kitaplık', 'Tablolu', _imlec, 'Sütun menüsü'],
   'Şerit düzeni': ['Kitaplık', 'Devre', 'Araç şeridini düzenle'],
-  'Bütün renkler': ['Kitaplık', 'Devre', 'Kalem', _sonRenkler, 'Bütün renkler'],
+  'Bütün renkler': [
+    'Kitaplık',
+    'Devre',
+    'Kalem#iki',
+    _sonRenkler,
+    'Bütün renkler',
+  ],
 };
 
 Future<Depo> doluDepo(String tema, {String? dil}) async {

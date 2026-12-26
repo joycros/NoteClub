@@ -871,7 +871,8 @@ const itMetinler = <String, String>{
       'I permessi per fotocamera, microfono e notifiche vengono chiesti solo quando usi quella funzione.',
   'Reklam ve kullanım takibi yoktur.':
       'Non ci sono pubblicità né tracciamento dell\'uso.',
-  'Okuma hali': 'Modalità lettura',
-  'Okuma hali, parmak kaydırır': 'Modalità lettura, il dito scorre',
+  'Gezinme': 'Sposta',
+  'Gezinme açık, hiçbir şey çizilmez': 'Sposta attivo, non si disegna nulla',
+  'Gezinme kapandı': 'Sposta disattivato',
   'Sayfa kilitlendi, çizebilirsin': 'Pagina bloccata sul posto, puoi disegnare',
 };

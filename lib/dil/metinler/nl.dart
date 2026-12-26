@@ -876,7 +876,9 @@ const nlMetinler = <String, String>{
       'Toegang tot camera, microfoon en meldingen wordt pas gevraagd als je die functie gebruikt.',
   'Reklam ve kullanım takibi yoktur.':
       'Er zijn geen advertenties en je gebruik wordt niet gevolgd.',
-  'Okuma hali': 'Leesmodus',
-  'Okuma hali, parmak kaydırır': 'Leesmodus, je vinger scrolt',
+  'Gezinme': 'Verplaatsen',
+  'Gezinme açık, hiçbir şey çizilmez':
+      'Verplaatsen staat aan, er wordt niets getekend',
+  'Gezinme kapandı': 'Verplaatsen staat uit',
   'Sayfa kilitlendi, çizebilirsin': 'Pagina staat vast, je kunt tekenen',
 };

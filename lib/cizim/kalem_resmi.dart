@@ -1,6 +1,12 @@
+import 'dart:typed_data';
+
 import 'package:flutter/widgets.dart';
 
 import '../ortak/simgeler.dart';
+import 'cizim_boyaci.dart';
+import 'kalem_hissi.dart';
+import 'kalem_izi.dart';
+import 'kursun_dokusu.dart';
 import 'ogeler.dart';
 
 /// Kalem kutusundaki gerçekçi kalemler. 50x130'luk alanda çizilir.
@@ -63,8 +69,66 @@ const _kil = LinearGradient(
   stops: [0, .45, 1],
 );
 
+/// Paneldeki örnek çizgi: kâğıtta parmakla çizilmiş gibi, kalemin kendi iziyle.
+void ornekCiz(
+  Canvas t,
+  Path yol,
+  CizgiTuru tur,
+  Color renk,
+  double kalinlik, {
+  double hiz = .5,
+}) {
+  if (tur.fosforlu) {
+    t.drawPath(
+      yol,
+      Paint()
+        ..color = renk
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = kalinlik,
+    );
+    return;
+  }
+  final his = KalemHissi()..basla(null);
+  var n = <double>[];
+  for (final m in yol.computeMetrics()) {
+    final adet = (m.length / 1.5).ceil();
+    for (var i = 0; i <= adet; i++) {
+      final o = m.getTangentForOffset(m.length * i / adet)!.position;
+      if (n.isNotEmpty) {
+        final once = Offset(n[n.length - 3], n[n.length - 2]);
+        final adim = (o - once).distance;
+        if (adim < .01) continue;
+        his.ilerle(tur, adim: adim, ms: adim / hiz, inis: o.dy - once.dy);
+      }
+      n.addAll([o.dx, o.dy, his.basinc]);
+    }
+  }
+  n = uclariIncelt(n, tur, kalinlik);
+  final c = Cizgi(
+    tur: tur,
+    renk: 0,
+    kalinlik: kalinlik,
+    noktalar: Float32List.fromList(n),
+    gercek: gercekKalemler.contains(tur),
+  );
+  if (!c.gercek) {
+    t.drawPath(c.cizim.yol, Paint()..color = renk);
+    return;
+  }
+  izCiz(
+    t,
+    c,
+    renk,
+    tur == CizgiTuru.kursun ? KursunDokusu.al(renk, _bosver) : null,
+  );
+}
+
+void _bosver() {}
+
 class _Boyaci extends CustomPainter {
-  _Boyaci(this.tur, this.renk, this.secili);
+  _Boyaci(this.tur, this.renk, this.secili)
+    : super(repaint: KursunDokusu.degisti);
   final CizgiTuru tur;
   final Color renk;
   final double secili;
@@ -95,20 +159,19 @@ class _Boyaci extends CustomPainter {
       ..clipRect(const Rect.fromLTRB(-20, -60, 70, 98))
       ..translate(0, 32 - 12 * secili);
     if (secili > .05) {
-      t.drawPath(
+      ornekCiz(
+        t,
         svgYolu('M27 -3c7-9 21-11 21-5 0 5-8 5-6 9 1 3 6 2 10 0'),
-        Paint()
-          ..color = renk.withValues(alpha: secili.clamp(0, 1))
-          ..style = PaintingStyle.stroke
-          ..strokeCap = StrokeCap.round
-          ..strokeWidth = switch (tur) {
-            CizgiTuru.dolma => 3,
-            CizgiTuru.tukenmez => 4,
-            CizgiTuru.kursun => 2.5,
-            CizgiTuru.firca => 5.5,
-            CizgiTuru.kaligrafi => 5,
-            _ => 6,
-          },
+        tur,
+        renk.withValues(alpha: secili.clamp(0, 1)),
+        switch (tur) {
+          CizgiTuru.dolma => 3,
+          CizgiTuru.tukenmez => 4,
+          CizgiTuru.kursun => 3.5,
+          CizgiTuru.firca => 5.5,
+          CizgiTuru.kaligrafi => 5,
+          _ => 6,
+        },
       );
     }
     switch (tur) {

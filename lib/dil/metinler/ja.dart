@@ -839,7 +839,8 @@ const jaMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       'カメラ、マイク、通知の権限は、その機能を使うときにだけ確認します。',
   'Reklam ve kullanım takibi yoktur.': '広告も利用状況の追跡もありません。',
-  'Okuma hali': '閲覧モード',
-  'Okuma hali, parmak kaydırır': '閲覧モード、指でスクロール',
+  'Gezinme': '移動',
+  'Gezinme açık, hiçbir şey çizilmez': '移動オン、何も描かれません',
+  'Gezinme kapandı': '移動オフ',
   'Sayfa kilitlendi, çizebilirsin': 'ページを固定、描けます',
 };

@@ -869,7 +869,9 @@ const ruMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       'Доступ к камере, микрофону и уведомлениям спрашивается, только когда вы пользуетесь этой функцией.',
   'Reklam ve kullanım takibi yoktur.': 'Нет рекламы и слежки.',
-  'Okuma hali': 'Режим чтения',
-  'Okuma hali, parmak kaydırır': 'Режим чтения, палец прокручивает',
+  'Gezinme': 'Перемещение',
+  'Gezinme açık, hiçbir şey çizilmez':
+      'Перемещение включено, ничего не рисуется',
+  'Gezinme kapandı': 'Перемещение выключено',
   'Sayfa kilitlendi, çizebilirsin': 'Страница закреплена, можно рисовать',
 };

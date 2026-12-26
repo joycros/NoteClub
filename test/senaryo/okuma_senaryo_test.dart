@@ -299,22 +299,22 @@ void main() {
   for (final ad in ['Kalem', 'Fosforlu']) {
     ekranda(
       sira('OK'),
-      'PDF’te $ad seçilir, çizilir; Okuma hali düğmesine dokunulur, kaydırılır',
-      'Önce çizer; düğmeden sonra okumaya döner ve parmak kaydırır',
+      'PDF’te $ad seçilir, çizilir; Gezinme düğmesine dokunulur, kaydırılır',
+      'Açılınca hiçbir şey seçili değildir; araçla çizer, Gezinme ile yine kaydırır',
       (t) async {
         await ac(t);
         bool secili(String x) => t.widget<Dokun>(dugme(x)).secili ?? false;
-        expect(secili('Okuma hali'), isTrue);
+        expect(secili('Gezinme'), isFalse);
         expect(secili('Kalem'), isFalse);
         await t.aracSec(ad);
         expect(secili(ad), isTrue);
-        expect(secili('Okuma hali'), isFalse);
+        expect(secili('Gezinme'), isFalse);
         await surukle(t, duz(const Offset(80, 300), const Offset(260, 300)));
         await t.pumpAndSettle();
         expect(adet(t), 1);
-        await t.tap(dugme('Okuma hali'));
+        await t.tap(dugme('Gezinme'));
         await t.pump(const Duration(milliseconds: 300));
-        expect(find.text('Okuma hali, parmak kaydırır'), findsOneWidget);
+        expect(find.text('Gezinme açık, hiçbir şey çizilmez'), findsOneWidget);
         final once = gor(t).kayma.dy;
         await surukle(t, yukari(t, 200), ms: 30);
         await t.pumpAndSettle();
@@ -347,12 +347,12 @@ void main() {
 
   ekranda(
     sira('OK'),
-    'Sayfa kilitliyken Okuma hali düğmesine dokunulur',
+    'Sayfa kilitliyken Gezinme düğmesine dokunulur',
     'Kilit açılır, parmak yeniden kaydırır',
     (t) async {
       await ac(t);
       await t.aracSec('Sayfayı kilitle');
-      await t.aracSec('Okuma hali');
+      await t.aracSec('Gezinme');
       expect(dugme('Sayfayı kilitle'), findsOneWidget);
       final once = gor(t).kayma.dy;
       await surukle(t, yukari(t, 200), ms: 30);
@@ -407,7 +407,7 @@ void main() {
       await t.pumpAndSettle();
       await surukle(t, duz(const Offset(80, 300), const Offset(260, 300)));
       await t.pumpAndSettle();
-      await t.aracSec('Okuma hali');
+      await t.aracSec('Gezinme');
       await t.tap(dugme('Geri al'));
       await t.pumpAndSettle();
       expect(adet(t), 0);

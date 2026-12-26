@@ -22,8 +22,9 @@ class CizimSeridi extends StatelessWidget {
     required this.cetvelDegis,
     required this.kilitDegis,
     required this.duzenle,
-    this.oku,
-    this.okuma = false,
+    required this.gez,
+    required this.gezinme,
+    required this.okuma,
     this.hap = false,
   });
 
@@ -36,26 +37,25 @@ class CizimSeridi extends StatelessWidget {
   final VoidCallback kilitDegis;
   final VoidCallback duzenle;
 
-  /// PDF'te okumaya döndürür; yalnız PDF'te vardır.
-  final VoidCallback? oku;
+  final VoidCallback gez;
 
-  /// PDF okunuyor, elde araç yok.
+  /// Gezinme açık: ekran kalemi de çizmez, sayfa yalnız kayar ve büyür.
+  final bool gezinme;
+
+  /// Elde araç yok, sayfaya bakılıyor.
   final bool okuma;
 
   /// Tablette yüzen hap biçimi.
   final bool hap;
   static const hapBoyu = 55.0;
-  static double hapEni({required bool pdf}) => pdf ? 641 : 590;
+  static const hapEni = 641.0;
+  static const yukseklik = 50.0;
 
   /// Hapta aracın orta noktası; kutusu onun yanında açılır.
-  static double aracYeri(
-    AracAyarlari a, {
-    required bool ekle,
-    required bool pdf,
-  }) {
+  static double aracYeri(AracAyarlari a, {required bool ekle}) {
     if (ekle) return 34;
     final i = seritteki(a).indexWhere((x) => x.arac == a.arac);
-    return 85 + 51.0 * ((i < 0 ? 0 : i) + (pdf ? 1 : 0));
+    return 136 + 51.0 * (i < 0 ? 0 : i);
   }
 
   @override
@@ -64,26 +64,44 @@ class CizimSeridi extends StatelessWidget {
     final kagitKoyu = KagitTonu.of(context);
     Color c(int i) => Murekkep.ornek(i, koyu: kagitKoyu);
 
+    Color yazi(bool secili) => r.yazi.withValues(alpha: secili ? 1 : .85);
+
+    /// Not şeridindeki tuşlar gibi: seçilince arkasına köşeleri yumuşak kare
+    /// gelir.
     Widget dugme(String ad, Widget simge, bool secili, VoidCallback f) => Dokun(
       etiket: ad,
       secili: secili,
       onTap: f,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        width: 42,
-        height: 42,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: secili ? r.panelSecili : r.panelSecili.withValues(alpha: 0),
+      child: SizedBox(
+        width: hap ? 42 : 44,
+        height: hap ? 42 : yukseklik,
+        child: Center(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            width: hap ? 38 : 36,
+            height: hap ? 38 : 36,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: secili
+                  ? r.panelSecili
+                  : r.panelSecili.withValues(alpha: 0),
+            ),
+            child: simge,
+          ),
         ),
-        child: simge,
       ),
     );
     Widget araci(SeritAraci x) {
+      final secili = switch (x) {
+        SeritAraci.cetvel => cetvel,
+        SeritAraci.kilit => kilitli,
+        _ => !okuma && a.arac == x.arac,
+      };
       final simge = CizimSimge(
         x.simge,
-        yazi: r.yazi,
+        yazi: yazi(secili),
+        zemin: secili ? r.panelSecili : r.panel,
         renk: switch (x) {
           SeritAraci.kalem => c(a.kalem.renk),
           SeritAraci.fosforlu => c(a.fosforlu.renk),
@@ -94,37 +112,28 @@ class CizimSeridi extends StatelessWidget {
         gecis: x == SeritAraci.lazer && a.gokkusagi ? gokkusagi : null,
       );
       return switch (x) {
-        SeritAraci.cetvel => dugme(x.ad, simge, cetvel, cetvelDegis),
+        SeritAraci.cetvel => dugme(x.ad, simge, secili, cetvelDegis),
         SeritAraci.kilit => dugme(
           kilitli ? 'Sayfanın kilidini aç'.tr : 'Sayfayı kilitle'.tr,
           simge,
-          kilitli,
+          secili,
           kilitDegis,
         ),
-        _ => dugme(
-          x.ad,
-          simge,
-          !okuma && a.arac == x.arac,
-          () => arac(x.arac!),
-        ),
+        _ => dugme(x.ad, simge, secili, () => arac(x.arac!)),
       };
     }
 
     final l = [
-      dugme('Ekle'.tr, Simge(S.arti, boyut: 24, renk: r.yazi), false, ekle),
-      if (oku case final f?)
-        dugme('Okuma hali'.tr, Simge(S.oku, boyut: 24, renk: r.yazi), okuma, f),
+      dugme('Ekle'.tr, Simge(S.arti, renk: yazi(false)), false, ekle),
+      dugme('Gezinme'.tr, Simge(S.el, renk: yazi(gezinme)), gezinme, gez),
       for (final x in seritteki(a)) araci(x),
     ];
-    final son = [
-      Container(width: 1, height: 24, color: r.panelSecili),
-      dugme(
-        'Araç şeridini düzenle'.tr,
-        Simge(S.seritDuzeni, boyut: 22, renk: r.yazi),
-        false,
-        duzenle,
-      ),
-    ];
+    final duzen = dugme(
+      'Araç şeridini düzenle'.tr,
+      Simge(S.seritDuzeni, renk: yazi(false)),
+      false,
+      duzenle,
+    );
     if (hap) {
       return Cam(
         kose: hapBoyu / 2,
@@ -140,10 +149,11 @@ class CizimSeridi extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 13),
               child: Row(
                 children: [
-                  for (final (i, w) in [...l, ...son].indexed) ...[
-                    if (i > 0) const SizedBox(width: 9),
-                    w,
-                  ],
+                  for (final (i, w) in [
+                    ...l,
+                    Container(width: 1, height: 24, color: r.panelSecili),
+                    duzen,
+                  ].indexed) ...[if (i > 0) const SizedBox(width: 9), w],
                 ],
               ),
             ),
@@ -152,24 +162,25 @@ class CizimSeridi extends StatelessWidget {
       );
     }
     return Container(
-      color: r.panel,
-      height: 58,
-      child: LayoutBuilder(
-        builder: (_, k) => SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minWidth: k.maxWidth - 20),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (final (i, w) in [...l, ...son].indexed) ...[
-                  if (i > 0) const SizedBox(width: 7),
-                  w,
-                ],
-              ],
+      height: yukseklik,
+      decoration: BoxDecoration(
+        color: r.panel,
+        border: Border(top: BorderSide(color: r.cizgi)),
+      ),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 5),
+        child: Row(
+          children: [
+            ...l,
+            Container(
+              width: 1,
+              height: 24,
+              margin: const EdgeInsets.symmetric(horizontal: 5),
+              color: r.panelSecili,
             ),
-          ),
+            duzen,
+          ],
         ),
       ),
     );

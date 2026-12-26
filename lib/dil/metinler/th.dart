@@ -853,7 +853,8 @@ const thMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       'จะขออนุญาตใช้กล้อง ไมโครโฟน และการแจ้งเตือนเฉพาะเมื่อใช้คุณสมบัตินั้น',
   'Reklam ve kullanım takibi yoktur.': 'ไม่มีโฆษณาและไม่มีการติดตามการใช้งาน',
-  'Okuma hali': 'โหมดอ่าน',
-  'Okuma hali, parmak kaydırır': 'โหมดอ่าน ใช้นิ้วเลื่อน',
+  'Gezinme': 'เลื่อน',
+  'Gezinme açık, hiçbir şey çizilmez': 'เปิดโหมดเลื่อน จะไม่วาดอะไร',
+  'Gezinme kapandı': 'ปิดโหมดเลื่อนแล้ว',
   'Sayfa kilitlendi, çizebilirsin': 'ตรึงหน้าแล้ว วาดได้เลย',
 };

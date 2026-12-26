@@ -7,6 +7,7 @@ import '../ortak/simgeler.dart';
 import 'cizim_araclari.dart';
 import 'cizim_simgeleri.dart';
 import 'kalem_resmi.dart';
+import 'kursun_dokusu.dart';
 import 'murekkep.dart';
 import 'ogeler.dart';
 import 'palet.dart';
@@ -898,20 +899,19 @@ class _KalemOrnegi extends StatelessWidget {
 }
 
 class _OrnekBoyaci extends CustomPainter {
-  _OrnekBoyaci(this.k, this.renk);
+  _OrnekBoyaci(this.k, this.renk) : super(repaint: KursunDokusu.degisti);
   final KalemAyari k;
   final Color renk;
 
   @override
-  void paint(Canvas t, Size b) => t.drawPath(
+  void paint(Canvas t, Size b) => ornekCiz(
+    t,
     Path()
       ..moveTo(6, b.height * .65)
       ..cubicTo(24, -4, 34, b.height + 6, b.width - 6, b.height * .3),
-    Paint()
-      ..color = renk.withValues(alpha: k.etkinOpaklik)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = k.tur.kalinlik(k.kalinlik.toDouble()).clamp(1.2, 18)
-      ..strokeCap = StrokeCap.round,
+    k.tur,
+    renk.withValues(alpha: k.etkinOpaklik),
+    k.tur.kalinlik(k.kalinlik.toDouble()).clamp(1.2, 18),
   );
 
   @override

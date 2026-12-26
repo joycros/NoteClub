@@ -869,7 +869,8 @@ const idMetinler = <String, String>{
       'Izin kamera, mikrofon, dan notifikasi hanya diminta saat fiturnya dipakai.',
   'Reklam ve kullanım takibi yoktur.':
       'Tidak ada iklan dan tidak ada pelacakan penggunaan.',
-  'Okuma hali': 'Mode baca',
-  'Okuma hali, parmak kaydırır': 'Mode baca, jari menggulir',
+  'Gezinme': 'Geser',
+  'Gezinme açık, hiçbir şey çizilmez': 'Geser aktif, tidak ada yang digambar',
+  'Gezinme kapandı': 'Geser nonaktif',
   'Sayfa kilitlendi, çizebilirsin': 'Halaman ditahan, kamu bisa menggambar',
 };

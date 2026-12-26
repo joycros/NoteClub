@@ -158,14 +158,14 @@ def kilit():
 
 
 def yeniden():
-    """Yeniden açılınca kilitsiz, okuma halindedir; düğmesiyle okumaya dönülür."""
+    """Yeniden açılınca kilitsiz, okuma halindedir; Gezinme ile yine kayar."""
     n = cizgi()
     ac_pdf()
     k = kagit()
     it(k, .6, .4, ms=500, bekle=1.5)
     seritte("Kalem", bekle=1.2)
     cek("08_kalem")
-    seritte("Okuma hali", bekle=2.5)
+    seritte("Gezinme", bekle=2.5)
     it(k, .6, .4, ms=500, bekle=1.5)
     cek("09_okumaya_dondu")
     dokun("Geri", bekle=2)
@@ -188,7 +188,7 @@ def don():
         once = resim(k)
         it(k, .7, .3)
         degisti(k, once, "Çevrilince sayfa kaymadı")
-        bul("Okuma hali")
+        bul("Gezinme")
         cek(f"10_yon_{yon}")
     dokun("Geri", bekle=1.5)
 

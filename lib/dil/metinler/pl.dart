@@ -875,7 +875,9 @@ const plMetinler = <String, String>{
       'O dostęp do aparatu, mikrofonu i powiadomień aplikacja pyta dopiero przy użyciu danej funkcji.',
   'Reklam ve kullanım takibi yoktur.':
       'Nie ma reklam ani śledzenia użytkowania.',
-  'Okuma hali': 'Tryb czytania',
-  'Okuma hali, parmak kaydırır': 'Tryb czytania, palec przewija',
+  'Gezinme': 'Przesuwanie',
+  'Gezinme açık, hiçbir şey çizilmez':
+      'Przesuwanie włączone, nic się nie rysuje',
+  'Gezinme kapandı': 'Przesuwanie wyłączone',
   'Sayfa kilitlendi, çizebilirsin': 'Strona unieruchomiona, możesz rysować',
 };

@@ -861,7 +861,8 @@ const hiMetinler = <String, String>{
   'Kamera, mikrofon ve bildirim izinleri yalnız o özelliği kullanırken sorulur.':
       'कैमरा, माइक और नोटिफ़िकेशन की अनुमति सिर्फ़ उस सुविधा के इस्तेमाल पर माँगी जाती है।',
   'Reklam ve kullanım takibi yoktur.': 'न विज्ञापन हैं, न इस्तेमाल पर नज़र।',
-  'Okuma hali': 'पढ़ने का मोड',
-  'Okuma hali, parmak kaydırır': 'पढ़ने का मोड, उँगली से स्क्रॉल',
+  'Gezinme': 'खिसकाएँ',
+  'Gezinme açık, hiçbir şey çizilmez': 'खिसकाना चालू है, कुछ नहीं बनेगा',
+  'Gezinme kapandı': 'खिसकाना बंद है',
   'Sayfa kilitlendi, çizebilirsin': 'पेज स्थिर है, आप बना सकते हैं',
 };

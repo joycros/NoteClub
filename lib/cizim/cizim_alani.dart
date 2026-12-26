@@ -18,6 +18,8 @@ import 'cizim_denetimi.dart';
 import 'damlalik.dart';
 import 'gorunum.dart';
 import 'metin_bandi.dart';
+import 'kalem_hissi.dart';
+import 'kalem_izi.dart';
 import 'murekkep.dart';
 import 'ogeler.dart';
 import 'sayfa_tutamagi.dart';
@@ -32,6 +34,7 @@ class CizimAlani extends StatefulWidget {
     required this.resimler,
     required this.kilitli,
     this.okuma = false,
+    this.gezinme = false,
     this.ustPay = 0,
     this.altPay = 0,
     required this.cetvel,
@@ -51,6 +54,9 @@ class CizimAlani extends StatefulWidget {
 
   /// PDF okunuyor: parmak kaydırır, yalnız ekran kalemi çizer.
   final bool okuma;
+
+  /// Hiçbir şey çizilmez; ekran kalemi de parmak gibi kaydırır.
+  final bool gezinme;
 
   /// Tablette kâğıdın üstünde yüzen araç hapının örttüğü yer.
   final double ustPay;
@@ -101,7 +107,11 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
   Offset _son = Offset.zero;
   DateTime _basi = DateTime(0);
   Duration _sonAn = Duration.zero;
-  double _basinc = .5;
+  final _his = KalemHissi();
+
+  /// Kurşun kalem değdiği anda ne kadar yatıktı.
+  double _egim = 0;
+  bool _basincli = false;
   double _yol = 0;
   bool _panelKapandi = false;
   bool _geciciSilgi = false;
@@ -210,7 +220,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
 
   void _indi(PointerDownEvent e) {
     _savrulma.stop();
-    final kalem = _kalemMi(e);
+    final kalem = _kalemMi(e) && !widget.gezinme;
     if (kalem) {
       _sonKalem = DateTime.now();
       if (!a.kalemGoruldu) {
@@ -284,7 +294,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
 
   void _oynadi(PointerMoveEvent e) {
     if (_yoksay.contains(e.pointer)) return;
-    if (_kalemMi(e)) _sonKalem = DateTime.now();
+    if (_kalemMi(e) && !widget.gezinme) _sonKalem = DateTime.now();
     if (_parmaklar.containsKey(e.pointer)) {
       _parmaklar[e.pointer] = e.localPosition;
     }
@@ -298,7 +308,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
 
   void _son_(PointerEvent e, {required bool iptal}) {
     if (_yoksay.remove(e.pointer)) return;
-    if (_kalemMi(e)) _sonKalem = DateTime.now();
+    if (_kalemMi(e) && !widget.gezinme) _sonKalem = DateTime.now();
     _parmaklar.remove(e.pointer);
     if (_ikili != null) {
       _ikili = null;
@@ -456,7 +466,10 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     _basi = DateTime.now();
     _sonAn = e.timeStamp;
     _yol = 0;
-    _basinc = _basincOku(e);
+    final okunan = _basincOku(e);
+    _basincli = okunan != null;
+    _his.basla(okunan);
+    _egim = _kalemMi(e) ? e.tilt : 0;
     _yapistirYeri = null;
     _geciciSilgi =
         e.kind == PointerDeviceKind.invertedStylus ||
@@ -481,7 +494,7 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
         _n.clear();
         if (_is == _Is.ciz) _kenar = widget.cetvel.kenar(p);
         _bandiAra(p);
-        _noktaEkle(p, _basinc);
+        _noktaEkle(p, _his.basinc);
       case Arac.silgi:
         _silmeyeBasla(p);
       case Arac.sec:
@@ -515,8 +528,9 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     d.canli.ver();
   }
 
-  double _basincOku(PointerEvent e) {
-    if (!_kalemMi(e) || e.pressureMax <= e.pressureMin) return .5;
+  /// Ekran kaleminin basıncı; parmakta ve basınç bilmeyen kalemde boştur.
+  double? _basincOku(PointerEvent e) {
+    if (!_kalemMi(e) || e.pressureMax <= e.pressureMin) return null;
     return ((e.pressure - e.pressureMin) / (e.pressureMax - e.pressureMin))
         .clamp(0.02, 1.0);
   }
@@ -567,17 +581,16 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     switch (_is) {
       case _Is.ciz:
         if (adim < .8) return;
-        final kalem = a.etkinKalem;
-        if (_kalemMi(e)) {
-          _basinc += (_basincOku(e) - _basinc) * .55;
-        } else if (kalem.tur == CizgiTuru.dolma ||
-            kalem.tur == CizgiTuru.firca) {
-          // Parmakta basınç yoktur; hızlı çizilen yer incelir.
-          final ms = math.max(1, (e.timeStamp - _sonAn).inMicroseconds / 1000);
-          final hedef = (.62 - adim / ms * .16).clamp(.26, .62);
-          _basinc += (hedef - _basinc) * .25;
-        }
-        _noktaEkle(p, _basinc);
+        final okunan = _basincOku(e);
+        _basincli = okunan != null;
+        _his.ilerle(
+          a.etkinKalem.tur,
+          adim: adim,
+          inis: p.dy - _son.dy,
+          ms: (e.timeStamp - _sonAn).inMicroseconds / 1000,
+          okunan: okunan,
+        );
+        _noktaEkle(p, _his.basinc);
       case _Is.sekil:
         _n.length = 3;
         _noktaEkle(p, .5);
@@ -916,8 +929,10 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
       return _cizgi(k, Float32List.fromList(f), kalinlik: bant.boy);
     }
     if (k.duzlestir && n.length > 6) {
-      n = [...n.take(3), ...n.skip(n.length - 3)];
-      if (k.tur != CizgiTuru.dolma) n[2] = n[5] = .5;
+      n = dumduz(n);
+    }
+    if (k.hat == HatTuru.duz && !_basincli) {
+      n = uclariIncelt(n, k.tur, k.tur.kalinlik(k.kalinlik.toDouble()));
     }
     final f = Float32List.fromList(n);
     if (k.hat == HatTuru.incelen && f.length > 3) {
@@ -944,14 +959,20 @@ class _CizimAlaniState extends State<CizimAlani> with TickerProviderStateMixin {
     return _cizgi(k, s);
   }
 
-  Cizgi _cizgi(KalemAyari k, Float32List n, {double? kalinlik}) => Cizgi(
-    tur: k.tur,
-    hat: k.tur.fosforlu ? HatTuru.duz : k.hat,
-    renk: k.renk,
-    kalinlik: kalinlik ?? k.tur.kalinlik(k.kalinlik.toDouble()),
-    opaklik: k.etkinOpaklik,
-    noktalar: n,
-  );
+  Cizgi _cizgi(KalemAyari k, Float32List n, {double? kalinlik}) {
+    final egim = k.tur == CizgiTuru.kursun
+        ? kursunEgimi(_egim)
+        : (en: 1.0, koyuluk: 1.0);
+    return Cizgi(
+      tur: k.tur,
+      hat: k.tur.fosforlu ? HatTuru.duz : k.hat,
+      renk: k.renk,
+      kalinlik: kalinlik ?? k.tur.kalinlik(k.kalinlik.toDouble()) * egim.en,
+      opaklik: k.etkinOpaklik * egim.koyuluk,
+      noktalar: n,
+      gercek: gercekKalemler.contains(k.tur),
+    );
+  }
 
   // Görünüm
 

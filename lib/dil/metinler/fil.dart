@@ -873,7 +873,8 @@ const filMetinler = <String, String>{
       'Hinihingi lang ang pahintulot sa camera, mikropono at notification kapag ginamit mo ang feature na iyon.',
   'Reklam ve kullanım takibi yoktur.':
       'Walang ad at walang pagsubaybay sa paggamit.',
-  'Okuma hali': 'Mode sa pagbasa',
-  'Okuma hali, parmak kaydırır': 'Mode sa pagbasa, daliri ang pang-scroll',
+  'Gezinme': 'Pag-usad',
+  'Gezinme açık, hiçbir şey çizilmez': 'Naka-on ang pag-usad, walang iguguhit',
+  'Gezinme kapandı': 'Naka-off ang pag-usad',
   'Sayfa kilitlendi, çizebilirsin': 'Nakapirmi ang pahina, puwede kang gumuhit',
 };

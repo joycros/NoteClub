@@ -877,7 +877,8 @@ const frMetinler = <String, String>{
       'L\'accès à l\'appareil photo, au micro et aux notifications n\'est demandé que lorsque tu utilises la fonction.',
   'Reklam ve kullanım takibi yoktur.':
       'Il n\'y a ni publicité ni suivi de l\'utilisation.',
-  'Okuma hali': 'Mode lecture',
-  'Okuma hali, parmak kaydırır': 'Mode lecture, le doigt fait défiler',
+  'Gezinme': 'Déplacer',
+  'Gezinme açık, hiçbir şey çizilmez': 'Déplacer activé, rien ne se dessine',
+  'Gezinme kapandı': 'Déplacer désactivé',
   'Sayfa kilitlendi, çizebilirsin': 'Page fixée, tu peux dessiner',
 };
