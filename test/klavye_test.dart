@@ -497,6 +497,32 @@ void main() {
     });
   }
 
+  // Yavaş tablette klavye daha inerken kutudan seçilir.
+  for (final yutar in [false, true]) {
+    testWidgets('Klavye inerken + kutusundan seçilince klavye geri gelir, '
+        'imleç kaybolmaz (${yutar ? 'telefon isteği yutar' : 'telefon '
+                  'isteği alır'})', (t) async {
+      final e = await ac(t, notlar['kısa not']!());
+      final k = IstekliKlavye(t, yutar: yutar);
+      await k.kare(2);
+      for (var n = 1; n < 9; n++) {
+        await t.tap(find.textContaining('İkinci satır', findRichText: true));
+        await k.kare(40);
+        expect(k.boy, IstekliKlavye.tam);
+        await t.tap(dugme('Ekle').last);
+        await k.kare(n);
+        await t.tap(find.text(n.isEven ? 'Maddeli liste' : 'Aç kapa listesi'));
+        await k.kare(120);
+        expect(find.byType(EklePaneli), findsNothing);
+        expect(e.selection, isNotNull, reason: '$n: imleç kayboldu');
+        expect(k.boy, IstekliKlavye.tam, reason: '$n: klavye gelmedi');
+        k.geriTusu();
+        await k.kare(120);
+        expect(k.boy, 0.0, reason: '$n: klavye kapanmadı');
+      }
+    });
+  }
+
   for (final boyut in const [Size(400, 860), Size(1280, 800)]) {
     testWidgets('Yazıdan başlığa dokununca imleç '
         'yalnız başlıkta kalır (${boyut.width.round()})', (t) async {

@@ -551,7 +551,20 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     } else {
       e.selectionExtraInfo = null;
       e.service.keyboardService?.enableKeyBoard(s);
+      _kutudanDon();
     }
+  }
+
+  /// Kutudan bir şey seçilince klavye geri istenir. Klavye o an daha iniyorsa
+  /// Android isteği yutabilir; imleç bırakılmaz, klavye yeniden istenir.
+  void _kutudanDon() {
+    _donusSaati?.cancel();
+    _inisteDokunuldu = true;
+    _donusSaati = Timer(const Duration(milliseconds: 900), () {
+      // Seçilen şey bir pencere açtıysa klavye ona karışmasın.
+      if (_donusBitti() || ModalRoute.of(context)?.isCurrent == false) return;
+      _klavyeyiIste();
+    });
   }
 
   void _klavyeyiKapat() {
