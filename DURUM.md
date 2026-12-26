@@ -15,7 +15,8 @@
 - `test/senaryo`: kurgusal senaryolar. Liste: `flutter test -x ekran --file-reporter json:sonuc.json`, sonra `python3 araclar/senaryo_listesi.py sonuc.json`.
 - `araclar/dene_genel.py` (emülatör): ani kapanma, bellek boşaltma, izin reddi, dolu telefon, en büyük yazı, 6000 not, günlük kullanım.
 - `araclar/dene_v103.py` (emülatör): Hakkında, yazdırma ("PDF olarak kaydet" ile), sonradan eklenen on dil.
-- `araclar/dene_okuma.py`, `dene_panel.py`, `dene_klavye.py` (emülatör): PDF okuma, tutamak, kilit; + ve Aa kutusu; klavye inerken dokunma (önce v1.0.3 ile sayılır). İlk ikisi tablette de çalışır.
+- `araclar/dene_okuma.py`, `dene_panel.py`, `dene_klavye.py`, `dene_gec.py` (emülatör): PDF okuma, tutamak, kilit; + ve Aa kutusu; klavye inerken dokunma (önce v1.0.3 ile sayılır); geç gelen klavye. Hepsi tablette de çalışır.
+- Android 10 emülatöründe bir kez, uygulama açılırken emülatörün ekran sürücüsü çöktü (`1.raster`); ikinci koşuda bütün denemeler geçti. Uygulama kodundan kaynaklandığına dair iz yok.
 - `araclar/dene_yedek.py` ve `dene_yedek_v103.py` (emülatör): v1.0.1 ve v1.0.3 içi dolu bırakılır; hem üstüne kurma hem yedekten geri yükleme sonrası bütün kayıtlar ve dosyalar tek tek karşılaştırılır.
 - "Yayınla" imzalı APK'yı hem bir önceki hem ilk sürümün üstüne kurar, ayrıca uzun denemeleri imzalı APK ile çalıştırır.
 
@@ -72,6 +73,7 @@ Kullanıcı 26 Aralık 02:06'da "Hepsiyle başla" dedi: düzeltmeler ve iki yeni
 - **Sayfa kilidi:** kilitli sayfa kaymaz ve büyümez, parmakla çizilir. Kilit saklanmaz: kilitli açılan PDF ilk sayfasında takılı kalırdı. Eski sürümde kilitli bırakılmış sayfa kilitsiz açılır, çizgileri durur. Kilitliyken "Geri al" çalışır; "Sayfa ekle" ve tutamak görünmez. "Parmakla çiz" elle kapatıldıysa kilitte de parmak çizmez.
 - **Tutamak:** birden çok sayfası olan PDF ve çizimde, kaydırınca sağda sayfa numarasıyla görünür.
 - **+ ve Aa kutusu:** editör, imleç tutamacını 3 saniye sonra gizlerken klavyeyi çağırıyordu; artık çağırmaz. Kutudan önce istenmiş ama geç gelen klavye geri gönderilir.
+- **Klavye kutuyu örtmesin:** yavaş tablette tek "kapan" isteği yutulabiliyor. Kutu açıkken klavye ekranda kalırsa 0,7 saniye arayla üç kez daha istenir; yine inmezse kutu yerini klavyeye bırakır (`_ortulmesin`).
 - **Klavye inerken dokunma:** iki neden vardı. Editör, imleç yerinden oynamadıysa klavyeyi yeniden istemiyordu; Android de inmekte olan klavye için gelen isteği yutabiliyordu. Artık her dokunuşta istenir, klavye kapanınca bir kez daha istenir (`_yaziyaDokunuldu`, `_klavyeKapandi`). Yalnız gerçek dokunuş sayılır; geri tuşundan sonra dokunulmazsa klavye kapalı kalır.
 - **Arama:** aksansız yazı kopyalanmaz, yalnız ekrana sığan sonuçlar hazırlanır, klavye açılırken arama yinelenmez.
 - **Kalem renkleri** temaya değil kâğıda göre görünür. **Büyük yazı:** en uzun sözcüğü sığmayan başlık küçülür, sözcük bölünmez.

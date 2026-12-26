@@ -23,6 +23,7 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 |---|---|
 | Nottaki + ve Aa kutusu 3 saniye sonra kendiliğinden kapanıyor, klavye geliyordu | v1.0.4'te düzeldi |
 | Klavye geri tuşuyla inerken yazıya dokununca klavye geri gelmiyordu | v1.0.4'te düzeldi |
+| Tablette klavye geç gelince açık + kutusunun üstünü örtüyordu | v1.0.4 çıkmadan düzeldi |
 | 6000 not varken arama yavaş telefonda uygulamayı donduruyordu | v1.0.4'te düzeldi |
 | PDF ve çizimde iki parmakla kaydırıp bırakınca sayfa akmadan duruyordu | v1.0.4'te düzeldi |
 | Yazdırılan çizimin kâğıdı ekrandaki gibi hafif kırık beyazdı, yazıcı zemini nokta nokta basacaktı | v1.0.3'te düzeldi |
@@ -59,6 +60,7 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | E10 | + ve Aa kutusu açılıp 6 saniye beklenir, başlığa geçilir (telefon; tablette iki yönde ve klavyesiz de) | Kutu açık, klavye kapalı kalır |
 | E11 | Klavye geri tuşuyla inerken aynı yere ve başka yere, 0 ile 0,7 saniye arasında on ayrı anda dokunulur | Klavye her seferinde geri gelir; dokunulmazsa kapalı kalır |
 | E12 | v1.0.3 içi dolu bırakılır; üstüne yenisi kurulur, ayrıca yedeği temiz kuruluma yüklenir | Bütün kayıtlar ve dosyalar aynı kalır |
+| E13 | Yazıya dokunulup klavye gelmeden, 0 ile 1,2 saniye arasında + ya da Aa açılır (telefon ve tablet) | Kutu ile klavye üst üste kalmaz; yazıya dokununca klavye gelir |
 
 <!-- liste -->
 
