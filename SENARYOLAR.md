@@ -26,6 +26,7 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 |---|---|
 | Klavye daha inerken + kutusundan bir şey seçilince klavye gelmiyor, imleç kayboluyor, ardından yazılan harfler boşa gidiyordu | v1.0.6'da düzeldi |
 | Tablette yazarken + kutusundan bir şey seçilince klavye geri gelmiyordu; yazıya yeniden dokunmak gerekiyordu | v1.0.6'da düzeldi |
+| Tablete bağlı klavyede sözcükten hemen sonra basılan Enter yeni satır açmıyor, yazı aynı satırın içinde alta geçiyordu | v1.0.6'da düzeldi |
 | Aç kapa oku ile başlığı ekran okuyucuda tek düğme sayılıyordu; oka basınca başlığa gidiliyordu | v1.0.6'da düzeldi |
 | Nottaki + ve Aa kutusu 3 saniye sonra kendiliğinden kapanıyor, klavye geliyordu | v1.0.4'te düzeldi |
 | Klavye geri tuşuyla inerken yazıya dokununca klavye geri gelmiyordu | v1.0.4'te düzeldi |

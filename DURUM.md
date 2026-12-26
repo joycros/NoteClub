@@ -82,8 +82,9 @@ Kullanıcı not içindeki çizimleri 26 Aralık 13:10'da, aç kapayı 13:24'te �
 - **Kâğıtlar:** sondaki boş kâğıtlar notta sayılmaz (paylaşmadaki kural). İlk bakışta dolu olan ilk kâğıt gelir. Son bakılan kâğıt uygulama açıkken hatırlanır, kaydedilmez. Kâğıtların boyu farklıysa kutu kaydırdıkça uzar ya da kısalır.
 - **Çoğalt** çizgileri de kopyalar; kopya hemen altta ayrı satırdır. **Resim olarak paylaş** kutuda görünen kâğıdı verir.
 - **PDF:** kâğıtta kaydırılamadığı için bütün kâğıtlar alt alta gelir. Yazdırırken koyu kâğıt beyaza döner (çizim sayfasındaki yazdırma gibi); PDF paylaşırken rengi durur.
-- **Aç kapa:** + menüsünden gelen kapalıdır; altında satırları olan bir satırdan yapılırsa onlar gizlenmesin diye açık kalır. Ok, içinde yalnız boş satır varsa gridir. Dolu başlığın en başında Enter, üstüne boş liste açar. Kapalı listenin altındaki satırın başında silme tuşu yazıyı görünen başlığa ekler (`kapaliAcKapayaBirlestir`; ekran klavyesinde `AcKapaSilme`).
+- **Aç kapa:** + menüsünden gelen kapalıdır; altında satırları olan bir satırdan yapılırsa onlar gizlenmesin diye açık kalır. Ok, içinde yalnız boş satır varsa gridir. Dolu başlığın en başında Enter, üstüne boş liste açar. Kapalı listenin altındaki satırın başında silme tuşu yazıyı görünen başlığa ekler (`kapaliAcKapayaBirlestir`; ekran klavyesinde `AcKapaSilme`, `klavye_olaylari.dart`).
 - **Kutudan seçince klavye:** klavye inerken gelen istek yutulabilir; seçimden sonra klavye inince ve 0,9 saniye sonra bir daha istenir, imleç bırakılmaz (`_kutudanDon`). Tabletin yüzen kutusu da klavyeyle açıldıysa klavyeyi geri ister.
+- **Enter:** bazı klavyeler (tablete bağlı klavyede Gboard) Enter'ı önerisi süren sözcükle birlikte gönderir; editör bunu satır sonu olarak yazıya katıyordu. `klavye_olaylari.dart` (`SatirSonu`) sözcüğü yazar, sonra gerçek Enter'ı çalıştırır ve klavyeye yeni satırı bildirir (`enter_test`).
 - Örnek nottaki grafiğin kâğıdı 420 × 300 oldu; bütün kâğıt görününce altında boşluk kalıyordu. Yalnız yeni kurulumda.
 
 ## v1.0.5 kararları

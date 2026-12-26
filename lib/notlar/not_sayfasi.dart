@@ -24,6 +24,7 @@ import '../kitaplik/sil_onayi.dart';
 import '../kitaplik/yan_yana.dart';
 import '../ortak/resim_goster.dart';
 import '../ortak/secilen_simgeler.dart';
+import 'klavye_olaylari.dart';
 import 'not_baglantisi.dart';
 import 'geri_alma.dart';
 import 'not_gorunumu.dart';
@@ -120,7 +121,9 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && !e.isDisposed) {
-        e.service.keyboardService?.registerInterceptor(AcKapaSilme());
+        e.service.keyboardService
+          ?..registerInterceptor(AcKapaSilme())
+          ..registerInterceptor(SatirSonu());
       }
     });
     if (eski != null) {
@@ -589,7 +592,10 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     _imlecSaati?.cancel();
     unawaited(_kapat());
     _dinleyici?.cancel();
-    _kaydirma?.dispose();
+    // Sayfa, ekranın döndüğü karede kapanırsa liste yerini bu karenin sonunda
+    // bildirir; önce atılırsa atılmış nesneye yazardı.
+    final k = _kaydirma;
+    WidgetsBinding.instance.addPostFrameCallback((_) => k?.dispose());
     _editor?.dispose();
     _baslik.dispose();
     _baslikOdagi.dispose();

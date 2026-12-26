@@ -289,9 +289,10 @@ def ac_kapa():
     cek("g06_kapali")
     dokun("Geri", bekle=2) if not klavye_acik() else (geri(1.5), dokun("Geri", bekle=2))
 
+    # Tablette klavye ilk harfi kendisi büyütür.
     def oku(c):
         j = json.loads(c.execute("SELECT icerik FROM sayfalar WHERE baslik = 'Listeler'").fetchone()[0])
-        return [(n["type"], "".join(x["insert"] for x in n["data"]["delta"]), len(n.get("children", [])))
+        return [(n["type"], "".join(x["insert"] for x in n["data"]["delta"]).lower(), len(n.get("children", [])))
                 for n in j["document"]["children"]]
     l = veriyle(oku, yalniz_oku=True)
     print(l)

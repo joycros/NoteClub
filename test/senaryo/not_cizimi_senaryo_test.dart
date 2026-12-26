@@ -17,6 +17,7 @@ import 'package:noteclub/notlar/geri_alma.dart';
 import 'package:noteclub/notlar/not_icerigi.dart';
 import 'package:noteclub/notlar/not_islemleri.dart';
 import 'package:noteclub/notlar/not_pdf.dart';
+import 'package:noteclub/notlar/klavye_olaylari.dart';
 import 'package:noteclub/notlar/parcalar/ac_kapa_parcasi.dart';
 import 'package:noteclub/notlar/parcalar/cizim_parcasi.dart';
 import 'package:noteclub/ortak/simgeler.dart';

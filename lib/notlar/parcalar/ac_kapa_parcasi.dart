@@ -1,6 +1,5 @@
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../dil/dil.dart';
 import '../../ortak/parcalar.dart';
@@ -112,15 +111,6 @@ bool kapaliAcKapayaBirlestir(EditorState e) {
     );
   e.apply(t);
   return true;
-}
-
-/// Ekran klavyesinin silme tuşu editöre kısayollardan geçmeden gelir.
-class AcKapaSilme extends AppFlowyKeyboardServiceInterceptor {
-  @override
-  Future<bool> interceptDelete(
-    TextEditingDeltaDeletion deletion,
-    EditorState editorState,
-  ) async => kapaliAcKapayaBirlestir(editorState);
 }
 
 class AcKapaBuilder extends BlockComponentBuilder {
