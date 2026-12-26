@@ -9,6 +9,7 @@
 - **v1.0.3:** on dil daha, Yazdır, "NoteClub hakkında", çatallama aracı ve rehberi. Çıktı, tam sürüm.
 - **v1.0.4:** kutu, klavye, arama ve kaydırma hataları; PDF okuma hali ve yeni sayfa kilidi. Çıktı, tam sürüm (26 Aralık 05:56).
 - **v1.0.5:** altı kalemin gerçek izi, notunkine benzeyen araç şeridi, araçsız açılan çizim ve Gezinme. Çıktı, tam sürüm (26 Aralık 14:08). 1393 test, 689 senaryo, imzalı APK ile 14 emülatör işi geçti.
+- **v1.0.6:** not içinde bütün kâğıdı gösteren çizimler (boyut, yan yana, kâğıt geçişi, açıklama, çoğalt, paylaş) ve yeni aç kapa. Yayına hazırlanıyor.
 - **Sıradaki adım:** Zenda (2.0) bu kaynaktan kopyalanacak; kullanıcı "başla" demeden başlanmaz.
 
 ## Genel test
@@ -20,7 +21,8 @@
 - `araclar/dene_kalemler.py` (emülatör, telefon ve tablet): altı kalem, araçsız açılış, Gezinme, şeridin sonu.
 - GitHub'daki `gecici-acilis` dalı bu ölçümden kaldı, silinebilir.
 - Android 10 emülatöründe uygulama ara sıra açılış ekranında takılıyor (v1.0.4'te de). İş parçacıkları ölçüldü: çizim parçacığı emülatörün kendi ekran sürücüsünde (`QemuPipeStream`, `gralloc.ranchu`) cevap bekliyor; uygulama kodu değil, gerçek telefonda bu sürücü yoktur. Orada düşen deneme yeniden çalıştırılır.
-- `araclar/dene_yedek.py` ve `dene_yedek_v103.py` (emülatör): v1.0.1 ve v1.0.3 içi dolu bırakılır; hem üstüne kurma hem yedekten geri yükleme sonrası bütün kayıtlar ve dosyalar tek tek karşılaştırılır.
+- `araclar/dene_v106.py` (emülatör, telefon ve tablet): not içindeki çizimler, menüsü, yan yana, paylaşma; gerçek klavyeyle aç kapa; 45 çizimli not.
+- `araclar/dene_yedek.py`, `dene_yedek_v103.py` ve `dene_yedek_v105.py` (emülatör): v1.0.1, v1.0.3 ve v1.0.5 içi dolu bırakılır; hem üstüne kurma hem yedekten geri yükleme sonrası bütün kayıtlar ve dosyalar tek tek karşılaştırılır.
 - "Yayınla" imzalı APK'yı hem bir önceki hem ilk sürümün üstüne kurar, ayrıca uzun denemeleri imzalı APK ile çalıştırır.
 
 ## Yalnız gerçek telefonda denenebilecekler
@@ -70,6 +72,18 @@ Kalem basıncı, eğimi ve avuç içi, kalem izlerinin ekrandaki dokusu ve akıc
 | v1.0.3 | çıktı, tam sürüm |
 | v1.0.4 | çıktı, tam sürüm |
 | v1.0.5 | çıktı, tam sürüm |
+| v1.0.6 | hazırlanıyor |
+
+## v1.0.6 kararları
+Kullanıcı not içindeki çizimleri 26 Aralık 13:10'da, aç kapayı 13:24'te çizimlerden onayladı, 14:25'te "Başla" dedi.
+- **Çizim parçası** (`cizim_parcasi.dart`, kutusu `cizim_sayfalari.dart`): düğümün alanları `cizim` (kimlik), `oran` (,45 / ,7 / 1), `aciklama`, `yan`. Aynı satırdaki ikinci çizim ayrı parça değil, `yan` alanındaki aynı alanlardır: satır tek parça gibi taşınır, silinir, geri alınır. v1.0.5 bu alanları göstermez ama silmez.
+- **Eski çizimler:** boyu yazılmamış çizim Orta sayılır; not açılınca kaydı değişmez.
+- **Yan yana:** ikisi yeri eşit bölüşür; menülerinde Boyut ve "Yanına çizim ekle" yoktur, bir satırda en çok iki çizim durur. Biri kaldırılınca diğeri kendi boyuna döner. Boyları farklı kâğıtlar üstten hizalanır.
+- **Kâğıtlar:** sondaki boş kâğıtlar notta sayılmaz (paylaşmadaki kural). İlk bakışta dolu olan ilk kâğıt gelir. Son bakılan kâğıt uygulama açıkken hatırlanır, kaydedilmez. Kâğıtların boyu farklıysa kutu kaydırdıkça uzar ya da kısalır.
+- **Çoğalt** çizgileri de kopyalar; kopya hemen altta ayrı satırdır. **Resim olarak paylaş** kutuda görünen kâğıdı verir.
+- **PDF:** kâğıtta kaydırılamadığı için bütün kâğıtlar alt alta gelir. Yazdırırken koyu kâğıt beyaza döner (çizim sayfasındaki yazdırma gibi); PDF paylaşırken rengi durur.
+- **Aç kapa:** + menüsünden gelen kapalıdır; altında satırları olan bir satırdan yapılırsa onlar gizlenmesin diye açık kalır. Ok, içinde yalnız boş satır varsa gridir. Dolu başlığın en başında Enter, üstüne boş liste açar. Kapalı listenin altındaki satırın başında silme tuşu yazıyı görünen başlığa ekler (`kapaliAcKapayaBirlestir`; ekran klavyesinde `AcKapaSilme`).
+- Örnek nottaki grafiğin kâğıdı 420 × 300 oldu; bütün kâğıt görününce altında boşluk kalıyordu. Yalnız yeni kurulumda.
 
 ## v1.0.5 kararları
 Kullanıcı 26 Aralık 12:00'de "6 farklı kalem var, mantığını iyi araştır, ona göre yap" dedi; Samsung Notes videosu ölçüldü (en, renk, hız). Şerit çizimini 12:31'de onayladı.
@@ -150,6 +164,11 @@ Kullanıcı 26 Aralık 02:06'da "Hepsiyle başla" dedi: düzeltmeler ve iki yeni
 | Dil bizde yok ya da kayıttaki dil tanınmıyor | İngilizce ya da telefonun dili | senaryo DL16, DL27 |
 | Yazarken dil değişir | Yazı ve imleç yerinde kalır | senaryo DL20 |
 | Silme sorusunda vazgeçmek, geri tuşu, dışarı dokunmak | Hiçbir şey silinmez, seçim durur | senaryo SO01 – SO12 |
+| Çizim nottayken kaydı kaybolmuş | Kutusunda "Boş çizim" yazar, not açılır, dokununca çizilebilir | senaryo NC23 |
+| Çizim parçasının alanları bozuk | Çizim orta boyda görünür | senaryo NC02 |
+| "Yanına çizim ekle" deyip çizmeden dönmek | Yanına hiçbir şey konmaz | senaryo NC18 |
+| Menü açıkken çizim silinmiş | Seçim hiçbir şeyi değiştirmez | senaryo NC31 |
+| Telefon doluyken çizimi çoğaltmak | "Kaydedilemedi" denir, notta yarım kopya kalmaz | senaryo NC32 |
 | Tabloda karışık işler | Hücreler hiç kaybolmaz, geri alınır | senaryo TB11 – TB22 |
 | Eski sürümden geçiş | Her veri adımı ayrı denenir; yayından önce eski APK'nın üstüne kurulur | `gecis_test`, "Yayınla" |
 

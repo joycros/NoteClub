@@ -21,6 +21,7 @@ import 'package:noteclub/notlar/parcalar/ac_kapa_parcasi.dart';
 import 'package:noteclub/notlar/parcalar/cizim_parcasi.dart';
 import 'package:noteclub/ortak/simgeler.dart';
 import 'package:noteclub/veri/modeller.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart' show Database;
 
 import '../cizim_test.dart' show cizgi, duz;
 import '../yardimci.dart';
@@ -927,6 +928,51 @@ void main() {
         await t.pumpAndSettle();
         expect(t.getTopLeft(kutu('c0')).dy, closeTo(yer.dy, 1));
         expect(t.takeException(), isNull);
+        await bitir(t);
+      },
+    );
+
+    ekranda(
+      'NC32',
+      'Telefonda yer kalmamışken çizim çoğaltılmak istenir, yer açılınca '
+          'yeniden denenir',
+      '“Kaydedilemedi” denir, notta ve kayıtta yarım kopya kalmaz; yer '
+          'açılınca çoğalır',
+      (t) async {
+        await ac(
+          t,
+          [cizimNotu('a')],
+          cizimler: {
+            'a': belge([1]),
+          },
+        );
+        late Database db;
+        await t.runAsync(() async {
+          db = await databaseFactoryFfiNoIsolate.openDatabase(
+            d.yol,
+            options: OpenDatabaseOptions(singleInstance: false),
+          );
+          await db.execute(
+            'CREATE TRIGGER dolu BEFORE INSERT ON kagitlar '
+            "BEGIN SELECT RAISE(FAIL, 'database or disk is full'); END",
+          );
+        });
+        await menu(t, 'a');
+        await t.tap(dugme('Çoğalt'));
+        await t.ilerle(6);
+        expect(find.textContaining('Kaydedilemedi'), findsOneWidget);
+        expect(kimlikler(t.editor), ['a']);
+        await t.runAsync(() async {
+          expect(await db.query('cizimler'), hasLength(1));
+          await db.execute('DROP TRIGGER dolu');
+          await db.close();
+        });
+        await t.pump(const Duration(seconds: 8));
+        await t.pumpAndSettle();
+        await menu(t, 'a');
+        await t.tap(dugme('Çoğalt'));
+        await t.ilerle(6);
+        expect(kimlikler(t.editor), hasLength(2));
         await bitir(t);
       },
     );

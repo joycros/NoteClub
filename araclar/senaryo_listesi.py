@@ -20,6 +20,7 @@ BASLIK = {
     "tablet": "Tablet",
     "ayar": "Ayarlar, büyük yazı, ekran okuyucu",
     "parca": "Aç kapa, bilgi kutusu, tablo, + menüsü",
+    "not_cizimi": "Not içindeki çizimler ve yeni aç kapa",
     "arac": "Çizim araçları",
     "kalem": "Altı kalemin kendi izi",
     "gezinme": "Seçimsiz açılış, Gezinme ve yeni çizim şeridi",

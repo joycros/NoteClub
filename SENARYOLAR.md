@@ -15,6 +15,9 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 | BC dizisi | Menüler açılırken buzlu cam ancak geçişin sonunda geliyordu (kullanıcı videosu) | v1.0.2'de düzeldi |
 | SA dizisi | Kaydırınca başlık saatin altına giriyordu | v1.0.2'de düzeldi |
 | `klavye_test` | Notun altındaki boşluğa dokununca klavye açılıp kapanıyordu (kullanıcı videosu) | v1.0.2'de düzeldi |
+| YA03 | Kapalı ve dolu aç kapanın altındaki satırın başında silme tuşuna basınca yazı da imleç de içerideki gizli satıra gidiyordu | v1.0.6'da düzeldi |
+| YA02 | Dolu aç kapa başlığının en başında Enter'a basınca başlık, içindekilerden ayrılıyordu | v1.0.6'da düzeldi |
+| NC15 | Aç kapanın içine eklenip hiç çizilmeyen boş çizim notta kalıyordu | v1.0.6'da düzeldi |
 | Kod incelemesi | 2 MB'tan uzun notun eski hali Android'in okuma sınırına takılıp açılmayabiliyordu | v1.0.1'de düzeldi |
 
 ## Telefon ve tablet emülatöründe bulunan hatalar
