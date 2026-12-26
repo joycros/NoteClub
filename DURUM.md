@@ -7,7 +7,7 @@
 - **v1.0.1:** kullanıcının altı değişikliği. Kullanıcı "tam sürüm çıkar" dedi: ön sürüm işareti olmadan çıktı.
 - **v1.0.2:** yeni çizim araçları, aç kapa, tablo, + menüsü, 15 dil, örnek notlar, silme onayı, NoteClub adı. Çıktı, tam sürüm.
 - **v1.0.3:** on dil daha, Yazdır, "NoteClub hakkında", çatallama aracı ve rehberi. Çıktı, tam sürüm.
-- **v1.0.4:** kutu, klavye, arama ve kaydırma hataları; PDF okuma hali ve yeni sayfa kilidi. Dal: `surum-1.0.4`. "Yayınla" ile çıkar.
+- **v1.0.4:** kutu, klavye, arama ve kaydırma hataları; PDF okuma hali ve yeni sayfa kilidi. Çıktı, tam sürüm (26 Aralık 05:56).
 - **Sıradaki adım:** Zenda (2.0) bu kaynaktan kopyalanacak; kullanıcı "başla" demeden başlanmaz.
 
 ## Genel test
@@ -65,7 +65,7 @@ Kalem basıncı ve avuç içi, parmak izi, gerçek kamera ve mikrofon kalitesi, 
 | v1.0.1 | çıktı, tam sürüm |
 | v1.0.2 | çıktı, tam sürüm |
 | v1.0.3 | çıktı, tam sürüm |
-| v1.0.4 | tam sürüm olarak çıkıyor |
+| v1.0.4 | çıktı, tam sürüm |
 
 ## v1.0.4 kararları
 Kullanıcı 26 Aralık 02:06'da "Hepsiyle başla" dedi: düzeltmeler ve iki yeni davranış birlikte.
@@ -74,7 +74,7 @@ Kullanıcı 26 Aralık 02:06'da "Hepsiyle başla" dedi: düzeltmeler ve iki yeni
 - **Tutamak:** birden çok sayfası olan PDF ve çizimde, kaydırınca sağda sayfa numarasıyla görünür.
 - **+ ve Aa kutusu:** editör, imleç tutamacını 3 saniye sonra gizlerken klavyeyi çağırıyordu; artık çağırmaz. Kutudan önce istenmiş ama geç gelen klavye geri gönderilir.
 - **Klavye kutuyu örtmesin:** yavaş tablette tek "kapan" isteği yutulabiliyor. Kutu açıkken klavye ekranda kalırsa 0,7 saniye arayla üç kez daha istenir; yine inmezse kutu yerini klavyeye bırakır (`_ortulmesin`).
-- **Klavye inerken dokunma:** Editör, imleç yerinden oynamadıysa klavyeyi yeniden istemiyordu; Android de inmekte olan klavye için gelen isteği yutabiliyordu. Artık her dokunuşta istenir, klavye kapanınca bir kez daha istenir (`_yaziyaDokunuldu`, `_klavyeKapandi`). Yalnız gerçek dokunuş sayılır; geri tuşundan sonra dokunulmazsa klavye kapalı kalır. Üçüncü bir neden sayımda çıktı: parmak, klavye inmeye başlamadan hemen önce değerse dokunuş unutuluyordu (`_parmakIndi`, `_parmakKalkti`). Emülatör sayımı (Android 14 ve 15): v1.0.3 80 dokunuşun 47'sinde takıldı, v1.0.4 240 dokunuşta hiç takılmadı.
+- **Klavye inerken dokunma:** Editör, imleç yerinden oynamadıysa klavyeyi yeniden istemiyordu; Android de inmekte olan klavye için gelen isteği yutabiliyordu. Artık her dokunuşta istenir, klavye kapanınca bir kez daha istenir (`_yaziyaDokunuldu`, `_klavyeKapandi`). Yalnız gerçek dokunuş sayılır; geri tuşundan sonra dokunulmazsa klavye kapalı kalır. Üçüncü bir neden sayımda çıktı: parmak, klavye inmeye başlamadan hemen önce değerse dokunuş unutuluyordu (`_parmakIndi`, `_parmakKalkti`). Emülatör sayımı (Android 14 ve 15): telefonda v1.0.3 80 dokunuşun 47'sinde, tablette 20'nin 20'sinde takıldı; v1.0.4 telefonda 240, tablette 60 dokunuşta hiç takılmadı.
 - **Arama:** aksansız yazı kopyalanmaz, yalnız ekrana sığan sonuçlar hazırlanır, klavye açılırken arama yinelenmez.
 - **Kalem renkleri** temaya değil kâğıda göre görünür. **Büyük yazı:** en uzun sözcüğü sığmayan başlık küçülür, sözcük bölünmez.
 - "Yayınla" iş akışında `kapsam`: `tam` (varsayılan) ya da `dar`. Düşen iş yeniden çalıştırılınca aynı APK, main'deki güncel deneme betikleriyle denenir.
