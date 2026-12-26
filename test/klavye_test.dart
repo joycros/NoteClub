@@ -523,6 +523,39 @@ void main() {
     });
   }
 
+  // Tablette klavye inince kutu yüzen şeridin üstüne geçer; oradan seçince de
+  // klavye geri gelmeli.
+  for (final boyut in const [Size(1280, 800), Size(800, 1280)]) {
+    testWidgets('Tablette yazarken + kutusundan seçilince klavye geri gelir '
+        '(${boyut.width.round()})', (t) async {
+      final d = (await t.runAsync(depoAc))!;
+      await t.uygulamayiAc(d, boyut: boyut);
+      await t.yeniNot();
+      final e = t.editor;
+      final k = IstekliKlavye(t, yutar: true);
+      await k.kare(30);
+      for (final tur in ['Aç kapa listesi', 'Başlık 1', 'Yapılacak']) {
+        await t.imlec([0]);
+        await k.kare(40);
+        expect(k.boy, IstekliKlavye.tam);
+        await t.tap(dugme('Ekle').last);
+        await k.kare(60);
+        expect(k.boy, 0.0);
+        await t.tap(find.text(tur));
+        await k.kare(120);
+        expect(find.byType(EklePaneli), findsNothing);
+        expect(e.selection, isNotNull, reason: '$tur: imleç kayboldu');
+        expect(k.boy, IstekliKlavye.tam, reason: '$tur: klavye gelmedi');
+        expect(e.selectionExtraInfo, isNull);
+        k.geriTusu();
+        await k.kare(120);
+        expect(k.boy, 0.0);
+      }
+      await t.pumpWidget(const SizedBox());
+      await t.runAsync(d.kapat);
+    });
+  }
+
   for (final boyut in const [Size(400, 860), Size(1280, 800)]) {
     testWidgets('Yazıdan başlığa dokununca imleç '
         'yalnız başlıkta kalır (${boyut.width.round()})', (t) async {

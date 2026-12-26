@@ -24,7 +24,8 @@ Numarasında R olanlar rastgele işlem dizileridir: her biri 80 ile 150 arasınd
 
 | Hata | Durum |
 |---|---|
-| Klavye daha inerken + kutusundan bir şey seçilince klavye gelmiyor, imleç kayboluyor, ardından yazılan harfler boşa gidiyordu (tablette görüldü) | v1.0.6'da düzeldi |
+| Klavye daha inerken + kutusundan bir şey seçilince klavye gelmiyor, imleç kayboluyor, ardından yazılan harfler boşa gidiyordu | v1.0.6'da düzeldi |
+| Tablette yazarken + kutusundan bir şey seçilince klavye geri gelmiyordu; yazıya yeniden dokunmak gerekiyordu | v1.0.6'da düzeldi |
 | Aç kapa oku ile başlığı ekran okuyucuda tek düğme sayılıyordu; oka basınca başlığa gidiliyordu | v1.0.6'da düzeldi |
 | Nottaki + ve Aa kutusu 3 saniye sonra kendiliğinden kapanıyor, klavye geliyordu | v1.0.4'te düzeldi |
 | Klavye geri tuşuyla inerken yazıya dokununca klavye geri gelmiyordu | v1.0.4'te düzeldi |
@@ -66,6 +67,10 @@ Yazma ve dokunma dışarıdan, gerçek bir kullanıcı gibi yapılır; dosyalar�
 | E11 | Klavye geri tuşuyla inerken aynı yere ve başka yere, 0 ile 0,7 saniye arasında on ayrı anda dokunulur | Klavye her seferinde geri gelir; dokunulmazsa kapalı kalır |
 | E12 | v1.0.3 içi dolu bırakılır; üstüne yenisi kurulur, ayrıca yedeği temiz kuruluma yüklenir | Bütün kayıtlar ve dosyalar aynı kalır |
 | E13 | Yazıya dokunulup klavye gelmeden, 0 ile 1,2 saniye arasında + ya da Aa açılır (telefon ve tablet) | Kutu ile klavye üst üste kalmaz; yazıya dokununca klavye gelir |
+| E14 | Not içindeki çizim: boylar, sayfa geçişi, yanına ekleme, açıklama, çoğaltma, paylaşma, kaldırıp geri alma (telefon, tablet, Android 10) | Kâğıdın tamamı görünür; kapatıp açınca hepsi yerinde |
+| E15 | Aç kapa gerçek klavyeyle: ekleme, Enter, içine yazma, kapatma, altındaki satırın başında silme | Yazı gizli satıra karışmaz |
+| E16 | 45 çizimli not hızla iki yöne kaydırılır | Uygulama kapanmaz, çizimler yerinde |
+| E17 | v1.0.5 içi dolu bırakılır; üstüne yenisi kurulur, yedeği temiz kuruluma yüklenir | Çizimler ve aç kapalar aynı kalır |
 
 <!-- liste -->
 

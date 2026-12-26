@@ -531,7 +531,10 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   void _panelAc(NotPaneli? p) {
     final e = _editor;
     final s = e?.selection;
-    if (e == null || s == null) return;
+    if (e == null || s == null) {
+      if (p == null && _panel != null) setState(() => _panel = null);
+      return;
+    }
     final klavyeVar = View.of(context).viewInsets.bottom > 0;
     if (p != null && _panel == null) _klavyeliPanel = klavyeVar;
     if (p == null && !_klavyeliPanel) {
@@ -902,8 +905,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
                                   ? EklePaneli(
                                       editor: e,
                                       eylemler: _eylemler,
-                                      klavyeyeDon: () =>
-                                          setState(() => _panel = null),
+                                      klavyeyeDon: () => _panelAc(null),
                                     )
                                   : YaziPaneli(editor: e),
                             ),
