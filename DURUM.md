@@ -9,7 +9,7 @@
 - **v1.0.3:** on dil daha, Yazdır, "NoteClub hakkında", çatallama aracı ve rehberi. Çıktı, tam sürüm.
 - **v1.0.4:** kutu, klavye, arama ve kaydırma hataları; PDF okuma hali ve yeni sayfa kilidi. Çıktı, tam sürüm (26 Aralık 05:56).
 - **v1.0.5:** altı kalemin gerçek izi, notunkine benzeyen araç şeridi, araçsız açılan çizim ve Gezinme. Çıktı, tam sürüm (26 Aralık 14:08). 1393 test, 689 senaryo, imzalı APK ile 14 emülatör işi geçti.
-- **v1.0.6:** not içinde bütün kâğıdı gösteren çizimler (boyut, yan yana, kâğıt geçişi, açıklama, çoğalt, paylaş) ve yeni aç kapa. Yayına hazırlanıyor.
+- **v1.0.6:** not içinde bütün kâğıdı gösteren çizimler (boyut, yan yana, kâğıt geçişi, açıklama, çoğalt, paylaş) ve yeni aç kapa. Çıktı, tam sürüm (26 Aralık 17:34). 1444 test, 729 senaryo, imzalı APK ile 17 emülatör işi geçti.
 - **Sıradaki adım:** Zenda (2.0) bu kaynaktan kopyalanacak; kullanıcı "başla" demeden başlanmaz.
 
 ## Genel test
@@ -72,7 +72,7 @@ Kalem basıncı, eğimi ve avuç içi, kalem izlerinin ekrandaki dokusu ve akıc
 | v1.0.3 | çıktı, tam sürüm |
 | v1.0.4 | çıktı, tam sürüm |
 | v1.0.5 | çıktı, tam sürüm |
-| v1.0.6 | hazırlanıyor |
+| v1.0.6 | çıktı, tam sürüm |
 
 ## v1.0.6 kararları
 Kullanıcı not içindeki çizimleri 26 Aralık 13:10'da, aç kapayı 13:24'te çizimlerden onayladı, 14:25'te "Başla" dedi.
