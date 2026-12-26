@@ -70,7 +70,7 @@ def say(ad, kez=1):
                     break
                 gec = geri_tusu_gecikmesi(dokunus)
                 time.sleep(2)
-                if gec > .5 and tekrar < 3:
+                if gec > .8 and tekrar < 3:
                     print(f"{yer}: geri tuşu dokunuştan {gec:.2f} sn sonra işlendi, sayılmaz", flush=True)
                     continue
                 print(f"{yer}: TAKILDI (geri tuşu {gec:+.2f} sn)", flush=True)
@@ -97,7 +97,7 @@ def onceki():
 def yeni():
     dene_panel.APK = YENI
     kurulum()
-    assert not say("yeni", kez=2), "Klavye inerken dokununca geri gelmedi"
+    assert not say("yeni", kez=3), "Klavye inerken dokununca geri gelmedi"
 
 
 if __name__ == "__main__":

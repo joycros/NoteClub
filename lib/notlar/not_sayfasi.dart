@@ -223,7 +223,6 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
         _iniyor = _inisteDokunuldu = false;
       } else if (!_iniyor) {
         _iniyor = true;
-        _parmak = false;
         // İnişin başladığı buraya, yavaş telefonda epey geç gelir.
         _inisteDokunuldu = _yeniParmak?.isActive ?? false;
       }
@@ -318,7 +317,23 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
   /// Ekrana dokunuldu ama yazı daha haber vermedi. Editör, seçimi parmak
   /// değmeden de yeniden bildirebilir; o bildirim klavye istemek değildir.
   bool _parmak = false;
+  Timer? _parmakSaati;
   Timer? _yeniParmak;
+
+  void _parmakIndi() {
+    _parmakSaati?.cancel();
+    _parmak = true;
+  }
+
+  /// Yazı, dokunuşu parmak kalkınca haber verir. Haber gelmediyse (sayfa
+  /// kaydırıldıysa) dokunuş unutulur. Klavye bu arada inmeye başlamış olabilir;
+  /// dokunuş o yüzden inişte değil burada biter.
+  void _parmakKalkti() {
+    _parmakSaati?.cancel();
+    _parmakSaati = Timer(const Duration(milliseconds: 400), () {
+      _parmak = false;
+    });
+  }
 
   /// Yazıya ya da başlığa dokunuldu, klavye isteniyor.
   void _yaziyaDokunuldu() {
@@ -548,6 +563,7 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
     _donusSaati?.cancel();
     _inisSaati?.cancel();
     _yeniParmak?.cancel();
+    _parmakSaati?.cancel();
     _ortenSaati?.cancel();
     _imlecSaati?.cancel();
     unawaited(_kapat());
@@ -788,7 +804,9 @@ class _NotSayfasiState extends State<NotSayfasi> with WidgetsBindingObserver {
                         children: [
                           Positioned.fill(
                             child: Listener(
-                              onPointerDown: (_) => _parmak = true,
+                              onPointerDown: (_) => _parmakIndi(),
+                              onPointerUp: (_) => _parmakKalkti(),
+                              onPointerCancel: (_) => _parmakKalkti(),
                               child: _yaziAlani(r, e),
                             ),
                           ),

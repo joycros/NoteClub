@@ -522,6 +522,34 @@ void main() {
     });
   }
 
+  // Parmak değer, klavye o sırada inmeye başlar, sonra parmak kalkar.
+  for (final yutar in [false, true]) {
+    testWidgets('Dokunuşun ortasında inmeye başlayan klavye geri gelir '
+        '(${yutar ? 'telefon isteği yutar' : 'telefon isteği alır'})', (
+      t,
+    ) async {
+      final e = await ac(t, notlar['kısa not']!());
+      final k = IstekliKlavye(t, yutar: yutar);
+      await k.kare(2);
+      final yazi = find.textContaining('İkinci satır', findRichText: true);
+      for (var n = 0; n < 6; n++) {
+        await t.tap(yazi);
+        await k.kare(40);
+        expect(k.boy, IstekliKlavye.tam);
+        final parmak = await t.startGesture(t.getCenter(yazi));
+        k.geriTusu();
+        await k.kare(n);
+        await parmak.up();
+        await k.kare(80);
+        expect(k.boy, IstekliKlavye.tam, reason: '$n');
+        expect(e.selection, isNotNull);
+        k.geriTusu();
+        await k.kare(120);
+        expect(k.boy, 0.0);
+      }
+    });
+  }
+
   testWidgets('Tutamaç gizlendikten sonra yazılan yazı kaybolmaz', (t) async {
     final e = await ac(t, notlar['kısa not']!());
     final k = SahteKlavye(t, SahteKlavye.olagan);
