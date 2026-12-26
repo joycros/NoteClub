@@ -274,7 +274,9 @@ class _AcKapaParcasiState extends State<AcKapaParcasi>
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Kendi başına durur: ekran okuyucu oku ve başlığı tek düğme sanmaz.
             Semantics(
+              container: true,
               button: true,
               label: _kapali ? 'Aç@liste'.tr : 'Kapat@liste'.tr,
               onTap: _degistir,

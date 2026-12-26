@@ -103,15 +103,26 @@ def cizimler():
     return [n["data"] for n in icerik() if n["type"] == "cizim"]
 
 
+def ilkini_goster():
+    """Yatay tablette kâğıt ekrana sığmaz; altındaki sayfa sayısı görünene
+    kadar biraz kaydırır."""
+    en, boy = boyut()
+    for _ in range(4):
+        if var("1 / 2", tam=False):
+            return
+        kaydir(en * .1, boy * .7, en * .1, boy * .55, ms=600, bekle=1.2)
+
+
 def gorunum():
     notu_ac()
-    e, b = en_()
-    ekran = boyut()[0]
-    print("Kutu", e, b, "ekran", ekran)
     cek("a01_orta")
-    if b < boyut()[1] * .8:
-        assert abs(b / e - 594 / 420) < .02, "Kâğıdın tamamı görünmüyor"
+    ilkini_goster()
+    k = bul("Çizim, Şekil 1", tam=False).kutu
+    e, b = k[2] - k[0], k[3] - k[1]
     en, boy = boyut()
+    print("Kutu", k, "ekran", en, boy)
+    if k[1] > boy * .02 and k[3] < boy * .98:
+        assert abs(b / e - 594 / 420) < .02, "Kâğıdın tamamı görünmüyor"
     kaydir(en / 2, boy * .75, en / 2, boy * .25, ms=700)
     time.sleep(1.5)
     cek("a02_yan_yana")
@@ -126,6 +137,7 @@ def gorunum():
 
 def kagit_gecisi():
     """Yana kaydırınca kâğıt değişir, not kaymaz; dokununca tam ekran açılır."""
+    ilkini_goster()
     k = bul("Çizim, Şekil 1", tam=False).kutu
     y = min((k[1] + k[3]) / 2, boyut()[1] * .7)
     w = k[2] - k[0]
