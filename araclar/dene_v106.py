@@ -257,6 +257,7 @@ def yanina():
 def ac_kapa():
     """Gerçek klavyeyle: yeni liste kapalı gelir, Enter altına yenisini açar,
     silme tuşu yazıyı gizli satıra karıştırmaz."""
+    ac()  # önceki adım kayda bakarken uygulamayı kapattı
     ekle("Not")
     dokun("Buraya ekle", bekle=2)
     yaz("Listeler")
